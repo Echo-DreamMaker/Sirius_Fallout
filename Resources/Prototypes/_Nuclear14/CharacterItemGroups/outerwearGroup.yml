@@ -127,6 +127,11 @@
       id: MisfitsLoadoutClothingOuterPowerArmorT60
     - type: loadout
       id: MisfitsLoadoutClothingOuterPowerArmorT51BC
+    #Sirius Add: новые наборы Братства
+    - type: loadout
+      id: SiriusLoadoutBoSLancerArmor
+    - type: loadout
+      id: SiriusLoadoutBoSHonorGuardArmor
     - type: loadout
       id: MisfitsLoadoutNCClothingOuterBosReconArmor
     - type: loadout

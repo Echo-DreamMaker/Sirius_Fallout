@@ -2,7 +2,9 @@
 
 - type: job
   id: EnclaveSeniorOfficer
-  setPreference: true
+  setPreference: false #Sirius Change: роль закрыта, недоступна в лобби
+  whitelisted: true #Sirius Change
+  hideWithoutJobWhitelist: true #Sirius Change
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 115
   displayWeight: 128

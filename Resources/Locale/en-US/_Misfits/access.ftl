@@ -17,4 +17,5 @@ id-card-access-level-osi = OSI Access
 id-card-access-level-enclave-role-nco = Enclave Role NCO Access
 id-card-access-level-enclave-role-junior-officer = Enclave Junior Officer Access
 id-card-access-level-enclave-role-senior-officer = Enclave Senior Officer Access
-id-card-access-level-enclave-role-commander = Enclave Commander Access
+#Sirius Change: Enclave Commander renamed to General Adjutant.
+id-card-access-level-enclave-role-commander = General Adjutant Access

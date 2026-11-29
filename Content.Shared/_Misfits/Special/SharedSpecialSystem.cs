@@ -179,6 +179,33 @@ public sealed class SharedSpecialSystem : EntitySystem
         };
     }
 
+    // #Sirius Add: melee damage uses a flat distance from the baseline instead of the
+    // curved gameplay delta. 5 is neutral, each point below/above scales linearly.
+    public static int GetLinearEffectDelta(int effective)
+    {
+        return Math.Clamp(effective, SpecialProfile.Minimum, SpecialProfile.Maximum) - SpecialProfile.DefaultValue;
+    }
+
+    // #Sirius Add: supermutants get double the per-point melee damage swing.
+    public static float GetStrengthMeleeDamageMultiplier(
+        int effective,
+        SpecialTuningPrototype tuning,
+        bool superMutant = false)
+    {
+        var delta = GetLinearEffectDelta(effective);
+        if (delta == 0)
+            return 1f;
+
+        var perPoint = delta < 0
+            ? tuning.StrengthMeleeDamageMultiplierPerPoint
+            : tuning.StrengthMeleeDamageAboveMultiplierPerPoint;
+
+        if (superMutant)
+            perPoint *= 2f;
+
+        return MathF.Max(0.1f, 1f + delta * perPoint);
+    }
+
     public float GetCurvedEffectModifier(
         EntityUid uid,
         SpecialStat stat,

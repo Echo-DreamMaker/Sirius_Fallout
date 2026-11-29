@@ -81,7 +81,7 @@
     left leg:
       part: MisfitsLeftLegC27Integrator
 
-# #Misfits Add - Z.A.X chassis body; carries the 5.0/5.0 leg servos.
+# #Misfits Add - Z.A.X chassis body; #Sirius Change: leg servos now give 1.2x human speed.
 - type: body
   id: C27ZAX
   name: "c-27 humanoid robot (z.a.x)"
@@ -119,7 +119,7 @@
     left leg:
       part: MisfitsLeftLegC27ZAX
 
-# #Misfits Add - Assault chassis body; carries the 2.7/4.5 leg servos.
+# #Misfits Add - Assault chassis body; #Sirius Change: leg servos now give 1.2x human speed.
 - type: body
   id: C27Assault
   name: "c-27 humanoid robot (assault)"
@@ -157,7 +157,7 @@
     left leg:
       part: MisfitsLeftLegC27Assault
 
-# #Misfits Add - Recon chassis body; carries the 3.3/5.5 leg servos.
+# #Misfits Add - Recon chassis body; #Sirius Change: leg servos now give 1.2x human speed.
 - type: body
   id: C27Recon
   name: "c-27 humanoid robot (recon)"

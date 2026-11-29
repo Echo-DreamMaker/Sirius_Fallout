@@ -246,6 +246,32 @@ namespace Content.Client.HealthAnalyzer.UI
             IReadOnlyDictionary<string, FixedPoint2> damagePerType = damageable.Damage.DamageDict;
 
             DrawDiagnosticGroups(damageSortedGroups, damagePerType);
+
+            // #Sirius Change: full disease analysis comes from the server as localized lines.
+            DrawSiriusDisease(msg.SiriusDiseaseInfo);
+        }
+
+        private void DrawSiriusDisease(List<string>? lines)
+        {
+            SiriusDiseaseContainer.RemoveAllChildren();
+
+            var hasLines = lines != null && lines.Count > 0;
+            SiriusDiseaseDivider.Visible = hasLines;
+            SiriusDiseaseContainer.Visible = hasLines;
+            if (!hasLines)
+                return;
+
+            foreach (var line in lines!)
+            {
+                var label = new RichTextLabel
+                {
+                    Margin = new Thickness(0, 2),
+                    MaxWidth = 320,
+                };
+                // #Sirius Fix: analyzer lines are markup strings; SetMessage(string) escapes them.
+                label.SetMessage(FormattedMessage.FromMarkupPermissive(line));
+                SiriusDiseaseContainer.AddChild(label);
+            }
         }
 
         private static string GetStatus(MobState mobState)

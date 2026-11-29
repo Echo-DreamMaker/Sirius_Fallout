@@ -2,10 +2,11 @@
 job-supervisors-enclave-reformer = Президенту и мандату основания Анклава
 job-supervisors-enclave = командованию Анклава
 job-supervisors-enclave-commander = Высшему командованию Анклава и вашему собственному суждению
-job-supervisors-enclave-senior-officer = Командиру Анклава
-job-supervisors-enclave-junior-officer = Старшим офицерам и Командиру
-job-supervisors-enclave-nco = офицерам и Командиру
-job-supervisors-enclave-head-scientist = Командиру Анклава и вашему мандату
+#Sirius Change: ссылки на переименованную роль генерального адъютанта
+job-supervisors-enclave-senior-officer = Генеральному Адьютанту
+job-supervisors-enclave-junior-officer = Старшим офицерам и Генеральному Адьютанту
+job-supervisors-enclave-nco = офицерам и Генеральному Адьютанту
+job-supervisors-enclave-head-scientist = Генеральному Адьютанту и вашему мандату
 job-supervisors-enclave-scientist = Администратору и офицерам
 job-supervisors-enclave-junior-scientist = специалистам, Администратору и офицерам
 job-supervisors-synthetic = вашему программированию и вашему собственному мнению
@@ -36,8 +37,11 @@ job-supervisors-follower-volunteer = Доктора-последователи �
 job-supervisors-bos-honor-guard = Старейшине
 job-supervisors-bos-lancer-captain = Рыцарю-капитану и Старейшине
 job-supervisors-bos-lancer-knight = Рыцарю-капитану и Рыцарю-командору
-job-supervisors-enclave-vertibird-pilot = Старшим офицерам и Командиру
+#Sirius Change: ссылка на переименованную роль генерального адъютанта
+job-supervisors-enclave-vertibird-pilot = Старшим офицерам и Генеральному Адьютанту
 job-supervisors-follower-guard = Главе Последователей и врачам, которых вы охраняете
+#Sirius Add: надзиратель роли директора Последователей
+job-supervisors-follower-director = Главе Последователей и уставу Последователей
 job-supervisors-ncr-commander = Высшему командованию НКР и вашей миссии
 job-supervisors-ncr-nco = офицерам НКР и вашей цепочке командования
 job-supervisors-ncr-provost = Закону и приказам провост-офиса

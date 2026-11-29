@@ -222,3 +222,7 @@
   id: N14PartOpticsAerCrude
 - type: Tag
   id: N14PartOpticsWattz
+
+# #Sirius Add: blood pack tag used by the engineered evolution virus.
+- type: Tag
+  id: SiriusMutantBloodpack

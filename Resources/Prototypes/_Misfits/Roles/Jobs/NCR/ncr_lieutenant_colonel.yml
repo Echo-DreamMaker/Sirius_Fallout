@@ -2,7 +2,7 @@
 
 - type: job
   id: NCRLTCol
-  setPreference: true
+  setPreference: false #Sirius Change: роль закрыта за WL
   whitelisted: true
   hideWithoutJobWhitelist: true
   jobWhitelistBypassesRoleTimers: true # bypass faction timelocks вЂ” admin-only

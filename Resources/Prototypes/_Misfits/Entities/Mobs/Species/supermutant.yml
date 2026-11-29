@@ -85,7 +85,7 @@
       Peckish: 200
       Starving: 100
       Dead: 0
-    baseDecayRate: 0.024 # #Misfits Add - 3x human default (0.008) to reflect massive size / accelerated metabolism
+    baseDecayRate: 0.0192 # Sirius Change: hunger ÷1.25 (was 0.024); #Misfits Add - 3x human default (0.008)
     starvationDamage:    # Misfits Change - use custom Starvation type
       types:
         Starvation: 0.15
@@ -100,7 +100,7 @@
       Thirsty: 200
       Parched: 100
       Dead: 0
-    baseDecayRate: 0.15
+    baseDecayRate: 0.12 # Sirius Change: thirst ÷1.25 (was 0.15).
     dehydrationDamage:   # Misfits Add - Dehydration damage
       types:
         Dehydration: 0.15
@@ -134,7 +134,7 @@
 #   - type: RadiationReceiver #sirius-change
 #   - type: RadiationHealing #Radiation healing non canon and too imbalance
 #     healCap: 360
-  # Misfits Change - base fist damage 15 (2x Oni modifier brings effective damage to 30).
+  # Sirius Change - base fist damage 15; 1.5x species modifier applies on top of SPECIAL Strength.
   - type: MeleeWeapon
     soundHit:
       collection: Punch
@@ -148,7 +148,8 @@
     heavyDamageBaseModifier: 1
     heavyStaminaCost: 0
     maxTargets: 1
-  # Misfits Change - 2x multiplier on all outgoing melee damage (unarmed + wielded weapons).
+  # Sirius Change - +50% outgoing melee damage (unarmed + wielded weapons), not x2.
+  # Strength and the wielded-weapon log curve multiply this further; see SuperMutantSystem.
   # Sirius Change - "Oni" ability renamed/reworked to "SuperMutant"; firearms handled separately.
   - type: SuperMutant
     modifiers:

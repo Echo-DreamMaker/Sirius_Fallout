@@ -22,7 +22,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 40
+        Blunt: 35 # #Sirius Change: highest non-Structural damage -5.
         Structural: 60 #This is for utility and resource harvesting! -Bill
   - type: GrantActionOnWield       # Misfits Add
     actions: [MisfitsActionMeleeCharge]
@@ -59,7 +59,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 50
+        Blunt: 45 # #Sirius Change: highest non-Structural damage -5.
         Structural: 35
   - type: MeleeThrowOnHit
     speed: 10
@@ -103,7 +103,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 40
+        Blunt: 35 # #Sirius Change: highest non-Structural damage -5.
         Structural: 25
   - type: Clothing
     sprite: _Nuclear14/Objects/Weapons/Melee/tribalbigclub.rsi
@@ -132,7 +132,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 30 # #Misfits Tweak - cap wield bonus to prevent near-1-crit on Glowing Ghoul (90 crit, 1.1x modifier; max safe raw = 70)
+        Blunt: 25 # #Sirius Change: highest non-Structural damage -5. #Misfits Tweak - cap wield bonus to prevent near-1-crit on Glowing Ghoul (90 crit, 1.1x modifier; max safe raw = 70)
         Piercing: 15
         Slash: 15
         Structural: 30

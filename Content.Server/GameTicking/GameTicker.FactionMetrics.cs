@@ -82,7 +82,7 @@ public sealed partial class GameTicker
         return departmentId switch
         {
             "Rangers" or "MilitaryPolice" or "OSI" => "NCR",
-            "BrotherhoodOfSteelLancers" or "BoSPersonalWhitelist" => "BrotherhoodOfSteel",
+            // Sirius Change: расформированные подотделы Братства больше не встречаются.
             _ => departmentId,
         };
     }

@@ -859,3 +859,9 @@ loadout-description-N14ClothingBackpackVaultRed = Includes: vault 14 backpack.
 loadout-description-N14ClothingBackpackRadioNCR = Includes: NCR radio backpack.
 loadout-description-MisfitsLoadoutLegionBackpackCapeRed = Includes: Legion red flag.
 loadout-description-MisfitsLoadoutLegionBackpackCapeBlack = Includes: Legion black flag.
+
+#Sirius Add: Brotherhood of Steel loadout sets.
+loadout-description-SiriusLoadoutBoSLancerArmor = Includes: Brotherhood lancer armor.
+loadout-description-SiriusLoadoutBoSHonorGuardArmor = Includes: 509th Honor Guard T-51bc power armor.
+#Sirius Add: tribal chieftain weapon.
+loadout-description-SiriusLoadoutTribalElderBrushGun = Includes: brush gun.

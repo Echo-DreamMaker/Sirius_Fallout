@@ -58,7 +58,7 @@
   id: SuperElderGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatTribalPowerhelm # weathered headwraps for the sagely old
+    head: ClothingHeadBandRed #Sirius Change: красная бандана в слоте головы
     jumpsuit: N14ClothingUniformJumpsuitTribal
     outerClothing: N14ClothingOuterElderwintercoat
     suitstorage: Cane # walking cane вЂ” an elder's mark

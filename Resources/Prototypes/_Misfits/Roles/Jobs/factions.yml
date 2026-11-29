@@ -24,17 +24,9 @@
   roles:
   - SuperMutant
   - Nightkin            # #Misfits Add - separate Nightkin whitelist under FEV Mutants
-  - SuperMutantFollowerDoctor # #Misfits Add - FOTA-aligned supermutant Doctor
-  - SuperMutantGladiator    # #Misfits Add - Supermutant Legion Gladiator (Legion-aligned)
-  - SuperMutantNCRRanger   # #Misfits Add - NCR-aligned supermutant ranger
-  - SuperMutantNCRTrooper  # #Misfits Add - NCR-aligned supermutant trooper
-  - SuperMutantTribal  # #Misfits Add - Tribe aligned supermutant trooper
   - SentientDeathclawRegular # ordinary sentient Deathclaw whitelist
   - SentientDeathclaw  # Bwonsamdi; original ID retained for whitelist compatibility
-  # #Misfits Removed - generic variants hidden from department; NCR-specific ones take their place
-  # - SuperMutantRanger
-  # - SuperMutantTrooper
-  # - SuperMutantEnclave
+  #Sirius Fix: удалены лишние роли — гладиатор перенесён в Легион, врач остаётся у Последователей, рейнджер и солдат удалены
 
 # #Misfits Add - Enclave department is job-whitelist-only and sorted below other special departments.
 # #Misfits Change - Expanded from 3 roles to 8 (5 military + 3 science).
@@ -60,17 +52,7 @@
   - EnclaveRecruit       # #Misfits Add - hidden job for per-round recruitment playtime tracking
   # - SuperMutantEnclave
 
-# #Cythisiax Added - Brotherhood of Steel personal whitelist department.
-# Single-player whitelist postings styled after the Brotherhood faction so they
-# appear attached to the BoS in the Whitelist tab.
-- type: department
-  id: BoSPersonalWhitelist
-  description: department-BoSPersonalWhitelist-description
-  color: "#3B72BF" # Brotherhood of Steel blue
-  weight: -103
-  uiCategory: Whitelist
-  roles:
-  - BoSHonorGuard # #Cythisiax Added - HONOR GUARD | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_honor_guard.yml
+#Sirius Change: отдел «Братство Стали - Белый список ОК» расформирован.
 
 # #Misfits Add — Caesar's Legion department. Groups all Legion roles for the
 # character-creation screen and for department-based requirements/lookups.

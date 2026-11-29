@@ -1,7 +1,9 @@
 # #Misfits Change /Add/: Legion Auxilia job.
 - type: job
   id: CaesarLegionTempleGuard
-  setPreference: true
+  setPreference: false #Sirius Change: роль закрыта, недоступна в лобби
+  whitelisted: true #Sirius Change
+  hideWithoutJobWhitelist: true #Sirius Change
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 30

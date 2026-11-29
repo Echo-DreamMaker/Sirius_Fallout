@@ -1733,7 +1733,7 @@ ent-N14SpawnMobSuperMutantArmored = спавнер бронированного 
 ent-N14SpawnMobSuperMutantMelee = спавнер супермутанта-громилы
 ent-N14SpawnMobSuperMutantRanged = спавнер супермутанта-охотника
 ent-N14SpawnMobSuperMutantSuicider = спавнер супермутанта-смертника
-ent-N14SpawnPointNCRDoctor = медицинский врач НКР
+ent-N14SpawnPointNCRDoctor = Сержант-Медик НКР
 ent-N14SpawnPointNCRFirstSergeant = первый сержант НКР
 ent-N14SpawnPointNCRLieutenant = исполнительный офицер НКР
 ent-N14SpawnPointNCRPlatoonLeader = командир взвода
@@ -1741,7 +1741,7 @@ ent-N14SpawnPointNCRPrivateFirstClass = ефрейтор НКР
 ent-N14SpawnPointNCRStaffSergeant = штаб-сержант НКР
 # Sirius Change: должность пилота винтокрыла.
 ent-N14SpawnPointNCRVertibirdPilot = пилот винтокрыла
-ent-N14SpawnPointSuperElder = ивовый старейшина
+ent-N14SpawnPointSuperElder = старейшина племени
 ent-N14SpawnPointWasterTrader = торговец пустошей
 ent-N14spikedbola = шипованное бола
     .desc = Скреплено запасными наручниками и камнем.

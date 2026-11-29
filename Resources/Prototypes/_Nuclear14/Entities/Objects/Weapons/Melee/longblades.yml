@@ -337,7 +337,7 @@
     damage:
       types:
         Blunt: 25
-        Slash: 75
+        Slash: 70 # #Sirius Change: highest non-Structural damage -5.
         Structural: 35
   - type: MeleeThrowOnHit
     speed: 10

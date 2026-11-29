@@ -56,8 +56,9 @@
       400: Dead
     allowRevives: true # #Misfits Add (Phase F) - auto-revive when healed below crit per spec
   - type: MovementSpeedModifier
-    baseWalkSpeed: 2.5 # #Misfits Tweak - no innate slowdown on bare chassis; armor tiers apply their own penalties
-    baseSprintSpeed: 2.5 # sprint disabled (matches walk = no sprint acceleration)
+    # #Sirius Change: 1.2x human speed (3/5 -> 3.6/6.0). Leg parts carry the same effective speed.
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 6.0
   # #Misfits Tweak - chassis innate Armor removed; physical DR now comes entirely from
   # armor tier clothing. Bare chassis = 400 eHP (raw HP pool). Modset handles only
   # Shock weakness and Radiation immunity.
@@ -323,8 +324,9 @@
       350: Dead
     allowRevives: true
   - type: MovementSpeedModifier
-    baseWalkSpeed: 5.0
-    baseSprintSpeed: 5.0
+    # #Sirius Change: was 5.0/5.0; now 1.2x human (3.6/6.0), same as other C-27 models.
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 6.0
   - type: MisfitsC27
     siliconRepairDelayMultiplier: 2
   - type: ActionGrant
@@ -423,7 +425,7 @@
   components:
   - type: HumanoidAppearance
     species: C27Integrator
-  # #Misfits Add - Integrator body carries a heart and stomach; legs carry the 3.0/5.0 servos.
+  # #Misfits Add - Integrator body carries a heart and stomach; #Sirius Change: legs carry the 1.2x human servos.
   - type: Body
     prototype: C27Integrator
     requiredLegs: 1
@@ -446,9 +448,9 @@
       300: Dead
     allowRevives: true
   - type: MovementSpeedModifier
-    # #Misfits Add - matches the Integrator leg servos; the body system rewrites this on leg change.
-    baseWalkSpeed: 3.0
-    baseSprintSpeed: 5.0
+    # #Sirius Change: was 3.0/5.0; now 1.2x human (3.6/6.0), matching the leg servos below.
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 6.0
 
 # === Assault Configuration ===
 - type: entity
@@ -460,7 +462,7 @@
   components:
   - type: HumanoidAppearance
     species: C27Assault
-  # #Misfits Add - legs carry the 2.7/4.5 servos.
+  # #Misfits Add - legs carry the servos; #Sirius Change: 1.2x human effective speed.
   - type: Body
     prototype: C27Assault
     requiredLegs: 1
@@ -478,9 +480,9 @@
       500: Dead
     allowRevives: true
   - type: MovementSpeedModifier
-    # #Misfits Add - 10% under human baseline (3.0/5.0); matches the Assault leg servos.
-    baseWalkSpeed: 2.7
-    baseSprintSpeed: 4.5
+    # #Sirius Change: was 2.7/4.5; now 1.2x human (3.6/6.0), matching the leg servos below.
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 6.0
   - type: Reflect
     reflects:
       - SmallCaliber
@@ -499,7 +501,7 @@
   components:
   - type: HumanoidAppearance
     species: C27Recon
-  # #Misfits Add - legs carry the 3.3/5.5 servos.
+  # #Misfits Add - legs carry the servos; #Sirius Change: 1.2x human effective speed.
   - type: Body
     prototype: C27Recon
     requiredLegs: 1
@@ -528,9 +530,9 @@
         Heat: -0.8
         Caustic: -0.8
   - type: MovementSpeedModifier
-    # #Misfits Add - 10% over human baseline (3.0/5.0); matches the Recon leg servos.
-    baseWalkSpeed: 3.3
-    baseSprintSpeed: 5.5
+    # #Sirius Change: was 3.3/5.5; now 1.2x human (3.6/6.0), matching the leg servos below.
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 6.0
   # #Misfits Add - damped servos; -7dB keeps it under the N14Sneak trait's -10.
   - type: FootstepVolumeModifier
     sprintVolumeModifier: -7

@@ -15,6 +15,8 @@ using Content.Shared.Mood;
 using Content.Shared.Traits;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Sirius;
@@ -353,6 +355,58 @@ public sealed class SiriusDirtyTests
             {
                 Assert.That(cleanValue, Is.GreaterThan(normalValue));
                 Assert.That(normalValue, Is.GreaterThan(stinkyValue));
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    // #Sirius Add: a character standing on dirt loses cleanliness faster than on plain floor,
+    // and swamp is worse than dirt. Tile detection must work through the real grid lookup.
+    [Test]
+    public async Task TerrainMultipliesCleanlinessDecay()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var maps = entities.System<SharedMapSystem>();
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid plain = default;
+        EntityUid dirt = default;
+        EntityUid swamp = default;
+
+        await server.WaitAssertion(() =>
+        {
+            var grid = testMap.Grid;
+
+            void Place(string tileId, Vector2i indices, out EntityUid uid)
+            {
+                maps.SetTile(grid, indices, new Tile(tileDefs[tileId].TileId));
+                uid = entities.SpawnEntity("MobHuman", maps.GridTileToLocal(grid.Owner, grid.Comp, indices));
+                var comp = entities.EnsureComponent<SiriusDirtyComponent>(uid);
+                comp.Cleanliness = 40f;
+                comp.Accumulator = 1f;
+            }
+
+            Place("FloorMetalWhite", new Vector2i(0, 0), out plain);
+            Place("FloorDirt", new Vector2i(2, 0), out dirt);
+            Place("FloorSwampland", new Vector2i(4, 0), out swamp);
+        });
+
+        await server.WaitRunTicks(301);
+
+        await server.WaitAssertion(() =>
+        {
+            var plainLoss = 40f - entities.GetComponent<SiriusDirtyComponent>(plain).Cleanliness;
+            var dirtLoss = 40f - entities.GetComponent<SiriusDirtyComponent>(dirt).Cleanliness;
+            var swampLoss = 40f - entities.GetComponent<SiriusDirtyComponent>(swamp).Cleanliness;
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(dirtLoss, Is.GreaterThan(plainLoss * 1.25f));
+                Assert.That(swampLoss, Is.GreaterThan(plainLoss * 1.75f));
+                Assert.That(swampLoss, Is.GreaterThan(dirtLoss));
             });
         });
 

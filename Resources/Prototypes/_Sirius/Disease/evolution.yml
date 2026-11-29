@@ -1,0 +1,20 @@
+# #Sirius Add: the blood reagent and transfusion pack used by the engineered evolution virus.
+
+- type: reagent
+  parent: Blood
+  id: MutatingBlood
+  name: sirius-reagent-mutating-blood-name
+  desc: sirius-reagent-mutating-blood-desc
+  color: "#7b2f8f"
+
+- type: entity
+  parent: Bloodpack
+  id: SiriusMutantBloodpack
+  name: sirius-mutant-bloodpack-name
+  description: sirius-mutant-bloodpack-desc
+  suffix: Mutating
+  components:
+  - type: Tag
+    tags:
+    - Bloodpack
+    - SiriusMutantBloodpack

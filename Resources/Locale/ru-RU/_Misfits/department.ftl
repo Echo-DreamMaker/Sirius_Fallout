@@ -16,9 +16,6 @@ department-Enclave-description = Изолированная оставшаяся
 department-C27Unit = Автономный отряд С-27
 department-C27Unit-description = Довоенные робототехнические роботы General Atomics, модернизированные в автономные сервисные подразделения Пустоши.
 
-# #Cythisiax Added - Brotherhood of Steel personal whitelist department locale.
-department-BoSPersonalWhitelist = Братство Стали - Белый список ОК
-department-BoSPersonalWhitelist-description = Приватные роли Братства Стали
 
 # #Misfits Fix: duplicate — department-CaesarLegion and its description are already defined in
 # _Nuclear14/department.ftl (lines 36/38). Fluent errors [ERRO] on duplicate ids, so commented out here.

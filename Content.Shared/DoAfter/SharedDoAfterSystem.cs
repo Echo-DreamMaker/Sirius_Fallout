@@ -4,6 +4,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
 using Content.Shared.Hands.Components;
 using Content.Shared._Misfits.Special;
+using Content.Shared._Sirius.Disease;
 using Content.Shared.Mobs;
 using Content.Shared.Tag;
 using Robust.Shared.GameStates;
@@ -261,6 +262,14 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         // client prediction of the resulting event serializable and stable.
         if (_net.IsServer && args.Delay > TimeSpan.Zero && _special.UsesSpecialStats(args.User))
             args.Delay = TimeSpan.FromSeconds(args.Delay.TotalSeconds / _special.GetAgilityActionSpeedMultiplier(args.User));
+
+        // #Sirius Add: diseases can slow every timed action. Server-only for the same reason as above.
+        if (_net.IsServer && args.Delay > TimeSpan.Zero)
+        {
+            var delayEvent = new SiriusDoAfterDelayEvent(args.User);
+            RaiseLocalEvent(args.User, ref delayEvent, true);
+            args.Delay = TimeSpan.FromSeconds(args.Delay.TotalSeconds * delayEvent.Multiplier);
+        }
 
         // TODO DO AFTER
         // Why does this tag exist? Just make this a bool on the component?

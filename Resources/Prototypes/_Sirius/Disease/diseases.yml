@@ -1,0 +1,315 @@
+# #Sirius Add: the first four Sirius diseases — one per category.
+# #Sirius Change: disease and limb infection chances restored to previous values; viruses unchanged, swamp gases unchanged. Rolls once per source check (5 seconds) or once per disease tick.
+
+# 1. Ordinary disease: catching a cold after being wet for a long time.
+- type: siriusDisease
+  id: SiriusCommonCold
+  name: sirius-disease-cold-name
+  description: sirius-disease-cold-desc
+  category: Disease
+  tickTime: 5
+  stages: [0, 30, 90]
+  sources:
+  - !type:SiriusWetSource
+    minSeconds: 60
+    chance: 0.025
+  effects:
+  - !type:SiriusDiseasePopupEffect
+    message: sirius-disease-cold-symptom
+    probability: 0.1
+    stages: [1, 2]
+  - !type:SiriusDiseaseStatusEffectEffect
+    key: Jitter
+    duration: 12
+    probability: 0.15
+  - !type:SiriusDiseaseStatusEffectEffect
+    key: Stutter
+    duration: 10
+    probability: 0.1
+    stages: [1, 2]
+  cures:
+  - !type:SiriusReagentCure
+    reagent: Diphenhydramine
+    minAmount: 5
+  - !type:SiriusTimeCure
+    maxDuration: 240
+
+# 2. Virus: influenza. 100 ticks to death, no spontaneous recovery.
+# #Sirius Change: 0.5% from clean water, 1.5% from dirty water; showers are excluded.
+- type: siriusDisease
+  id: SiriusInfluenza
+  name: sirius-disease-flu-name
+  description: sirius-disease-flu-desc
+  category: Virus
+  tickTime: 5
+  stages: [0, 31, 61]
+  examineMild: sirius-disease-flu-examine-mild
+  examineSevere: sirius-disease-flu-examine-severe
+  spreadRadius: 2
+  spreadChance: 0.02
+  maskProtection: 0.4
+  sources:
+  - !type:SiriusWaterSource
+    baseChance: 0.0025
+    dirtyChance: 0.0075
+    wetChance: 0
+    ignoreShowers: true
+  effects:
+  - !type:SiriusDiseaseEmoteEffect
+    emoteId: Cough
+    probability: 0.2
+    stages: [1]
+  - !type:SiriusDiseasePopupEffect
+    message: sirius-disease-flu-symptom
+    probability: 0.1
+    stages: [1, 2]
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 0.95
+    stages: [1]
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 0.9
+    stages: [2]
+  - !type:SiriusDiseaseCoughEffect
+    emoteId: Cough
+    stunDuration: 2
+    stages: [2]
+  cures:
+  # #Sirius Add: vaccine is handled by the vaccinator; this is the folk alternative.
+  - !type:SiriusHomeRemedyCure
+    requireRest: true
+    minThirst: 450
+    foods: [Soup]
+  homeRemedySuppressors:
+  - !type:SiriusHomeRemedySuppressor
+    checkRest: true
+    minThirst: 450
+    foods: [Soup]
+    multiplier: 0.5
+
+# 2b. Virus: rabies. A wild dog bite has a 0.5% chance; no airborne spread.
+# #Sirius Change: mild boosted unarmed/knuckle damage, severe doubles it and adds 1.5% bare-hand spread.
+- type: siriusDisease
+  id: SiriusRabies
+  name: sirius-disease-rabies-name
+  description: sirius-disease-rabies-desc
+  category: Virus
+  tickTime: 5
+  stages: [0, 31, 61]
+  examineMild: sirius-disease-rabies-examine-mild
+  examineSevere: sirius-disease-rabies-examine-severe
+  # #Sirius Add: transmission is handled by bare-handed melee hits only.
+  spreadRadius: 0
+  spreadChance: 0
+  maskProtection: 1
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobDogFeral, N14MobDogFeralDespawning]
+    chance: 0.0025
+    ignoreCarrier: true
+  effects:
+  - !type:SiriusDiseasePopupEffect
+    message: sirius-disease-rabies-symptom
+    probability: 0.1
+    stages: [1, 2]
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 1.05
+    stages: [1]
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 1.1
+    stages: [2]
+  - !type:SiriusDiseaseMeleeDamageEffect
+    multiplier: 1.25
+    restrictWeapons: true
+    allowBareHands: true
+    weapons:
+    - N14MeleeHandsBrassKnuckle
+    - N14MeleeHandsSpikedBrassKnuckle
+    - N14MeleeHandsSpikedBrassKnuckleSpecial
+    - N14MeleeHandsGoldenKnuckle
+    - N14MeleeHandsGoldenKnuckleSpecial
+    - N14MeleeGauntletMoleratSirius
+    - N14ClothingSlashGaunlets
+    stages: [1]
+  - !type:SiriusDiseaseMeleeDamageEffect
+    multiplier: 1.5
+    restrictWeapons: true
+    allowBareHands: true
+    weapons:
+    - N14MeleeHandsBrassKnuckle
+    - N14MeleeHandsSpikedBrassKnuckle
+    - N14MeleeHandsSpikedBrassKnuckleSpecial
+    - N14MeleeHandsGoldenKnuckle
+    - N14MeleeHandsGoldenKnuckleSpecial
+    - N14MeleeGauntletMoleratSirius
+    - N14ClothingSlashGaunlets
+    stages: [2]
+  - !type:SiriusDiseaseMeleeSpreadEffect
+    chance: 0.0025
+    stages: [1]
+  - !type:SiriusDiseaseMeleeSpreadEffect
+    chance: 0.0075
+    stages: [2]
+  - !type:SiriusDiseaseRageStrikeEffect
+    probability: 0.075
+    radius: 1.5
+    stages: [2]
+  cures:
+  - !type:SiriusReagentCure
+    reagent: MisfitsAntibiotics
+    minAmount: 5
+  - !type:SiriusWashedCure
+    minCleanliness: 30
+
+# 2c. Virus: chickenpox. Wild ghouls carry it; it also travels through the air and close contact.
+# #Sirius Change: 0.5% per wild ghoul hit, 0.05% per airborne tick in 3 tiles, 0.5% on carry/pull/grab/bare-hand hit.
+- type: siriusDisease
+  id: SiriusChickenpox
+  name: sirius-disease-chickenpox-name
+  description: sirius-disease-chickenpox-desc
+  category: Virus
+  tickTime: 5
+  stages: [0, 31, 61]
+  examineMild: sirius-disease-chickenpox-examine-mild
+  examineSevere: sirius-disease-chickenpox-examine-severe
+  spreadRadius: 3
+  spreadChance: 0.00025
+  maskProtection: 0.5
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures:
+    - N14MobGhoulFeral
+    - N14MobGhoulFeralReaver
+    - N14MobGhoulFeralRotter
+    - N14MobGhoulMaypole
+    - N14MobGhoulFeralNCRVictim
+    - N14MobGhoulFeralNCRRecruit
+    chance: 0.0025
+    ignoreCarrier: true
+  effects:
+  - !type:SiriusDiseasePopupEffect
+    message: sirius-disease-chickenpox-symptom
+    probability: 0.125
+    stages: [1, 2]
+  - !type:SiriusDiseaseStatusEffectEffect
+    key: Jitter
+    duration: 10
+    probability: 0.1
+    stages: [1, 2]
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 0.95
+    stages: [1]
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 0.9
+    stages: [2]
+  - !type:SiriusDiseaseContactSpreadEffect
+    chance: 0.0025
+  cures:
+  - !type:SiriusOintmentCure
+  - !type:SiriusReagentCure
+    reagent: Diphenhydramine
+    minAmount: 5
+  - !type:SiriusShowerCure
+    requireNoSoap: true
+  - !type:SiriusHomeRemedyCure
+    requireRest: true
+    minThirst: 450
+    requireAnyFood: true
+
+# 2d. Virus: engineered evolution. Only a transfusion of mutating blood spreads it.
+# #Sirius Add: incubation replaces the blood, mild grants +1 Strength/Endurance, and
+# #Sirius Change: severe mutates the carrier into a super mutant with a 5% chance per tick.
+- type: siriusDisease
+  id: SiriusEvolutionVirus
+  name: sirius-disease-evolution-name
+  description: sirius-disease-evolution-desc
+  category: Virus
+  tickTime: 5
+  tickRateMultiplier: 2
+  stages: [0, 31, 61]
+  examineMild: sirius-disease-evolution-examine-mild
+  examineSevere: sirius-disease-evolution-examine-severe
+  spreadRadius: 0
+  spreadChance: 0
+  maskProtection: 1
+  sources:
+  - !type:SiriusTransfusionSource
+    tags: [SiriusMutantBloodpack]
+    reagent: MutatingBlood
+    chance: 0.25
+  effects:
+  - !type:SiriusDiseasePopupEffect
+    message: sirius-disease-evolution-symptom
+    probability: 0.1
+    stages: [0, 1, 2]
+  - !type:SiriusDiseaseBloodMutationEffect
+    reagent: MutatingBlood
+    restoreReagent: Blood
+    restoreOnCure: true
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Strength
+    amount: 1
+    stages: [1]
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Endurance
+    amount: 1
+    stages: [1]
+  - !type:SiriusDiseaseSpeciesMutationEffect
+    species: SuperMutant
+    probability: 0.05
+    stages: [2]
+  cures:
+  - !type:SiriusLowBloodCure
+    maxFraction: 0.05
+
+# 3. Infection: metadata only. The per-limb progress, treatment and immunity are
+# #Sirius Add: implemented by SiriusWoundInfectionSystem (100 ticks, 5 severities).
+- type: siriusDisease
+  id: SiriusWoundInfection
+  name: sirius-disease-infection-name
+  description: sirius-disease-infection-desc
+  category: Infection
+  tickTime: 5
+  stages: [0, 20, 40, 60, 80]
+
+# 4. Organ disease: cirrhosis of the liver from sustained alcohol or drug abuse.
+- type: siriusDisease
+  id: SiriusCirrhosis
+  name: sirius-disease-cirrhosis-name
+  description: sirius-disease-cirrhosis-desc
+  category: OrganDisease
+  targetOrganSlot: liver
+  tickTime: 8
+  stages: [0, 60, 180]
+  sources:
+  - !type:SiriusReagentAbuseSource
+    reagents: [Ethanol, SpaceDrugs, Stimulants]
+    minAmount: 15
+    minSeconds: 180
+    chance: 0.025
+  effects:
+  - !type:SiriusDiseaseDamageEffect
+    damage:
+      Poison: 1
+    targetOnly: true
+    probability: 0.125
+    stages: [1, 2]
+  - !type:SiriusDiseasePopupEffect
+    message: sirius-disease-cirrhosis-symptom
+    probability: 0.075
+    stages: [1, 2]
+  - !type:SiriusDiseaseStatusEffectEffect
+    key: SlurredSpeech
+    duration: 15
+    probability: 0.125
+    stages: [1, 2]
+  suppressors:
+  - !type:SiriusDiseaseSuppressor
+    reagent: Tricordrazine
+    minAmount: 3
+    multiplier: 0.5
+  cures:
+  - !type:SiriusReagentCure
+    reagent: HealingMixture
+    minAmount: 10
+  - !type:SiriusTimeCure
+    maxDuration: 900

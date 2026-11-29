@@ -18,6 +18,7 @@ using Content.Server.Storage.Components;
 using Content.Server.Storage.EntitySystems;
 using Content.Server.Tabletop;
 using Content.Server.Tabletop.Components;
+using Content.Server._Sirius.Disease;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Components;
 using Content.Shared.Body.Components;
@@ -836,5 +837,20 @@ public sealed partial class AdminVerbSystem
             Impact = LogImpact.Extreme,
         };
         args.Verbs.Add(superBonk);
+
+        // #Sirius Add: the furry virus is an admin punishment, never a random world source.
+        Verb furryVirus = new()
+        {
+            Text = "Furry Virus",
+            Category = VerbCategory.Smite,
+            Icon = new SpriteSpecifier.Texture(new ("/Textures/Interface/AdminActions/tricks.png")),
+            Act = () =>
+            {
+                EntityManager.System<SiriusDiseaseSystem>().AddDisease(args.Target, "SiriusFurryVirus");
+            },
+            Impact = LogImpact.High,
+            Message = Loc.GetString("admin-smite-sirius-furry-virus-description"),
+        };
+        args.Verbs.Add(furryVirus);
     }
 }

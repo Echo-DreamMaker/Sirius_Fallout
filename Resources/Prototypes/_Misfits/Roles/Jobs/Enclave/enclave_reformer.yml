@@ -2,7 +2,8 @@
 
 - type: job
   id: EnclaveReformer
-  setPreference: true
+  setPreference: false #Sirius Change: роль закрыта за WL
+  whitelisted: true #Sirius Change
   hideWithoutJobWhitelist: true
   jobWhitelistBypassesRoleTimers: true # bypass faction timelocks — admin-only
   weight: 130

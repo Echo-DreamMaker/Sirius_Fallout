@@ -1,0 +1,1276 @@
+// #Sirius Add: core of the Sirius disease mechanic — infection, progression, spread and cures.
+using System.Linq;
+using Content.Server.Atmos.Components;
+using Content.Server.Body.Components;
+using Content.Server.Body.Systems;
+using Content.Server.Chat.Systems;
+using Content.Server.Humanoid;
+using Content.Server._Misfits.Atmos.Components;
+using Content.Shared._N14.SuperMutant;
+using Content.Server._Sirius.Dirtiness;
+using Content.Shared._Sirius.Disease;
+using Content.Shared._Sirius.Disease.Components;
+using Content.Shared._Sirius.Disease.Effects;
+using Content.Shared._Sirius.Dirtiness;
+using Content.Shared._Sirius.Wet;
+using Content.Shared.Alert;
+using Content.Shared.Bed.Sleep;
+using Content.Shared.Buckle.Components;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Organ;
+using Content.Shared.Body.Part;
+using Content.Shared.Body.Systems;
+using Content.Shared.Chemistry.Components.SolutionManager;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chat;
+using Content.Shared.CombatMode;
+using Content.Shared.Damage;
+using Content.Shared.Examine;
+using Content.Shared.FixedPoint;
+using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
+using Content.Shared.Inventory;
+using Content.Shared.Maps;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Nutrition.Components;
+using Content.Shared.Popups;
+using Content.Shared.Rejuvenate;
+using Content.Shared.Showers;
+using Content.Shared.Standing;
+using Content.Shared.StatusEffect;
+using Content.Shared.Stunnable;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+
+namespace Content.Server._Sirius.Disease;
+
+/// <summary>
+/// #Sirius Add: ticks diseases on carriers, checks environmental sources, spreads viruses,
+/// applies symptoms and cures. All disease types are defined in YAML as siriusDisease prototypes.
+/// </summary>
+public sealed partial class SiriusDiseaseSystem : EntitySystem
+{
+    /// <summary>#Sirius Add: how often environmental infection sources are rolled.</summary>
+    public const float SourceCheckInterval = 5f;
+
+    // #Sirius Add: viruses accumulate 100 abstract ticks; one tick is one disease TickTime.
+    public const float VirusDeathTicks = 100f;
+    public static readonly float[] VirusStageThresholds = { 0f, 31f, 61f };
+    public const float ShowerIgnoreRange = 1.5f;
+
+    // #Sirius Add: viral progression is four times slower than the shared disease clock.
+    public const float VirusTickRateDivisor = 4f;
+
+    // #Sirius Add: vaccinations need a five-minute observation window before they immunize.
+    public const float VaccinationSeconds = 300f;
+
+    // #Sirius Add: lethal disease damage is poison; lethal virus damage is cellular.
+    public const float LethalDamageAmount = 300f;
+
+    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly ITileDefinitionManager _tiles = default!;
+    [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] private readonly SharedMapSystem _maps = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SiriusDiseaseEffectsSystem _effects = default!;
+    [Dependency] private readonly SiriusDiseaseTransmissionSystem _transmission = default!;
+    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private readonly BloodstreamSystem _blood = default!;
+    [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] private readonly StatusEffectsSystem _status = default!;
+    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SiriusWoundInfectionSystem _wounds = default!;
+    [Dependency] private readonly SiriusOrganInfectionSystem _organs = default!;
+
+    private readonly List<ProtoId<SiriusDiseasePrototype>> _diseaseIds = new();
+    private readonly List<(EntityUid Uid, ProtoId<SiriusDiseasePrototype> Disease, float Chance, float Radius)> _spreads = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        // #Sirius Add: every mob can carry a disease; characters only become sick through sources.
+        SubscribeLocalEvent<MobStateComponent, MapInitEvent>(OnMobInit);
+        SubscribeLocalEvent<SiriusDiseaseCarrierComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<SiriusDiseaseCarrierComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<SiriusDiseaseCarrierComponent, RejuvenateEvent>(OnRejuvenate);
+        SubscribeLocalEvent<SiriusDiseaseCarrierComponent, MobStateChangedEvent>(OnMobStateChanged);
+    }
+
+    private void OnMobInit(Entity<MobStateComponent> ent, ref MapInitEvent args)
+    {
+        EnsureComp<SiriusDiseaseCarrierComponent>(ent);
+        EnsureComp<SiriusDiseaseEffectsComponent>(ent);
+        _transmission.TryMakeAnimalCarrier(ent);
+    }
+
+    private void OnStartup(Entity<SiriusDiseaseCarrierComponent> ent, ref ComponentStartup args)
+    {
+        if (ent.Comp.Diseases.Count > 0)
+            _alerts.ShowAlert(ent, ent.Comp.DiseaseAlert);
+    }
+
+    private void OnExamined(Entity<SiriusDiseaseCarrierComponent> ent, ref ExaminedEvent args)
+    {
+        if (!args.IsInDetailsRange)
+            return;
+
+        // #Sirius Change: examine never names a disease and never reveals severe or wound
+        // infection status. Only mild-stage symptoms are noticeable outside the analyzer.
+        foreach (var (id, instance) in ent.Comp.Diseases)
+        {
+            if (instance.Stage != 1 || !_proto.TryIndex(id, out var disease))
+                continue;
+
+            var text = disease.ExamineMild;
+            if (text is not { } mild || string.IsNullOrEmpty(mild.Id))
+                continue;
+
+            args.PushMarkup($"[color=#d38b2a]{Loc.GetString(mild)}[/color]");
+        }
+    }
+
+    /// <summary>#Sirius Add: admin heal removes every disease and virus without granting immunity.</summary>
+    private void OnRejuvenate(Entity<SiriusDiseaseCarrierComponent> ent, ref RejuvenateEvent args)
+    {
+        ClearAll(ent.Owner, ent.Comp);
+    }
+
+    /// <summary>#Sirius Add: death ends every disease and ends any pending vaccination.</summary>
+    private void OnMobStateChanged(Entity<SiriusDiseaseCarrierComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Dead)
+            return;
+
+        ClearAll(ent.Owner, ent.Comp);
+    }
+
+    /// <summary>
+    /// #Sirius Add: clear all disease state at once. Admin heal and death never grant immunity,
+    /// but existing immunities earned earlier in the round are preserved.
+    /// </summary>
+    public void ClearAll(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
+    {
+        foreach (var id in carrier.Diseases.Keys.ToList())
+            CureDisease(uid, carrier, id, grantImmunity: false, restoreBlood: true);
+
+        CancelVaccinations(uid, carrier);
+        _organs.ClearAll(uid, carrier);
+        _wounds.ClearAll(uid, carrier);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        _spreads.Clear();
+        var query = EntityQueryEnumerator<SiriusDiseaseCarrierComponent>();
+        while (query.MoveNext(out var uid, out var carrier))
+        {
+            ProcessVaccinations(uid, carrier);
+
+            // #Sirius Add: a dead body no longer carries a disease — the death event clears it.
+            // Healthy mobs still need source checks — that is how they catch their first disease.
+            if (_mobState.IsDead(uid))
+                continue;
+
+            // #Sirius Add: food stays in memory longer than one source check so folk cures
+            // can see the meal even if the environment roll already cleared the short list.
+            if (carrier.FoodMemorySeconds > 0f)
+            {
+                carrier.FoodMemorySeconds = MathF.Max(0f, carrier.FoodMemorySeconds - frameTime);
+                if (carrier.FoodMemorySeconds == 0f)
+                    carrier.RecentlyEatenFoods.Clear();
+            }
+
+            // #Sirius Add: an ointment treatment only counts for a short window after application.
+            if (carrier.OintmentMemorySeconds > 0f)
+                carrier.OintmentMemorySeconds = MathF.Max(0f, carrier.OintmentMemorySeconds - frameTime);
+
+            carrier.EnvironmentAccumulator += frameTime;
+            if (carrier.EnvironmentAccumulator >= SourceCheckInterval)
+            {
+                // #Sirius Add: drift is dropped instead of rolled over, like in the other Sirius systems.
+                carrier.EnvironmentAccumulator = 0f;
+                CheckSources(uid, carrier);
+            }
+
+            if (carrier.Diseases.Count == 0)
+                continue;
+
+            _diseaseIds.Clear();
+            _diseaseIds.AddRange(carrier.Diseases.Keys);
+
+            foreach (var id in _diseaseIds)
+            {
+                if (_mobState.IsDead(uid))
+                    break;
+                if (!_proto.TryIndex(id, out var disease))
+                    continue;
+                if (!carrier.Diseases.TryGetValue(id, out var instance))
+                    continue;
+
+                var isVirus = disease.Category == SiriusDiseaseCategory.Virus;
+                var multiplier = GetSuppressorMultiplier(uid, disease);
+                // #Sirius Add: some viruses advance faster than the global tick clock, but every
+                // virus is four times slower than diseases after the global balance pass.
+                var scaledTime = frameTime * multiplier * disease.TickRateMultiplier;
+                if (isVirus)
+                    scaledTime /= VirusTickRateDivisor;
+
+                var ticks = instance.TickAccumulator + scaledTime;
+                var ticked = ticks >= disease.TickTime;
+                instance.TickAccumulator = ticked ? 0f : ticks;
+
+                var previousStage = instance.Stage;
+                if (isVirus)
+                {
+                    // #Sirius Add: viruses count abstract ticks, not seconds. One tick is one TickTime.
+                    instance.Elapsed += scaledTime / MathF.Max(0.01f, disease.TickTime);
+                    instance.Stage = GetVirusStage(instance.Elapsed);
+                }
+                else
+                {
+                    instance.Elapsed += scaledTime;
+                    instance.Stage = GetStage(disease, instance.Elapsed);
+                }
+
+                if (instance.Stage != previousStage)
+                {
+                    // #Sirius Fix: the instance is a struct, so staged effects must see the new
+                    // stage through the carrier dictionary, not the stale copy in the loop.
+                    carrier.Diseases[id] = instance;
+                    _effects.OnStageChanged(uid);
+                }
+
+                var targetPart = ResolveTarget(uid, disease, ref instance);
+                if (targetPart == null && disease.Category is SiriusDiseaseCategory.Infection
+                    or SiriusDiseaseCategory.OrganDisease)
+                {
+                    // #Sirius Add: a removed organ or severed limb takes its disease with it.
+                    CureDisease(uid, carrier, id, grantImmunity: false);
+                    continue;
+                }
+
+                var args = new SiriusDiseaseEffectArgs(uid, targetPart, disease, instance, EntityManager);
+
+                // #Sirius Add: viruses are checked every frame so a completed folk cure acts at once.
+                if ((ticked || isVirus) && CheckCure(uid, carrier, disease, instance, args))
+                {
+                    CureDisease(uid, carrier, id);
+                    continue;
+                }
+
+                // #Sirius Add: cure is checked before death, so a last-second remedy saves the character.
+                if (isVirus && instance.Elapsed >= disease.VirusDeathTicks)
+                {
+                    carrier.Diseases[id] = instance;
+                    Kill(uid, isVirus: true);
+                    break;
+                }
+
+                if (ticked)
+                {
+                    ApplyEffects(disease, instance, args);
+
+                    // #Sirius Fix: an effect may cure the disease mid-tick (species mutation).
+                    // Do not write the stale instance back and resurrect it.
+                    if (!carrier.Diseases.ContainsKey(id))
+                        continue;
+
+                    if (isVirus)
+                        _spreads.Add((uid, id, disease.SpreadChance, disease.SpreadRadius));
+
+                    if (disease.Category == SiriusDiseaseCategory.Infection && disease.PartSpreadChance > 0f)
+                        TrySpreadToPart(uid, disease, ref instance);
+                }
+
+                carrier.Diseases[id] = instance;
+            }
+
+            Dirty(uid, carrier);
+        }
+
+        // #Sirius Add: spread happens after the carrier query so EnsureComp cannot mutate it mid-iteration.
+        foreach (var (uid, id, chance, radius) in _spreads)
+        {
+            if (!_mobState.IsDead(uid))
+                SpreadVirus(uid, id, chance, radius);
+        }
+    }
+
+    /// <summary>#Sirius Add: stage index from ascending thresholds. Extracted for unit tests.</summary>
+    public static int GetStage(IReadOnlyList<float> stages, float elapsed)
+    {
+        // #Sirius Add: stages[i] is the moment stage i begins, so stage 0 starts at 0 seconds.
+        var stage = 0;
+        for (var i = 0; i < stages.Count; i++)
+        {
+            if (elapsed >= stages[i])
+                stage = i;
+        }
+
+        return stage;
+    }
+
+    public static int GetStage(SiriusDiseasePrototype disease, float elapsed) => GetStage(disease.Stages, elapsed);
+
+    /// <summary>
+    /// #Sirius Add: virus stage from accumulated ticks. 0–30 incubation, 31–60 mild, 61+ severe.
+    /// </summary>
+    public static int GetVirusStage(float ticks) => GetStage(VirusStageThresholds, ticks);
+
+    /// <summary>
+    /// #Sirius Change: clean and dirty water chances are separate; showers never spread viruses.
+    /// Extracted for tests so the halved 0.5%/1.5% numbers are guarded without a physics fixture.
+    /// </summary>
+    public static float GetWaterChance(
+        float baseChance,
+        float dirtyChance,
+        float wetChance,
+        bool ignoreShowers,
+        bool inWater,
+        bool dirty,
+        bool wet,
+        bool shower)
+    {
+        if (shower && ignoreShowers)
+            return 0f;
+        if (inWater)
+            return dirty && dirtyChance > 0f ? dirtyChance : baseChance;
+
+        return wet ? wetChance : 0f;
+    }
+
+    /// <summary>
+    /// #Sirius Change: full analysis of every active disease — viruses, infections, organ
+    /// diseases and ordinary illnesses all report their name, stage, progression, description
+    /// and known treatments. Disease statuses are whole-body and ignore the selected limb.
+    /// </summary>
+    public List<string> GetAnalyzerLines(EntityUid uid, EntityUid? selectedPart)
+    {
+        var lines = new List<string>();
+        if (!TryComp(uid, out SiriusDiseaseCarrierComponent? carrier))
+            return lines;
+
+        foreach (var (id, instance) in carrier.Diseases.OrderByDescending(pair => pair.Value.Stage))
+        {
+            if (!_proto.TryIndex(id, out var disease))
+                continue;
+
+            var stage = disease.Category == SiriusDiseaseCategory.Virus
+                ? instance.Stage switch
+                {
+                    0 => Loc.GetString("sirius-virus-stage-incubation"),
+                    1 => Loc.GetString("sirius-virus-stage-mild"),
+                    _ => Loc.GetString("sirius-virus-stage-severe"),
+                }
+                : Loc.GetString("sirius-disease-stage-generic",
+                    ("stage", instance.Stage + 1),
+                    ("total", Math.Max(1, disease.Stages.Count)));
+
+            var progress = disease.Category == SiriusDiseaseCategory.Virus
+                ? Loc.GetString("sirius-disease-progress-virus",
+                    ("ticks", MathF.Floor(instance.Elapsed)),
+                    ("death", disease.VirusDeathTicks))
+                : Loc.GetString("sirius-disease-progress-time",
+                    ("seconds", MathF.Floor(instance.Elapsed)));
+
+            var cures = disease.Cures.Count == 0
+                ? Loc.GetString("sirius-disease-analyzer-no-cure")
+                : string.Join(", ", disease.Cures.Select(GetCureLabel));
+
+            lines.Add(Loc.GetString("sirius-disease-analyzer-line",
+                ("category", Loc.GetString(GetCategoryLocId(disease.Category))),
+                ("disease", Loc.GetString(disease.Name)),
+                ("stage", stage),
+                ("progress", progress),
+                ("description", Loc.GetString(disease.Description)),
+                ("cures", cures)));
+        }
+
+        return lines;
+    }
+
+    private static string GetCategoryLocId(SiriusDiseaseCategory category) => category switch
+    {
+        SiriusDiseaseCategory.Virus => "sirius-disease-category-virus",
+        SiriusDiseaseCategory.Infection => "sirius-disease-category-infection",
+        SiriusDiseaseCategory.OrganDisease => "sirius-disease-category-organ",
+        _ => "sirius-disease-category-disease",
+    };
+
+    // #Sirius Fix: Loc is an instance member of EntitySystem, so cure labels must be built here.
+    private string GetCureLabel(SiriusDiseaseCure cure) => cure switch
+    {
+        // #Sirius Change: a rolled course is shown as a range so the analyzer does not
+        // advertise the unused MaxDuration of a random-duration disease.
+        SiriusTimeCure time when time.Durations.Count > 0 => Loc.GetString("sirius-cure-time-random",
+            ("min", MathF.Round(time.Durations.Min())),
+            ("max", MathF.Round(time.Durations.Max()))),
+        SiriusTimeCure time => Loc.GetString("sirius-cure-time",
+            ("seconds", MathF.Round(time.MaxDuration))),
+        SiriusReagentCure reagent => Loc.GetString("sirius-cure-reagent",
+            ("reagent", reagent.Reagent),
+            ("amount", MathF.Round(reagent.MinAmount))),
+        SiriusHomeRemedyCure => Loc.GetString("sirius-cure-home"),
+        SiriusLowBloodCure low => Loc.GetString("sirius-cure-low-blood", ("fraction", low.MaxFraction)),
+        SiriusNoRadiationCure => Loc.GetString("sirius-cure-no-radiation"),
+        SiriusWashedCure washed => Loc.GetString("sirius-cure-washed",
+            ("cleanliness", MathF.Round(washed.MinCleanliness))),
+        SiriusOintmentCure => Loc.GetString("sirius-cure-ointment"),
+        SiriusShowerCure => Loc.GetString("sirius-cure-shower"),
+        _ => Loc.GetString("sirius-cure-unknown"),
+    };
+
+    /// <summary>
+    /// #Sirius Add: diseases kill with poison and viruses with cellular damage. The amount is
+    /// deliberately modest so normal death thresholds and damage modifiers still apply.
+    /// </summary>
+    public static DamageSpecifier GetLethalDamage(bool isVirus)
+    {
+        var damage = new DamageSpecifier();
+        damage.DamageDict[isVirus ? "Cellular" : "Poison"] = LethalDamageAmount;
+        return damage;
+    }
+
+    private void Kill(EntityUid uid, bool isVirus)
+    {
+        _damageable.TryChangeDamage(uid, GetLethalDamage(isVirus), interruptsDoAfters: false, canSever: false);
+    }
+
+    /// <summary>#Sirius Add: roll a disease with a chance, respecting immunity.</summary>
+    public bool TryInfect(
+        EntityUid target,
+        ProtoId<SiriusDiseasePrototype> diseaseId,
+        float chance,
+        EntityUid? targetPart = null)
+    {
+        if (!TryComp(target, out SiriusDiseaseCarrierComponent? carrier))
+            return false;
+        if (carrier.Diseases.ContainsKey(diseaseId) || carrier.Immunities.Contains(diseaseId))
+            return false;
+        if (!_proto.TryIndex(diseaseId, out var disease))
+            return false;
+        if (chance <= 0f)
+            return false;
+        if (chance < 1f && !_random.Prob(Math.Clamp(chance, 0f, 1f)))
+            return false;
+
+        return AddDiseaseInternal(target, carrier, disease, targetPart);
+    }
+
+    /// <summary>#Sirius Add: add a disease directly, bypassing the chance roll (sources, admin, tests).</summary>
+    public bool AddDisease(EntityUid target, ProtoId<SiriusDiseasePrototype> diseaseId, EntityUid? targetPart = null)
+    {
+        if (!_proto.TryIndex(diseaseId, out var disease))
+            return false;
+
+        var carrier = EnsureComp<SiriusDiseaseCarrierComponent>(target);
+        return AddDiseaseInternal(target, carrier, disease, targetPart);
+    }
+
+    private bool AddDiseaseInternal(
+        EntityUid target,
+        SiriusDiseaseCarrierComponent carrier,
+        SiriusDiseasePrototype disease,
+        EntityUid? targetPart)
+    {
+        if (carrier.Diseases.ContainsKey(disease.ID))
+            return false;
+
+        var slot = ResolveTargetSlot(disease, target, targetPart);
+        var instance = new SiriusDiseaseInstance(0f, 0, slot);
+
+        // #Sirius Change: roll one duration per infection instead of spawning a duplicate
+        // disease prototype for every possible course.
+        foreach (var timeCure in disease.Cures.OfType<SiriusTimeCure>())
+        {
+            if (timeCure.Durations.Count == 0)
+                continue;
+
+            instance.TimeCureDuration = _random.Pick(timeCure.Durations);
+            break;
+        }
+
+        carrier.Diseases[disease.ID] = instance;
+        _alerts.ShowAlert(target, carrier.DiseaseAlert);
+        _effects.OnDiseaseAdded(target, disease.ID);
+        Dirty(target, carrier);
+
+        _popup.PopupEntity(
+            Loc.GetString("sirius-disease-contracted", ("disease", Loc.GetString(disease.Name))),
+            target,
+            target);
+
+        return true;
+    }
+
+    /// <summary>#Sirius Add: remove a disease. Recovery grants immunity; losing an organ does not.</summary>
+    public void CureDisease(
+        EntityUid uid,
+        SiriusDiseaseCarrierComponent carrier,
+        ProtoId<SiriusDiseasePrototype> diseaseId,
+        bool grantImmunity = true,
+        bool restoreBlood = true)
+    {
+        if (!carrier.Diseases.Remove(diseaseId))
+            return;
+
+        _proto.TryIndex(diseaseId, out var cured);
+
+        // #Sirius Add: recovery restores normal blood; becoming a super mutant keeps it mutated.
+        if (restoreBlood && cured != null)
+        {
+            foreach (var mutation in cured.Effects.OfType<SiriusDiseaseBloodMutationEffect>())
+            {
+                if (mutation.RestoreOnCure)
+                    _blood.ChangeBloodReagent(uid, mutation.RestoreReagent);
+            }
+        }
+
+        _effects.OnDiseaseRemoved(uid, diseaseId);
+        carrier.ExposureSeconds.Remove(diseaseId);
+
+        // #Sirius Change: ordinary recovery immunizes against a disease for the round. Viruses
+        // leave without immunity after alternative treatment — only vaccines and vaccinations
+        // grant a full viral immunity.
+        if (grantImmunity && cured != null && cured.Category != SiriusDiseaseCategory.Virus)
+            carrier.Immunities.Add(diseaseId);
+
+        if (cured != null)
+        {
+            _popup.PopupEntity(
+                Loc.GetString("sirius-disease-cured", ("disease", Loc.GetString(cured.Name))),
+                uid,
+                uid);
+        }
+
+        if (carrier.Diseases.Count == 0)
+            _alerts.ClearAlert(uid, carrier.DiseaseAlert);
+
+        Dirty(uid, carrier);
+    }
+
+    /// <summary>#Sirius Add: a vaccine grants full viral immunity and cures an active case.</summary>
+    public void Vaccinate(EntityUid uid, ProtoId<SiriusDiseasePrototype> diseaseId)
+    {
+        var carrier = EnsureComp<SiriusDiseaseCarrierComponent>(uid);
+        carrier.Immunities.Add(diseaseId);
+        if (carrier.Diseases.ContainsKey(diseaseId))
+            CureDisease(uid, carrier, diseaseId, grantImmunity: false);
+        Dirty(uid, carrier);
+    }
+
+    /// <summary>
+    /// #Sirius Add: start a prophylactic vaccination. It does nothing if the character is
+    /// already infected or immune; immunity is only awarded when the timer expires cleanly.
+    /// </summary>
+    public bool StartVaccination(EntityUid uid, ProtoId<SiriusDiseasePrototype> diseaseId, string statusKey)
+    {
+        if (!_proto.TryIndex(diseaseId, out var disease) || disease.Category != SiriusDiseaseCategory.Virus)
+            return false;
+
+        var carrier = EnsureComp<SiriusDiseaseCarrierComponent>(uid);
+        if (carrier.Diseases.ContainsKey(diseaseId) || carrier.Immunities.Contains(diseaseId)
+                                                  || carrier.Vaccinations.ContainsKey(statusKey))
+            return false;
+
+        if (!_status.TryAddStatusEffect(uid, statusKey,
+                TimeSpan.FromSeconds(VaccinationSeconds), refresh: true))
+            return false;
+
+        carrier.Vaccinations[statusKey] =
+            new SiriusVaccinationState(diseaseId, _timing.CurTime + TimeSpan.FromSeconds(VaccinationSeconds));
+        Dirty(uid, carrier);
+
+        _popup.PopupEntity(
+            Loc.GetString("sirius-disease-vaccination-started", ("disease", Loc.GetString(disease.Name))),
+            uid,
+            uid);
+        return true;
+    }
+
+    /// <summary>#Sirius Add: remove pending vaccinations without granting immunity.</summary>
+    public void CancelVaccinations(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
+    {
+        foreach (var key in carrier.Vaccinations.Keys)
+            _status.TryRemoveStatusEffect(uid, key);
+
+        carrier.Vaccinations.Clear();
+        Dirty(uid, carrier);
+    }
+
+    private void ProcessVaccinations(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
+    {
+        if (carrier.Vaccinations.Count == 0)
+            return;
+
+        var now = _timing.CurTime;
+        foreach (var (key, state) in carrier.Vaccinations.ToList())
+        {
+            if (now < state.ExpiresAt)
+                continue;
+
+            carrier.Vaccinations.Remove(key);
+            if (!carrier.Diseases.ContainsKey(state.Disease) && _proto.TryIndex(state.Disease, out var disease))
+            {
+                carrier.Immunities.Add(state.Disease);
+                _popup.PopupEntity(
+                    Loc.GetString("sirius-disease-vaccination-ready", ("disease", Loc.GetString(disease.Name))),
+                    uid,
+                    uid);
+            }
+
+            Dirty(uid, carrier);
+        }
+    }
+
+    private void ApplyEffects(
+        SiriusDiseasePrototype disease,
+        SiriusDiseaseInstance instance,
+        SiriusDiseaseEffectArgs args)
+    {
+        foreach (var effect in disease.Effects)
+        {
+            if (effect.Stages.Count > 0 && !effect.Stages.Contains(instance.Stage))
+                continue;
+            if (!_random.Prob(effect.Probability))
+                continue;
+
+            // #Sirius Add: chat emotes and cough fits are server-only.
+            if (effect is SiriusDiseaseEmoteEffect emote)
+                _chat.TryEmoteWithChat(args.Target, emote.EmoteId, forceEmote: true);
+            else if (effect is SiriusDiseaseCoughEffect cough)
+            {
+                _chat.TryEmoteWithChat(args.Target, cough.EmoteId, forceEmote: true);
+                _stun.TryStun(args.Target, TimeSpan.FromSeconds(cough.StunDuration), refresh: true);
+            }
+            else if (effect is SiriusDiseaseRageStrikeEffect strike)
+                TryRageStrike(args.Target, strike);
+            else if (effect is SiriusDiseaseBloodMutationEffect bloodMutation)
+                _blood.ChangeBloodReagent(args.Target, bloodMutation.Reagent);
+            else if (effect is SiriusDiseaseSpeciesMutationEffect speciesMutation)
+                TrySpeciesMutation(args.Target, disease, speciesMutation);
+            else if (effect is SiriusDiseaseFurrySpeechEffect furrySpeech)
+            {
+                // #Sirius Add: involuntary phrases go through the normal speech pipeline, so
+                // the virus accent, voice and synthesised sound all apply to them as well.
+                if (furrySpeech.Phrases.Count > 0)
+                    _chat.TrySendInGameICMessage(args.Target, Loc.GetString(_random.Pick(furrySpeech.Phrases)),
+                        InGameICChatType.Speak, hideChat: false, checkRadioPrefix: false);
+            }
+            else
+                effect.Effect(args);
+        }
+    }
+
+    /// <summary>
+    /// #Sirius Add: rabies victims sometimes lash out at a random living target in melee range.
+    /// The real melee attack path is used, so damage, modifiers and hit events stay consistent.
+    /// </summary>
+    private void TryRageStrike(EntityUid uid, SiriusDiseaseRageStrikeEffect effect)
+    {
+        if (!_melee.TryGetWeapon(uid, out var weapon, out var melee))
+            return;
+
+        var radius = MathF.Min(effect.Radius, melee.Range);
+        var candidates = _lookup.GetEntitiesInRange(uid, radius)
+            .Where(target => target != uid && _mobState.IsAlive(target))
+            .ToList();
+        if (candidates.Count == 0)
+            return;
+
+        // #Sirius Fix: a rabies fit is involuntary, so it must work without the player having
+        // toggled combat mode. Restore the previous mode after the swing.
+        var wasInCombat = _combat.IsInCombatMode(uid);
+        if (!wasInCombat)
+        {
+            EnsureComp<CombatModeComponent>(uid);
+            _combat.SetInCombatMode(uid, true);
+        }
+
+        try
+        {
+            _melee.AttemptLightAttack(uid, weapon, melee, _random.Pick(candidates));
+        }
+        finally
+        {
+            if (!wasInCombat)
+                _combat.SetInCombatMode(uid, false);
+        }
+    }
+
+    /// <summary>
+    /// #Sirius Add: the engineered virus can turn a carrier into a super mutant instead of
+    /// killing them. The virus leaves without granting immunity and the mutated blood stays.
+    /// </summary>
+    private void TrySpeciesMutation(
+        EntityUid uid,
+        SiriusDiseasePrototype disease,
+        SiriusDiseaseSpeciesMutationEffect effect)
+    {
+        if (!_mobState.IsAlive(uid)
+            || !_proto.HasIndex<SpeciesPrototype>(effect.Species)
+            || !TryComp<HumanoidAppearanceComponent>(uid, out var appearance)
+            || appearance.Species.Id == effect.Species)
+        {
+            return;
+        }
+
+        _humanoid.SetSpecies(uid, effect.Species);
+        EnsureComp<SuperMutantComponent>(uid);
+
+        _popup.PopupEntity(
+            Loc.GetString("sirius-disease-evolution-transform-self"),
+            uid,
+            uid,
+            PopupType.LargeCaution);
+        _popup.PopupEntity(
+            Loc.GetString("sirius-disease-evolution-transform-others",
+                ("target", Identity.Name(uid, EntityManager))),
+            uid,
+            Filter.PvsExcept(uid),
+            true,
+            PopupType.LargeCaution);
+
+        if (TryComp(uid, out SiriusDiseaseCarrierComponent? carrier))
+            CureDisease(uid, carrier, disease.ID, grantImmunity: false, restoreBlood: false);
+    }
+
+    private bool CheckCure(
+        EntityUid uid,
+        SiriusDiseaseCarrierComponent carrier,
+        SiriusDiseasePrototype disease,
+        SiriusDiseaseInstance instance,
+        SiriusDiseaseEffectArgs args)
+    {
+        foreach (var cure in disease.Cures)
+        {
+            if (cure.Stages.Count > 0 && !cure.Stages.Contains(instance.Stage))
+                continue;
+
+            // #Sirius Add: reagent checks need the server-only BloodstreamComponent.
+            if (cure is SiriusReagentCure reagent)
+            {
+                if (GetReagentAmount(uid, reagent.Reagent) >= reagent.MinAmount)
+                    return true;
+                continue;
+            }
+
+            // #Sirius Add: bed rest, hydration and soup/broth are the folk cure.
+            if (cure is SiriusHomeRemedyCure home && HasAllHomeRemedy(uid, carrier, home))
+                return true;
+
+            // #Sirius Add: soap restores cleanliness and washes away skin-borne viruses.
+            if (cure is SiriusWashedCure washed && HasWashedCure(uid, washed))
+                return true;
+
+            // #Sirius Add: topical ointments and a plain shower are alternative virus cures.
+            if (cure is SiriusOintmentCure && carrier.OintmentMemorySeconds > 0f)
+                return true;
+            if (cure is SiriusShowerCure shower && HasShowerCure(uid, shower))
+                return true;
+
+            // #Sirius Add: draining almost all blood starves the engineered virus.
+            if (cure is SiriusLowBloodCure lowBlood
+                && HasComp<BloodstreamComponent>(uid)
+                && _blood.GetBloodLevelPercentage(uid) < lowBlood.MaxFraction)
+            {
+                return true;
+            }
+
+            if (cure.Cure(args))
+                return true;
+        }
+
+        return false;
+    }
+
+    private float GetSuppressorMultiplier(EntityUid uid, SiriusDiseasePrototype disease)
+    {
+        var multiplier = 1f;
+        foreach (var suppressor in disease.Suppressors)
+        {
+            if (GetReagentAmount(uid, suppressor.Reagent) >= suppressor.MinAmount)
+                multiplier = MathF.Min(multiplier, suppressor.Multiplier);
+        }
+
+        if (TryComp(uid, out SiriusDiseaseCarrierComponent? carrier))
+        {
+            foreach (var home in disease.HomeRemedySuppressors)
+            {
+                if (HasAnyHomeRemedy(uid, carrier, home))
+                    multiplier = MathF.Min(multiplier, home.Multiplier);
+            }
+        }
+
+        return Math.Clamp(multiplier, 0.01f, 1f);
+    }
+
+    private bool HasAllHomeRemedy(EntityUid uid, SiriusDiseaseCarrierComponent carrier, SiriusHomeRemedyCure cure)
+    {
+        if (cure.RequireRest && !IsResting(uid, carrier))
+            return false;
+        if (cure.MinThirst > 0f && !IsHydrated(uid, cure.MinThirst))
+            return false;
+        if (cure.RequireAnyFood && carrier.RecentlyEatenFoods.Count == 0)
+            return false;
+        if (cure.Foods.Count > 0 && !carrier.RecentlyEatenFoods.Overlaps(cure.Foods))
+            return false;
+
+        return true;
+    }
+
+    private bool HasShowerCure(EntityUid uid, SiriusShowerCure cure)
+    {
+        // #Sirius Add: a running shower is a light rinse; soap is tracked by its own status.
+        if (!IsInActiveShower(uid))
+            return false;
+        if (!cure.RequireNoSoap)
+            return true;
+
+        return !_status.HasStatusEffect(uid, SiriusDirtySystem.WashedKey)
+               && !HasComp<SiriusWashedComponent>(uid);
+    }
+
+    private bool HasWashedCure(EntityUid uid, SiriusWashedCure cure)
+    {
+        // #Sirius Add: the washed status comes from soap, never from plain water or a shower.
+        return TryComp<SiriusDirtyComponent>(uid, out var dirt)
+               && dirt.Cleanliness >= cure.MinCleanliness
+               && _status.HasStatusEffect(uid, SiriusDirtySystem.WashedKey)
+               && HasComp<SiriusWashedComponent>(uid);
+    }
+
+    private bool HasAnyHomeRemedy(
+        EntityUid uid,
+        SiriusDiseaseCarrierComponent carrier,
+        SiriusHomeRemedySuppressor suppressor)
+    {
+        if (suppressor.CheckRest && IsResting(uid, carrier))
+            return true;
+        if (suppressor.MinThirst > 0f && IsHydrated(uid, suppressor.MinThirst))
+            return true;
+        if (suppressor.Foods.Count > 0 && carrier.RecentlyEatenFoods.Overlaps(suppressor.Foods))
+            return true;
+
+        return false;
+    }
+
+    private bool IsResting(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
+    {
+        // #Sirius Add: sleeping counts; lying down on a buckled bed counts as bed rest too.
+        if (HasComp<SleepingComponent>(uid))
+            return true;
+        if (carrier.BuckledTo is not { } strap || !HasComp<StrapComponent>(strap))
+            return false;
+
+        return _standing.IsDown(uid);
+    }
+
+    private bool IsHydrated(EntityUid uid, float minThirst)
+    {
+        return TryComp<ThirstComponent>(uid, out var thirst) && thirst.CurrentThirst >= minThirst;
+    }
+
+    private float GetReagentAmount(EntityUid uid, string reagent)
+    {
+        if (!TryComp<BloodstreamComponent>(uid, out var blood))
+            return 0f;
+        if (!_solutions.ResolveSolution(uid, blood.ChemicalSolutionName, ref blood.ChemicalSolution, out var solution))
+            return 0f;
+
+        return solution.GetTotalPrototypeQuantity(reagent).Float();
+    }
+
+    private void CheckSources(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
+    {
+        // #Sirius Add: wetness and water contact are shared by every source check.
+        if (_status.HasStatusEffect(uid, SiriusDirtySystem.WetKey))
+            carrier.WetSeconds += SourceCheckInterval;
+        else
+            carrier.WetSeconds = 0f;
+
+        var (inWater, dirtyWater) = GetWaterContact(uid);
+        var wet = _status.HasStatusEffect(uid, SiriusDirtySystem.WetKey);
+        var shower = IsInActiveShower(uid);
+
+        foreach (var disease in _proto.EnumeratePrototypes<SiriusDiseasePrototype>())
+        {
+            if (disease.Sources.Count == 0)
+                continue;
+            if (carrier.Diseases.ContainsKey(disease.ID) || carrier.Immunities.Contains(disease.ID))
+                continue;
+
+            foreach (var source in disease.Sources)
+            {
+                switch (source)
+                {
+                    case SiriusWetSource wetSource:
+                        if (carrier.WetSeconds >= wetSource.MinSeconds && _random.Prob(source.Chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    case SiriusWaterSource waterSource:
+                        var chance = GetWaterChance(
+                            waterSource.BaseChance,
+                            waterSource.DirtyChance,
+                            waterSource.WetChance,
+                            waterSource.IgnoreShowers,
+                            inWater,
+                            dirtyWater,
+                            wet,
+                            shower);
+
+                        // #Sirius Add: legacy carrier modifier only applies when a disease is named.
+                        if (!string.IsNullOrEmpty(waterSource.CarrierDisease)
+                            && waterSource.CarrierChance > 0f
+                            && carrier.Diseases.Keys.Any(id => id.Id == waterSource.CarrierDisease))
+                            chance = waterSource.CarrierChance;
+
+                        if (chance > 0f && _random.Prob(chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    // #Sirius Change: wound infections moved to SiriusWoundInfectionSystem,
+                    // where they are tracked per limb with treatment and immunity.
+                    case SiriusWoundSource:
+                        break;
+
+                    case SiriusReagentAbuseSource abuseSource:
+                        var exposed = carrier.ExposureSeconds.TryGetValue(disease.ID, out var previous)
+                            ? previous
+                            : 0f;
+                        var hasReagent = false;
+                        foreach (var reagent in abuseSource.Reagents)
+                        {
+                            if (GetReagentAmount(uid, reagent) >= abuseSource.MinAmount)
+                            {
+                                hasReagent = true;
+                                break;
+                            }
+                        }
+
+                        exposed = hasReagent ? exposed + SourceCheckInterval : 0f;
+                        carrier.ExposureSeconds[disease.ID] = exposed;
+                        if (exposed >= abuseSource.MinSeconds && _random.Prob(source.Chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    // #Sirius Add: radiation sickness lasts exactly as long as radiation in the body.
+                    case SiriusRadiationSource:
+                        if (HasRadiation(uid) && _random.Prob(source.Chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    case SiriusIngestionSource ingestionSource:
+                        if (carrier.RecentlyEatenFoods.Overlaps(ingestionSource.Prototypes)
+                            && _random.Prob(source.Chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    case SiriusReagentSource reagentSource:
+                        foreach (var reagent in reagentSource.Reagents)
+                        {
+                            if (GetReagentAmount(uid, reagent) >= reagentSource.MinAmount
+                                && _random.Prob(source.Chance))
+                            {
+                                AddDisease(uid, disease.ID);
+                                break;
+                            }
+                        }
+                        break;
+
+                    case SiriusPoisonWaterSource:
+                        if (IsInPoisonWater(uid) && _random.Prob(source.Chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    case SiriusSwampTileSource:
+                        if (IsOnSwampTile(uid) && !HasGasHeadProtection(uid) && _random.Prob(source.Chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    case SiriusSleepingMattressSource:
+                        if (IsSleepingOnBareMattress(uid, carrier) && _random.Prob(source.Chance))
+                            AddDisease(uid, disease.ID);
+                        break;
+
+                    // #Sirius Add: these are event-driven in SiriusDiseaseTransmissionSystem.
+                    case SiriusSpikeTrapSource:
+                    case SiriusAnimalAttackSource:
+                    case SiriusAnimalScreamSource:
+                        break;
+                }
+
+                // #Sirius Add: one source per check is enough; do not stack infections.
+                if (carrier.Diseases.ContainsKey(disease.ID))
+                    break;
+            }
+        }
+
+        // #Sirius Add: the food list is cleared by FoodMemorySeconds, not here, so cures can see it.
+    }
+
+    private void SpreadVirus(EntityUid uid, ProtoId<SiriusDiseasePrototype> id, float chance, float radius)
+    {
+        // #Sirius Add: a worn mask cuts the chance; the disease decides how much.
+        if (_inventory.TryGetSlotEntity(uid, "mask", out _))
+        {
+            if (_proto.TryIndex(id, out var proto))
+                chance *= proto.MaskProtection;
+        }
+
+        if (chance <= 0f)
+            return;
+
+        // #Sirius Add: only living mobs with a carrier can catch viruses.
+        foreach (var target in _lookup.GetEntitiesInRange(uid, radius))
+        {
+            if (!_mobState.IsAlive(target))
+                continue;
+            TryInfect(target, id, chance);
+        }
+    }
+
+    /// <summary>#Sirius Add: rare chance for a wound infection to move to another body part.</summary>
+    private void TrySpreadToPart(EntityUid uid, SiriusDiseasePrototype disease, ref SiriusDiseaseInstance instance)
+    {
+        if (!_random.Prob(disease.PartSpreadChance))
+            return;
+
+        var currentSlot = instance.TargetSlot;
+        var parts = _body.GetBodyChildren(uid)
+            .Where(part => SiriusWoundInfectionSystem.GetPartSlot(part.Id, part.Component) != currentSlot)
+            .ToList();
+        if (parts.Count == 0)
+            return;
+
+        var next = _random.Pick(parts);
+        instance.TargetSlot = SiriusWoundInfectionSystem.GetPartSlot(next.Id, next.Component);
+    }
+
+    private string? ResolveTargetSlot(SiriusDiseasePrototype disease, EntityUid uid, EntityUid? targetPart)
+    {
+        if (disease.Category == SiriusDiseaseCategory.Infection)
+        {
+            if (targetPart is { } part && TryComp<BodyPartComponent>(part, out var partComp)
+                && partComp.Body == uid)
+                return SiriusWoundInfectionSystem.GetPartSlot(part, partComp);
+
+            var first = _body.GetBodyChildren(uid).FirstOrDefault();
+            return first.Component is { } comp
+                ? SiriusWoundInfectionSystem.GetPartSlot(first.Id, comp)
+                : null;
+        }
+
+        if (disease.Category == SiriusDiseaseCategory.OrganDisease)
+        {
+            if (targetPart is { } organ && TryComp<OrganComponent>(organ, out var organComp)
+                && organComp.Body == uid)
+                return organComp.SlotId;
+
+            if (disease.TargetOrganSlot is { } slot)
+                return slot;
+
+            var first = _body.GetBodyOrgans(uid).FirstOrDefault();
+            return first.Component?.SlotId;
+        }
+
+        return null;
+    }
+
+    /// <summary>#Sirius Add: resolve the infected part/organ entity from the stored slot.</summary>
+    private EntityUid? ResolveTarget(EntityUid uid, SiriusDiseasePrototype disease, ref SiriusDiseaseInstance instance)
+    {
+        if (disease.Category is not (SiriusDiseaseCategory.Infection or SiriusDiseaseCategory.OrganDisease))
+        {
+            instance.TargetSlot = null;
+            return null;
+        }
+
+        if (instance.TargetSlot is { } slot)
+        {
+            if (disease.Category == SiriusDiseaseCategory.Infection)
+            {
+                foreach (var part in _body.GetBodyChildren(uid))
+                {
+                    if (SiriusWoundInfectionSystem.GetPartSlot(part.Id, part.Component) == slot && part.Component.Body == uid)
+                        return part.Id;
+                }
+            }
+            else
+            {
+                foreach (var organ in _body.GetBodyOrgans(uid))
+                {
+                    if (organ.Component.SlotId == slot && organ.Component.Body == uid)
+                        return organ.Id;
+                }
+            }
+        }
+
+        // #Sirius Add: slot disappeared (severed limb, removed organ) — there is nothing to infect.
+        return null;
+    }
+
+    /// <summary>#Sirius Add: same map, same water solution logic as the Sirius dirtiness system.</summary>
+    private (bool InWater, bool Dirty) GetWaterContact(EntityUid uid)
+    {
+        var inWater = false;
+        var dirty = false;
+        if (!TryComp<PhysicsComponent>(uid, out var body))
+            return (false, false);
+
+        foreach (var other in _physics.GetContactingEntities(uid, body))
+        {
+            if (!TryComp<SolutionContainerManagerComponent>(other, out var manager))
+                continue;
+
+            foreach (var (_, solutionEntity) in _solutions.EnumerateSolutions((other, manager)))
+            {
+                var solution = solutionEntity.Comp.Solution;
+                if (solution.GetTotalPrototypeQuantity("WaterDirty") > FixedPoint2.Zero
+                    || solution.GetTotalPrototypeQuantity("WaterSalt") > FixedPoint2.Zero
+                    || solution.GetTotalPrototypeQuantity("WaterIrradiated") > FixedPoint2.Zero)
+                    dirty = true;
+                else if (solution.GetTotalPrototypeQuantity("Water") > FixedPoint2.Zero)
+                    inWater = true;
+            }
+        }
+
+        if (dirty)
+            inWater = true;
+        return (inWater, dirty);
+    }
+
+    /// <summary>
+    /// #Sirius Add: active showers use the same proximity rule as the dirtiness system.
+    /// Public so tests can verify that running water is excluded from virus sources.
+    /// </summary>
+    public bool IsInActiveShower(EntityUid uid)
+    {
+        if (!TryComp<TransformComponent>(uid, out var xform))
+            return false;
+
+        var showerQuery = EntityQueryEnumerator<ShowerComponent>();
+        while (showerQuery.MoveNext(out var showerUid, out var shower))
+        {
+            if (!shower.ToggleShower || !TryComp<TransformComponent>(showerUid, out var showerXform))
+                continue;
+            if (showerXform.MapID != xform.MapID)
+                continue;
+
+            var distance = (_transform.GetWorldPosition(showerXform) - _transform.GetWorldPosition(xform)).Length();
+            if (distance <= ShowerIgnoreRange)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>#Sirius Add: radiation damage currently present in the body.</summary>
+    private bool HasRadiation(EntityUid uid)
+    {
+        return TryComp<DamageableComponent>(uid, out var damageable)
+               && damageable.Damage.DamageDict.TryGetValue("Radiation", out var radiation)
+               && radiation > FixedPoint2.Zero;
+    }
+
+    /// <summary>#Sirius Add: dirty or irradiated water, but not clean water.</summary>
+    private bool IsInPoisonWater(EntityUid uid)
+    {
+        if (!TryComp<PhysicsComponent>(uid, out var body))
+            return false;
+
+        foreach (var other in _physics.GetContactingEntities(uid, body))
+        {
+            if (!TryComp<SolutionContainerManagerComponent>(other, out var manager))
+                continue;
+
+            foreach (var (_, solutionEntity) in _solutions.EnumerateSolutions((other, manager)))
+            {
+                var solution = solutionEntity.Comp.Solution;
+                if (solution.GetTotalPrototypeQuantity("WaterDirty") > FixedPoint2.Zero
+                    || solution.GetTotalPrototypeQuantity("WaterIrradiated") > FixedPoint2.Zero)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>#Sirius Add: swamp tiles stand in for the Slag Wasteland region.</summary>
+    private bool IsOnSwampTile(EntityUid uid) =>
+        GetTileId(uid)?.StartsWith("FloorSwampland", StringComparison.OrdinalIgnoreCase) == true;
+
+    /// <summary>#Sirius Add: a gas mask or filtering helmet protects from swamp fumes.</summary>
+    private bool HasGasHeadProtection(EntityUid uid)
+    {
+        if (_inventory.TryGetSlotEntity(uid, "head", out var head)
+            && (HasComp<GasFilterMaskComponent>(head) || HasComp<BreathToolComponent>(head)))
+            return true;
+
+        return _inventory.TryGetSlotEntity(uid, "mask", out var mask)
+               && (HasComp<GasFilterMaskComponent>(mask) || HasComp<BreathToolComponent>(mask));
+    }
+
+    /// <summary>#Sirius Add: sleeping on a mattress lying on bare dirt or swamp ground.</summary>
+    private bool IsSleepingOnBareMattress(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
+    {
+        if (!HasComp<SleepingComponent>(uid) || carrier.BuckledTo is not { } strap)
+            return false;
+        if (!HasComp<StrapComponent>(strap))
+            return false;
+
+        var prototype = MetaData(strap).EntityPrototype?.ID;
+        if (prototype is null
+            || !prototype.StartsWith("N14BedMattress", StringComparison.OrdinalIgnoreCase)
+            && prototype != "Mattress")
+            return false;
+
+        var tile = GetTileId(strap);
+        return tile is "FloorDirtNew" or "FloorDirtIndoors"
+               || tile?.StartsWith("FloorSwampland", StringComparison.OrdinalIgnoreCase) == true;
+    }
+
+    private string? GetTileId(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } gridUid || !TryComp(gridUid, out MapGridComponent? grid))
+            return null;
+
+        if (!_maps.TryGetTileRef(gridUid, grid, xform.Coordinates, out var tileRef))
+            return null;
+
+        return _tiles.TryGetDefinition(tileRef.Tile.TypeId, out var tileDef)
+            ? tileDef.ID
+            : null;
+    }
+}

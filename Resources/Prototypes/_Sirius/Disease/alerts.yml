@@ -1,0 +1,9 @@
+# #Sirius Add: HUD alert shown while the character has at least one disease.
+# #Sirius Add: reuses the existing health HUD icon; no new sprite assets needed.
+- type: alert
+  id: SiriusDisease
+  icons:
+  - sprite: /Textures/Interface/Alerts/human_alive.rsi
+    state: health2
+  name: alerts-sirius-disease-name
+  description: alerts-sirius-disease-desc

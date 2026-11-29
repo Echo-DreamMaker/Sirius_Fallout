@@ -1,0 +1,122 @@
+# #Sirius Add: Sirius disease medical chain — blood sample, health analyzer, vaccinator, vaccine.
+# #Sirius Add: the vaccinator is a child of the standard SS14 machine look, without the
+# #Sirius Add: dormant _Misfits backend components.
+
+- type: entity
+  parent: BaseItem
+  id: SiriusBloodSample
+  name: sirius-disease-blood-sample-name
+  description: sirius-disease-blood-sample-desc
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: salpen
+  - type: SiriusBloodSample
+    drawDelay: 2
+    analysisDelay: 3
+
+- type: entity
+  parent: BaseItem
+  id: SiriusVaccine
+  name: sirius-disease-vaccine-name
+  description: sirius-disease-vaccine-desc
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: salpen
+  - type: SiriusVaccine
+    injectDelay: 3
+
+- type: entity
+  id: SiriusVaccinator
+  parent: BaseMachinePowered
+  name: sirius-disease-vaccinator-name
+  description: sirius-disease-vaccinator-desc
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/vaccinator.rsi
+    layers:
+    - state: icon
+    - state: unlit
+      shader: unshaded
+  - type: Machine
+    board: VaccinatorMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: SiriusVaccinator
+    processDelay: 8
+    doseCount: 5
+
+# #Sirius Add: prophylactic vaccinations. There is no furry vaccination by design.
+
+- type: entity
+  parent: BaseItem
+  id: SiriusVaccinationInfluenza
+  name: sirius-disease-vaccination-influenza-name
+  description: sirius-disease-vaccination-influenza-desc
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: salpen
+  - type: SiriusVaccination
+    injectDelay: 3
+    disease: SiriusInfluenza
+    statusKey: SiriusVaccinationInfluenza
+
+- type: entity
+  parent: BaseItem
+  id: SiriusVaccinationRabies
+  name: sirius-disease-vaccination-rabies-name
+  description: sirius-disease-vaccination-rabies-desc
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: salpen
+  - type: SiriusVaccination
+    injectDelay: 3
+    disease: SiriusRabies
+    statusKey: SiriusVaccinationRabies
+
+- type: entity
+  parent: BaseItem
+  id: SiriusVaccinationChickenpox
+  name: sirius-disease-vaccination-chickenpox-name
+  description: sirius-disease-vaccination-chickenpox-desc
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: salpen
+  - type: SiriusVaccination
+    injectDelay: 3
+    disease: SiriusChickenpox
+    statusKey: SiriusVaccinationChickenpox
+
+- type: entity
+  parent: BaseItem
+  id: SiriusVaccinationEvolution
+  name: sirius-disease-vaccination-evolution-name
+  description: sirius-disease-vaccination-evolution-desc
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: salpen
+  - type: SiriusVaccination
+    injectDelay: 3
+    disease: SiriusEvolutionVirus
+    statusKey: SiriusVaccinationEvolution

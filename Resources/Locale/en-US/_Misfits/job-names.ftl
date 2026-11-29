@@ -3,8 +3,9 @@ job-name-ncr-heavy-trooper = NCR Heavy Trooper
 job-description-ncr-heavy-trooper = You are the NCR's walking artillery. Strapped into a salvaged T-45 suit and armed with an LMG, your job is simple: hold the line and lay down fire until there is nothing left standing.
 
 # #Misfits Add - NCR role rehaul: new role-based job locale strings.
-job-name-ncr-commander = NCR Commander
-job-description-ncr-commander = You command the NCR detachment. Set operational priorities, direct your officers, and answer only to high command. Your rank runs from Captain to Major as your service record grows.
+#Sirius Change: NCR role rename
+job-name-ncr-commander = NCR Commanding Officer
+job-description-ncr-commander = You are the NCR Commanding Officer. Set operational priorities, direct your officers, and answer only to high command. Your rank runs from Captain to Major as your service record grows.
 
 job-name-ncr-executive-officer = NCR Executive Officer
 job-description-ncr-executive-officer = You are the Commander's second, managing the detachment's day-to-day operations and keeping the NCOs in line. Lead by example and bridge command and the ranks below.
@@ -12,14 +13,16 @@ job-description-ncr-executive-officer = You are the Commander's second, managing
 job-name-ncr-platoon-leader = NCR Platoon Leader
 job-description-ncr-platoon-leader = You lead a platoon in the field, directing NCOs and executing the Commander's orders. Your commision begins at 2LT — earn your 1LT through service.
 
-job-name-ncr-nco = NCR Squad Leader
-job-description-ncr-nco = You lead a squad of NCR troopers, responsible for a fire team and the enlisted under your watch. You start as a Corporal — your chevrons grow from SGT to SSG to SFC with time served.
+#Sirius Change: NCR role rename
+job-name-ncr-nco = NCR First Sergeant
+job-description-ncr-nco = As the NCR First Sergeant, you lead a squad of troopers, responsible for a fire team and the enlisted under your watch. Your chevrons grow from SGT to SSG to SFC with time served.
 
 job-name-ncr-weapon-specialist = NCR Weapon Specialist
 job-description-ncr-weapon-specialist = You are a weapons-qualified specialist of the NCR. Your focus is firepower and combat effectiveness — not command. Your rank tracks PV2 through SPC as you accumulate experience.
 
-job-name-ncr-requisition-officer = NCR Requisition Officer
-job-description-ncr-requisition-officer = You are a Quartermaster and Requisition Officer of NCR, maintain the armies' equipment and supervise the allocation of its resources.
+#Sirius Change: NCR role rename
+job-name-ncr-requisition-officer = NCR Quartermaster
+job-description-ncr-requisition-officer = As the NCR Quartermaster, maintain the army's equipment and supervise the allocation of its resources.
 
 job-name-ncr-vertibird-pilot = NCR Vertibird Pilot
 job-description-ncr-vertibird-pilot = You fly the Republic's vertibirds. Insertion, extraction, and casualty evacuation are yours to run, and the bird you are given is worth more than the platoon riding in it. You hold a warrant, not a commission — you start as a Warrant Officer and climb to CW3 on flight hours alone.
@@ -33,8 +36,12 @@ job-description-ncr-trader = You are a Caravaneer and a citizen of the NCR, supp
 # #Misfits Add - Enclave job locale (expanded 8-role hierarchy). Reformer is admin-only apex role.
 job-name-enclave-reformer = State Governor
 job-description-enclave-reformer = You are the Enclave's supreme authority on the field — its Reformer. Shape the cell's doctrine, judge its members, and determine its future. Answerable only to Eden.
-job-name-enclave-commander = Enclave Commander
-job-description-enclave-commander = Lead the Enclave cell with absolute authority, coordinate military and science branches, and ensure operational security.
+#Sirius Change: Enclave role rename
+job-name-enclave-commander = General Adjutant
+job-description-enclave-commander = As General Adjutant, lead the Enclave cell with absolute authority, coordinate military and science branches, and ensure operational security.
+#Sirius Change: Enclave role rename
+job-name-enclave-communications-officer = Operations Officer
+job-description-enclave-communications-officer = You handle the Enclave's telegraph and radio communications, keep the records, and maintain uninterrupted contact between field groups, bunker command, and higher leadership.
 job-name-enclave-senior-officer = Enclave Senior Officer
 job-description-enclave-senior-officer = Serve as the Commander's right hand, directing field operations and managing subordinate officers. (WARNING YOU CAN BE RR'D FOR ANY REASON AS ENCLAVE BY YOUR COMMANDER)
 job-name-enclave-junior-officer = Enclave Junior Officer
@@ -116,16 +123,17 @@ job-description-supermutant-follower = A SuperMutant trained in the ways of medi
 
 # #Misfits Add (Phase G) - C-27 Humanoid Robot job locale.
 job-name-c27 = C-27 Humanoid Robot
-job-description-c27 = You are a C-27 humanoid robot — a pre-war General Atomics workshop frame retrofitted for Wasteland service. Slow but durable, immune to flash and broken glass, and self-repairing. Choose your factory paint, serve your masters, or carve your own path through the wastes.
+# #Sirius Change: C-27 speed is now 1.2x human; removed the outdated "slow/fast" wording.
+job-description-c27 = You are a C-27 humanoid robot — a pre-war General Atomics workshop frame retrofitted for Wasteland service. Nimble but durable, immune to flash and broken glass, and self-repairing. Choose your factory paint, serve your masters, or carve your own path through the wastes.
 
 # #Misfits Add - C-27 faction-aligned variants (separate whitelist entries).
 job-name-c27-ncr = C-27 NCR Humanoid Robot
-job-description-c27-ncr = You are a C-27 humanoid robot conscripted into the New California Republic — repainted in NCR livery and issued an Army headset, dogtags, and a light NCR-pattern armor kit. Slow but durable, immune to flash and broken glass, and self-repairing. Serve the Republic.
+job-description-c27-ncr = You are a C-27 humanoid robot conscripted into the New California Republic — repainted in NCR livery and issued an Army headset, dogtags, and a light NCR-pattern armor kit. Nimble but durable, immune to flash and broken glass, and self-repairing. Serve the Republic.
 job-name-c27-bos = C-27 Brotherhood Humanoid Robot
-job-description-c27-bos = You are a C-27 humanoid robot reclaimed by the Brotherhood of Steel — repainted in Brotherhood livery and issued a Brotherhood headset, Initiate holotag, and a light Brotherhood-pattern armor kit. Slow but durable, immune to flash and broken glass, and self-repairing. Serve the Codex.
+job-description-c27-bos = You are a C-27 humanoid robot reclaimed by the Brotherhood of Steel — repainted in Brotherhood livery and issued a Brotherhood headset, Initiate holotag, and a light Brotherhood-pattern armor kit. Nimble but durable, immune to flash and broken glass, and self-repairing. Serve the Codex.
 
 job-name-c27-zax = C-27 Z.A.X Humanoid Robot
-job-description-c27-zax = You are a C-27 humanoid robot rebuilt as a Z.A.X-linked chassis. Fast, fragile, and aggressively self-maintaining, you regenerate most damage rapidly but remain highly vulnerable to electrical disruption and EMP shock.
+job-description-c27-zax = You are a C-27 humanoid robot rebuilt as a Z.A.X-linked chassis. Nimble, fragile, and aggressively self-maintaining, you regenerate most damage rapidly but remain highly vulnerable to electrical disruption and EMP shock.
 
 # #Misfits Add - Followers of the Apocalypse ranked job locale.
 job-name-follower-head = Followers Head
@@ -134,6 +142,9 @@ job-name-follower-doctor = Followers Doctor
 job-description-follower-doctor = You are a trained Follower physician. Stitch the wounded, study the wastes, and push medicine into places NCR and Brotherhood dare not go.
 job-name-follower-guard = Followers Guard
 job-description-follower-guard = You protect the Followers' clinic, escort doctors into dangerous ground, and keep desperate people from turning the humanitarian mission into another battlefield.
+#Sirius Add: open Followers Director role
+job-name-follower-director = Followers Director
+job-description-follower-director = You direct the Followers' operations. Coordinate doctors, guards, and volunteers, distribute resources, and keep the humanitarian mission intact.
 job-name-follower-volunteer = Followers Volunteer
 job-description-follower-volunteer = You are new to the Followers. You believe knowledge and compassion can outlast bullets and bombs. Prove it — learn from those above you and help anyone who needs it.
 
@@ -168,7 +179,8 @@ job-description-bos-knight = Protect the chapter, escort missions, and recover t
 # Locale keys and prototype IDs kept stable so Lancers playtime is preserved.
 job-name-bos-lancer-captain = Brotherhood Knight-Captain
 job-description-bos-lancer-captain = You command the chapter's aviation branch and fly its vertibird. Keep the bird in the air, move the Brotherhood's people and salvage, and remember that the machine is Brotherhood property first and your ride second.
-job-name-bos-lancer-knight = Brotherhood Knight-Lancer
+#Sirius Change: role renamed
+job-name-bos-lancer-knight = Brotherhood Lancer
 job-description-bos-lancer-knight = You are crew chief, door gunner, and deck crew. Ride the co-pilot seat, work the turret over whatever the Captain flies you across, keep the gun fed, and when the bird is down put it right with your torch. Nobody flies anywhere without you.
 job-name-bos-scribe = Brotherhood Scribe
 job-description-bos-scribe = Support the chapter with research, medicine, and technical expertise.

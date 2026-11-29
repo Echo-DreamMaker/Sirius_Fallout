@@ -1,0 +1,30 @@
+# #Sirius Add: HUD status for a five-minute vaccination observation window.
+# #Sirius Add: HUD-only effects — immunity is granted by SiriusDiseaseSystem when the timer expires.
+
+- type: alert
+  id: SiriusVaccination
+  icons:
+  - sprite: /Textures/Interface/Alerts/human_alive.rsi
+    state: health2
+  name: alerts-sirius-vaccination-name
+  description: alerts-sirius-vaccination-desc
+
+- type: statusEffect
+  id: SiriusVaccinationInfluenza
+  alert: SiriusVaccination
+  alwaysAllowed: true
+
+- type: statusEffect
+  id: SiriusVaccinationRabies
+  alert: SiriusVaccination
+  alwaysAllowed: true
+
+- type: statusEffect
+  id: SiriusVaccinationChickenpox
+  alert: SiriusVaccination
+  alwaysAllowed: true
+
+- type: statusEffect
+  id: SiriusVaccinationEvolution
+  alert: SiriusVaccination
+  alwaysAllowed: true

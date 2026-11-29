@@ -14,6 +14,8 @@ connecting-window-tip = Совет { $numberTip }
 connecting-version = версия 0.1
 connecting-fail-reason = Не удалось подключиться к серверу:
                          { $reason }
+#Sirius Fix: адрес сервера не удалось получить повторно
+connecting-no-endpoint = Не удалось получить адрес сервера. Перезапустите лаунчер.
 connecting-state-NotConnecting = Не подключён
 connecting-state-ResolvingHost = Определение хоста
 connecting-state-EstablishingConnection = Установка соединения

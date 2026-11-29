@@ -72,7 +72,12 @@ public sealed partial class SiriusDirtyComponent : Component
 
     [DataField] public float MaxCleanliness = 40f;
     [DataField] public float StartingCleanliness = 30f;
-    [DataField] public float DecayPerMinute = 1f;
+    // #Sirius Change: 30 starting points now last 60 minutes instead of 30 (was 1 point/minute).
+    [DataField] public float DecayPerMinute = 0.5f;
+
+    // #Sirius Add: terrain underfoot speeds up the loss. Water entities use the separate multipliers below.
+    [DataField] public float DirtTileDecayMultiplier = 1.5f;
+    [DataField] public float SwampTileDecayMultiplier = 2f;
 
     // #Sirius Add: ghouls are naturally filthier and lose cleanliness twice as fast.
     [DataField] public float GhoulDecayMultiplier = 2f;

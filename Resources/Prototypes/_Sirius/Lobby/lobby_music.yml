@@ -103,6 +103,13 @@
   title: "Why Don't You Do Right?"
   artist: Peggy Lee
 
+#Sirius Add: версия Amy Irving — отдельный трек, чтобы подпись не подменяла Peggy Lee
+- type: lobbyMusic
+  id: LobbyMusicWhyDontYouDoRightAmyIrving
+  file: /Audio/_Sirius/Lobby/amy-irving-why-dont-you-do-right.ogg
+  title: "Why Don't You Do Right?"
+  artist: Amy Irving
+
 #Sirius Add: подпись нового трека в лобби (название и автор)
 - type: lobbyMusic
   id: LobbyMusicToddRhodesRocket69

@@ -89,10 +89,9 @@
     - !type:CharacterJobRequirement
       jobs:
         - BoSMidKnight
-        - BoSMidSquire
         - BoSHeadKnight
-        - BoSInitiate
         - BoSKnight
+        #Sirius Change: неофит и оруженосец больше не имеют доступа к разведывательной броне
   items:
     - NCClothingOuterBosReconArmor
 
@@ -275,3 +274,38 @@
 # N14ClothingOuterMidwestArmor (комбат армор)
 # N14ClothingOuterMidwestArmorMK2 (комбат армор мк2)
 # N14ClothingOuterMBoSPaladinArmor (паладин армор лайт)
+
+#Sirius Add: лансер и почётный караул получили свои наборы снаряжения.
+- type: loadout
+  id: SiriusLoadoutBoSLancerArmor
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - BrotherhoodOfSteel
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSLancerKnight
+  items:
+    - MisfitsClothingOuterBrotherhoodLancer
+
+- type: loadout
+  id: SiriusLoadoutBoSHonorGuardArmor
+  category: Outer
+  cost: 12
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - BrotherhoodOfSteel
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSHonorGuard
+  items:
+    - MisfitsClothingOuterPowerArmorBoS509HonorGuard

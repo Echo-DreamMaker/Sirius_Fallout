@@ -23,7 +23,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 15
+        Blunt: 10 # #Sirius Change: highest non-Structural damage -5.
   - type: GrantActionOnWield       # Misfits Add
     actions: [ MisfitsActionMeleeCharge ]
   - type: Item
@@ -91,7 +91,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 15
+        Blunt: 10 # #Sirius Change: highest non-Structural damage -5.
   - type: GrantActionOnWield       # Misfits Add
     actions: [ MisfitsActionMeleeCharge ]
   - type: Item
@@ -129,7 +129,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 25
+        Blunt: 20 # #Sirius Change: highest non-Structural damage -5.
   - type: GrantActionOnWield       # Misfits Add
     actions: [ MisfitsActionMeleeCharge ]
   - type: Item

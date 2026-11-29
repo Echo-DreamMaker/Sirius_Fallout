@@ -231,5 +231,15 @@
             Orientation="Vertical">
         </BoxContainer>
 
+        <!-- #Sirius Add: per-limb wound infection details. -->
+        <PanelContainer Name="SiriusDiseaseDivider"
+                        Visible="False"
+                        StyleClasses="LowDivider"/>
+        <BoxContainer Name="SiriusDiseaseContainer"
+                      Visible="False"
+                      Margin="0 5 0 5"
+                      Orientation="Vertical">
+        </BoxContainer>
+
     </BoxContainer>
 </ScrollContainer>

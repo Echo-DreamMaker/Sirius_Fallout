@@ -11,7 +11,7 @@
   whitelisted: true # #Cythisiax Added - requires an explicit job whitelist entry (jobwhitelistadd <ckey> BoSHonorGuard)
   hideWithoutJobWhitelist: true # #Cythisiax Added - hidden from the job picker unless whitelisted for this job
   jobWhitelistBypassesRoleTimers: true
-  weight: 112 # #Cythisiax Added - beneath Elder (120), above Head Paladin (110) / Tombstone (111)
+  weight: 109 #Sirius Change: ниже паладина-командора (110), WL сохранён
   showBorder: true
   canBeAntag: false
   name: job-name-bos-honor-guard

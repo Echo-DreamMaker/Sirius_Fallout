@@ -25,7 +25,8 @@ id-card-access-level-caravan-guard = Синяя линия
 id-card-access-level-waste-chaplain = Церковь
 id-card-access-level-waste-farmer = Фермерский дом
 
-id-card-access-level-ncr-captain = Офис Командира НКР
+#Sirius Change: доступ переименован вместе с ролью
+id-card-access-level-ncr-captain = Офис Офицера-Командующего НКР
 id-card-access-level-ncr-lt = Офис НКР
 id-card-access-level-ncr-ranger = Пост Рейнджеров
 id-card-access-level-ncr-sgt = Оружейная НКР
@@ -55,10 +56,12 @@ id-card-access-level-bos-elder = Старейшина Братства
 id-card-access-level-legion = Врата Легиона
 id-card-access-level-legion-slave = Раб Легиона
 id-card-access-level-legion-recruit = Ауксиляр Легиона
-id-card-access-level-legion-houndmaster = Псарь Легиона
+#Sirius Change: доступ переименован вместе с ролью
+id-card-access-level-legion-houndmaster = Венатор
 id-card-access-level-legion-frumentarii = Фрументарий Легиона
 id-card-access-level-legion-vexillarius = Вексилларий Легиона
-id-card-access-level-legion-explorer = Исследователь Легиона
+#Sirius Change: доступ переименован вместе с ролью
+id-card-access-level-legion-explorer = Эксплататор
 id-card-access-level-legion-orator = Оратор Легиона
 id-card-access-level-legion-recruit-legionary = Легионер Легиона
 id-card-access-level-legion-prime-legionary = Прайм-Легионер Легиона

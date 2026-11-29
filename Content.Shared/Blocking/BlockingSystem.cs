@@ -170,7 +170,8 @@ public sealed partial class BlockingSystem : EntitySystem
             return false;
         }
 
-        var intersecting = _lookup.AnyLocalEntitiesIntersecting(tile.GridUid, Box2.UnitCentered.Translated(tile.GridIndices), LookupFlags.Static);
+        // #Sirius Fix: ignore the blocking user; large mobs can intersect the tile query and falsely trigger "no room".
+        var intersecting = _lookup.AnyLocalEntitiesIntersecting(tile.GridUid, Box2.UnitCentered.Translated(tile.GridIndices), LookupFlags.Static, user);
         //Don't block on a wall or someone else blocking
 
         if (intersecting)

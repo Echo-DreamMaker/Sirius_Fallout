@@ -238,6 +238,9 @@
       id: N14LoadoutWeaponRifleM1GarandRepublicsDemise
     - type: loadout
       id: N14LoadoutWeaponSniper45-70BrushGun
+    #Sirius Add: оружие вождя племени
+    - type: loadout
+      id: SiriusLoadoutTribalElderBrushGun
     - type: loadout
       id: N14LoadoutWeaponSniper50NCRRifle
     - type: loadout

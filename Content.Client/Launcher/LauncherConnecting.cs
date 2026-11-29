@@ -20,10 +20,19 @@ namespace Content.Client.Launcher
         [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
         [Dependency] private readonly IConfigurationManager _cfg = default!;
 
+        // #Sirius Fix: a server can answer "redial" several times in a row (stale /info after a
+        // publish, insecure redirect, auth handshake). Cap the automatic attempts so a broken
+        // address can't turn into an endless relaunch loop.
+        private const int MaxAutomaticRedials = 2;
+
+        [Dependency] private readonly ILogManager _logManager = default!;
+
+        private ISawmill _sawmill = default!;
         private LauncherConnectingGui? _control;
 
         private Page _currentPage;
         private string? _connectFailReason;
+        private int _automaticRedials;
 
         public string? Address => _gameController.LaunchState.Ss14Address ?? _gameController.LaunchState.ConnectAddress;
 
@@ -57,6 +66,8 @@ namespace Content.Client.Launcher
 
         protected override void Startup()
         {
+            _sawmill = _logManager.GetSawmill("launcher-ui");
+
             _control = new LauncherConnectingGui(this, _random, _prototypeManager, _cfg);
 
             _userInterfaceManager.StateRoot.AddChild(_control);
@@ -77,28 +88,54 @@ namespace Content.Client.Launcher
 
         private void OnConnectFailed(object? _, NetConnectFailArgs args)
         {
-            if (args.RedialFlag)
+            // #Sirius Fix: log every failure with its redial flag - previously the launcher showed
+            // only the server's short reason, which made "не заходит" impossible to diagnose.
+            _sawmill.Info($"Connect failed: reason={args.Reason}, redial={args.RedialFlag}, " +
+                          $"address={Address}, endpoint={_gameController.LaunchState.ConnectEndpoint}");
+
+            if (args.RedialFlag && _automaticRedials < MaxAutomaticRedials && Redial())
             {
-                // We've just *attempted* to connect and we've been told we need to redial, so do it.
-                // Result deliberately discarded.
-                Redial();
+                // #Sirius Fix: a successful redial is a *new* connection attempt. Showing the
+                // failure screen here made players think the join was lost while the client was
+                // actually reconnecting (and the button they clicked then did nothing).
+                _automaticRedials++;
+                _sawmill.Info($"Automatic redial {_automaticRedials}/{MaxAutomaticRedials}");
+                return;
             }
+
             ConnectFailReason = args.Reason;
             CurrentPage = Page.ConnectFailed;
         }
 
         private void OnConnectStateChanged(ClientConnectionState state)
         {
+            // #Sirius Fix: reset the budget once we actually get in, otherwise one bad connection
+            // permanently disables automatic redials for the rest of the session.
+            if (state == ClientConnectionState.Connected)
+                _automaticRedials = 0;
+
             ConnectionStateChanged?.Invoke(state);
         }
 
         public void RetryConnect()
         {
-            if (_gameController.LaunchState.ConnectEndpoint != null)
+            if (_gameController.LaunchState.ConnectEndpoint is { } endpoint)
             {
-                _baseClient.ConnectToServer(_gameController.LaunchState.ConnectEndpoint);
+                _baseClient.ConnectToServer(endpoint);
                 CurrentPage = Page.Connecting;
+                return;
             }
+
+            // #Sirius Fix: after a failed redial / insecure redirect the cached endpoint is null,
+            // so the old RetryConnect silently did nothing. Re-resolve via /info before giving up.
+            if (Redial())
+            {
+                CurrentPage = Page.Connecting;
+                return;
+            }
+
+            ConnectFailReason = Loc.GetString("connecting-no-endpoint");
+            CurrentPage = Page.ConnectFailed;
         }
 
         public bool Redial()
@@ -110,15 +147,15 @@ namespace Content.Client.Launcher
                     _gameController.Redial(_gameController.LaunchState.Ss14Address);
                     return true;
                 }
-                else
-                {
-                    Logger.InfoS("launcher-ui", $"Redial not possible, no Ss14Address");
-                }
+
+                _sawmill.Info("Redial not possible, no Ss14Address");
             }
             catch (Exception ex)
             {
-                Logger.ErrorS("launcher-ui", $"Redial exception: {ex}");
+                // #Sirius Fix: via ISawmill - bare Logger.ErrorS is obsolete and produces CS0618.
+                _sawmill.Error($"Redial exception: {ex}");
             }
+
             return false;
         }
 

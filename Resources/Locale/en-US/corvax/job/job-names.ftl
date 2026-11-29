@@ -15,14 +15,16 @@ job-name-caesar-legion-vexillarius = Legion Vexillarius
 job-description-caesar-legion-vexillarius = Carry the Legion's standard into battle and rally Caesar's warriors wherever the line begins to falter.
 job-name-caesar-legion-prime-decanus = Legion Prime Decanus
 job-description-caesar-legion-prime-decanus = Command a unit of hardened legionaries as a Prime Decanus. You are the proven backbone of the Legion's officer corps вЂ” battle-experienced, disciplined, and trusted with greater authority than a common Decanus.
-job-name-caesar-legion-explorer = Legion Explorer
-job-description-caesar-legion-explorer = Range ahead of the Legion's main force as a scout and hunter. Your eyes and your blade are Caesar's reach into the wilds.
+#Sirius Change: Legion role rename
+job-name-caesar-legion-explorer = Legion Exploiter
+job-description-caesar-legion-explorer = Range ahead of the Legion's main force as an exploiter and hunter. Your eyes and your blade are Caesar's reach into the wilds.
 job-name-caesar-legion-optio = Legion Optio
 job-description-caesar-legion-optio = The second in command, manage the Legion's diplomacy and assist the Centurion on all matters, you are in training to become a Centurion yourself.
 job-name-caesar-legion-dean = Legion Decanus
 job-description-caesar-legion-dean = Lead a smaller fighting unit of the Legion and keep the legionaries beneath you battle-ready and obedient.
-job-name-caesar-legion-forgemaster = Legion Forgemaster
-job-description-caesar-legion-forgemaster = Oversee the Legion's forges and workshop to produce and maintain equipment for Caesar's war machine. Determine what orders to prioritize or reject, keep troublesome recruits from wasting all the steel.
+#Sirius Change: Legion role rename
+job-name-caesar-legion-forgemaster = Immun Faber
+job-description-caesar-legion-forgemaster = As Immun Faber, oversee the Legion's forges and workshop to produce and maintain equipment for Caesar's war machine. Determine what orders to prioritize or reject, keep troublesome recruits from wasting all the steel.
 job-name-caesar-legion-legionnaire-veteran = Legion Veteran Legionnaire
 job-description-caesar-legion-legionnaire-veteran = Fight as a hardened veteran of Caesar's Legion, trusted with the front line's most brutal work.
 job-description-caesar-legionnaire-veteran = Fight as a hardened veteran of Caesar's Legion, trusted with the front line's most brutal work.
@@ -31,8 +33,9 @@ job-description-caesar-legion-legionnaire-warrior = Serve as a proven legionary 
 job-description-caesar-legionnaire-warrior = Serve as a proven legionary in the Legion's main battle line and hold the standard of Caesar in combat.
 job-name-caesar-legion-legionnaire-recruit = Legion Recruit Legionnaire
 job-description-caesar-legionnaire-recruit = Begin your service as a line legionary, learning discipline and violence under the Legion's command structure.
-job-name-caesar-legion-houndmaster = Legion Houndmaster
-job-description-caesar-legion-houndmaster = Handle the Legion's war dogs and bring them to bear against Caesar's enemies.
+#Sirius Change: Legion role rename
+job-name-caesar-legion-houndmaster = Legion Venator
+job-description-caesar-legion-houndmaster = As Venator, handle the Legion's war dogs and bring them to bear against Caesar's enemies.
 job-name-caesar-legion-auxilia = Legion Auxilia
 job-description-caesar-legion-auxilia = Keep Caesar's warriors in the fight with wasteland medicine, battlefield triage, and discipline equal to any other legionary.
 job-name-caesar-legion-priestess-of-mars = Priestess of Mars

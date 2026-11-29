@@ -14,9 +14,10 @@ ent-SiriusRubberStampEnclaveHighComm = печать верховного ком�
     .desc = Печать верховного командования - символ высшей военной власти Анклава, после Президента.
 sirius-stamp-component-stamped-name-enclave-highcomm = Верховное командование Анклава
 
-ent-SiriusRubberStampEnclaveCommander = печать командира Анклава
-    .desc = Печать командира местной ячейки Анклава.
-sirius-stamp-component-stamped-name-enclave-commander = Командир Анклава
+#Sirius Change: печать генерального адьютанта
+ent-SiriusRubberStampEnclaveCommander = печать генерального адьютанта
+    .desc = Печать генерального адьютанта местной ячейки Анклава.
+sirius-stamp-component-stamped-name-enclave-commander = Генеральный Адьютант
 
 ent-SiriusRubberStampEnclaveMain = печать Анклава
     .desc = Печать, ставящаяся на официальных документах Анклава.
@@ -28,9 +29,10 @@ ent-SiriusRubberStampNCRHighComm = печать верховного коман�
     .desc = Печать верховного командования - символ высшей военной власти НКР, после Президента.
 sirius-stamp-component-stamped-name-ncr-highcomm = Верховное командование НКР
 
-ent-SiriusRubberStampNCRCommander = печать командира НКР
-    .desc = Печать местного командира вооружённых сил НКР в регионе.
-sirius-stamp-component-stamped-name-ncr-commander = Командир НКР
+#Sirius Change: печать офицера-командующего НКР
+ent-SiriusRubberStampNCRCommander = печать офицера-командующего НКР
+    .desc = Печать местного офицера-командующего вооружёнными силами НКР в регионе.
+sirius-stamp-component-stamped-name-ncr-commander = Офицер-Командующий НКР
 
 ent-SiriusRubberStampNCRExecutive = печать исполнительного офицера НКР
     .desc = Печать исполнительного офицера - правой руки командира.

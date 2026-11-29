@@ -11,7 +11,7 @@
   - type: HumanoidAppearance
     species: Arachnid
   - type: Hunger
-    baseDecayRate: 0.0125 # Spiders have slow metabolisms all things considered, so I decided to just make their hunger drain slower.
+    baseDecayRate: 0.01 # Sirius Change: hunger ÷1.25 (was 0.0125); spiders have slow metabolisms.
   - type: Carriable # Carrying system from nyanotrasen.
   - type: Thirst
   - type: Sericulture

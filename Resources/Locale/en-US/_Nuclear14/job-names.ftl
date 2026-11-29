@@ -39,12 +39,14 @@ job-name-ncr-recruit = NCR Trooper
 job-description-ncr-recruit = Junior enlisted trooper. Perform basic duties, follow lawful orders from your Squad Leader, and earn promotions through service and discipline.
 job-name-ncr-cadet = NCR Trooper
 job-description-ncr-cadet = Training trooper learning basic soldiering. Follow orders from your Squad Leader and train to become an effective member of the squad.
-job-name-ncr-doctor = NCR Medical Officer
-job-description-ncr-doctor = Provide and coordinate battlefield medical care as the NCR medical officer. Follow mission medical orders from command and direct the medical chain of command.
+#Sirius Change: NCR role rename
+job-name-ncr-doctor = NCR Sergeant Medic
+job-description-ncr-doctor = As the NCR Sergeant Medic, provide and coordinate battlefield medical care. Follow mission medical orders from command and direct the medical chain of command.
 job-name-ncr-medic = NCR Medic
 job-description-ncr-medic = Stabilise and treat casualties on the line; follow orders from your Squad Leader and the unit's medical Officer.
-job-name-ncr-heavy-trooper-lead = NCR Heavy Trooper Lead
-job-description-ncr-heavy-trooper-lead = Lead NCR heavy troopers in the field, coordinate heavy weapons, and hold the line.
+#Sirius Change: NCR role rename
+job-name-ncr-heavy-trooper-lead = NCR Heavy Sergeant
+job-description-ncr-heavy-trooper-lead = As the NCR Heavy Sergeant, lead heavy troopers in the field, coordinate heavy weapons, and hold the line.
 job-name-ncr-first-sergeant = NCR First Sergeant
 job-description-ncr-first-sergeant = Senior NCO responsible for enlisted discipline and unit administration; implement orders from command and issue direction to the enlisted line вЂ” take and give orders through your Senior NCO and Officer.
 job-name-ncr-staff-sergeant = NCR Staff Sergeant
@@ -116,8 +118,9 @@ job-description-ranger-medic = Keep your patrol alive out on the frontier - patc
 # Tribal
 job-name-tribal = Willowers Tribal
 job-description-tribal = Maintain the Willowers' way of life in the wasteland at all costs. Security, crafting, homelife, you do it all.
-job-name-tribal-elder = Willowers Chieftan
-job-description-tribal-elder = Lead the Willowers through good times and bad times and maintain your beliefs.
+#Sirius Change: tribal elder renamed to chieftain
+job-name-tribal-elder = Tribal Chieftain
+job-description-tribal-elder = As the tribal chieftain, lead the Willowers through good times and bad times and maintain your beliefs.
 job-name-tribal-farmer = Willowers Farmer
 job-description-tribal-farmer = Produce food and goods for the Willowers to sustain your living.
 job-name-tribal-shaman = Willowers Shaman

@@ -218,7 +218,7 @@
 - type: entity
   id: N14SpawnPointNCRDoctor
   parent: N14SpawnPointNCRCadet
-  name: NCR medical doctor
+  name: NCR sergeant medic #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRDoctor
@@ -230,7 +230,7 @@
 - type: entity
   id: N14SpawnPointNCRSGT
   parent: N14SpawnPointNCRCadet
-  name: NCR NCO
+  name: NCR first sergeant #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRNCO
@@ -242,7 +242,7 @@
 - type: entity
   id: N14SpawnPointNCRLT
   parent: N14SpawnPointNCRCadet
-  name: NCR Commander
+  name: NCR commanding officer #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRCommander
@@ -441,7 +441,7 @@
 - type: entity
   id: N14SpawnPointTribalElder
   parent: N14SpawnPointTribal
-  name: tribal chieftan
+  name: tribal chieftain #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: TribalElder
@@ -478,7 +478,7 @@
 - type: entity
   id: N14SpawnPointSuperElder
   parent: N14SpawnPointTribal
-  name: Willowed Elder
+  name: tribal elder #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: SuperElder
@@ -774,7 +774,7 @@
 - type: entity
   id: N14SpawnPointVaultManagement
   parent: N14SpawnPointOverseer
-  name: vault management
+  name: Vault-Tec inspector #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: VaultManagement

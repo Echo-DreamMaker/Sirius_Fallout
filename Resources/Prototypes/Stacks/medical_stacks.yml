@@ -3,7 +3,7 @@
   name: ointment
   icon: { sprite: "/Textures/Objects/Specific/Medical/medical.rsi", state: ointment }
   spawn: Ointment
-  maxCount: 10
+  maxCount: 15 # #Sirius Fix: match Ointment entity spawn count to prevent stack overflow
   itemSize: 1
 
 - type: stack
@@ -19,7 +19,7 @@
   name: gauze
   icon: { sprite: "/Textures/Objects/Specific/Medical/medical.rsi", state: gauze }
   spawn: Gauze
-  maxCount: 10
+  maxCount: 15 # #Sirius Fix: match Gauze entity spawn count to prevent stack overflow
   itemSize: 1
 
 - type: stack

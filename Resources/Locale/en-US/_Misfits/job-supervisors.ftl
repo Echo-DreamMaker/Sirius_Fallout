@@ -8,11 +8,12 @@ job-supervisors-ncr-vertibird-pilot = the NCR officers and the airframe you are 
 job-supervisors-enclave-reformer = Eden and the Enclave's founding mandate
 job-supervisors-enclave = the Enclave chain of command
 job-supervisors-enclave-commander = Enclave high command and your own judgment
-job-supervisors-enclave-senior-officer = the Enclave Commander
-job-supervisors-enclave-junior-officer = the Senior Officers and Commander
-job-supervisors-enclave-vertibird-pilot = the Senior Officers and Commander
-job-supervisors-enclave-nco = the officers and Commander
-job-supervisors-enclave-head-scientist = the Enclave Commander and your research mandate
+#Sirius Change: references to the renamed General Adjutant role
+job-supervisors-enclave-senior-officer = the General Adjutant
+job-supervisors-enclave-junior-officer = the Senior Officers and the General Adjutant
+job-supervisors-enclave-vertibird-pilot = the Senior Officers and the General Adjutant
+job-supervisors-enclave-nco = the officers and the General Adjutant
+job-supervisors-enclave-head-scientist = the General Adjutant and your research mandate
 job-supervisors-enclave-scientist = the Head Scientist and officers
 job-supervisors-enclave-junior-scientist = the scientists and Head Scientist
 # #Cythisiax Fixed - Missing key: enclave_recruit.yml references job-supervisors-none, which was undefined, so the raw key string rendered in the role greeting. Per-round Enclave recruits answer to no one but the Enclave.
@@ -52,6 +53,8 @@ job-supervisors-follower-head = yourself and the Followers' founding charter
 job-supervisors-follower-doctor = the Follower Head and the Followers' medical mission
 job-supervisors-follower-guard = the Follower Head and the doctors you are protecting
 job-supervisors-follower-volunteer = the Follower Doctors and Follower Head above you
+#Sirius Add: Followers Director supervisor string
+job-supervisors-follower-director = the Followers Head and the Followers' founding charter
 
 # #Misfits Add - NCR Office of Science and Industry (OSI) supervisor strings.
 job-supervisors-osi-chief-scientist = NCR high command and your research mandate

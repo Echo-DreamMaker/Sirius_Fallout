@@ -55,7 +55,7 @@
 - type: entity
   parent: MisfitsSpawnPointBoSMidPaladinCommander
   id: MisfitsSpawnPointBoSLancerKnight
-  name: Brotherhood Knight-Lancer
+  name: Brotherhood Lancer #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: BoSLancerKnight
@@ -253,7 +253,7 @@
 - type: entity
   parent: MisfitsSpawnPointCaesarLegionCenturion
   id: MisfitsSpawnPointCaesarLegionExplorer
-  name: Legion Explorer
+  name: Legion Exploiter #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: CaesarLegionExplorer
@@ -348,7 +348,7 @@
 - type: entity
   parent: MisfitsSpawnPointCaesarLegionCenturion
   id: MisfitsSpawnPointCaesarLegionHoundmaster
-  name: Legion Houndmaster
+  name: Legion Venator #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: CaesarLegionHoundmaster
@@ -462,7 +462,7 @@
 - type: entity
   parent: MisfitsSpawnPointNCRHeavyTrooper
   id: MisfitsSpawnPointNCRHeavyTrooperLead
-  name: NCR Heavy Trooper Lead
+  name: NCR Heavy Sergeant #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRHeavyTrooperLead
@@ -495,7 +495,7 @@
 - type: entity
   parent: MisfitsSpawnPointNCRCadet
   id: MisfitsSpawnPointNCRDoctor
-  name: NCR Medical Doctor
+  name: NCR Sergeant Medic #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRDoctor
@@ -507,7 +507,7 @@
 - type: entity
   parent: MisfitsSpawnPointNCRCadet
   id: MisfitsSpawnPointNCRSGT
-  name: NCR NCO
+  name: NCR First Sergeant #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRNCO
@@ -519,7 +519,7 @@
 - type: entity
   parent: MisfitsSpawnPointNCRCadet
   id: MisfitsSpawnPointNCRCaptain
-  name: NCR Commander
+  name: NCR Commanding Officer #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRCommander
@@ -718,7 +718,7 @@
 - type: entity
   parent: SpawnPointJobBase
   id: MisfitsSpawnPointEnclaveCommander
-  name: Enclave Commander
+  name: General Adjutant #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: EnclaveCommander
@@ -768,7 +768,7 @@
 - type: entity
   parent: MisfitsSpawnPointEnclaveCommander
   id: SiriusSpawnPointEnclaveCommunicationsOfficer
-  name: Enclave Communications Officer
+  name: Enclave Operations Officer #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: EnclaveCommunicationsOfficer
@@ -1234,7 +1234,7 @@
 - type: entity
   parent: SpawnPointJobBase
   id: MisfitsSpawnPointNCRMilitaryPoliceRecruit
-  name: NCR Military Police Recruit
+  name: NCR MP Guard #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRMilitaryPoliceRecruit
@@ -1247,7 +1247,7 @@
 - type: entity
   parent: SpawnPointJobBase
   id: MisfitsSpawnPointNCRMilitaryPoliceSergeant
-  name: NCR Military Police Sergeant
+  name: NCR MP Quartermaster #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRMilitaryPoliceSergeant
@@ -1260,7 +1260,7 @@
 - type: entity
   parent: SpawnPointJobBase
   id: MisfitsSpawnPointNCRMilitaryPoliceCaptain
-  name: NCR Military Police Captain
+  name: NCR MP Commissar #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRMilitaryPoliceCaptain
@@ -1275,7 +1275,7 @@
 - type: entity
   id: SiriusSpawnPointVaultManagement
   parent: N14SpawnPointWastelander
-  name: Vault Manager
+  name: Vault-Tec inspector #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: VaultManagement
@@ -1299,7 +1299,7 @@
 - type: entity
   parent: SpawnPointJobBase
   id: MisfitsSpawnPointNCRRO
-  name: NCR Requisition Officer
+  name: NCR Quartermaster #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: NCRRO
