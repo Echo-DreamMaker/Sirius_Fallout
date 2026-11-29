@@ -6,13 +6,14 @@
   id: FollowersOfTheApocalypse
   description: department-FollowersOfTheApocalypse-description
   color: "#e8a838"
-  editorHidden: true
+  editorHidden: false #Sirius Change: роли Последователей доступны в лобби
   uiCategory: MinorFaction
   roles:
   - FollowerHead
   - FollowerDoctor
   - FollowerGuard
   - FollowerVolunteer
+  - FollowerDirector #Sirius Add: роль директора теперь доступна в лобби
   - SuperMutantFollowerDoctor
 
 # ─── Follower Head ────────────────────────────────────────────────────────────
@@ -270,8 +271,8 @@
 - type: job
   id: FollowerDirector
   setPreference: true
-  whitelisted: true
-  hideWithoutJobWhitelist: true
+  whitelisted: true #Sirius Change: роль снова скрыта за WL
+  hideWithoutJobWhitelist: true #Sirius Change
   jobWhitelistBypassesRoleTimers: true
   weight: 110
   displayWeight: 115

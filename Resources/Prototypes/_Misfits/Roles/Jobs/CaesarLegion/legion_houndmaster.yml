@@ -3,8 +3,8 @@
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
-  weight: 120
-  showBorder: true  # #Misfits Change: Starts the "Specialist" tier block below the Decani
+  weight: 179 #Sirius Change: в группе Оратора
+  showBorder: false #Sirius Change: отдельный блок убран, роль в группе Оратора
   name: job-name-caesar-legion-houndmaster
   description: job-description-caesar-legion-houndmaster
   playTimeTracker: CaesarLegionHoundmaster
@@ -15,6 +15,10 @@
     - !type:CharacterSpeciesRequirement # remove vex time req, why would you need playtime as a standard bearer to be the guy who trains dogs?
       species:
       - Human
+    - !type:CharacterSexRequirement #Sirius Change: Венатор — только мужчина
+      sex: Male
+    - !type:CharacterGenderRequirement #Sirius Change
+      gender: Male
   startingGear: CaesarLegionHoundmasterGear
   alwaysUseSpawner: true
   icon: "JobIconlegionerWarrior"

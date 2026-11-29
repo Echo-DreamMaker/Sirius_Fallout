@@ -131,6 +131,10 @@
   - type: Sprite
     sprite: _Misfits/Mobs/Species/C27/parts.rsi
     state: "l_leg"
+  # #Sirius Change: 3.6/6.0 per leg; with requiredLegs=2 the effective speed is 1.2x human (3/5).
+  - type: MovementBodyPart
+    walkSpeed: 3.6
+    sprintSpeed: 6.0
   - type: StaticPrice
     price: 12
   - type: Item
@@ -144,54 +148,86 @@
   - type: Sprite
     sprite: _Misfits/Mobs/Species/C27/parts.rsi
     state: "r_leg"
+  # #Sirius Change: 3.6/6.0 per leg; with requiredLegs=2 the effective speed is 1.2x human (3/5).
+  - type: MovementBodyPart
+    walkSpeed: 3.6
+    sprintSpeed: 6.0
   - type: StaticPrice
     price: 12
   - type: Item
     size: Normal
+# #Sirius Change: one-leg variants divide the summed leg speeds by requiredLegs=1,
+# so each leg carries half of the 3.6/6.0 target (1.2x human effective speed).
 - type: entity
   parent: MisfitsLeftLegC27
   id: MisfitsLeftLegC27ZAX
   name: "left c-27 leg (z.a.x)"
+  components:
+  - type: MovementBodyPart
+    walkSpeed: 1.8
+    sprintSpeed: 3.0
 
 - type: entity
   parent: MisfitsRightLegC27
   id: MisfitsRightLegC27ZAX
   name: "right c-27 leg (z.a.x)"
+  components:
+  - type: MovementBodyPart
+    walkSpeed: 1.8
+    sprintSpeed: 3.0
 
 - type: entity
   parent: MisfitsLeftLegC27
   id: MisfitsLeftLegC27Integrator
   name: "left c-27 leg (integrator)"
+  components:
+  - type: MovementBodyPart
+    walkSpeed: 1.8
+    sprintSpeed: 3.0
 
 - type: entity
   parent: MisfitsRightLegC27
   id: MisfitsRightLegC27Integrator
   name: "right c-27 leg (integrator)"
+  components:
+  - type: MovementBodyPart
+    walkSpeed: 1.8
+    sprintSpeed: 3.0
 
 - type: entity
   parent: MisfitsLeftLegC27
   id: MisfitsLeftLegC27Assault
   name: "left c-27 leg (assault)"
+  components:
+  - type: MovementBodyPart
+    walkSpeed: 1.8
+    sprintSpeed: 3.0
 
 - type: entity
   parent: MisfitsRightLegC27
   id: MisfitsRightLegC27Assault
   name: "right c-27 leg (assault)"
+  components:
+  - type: MovementBodyPart
+    walkSpeed: 1.8
+    sprintSpeed: 3.0
 
 - type: entity
   parent: MisfitsLeftLegC27
   id: MisfitsLeftLegC27Recon
   name: "left c-27 leg (recon)"
   components:
+  # #Sirius Change: was 3.5/6 per leg (= 7/12 with requiredLegs=1); now 1.8/3.0 -> 3.6/6.0.
   - type: MovementBodyPart
-    walkSpeed: 3.5
-    sprintSpeed: 6
+    walkSpeed: 1.8
+    sprintSpeed: 3.0
 
 - type: entity
   parent: MisfitsRightLegC27
   id: MisfitsRightLegC27Recon
   name: "right c-27 leg (recon)"
   components:
+  # #Sirius Change: was 3.5/6 per leg (= 7/12 with requiredLegs=1); now 1.8/3.0 -> 3.6/6.0.
   - type: MovementBodyPart
-    walkSpeed: 3.5
-    sprintSpeed: 6
+    walkSpeed: 1.8
+    sprintSpeed: 3.0

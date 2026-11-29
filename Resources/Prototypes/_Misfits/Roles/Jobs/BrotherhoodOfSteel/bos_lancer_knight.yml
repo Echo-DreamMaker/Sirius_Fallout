@@ -8,7 +8,7 @@
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true
-  weight: 45
+  weight: 45 #Sirius Change: между рыцарем (40) и паладином (50)
   overrideConsoleVisibility: true
   canBeAntag: false
   name: job-name-bos-lancer-knight

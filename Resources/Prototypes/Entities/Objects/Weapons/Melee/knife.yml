@@ -170,7 +170,8 @@
     range: 1.75
     damage:
       types:
-        Slash: 8
+        #Sirius Change: kukri knife slash damage 8 -> 13 (+5).
+        Slash: 13
         Piercing: 2
   - type: ThrowingAngle
     angle: 225

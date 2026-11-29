@@ -138,7 +138,7 @@
   - type: Mech
     maxIntegrity: 1000 #Sirius Change - hull durability
     baseState: highwayman1 #Sirius Fix - idle
-    openState: highwayman1
+    openState: highwayman_open #Sirius Fix - empty car shows open doors
     brokenState: highwayman_open
     engineOnState: highwayman3 #Sirius Fix - animated driving state on engine start
     mechToPilotDamageMultiplier: 0.5
@@ -271,13 +271,13 @@
     sprite: _Nuclear14/Objects/Vehicles/MWBoS_HMMWV1.rsi
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: MWBoS_HMMWV_Metall12
+      state: MWBoS_HMMWV_Metall1 #Sirius Fix - idle/off by default, engine starts animation
   - type: Mech
     maxIntegrity: 1500 #Sirius Change - hull durability
-    baseState: MWBoS_HMMWV_Metall12
+    baseState: MWBoS_HMMWV_Metall1 #Sirius Fix - idle
     openState: MWBoS_HMMWV_Metall1
     brokenState: MWBoS_HMMWV_Metall1
-    engineOnState: MWBoS_HMMWV_Metall12
+    engineOnState: MWBoS_HMMWV_Metall12 #Sirius Fix - animated driving state on engine start
     mechToPilotDamageMultiplier: 0.5
     airtight: false
     pilotWhitelist:
@@ -320,13 +320,13 @@
     sprite: _Nuclear14/Objects/Vehicles/MWBoS_HMMWV2.rsi
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: MWBoS_HMMWV_Metall22
+      state: MWBoS_HMMWV_Metall2 #Sirius Fix - idle/off by default, engine starts animation
   - type: Mech
     maxIntegrity: 1500 #Sirius Change - hull durability
-    baseState: MWBoS_HMMWV_Metall22
+    baseState: MWBoS_HMMWV_Metall2 #Sirius Fix - idle
     openState: MWBoS_HMMWV_Metall2
     brokenState: MWBoS_HMMWV_Metall2
-    engineOnState: MWBoS_HMMWV_Metall2
+    engineOnState: MWBoS_HMMWV_Metall22 #Sirius Fix - animated driving state on engine start (was static sheet)
     mechToPilotDamageMultiplier: 0.5
     airtight: false
     pilotWhitelist:
@@ -369,13 +369,13 @@
     sprite: _Nuclear14/Objects/Vehicles/pickup.rsi
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: pickup3
+      state: pickup1 #Sirius Fix - idle/off by default, engine starts animation
   - type: Mech
     maxIntegrity: 1250 #Sirius Change - hull durability
-    baseState: pickup3
-    openState: pickup1
+    baseState: pickup1 #Sirius Fix - idle
+    openState: pickup_open #Sirius Fix - empty car shows open doors
     brokenState: pickup_open
-    engineOnState: pickup_open
+    engineOnState: pickup3 #Sirius Fix - animated driving state on engine start (was open-door sprite)
     mechToPilotDamageMultiplier: 0.5
     airtight: false
     pilotWhitelist:

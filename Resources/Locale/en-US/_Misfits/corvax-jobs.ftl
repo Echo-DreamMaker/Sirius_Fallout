@@ -17,10 +17,11 @@ job-name-great-khan = Great Khan
 # #Misfits Removed - Single-rank Eighties placeholder replaced by 5-rank department.
 # job-name-eighties = Eighties
 # #Misfits Add - Eighties 5-rank job names
+#Sirius Change: Eighties job names switched to singular.
 job-name-eighties-the-block = The Block
-job-name-eighties-cylinders = Cylinders
-job-name-eighties-pistons = Pistons
-job-name-eighties-oilers = Oilers
+job-name-eighties-cylinders = Cylinder
+job-name-eighties-pistons = Piston
+job-name-eighties-oilers = Oiler
 job-name-eighties-road-rash = Road Rash
 job-name-whitelegs = White Leg Tribal
 job-name-whitelegs-war-chief = White Leg Chief
@@ -28,7 +29,8 @@ job-name-whitelegs-bone-breaker = White Leg Breaker
 job-name-whitelegs-storm-drummer = White Leg Caller
 job-name-whitelegs-pain-maker = White Leg Sower
 # #Misfits Add - "Yuma" Elder role for the Tribe (Willowers) faction
-job-name-willow-elder = Willower Elder
+#Sirius Change: tribal role rename
+job-name-willow-elder = Tribal Elder
 
 # Job descriptions
 # Misfits Change /Comment-out/: Inquisitor role removed.
@@ -48,9 +50,9 @@ job-description-great-khan = You are a Great Khan. Lead your warband, raid the w
 # job-description-eighties = You are an Eighty of the Outlaws. Named after Interstate 80, your tribe thrives on raiding caravans and ambushing travelers along the old highway. Scavenge road signs for armor, set traps, and make the wasteland fear the asphalt.
 # #Misfits Add - Eighties 5-rank job descriptions
 job-description-eighties-the-block = You are The Block вЂ” the undisputed leader of the Eighties on this stretch of I-80. Every order flows from you. Every mile of asphalt belongs to you. Keep your crew sharp, your rivals scared, and your road clear.
-job-description-eighties-cylinders = You are Cylinders вЂ” the engine behind The Block's authority. Veterans of the highway, you execute orders, break resistance, and hold the gang together when the road gets rough.
-job-description-eighties-pistons = You are Pistons вЂ” the muscle that keeps the Eighties moving. You run raids, enforce the crew's territory, and answer to Cylinders. Steady hands and a steady trigger finger.
-job-description-eighties-oilers = You are Oilers вЂ” the grease that keeps the whole operation running. You haul gear, patch wounds, maintain weapons, and make sure the gang never runs dry. Unglamorous work. Essential work.
+job-description-eighties-cylinders = You are a Cylinder вЂ” the engine behind The Block's authority. A veteran of the highway, you execute orders, break resistance, and hold the gang together when the road gets rough.
+job-description-eighties-pistons = You are a Piston вЂ” the muscle that keeps the Eighties moving. You run raids, enforce the crew's territory, and answer to the Cylinder. Steady hands and a steady trigger finger.
+job-description-eighties-oilers = You are an Oiler вЂ” the grease that keeps the whole operation running. You haul gear, patch wounds, maintain weapons, and make sure the gang never runs dry. Unglamorous work. Essential work.
 job-description-eighties-road-rash = You are Road Rash вЂ” the newest scar on the asphalt. You joined the Eighties because nowhere else would have you. Earn your place, follow orders, and maybe one day you will be the one giving them.
 job-description-whitelegs = You are a White Leg Tribal. Paint yourself for war, move fast, and bring the enemy down before they can organize a defense.
 job-description-whitelegs-war-chief = You are the White Leg Chief. Direct the warband, choose the target, and make sure every raid breaks harder than the last.
@@ -58,7 +60,8 @@ job-description-whitelegs-bone-breaker = You are a White Leg Breaker. Hit first,
 job-description-whitelegs-storm-drummer = You are a White Leg Caller. Lead the rush, set the pace of the attack, and keep pressure on the enemy line.
 job-description-whitelegs-pain-maker = You are a White Leg Sower. Close the gap, carve up stragglers, and make panic spread faster than the bullets do.
 # #Misfits Add - "Yuma" or Willower Elder role description
-job-description-willow-elder = You are a Willower Elder, a sagely old tribal whose wisdom guides the tribe. Mentor the young, advise the Chieftan, and lighten the Shaman's burden. You are deeply respected, but you are not a commander вЂ” the Chieftan leads.
+#Sirius Change: tribal role rename
+job-description-willow-elder = You are the Tribal Elder, a sagely old tribal whose wisdom guides the tribe. Mentor the young, advise the Chieftain, and lighten the Shaman's burden. You are deeply respected, but you are not a commander — the Chieftain leads.
 
 job-supervisors-great-khan = your own judgement
 # #Misfits Add - Eighties supervisor keys
@@ -72,8 +75,9 @@ department-GreatKhans = Great Khans
 department-GreatKhans-description = A feared raider tribe built around speed, firepower, and brutal attacks.
 
 # #Misfits Add - Vault Management: Whitelist-only command role above Overseer
-job-name-vaultmanagement = Vault Management
-job-description-vaultmanagement = You are the administrative overseer of the Vault. Ensure the facility runs smoothly, manage it's records, and make the hard decisions no one else can. 
+#Sirius Change: Vault role rename
+job-name-vaultmanagement = Vault-Tec Inspector
+job-description-vaultmanagement = You are the Vault-Tec Inspector. Ensure the Vault runs smoothly, manage its records, and make the hard decisions no one else can.
 job-supervisors-vaultmanagement = the server administrators
 
 # #Misfits Add - NCR Major whitelist-only command billet
@@ -84,16 +88,20 @@ id-card-access-level-ncr-major = NCR Major Access
 
  # #Misfits Add - NCR Military Police
 
-job-name-ncr-military-police-recruit = NCRMP Specialist
+#Sirius Change: NCRMP role rename
+job-name-ncr-military-police-recruit = NCRMP Guard
 job-description-ncr-military-police-recruit = Learn from your betters and enforce NCR law accordingly.
 department-NCRMilitaryPolice-description = Enforce justice and law upon the members of the NCR.
 department-MilitaryPolice = NCR Military Police
-job-name-ncr-military-police-sergeant = NCRMP Staff Sergeant
-job-description-ncr-military-police-sergeant = You are responsible for ensuring the law is upheld and followed within this NCR battalion. Lead the fledgling military police recruits and learn every letter of the law.
+#Sirius Change: NCRMP role rename
+job-name-ncr-military-police-sergeant = NCRMP Quartermaster
+job-description-ncr-military-police-sergeant = As the NCRMP Quartermaster, ensure the law is upheld within this NCR battalion. Lead the fledgling military police recruits and learn every letter of the law.
 job-supervisors-ncr-militarypolice-recruit = every member of the NCRMP above you. DO NOT LEAVE NCR TERRITORY UNDER ANY CIRCUMSTANCES.
-job-name-ncr-military-police-captain = NCRMP First Lieutenant
-job-description-ncr-military-police-captain = You are responsible for ensuring the law is upheld and followed within this NCR battalion. Lead the NCR Military police with due competence - and make sure no crime goes unpunished.
-job-supervisors-ncr-militarypolice-sergeant = the Military Police First Lieutenant. DO NOT LEAVE NCR TERRITORY UNDER ANY CIRCUMSTANCES.
+#Sirius Change: NCRMP role rename
+job-name-ncr-military-police-captain = NCRMP Commissar
+job-description-ncr-military-police-captain = As the NCRMP Commissar, ensure the law is upheld within this NCR battalion. Lead the NCR Military Police with due competence - and make sure no crime goes unpunished.
+#Sirius Change: supervisor renamed with the role
+job-supervisors-ncr-militarypolice-sergeant = the NCRMP Commissar. DO NOT LEAVE NCR TERRITORY UNDER ANY CIRCUMSTANCES.
 job-supervisors-ncr-militarypolice-captain = high command. DO NOT LEAVE NCR TERRITORY UNDER ANY CIRCUMSTANCES.
 
 # Sirius Add: missing department description

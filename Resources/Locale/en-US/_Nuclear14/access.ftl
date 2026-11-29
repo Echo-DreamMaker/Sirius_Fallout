@@ -58,10 +58,12 @@ id-card-access-level-bos-elder = BoS Elder
 id-card-access-level-legion = Legion Gates
 id-card-access-level-legion-slave = Legion Slave
 id-card-access-level-legion-recruit = Legion Recruit
-id-card-access-level-legion-houndmaster = Legion Houndmaster
+#Sirius Change: access label renamed with the role
+id-card-access-level-legion-houndmaster = Legion Venator
 id-card-access-level-legion-frumentarii = Legion Frumentarii
 id-card-access-level-legion-vexillarius = Legion Vexillarius
-id-card-access-level-legion-explorer = Legion Explorer
+#Sirius Change: access label renamed with the role
+id-card-access-level-legion-explorer = Legion Exploiter
 id-card-access-level-legion-optio = Legion Optio
 id-card-access-level-legion-recruit-legionary = Legion Recruit Legionary
 id-card-access-level-legion-prime-legionary = Legion Prime Legionary

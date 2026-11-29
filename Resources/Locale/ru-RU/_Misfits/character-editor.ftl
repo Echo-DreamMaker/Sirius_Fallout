@@ -113,8 +113,9 @@ humanoid-profile-editor-robot-model-securitron-red = Красный
 humanoid-profile-editor-robot-model-securitron-yellow = Жёлтый
 
 # #Misfits Add - Job selection tab labels (Late Join + Profile Editor).
+#Sirius Change: вкладка «Малые фракции» переименована.
 job-tab-wasteland = Пустошь
 job-tab-no-faction = Без фракции
-job-tab-minor-factions = Второстепенные фракции
+job-tab-minor-factions = Малые фракции
 job-tab-major-factions = Основные фракции
 job-tab-whitelist = Белый список

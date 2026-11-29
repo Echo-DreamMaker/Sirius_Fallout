@@ -23,6 +23,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special: # #Misfits Add - register with PlayerSuperMutant faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:
@@ -110,6 +111,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special: # #Misfits Add - register with PlayerSuperMutant faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:
@@ -159,6 +161,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special:
   - !type:AddComponentSpecial
     components:
@@ -203,6 +206,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   access:
   - NCR
   special:
@@ -253,6 +257,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special:
   - !type:AddComponentSpecial
     components:
@@ -306,6 +311,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special:
   - !type:AddComponentSpecial
     components:
@@ -357,6 +363,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special:
   - !type:AddComponentSpecial
     components:
@@ -426,8 +433,7 @@
   canBeAntag: false
   setPreference: true
   overrideConsoleVisibility: true
-  whitelisted: true
-  hideWithoutWhitelist: true
+  #Sirius Change: роль Последователей открыта — WL-ограничения сняты
   showBorder: true
   spawnLoadout: true
   applyTraits: true
@@ -436,6 +442,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special:
     - !type:AddComponentSpecial
       components:
@@ -494,6 +501,7 @@
     - !type:CharacterSpeciesRequirement
       species:
         - SuperMutant
+        - Nightkin #Sirius Change: найткин занимает все роли супермутанта
   special:
     - !type:AddComponentSpecial
       components:

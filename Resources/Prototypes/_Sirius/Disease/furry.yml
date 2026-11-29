@@ -1,0 +1,82 @@
+# #Sirius Add: the fifth virus — an admin-inflicted furry transformation.
+# #Sirius Add: the virus itself is a punishment, so it has no environmental source.
+
+# #Sirius Add: softer voice used while the virus is active.
+- type: speechVerb
+  id: SiriusFurryVerb
+  name: sirius-disease-furry-verb-name
+  speechVerbStrings:
+  - sirius-disease-furry-verb-1
+  - sirius-disease-furry-verb-2
+  - sirius-disease-furry-verb-3
+  - sirius-disease-furry-verb-4
+
+- type: speechSounds
+  id: SiriusFurrySounds
+  variation: 0.05
+  saySound:
+    path: /Audio/DeltaV/Voice/Talk/vulp.ogg
+  askSound:
+    path: /Audio/DeltaV/Voice/Talk/vulp_ask.ogg
+  exclaimSound:
+    path: /Audio/DeltaV/Voice/Talk/vulp_exclaim.ogg
+
+# #Sirius Add: hidden system markings reuse Vulpkanin sprites but work on any species.
+- type: marking
+  id: SiriusFurryEar
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  hidden: true
+  sprites:
+  - sprite: DeltaV/Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp
+  - sprite: DeltaV/Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp-inner
+
+- type: marking
+  id: SiriusFurryTail
+  bodyPart: Tail
+  markingCategory: Tail
+  hidden: true
+  sprites:
+  - sprite: DeltaV/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: vulp_wag
+  - sprite: DeltaV/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: vulp_wag-tip
+
+# 5. Virus: furry virus. Admin-panel punishment only; 2.5% spread within 3 tiles.
+# #Sirius Add: OwOAccent turns '!' into kaomoji and r/l into w; severe grows vulp ears and tail.
+- type: siriusDisease
+  id: SiriusFurryVirus
+  name: sirius-disease-furry-name
+  description: sirius-disease-furry-desc
+  category: Virus
+  tickTime: 5
+  stages: [0, 31, 61]
+  examineMild: sirius-disease-furry-examine-mild
+  examineSevere: sirius-disease-furry-examine-severe
+  spreadRadius: 3
+  spreadChance: 0.0125
+  effects:
+  - !type:SiriusDiseaseFurrySpeechEffect
+    owoAccent: true
+    speechVerb: SiriusFurryVerb
+    speechSounds: SiriusFurrySounds
+    phrases:
+    - sirius-disease-furry-phrase-1
+    - sirius-disease-furry-phrase-2
+    - sirius-disease-furry-phrase-3
+    - sirius-disease-furry-phrase-4
+    - sirius-disease-furry-phrase-5
+    probability: 0.1
+  - !type:SiriusDiseasePopupEffect
+    message: sirius-disease-furry-fangs
+    probability: 0.075
+    stages: [1, 2]
+  - !type:SiriusDiseaseFurryMarkingEffect
+    markings: [SiriusFurryEar, SiriusFurryTail]
+    stages: [2]
+  cures:
+  - !type:SiriusReagentCure
+    reagent: Theobromine
+    minAmount: 10

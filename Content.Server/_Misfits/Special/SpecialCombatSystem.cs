@@ -1,6 +1,8 @@
 using Content.Shared._Misfits.Special;
 using Content.Shared._Misfits.Special.Components;
+using Content.Shared._N14.SuperMutant;
 using Content.Shared.Damage;
+using Content.Shared.Humanoid;
 using Content.Shared.Item;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Melee;
@@ -75,26 +77,33 @@ public sealed class SpecialCombatSystem : EntitySystem
 
     private void ApplyStrengthMeleeModifier(EntityUid user, ref DamageSpecifier damage, SpecialComponent special)
     {
-        var tuning = _special.GetTuning();
-        var delta = _special.GetCurvedEffectDelta(user, SpecialStat.Strength, special);
-
-        if (delta == 0f)
-            return;
-
-        var multiplier = 1f + delta * tuning.StrengthMeleeDamageMultiplierPerPoint;
-        damage *= MathF.Max(0.1f, multiplier);
+        // #Sirius Change: held and unarmed melee now share the same linear ST curve;
+        // supermutants get the doubled per-point values.
+        damage *= GetStrengthMeleeMultiplier(user, special);
     }
 
     private void ApplyStrengthUnarmedModifier(EntityUid user, ref DamageSpecifier damage, SpecialComponent special)
     {
-        var tuning = _special.GetTuning();
-        var delta = _special.GetCurvedEffectDelta(user, SpecialStat.Strength, special);
+        damage *= GetStrengthMeleeMultiplier(user, special);
+    }
 
-        if (delta == 0f)
-            return;
+    private float GetStrengthMeleeMultiplier(EntityUid user, SpecialComponent special)
+    {
+        var effective = _special.GetEffective(user, SpecialStat.Strength, special);
+        return SharedSpecialSystem.GetStrengthMeleeDamageMultiplier(
+            effective,
+            _special.GetTuning(),
+            IsSuperMutant(user));
+    }
 
-        var multiplier = 1f + delta * tuning.StrengthUnarmedDamageMultiplierPerPoint;
-        damage *= MathF.Max(0.1f, multiplier);
+    private bool IsSuperMutant(EntityUid user)
+    {
+        // #Sirius Add: Nightkin are FEV mutants too; Oni keeps the ordinary curve.
+        if (!TryComp<HumanoidAppearanceComponent>(user, out var appearance))
+            return false;
+
+        // Species is a ProtoId, so compare with == instead of a constant pattern.
+        return appearance.Species == "SuperMutant" || appearance.Species == "Nightkin";
     }
 
     private void OnProjectileHit(Entity<ProjectileComponent> ent, ref ProjectileHitEvent args)

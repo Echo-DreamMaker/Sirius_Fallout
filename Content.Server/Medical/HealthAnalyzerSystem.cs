@@ -5,6 +5,7 @@ using Content.Server.Medical.Components;
 using Content.Server.PowerCell;
 using Content.Server.Temperature.Components;
 using Content.Server.Traits.Assorted;
+using Content.Server._Sirius.Disease; // #Sirius Add
 using Content.Shared._Misfits.Special;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
@@ -45,6 +46,9 @@ public sealed class HealthAnalyzerSystem : EntitySystem
     [Dependency] private readonly TransformSystem _transformSystem = default!;
     [Dependency] private readonly ItemToggleSystem _toggle = default!;
     [Dependency] private readonly SharedSpecialSystem _special = default!;
+    [Dependency] private readonly SiriusWoundInfectionSystem _siriusWoundInfection = default!; // #Sirius Add
+    [Dependency] private readonly SiriusOrganInfectionSystem _siriusOrganInfection = default!; // #Sirius Add
+    [Dependency] private readonly SiriusDiseaseSystem _siriusDisease = default!; // #Sirius Add: full disease analysis
 
     public override void Initialize()
     {
@@ -285,6 +289,11 @@ public sealed class HealthAnalyzerSystem : EntitySystem
 
         var medicalRecord = _medicalRecords.GetMedicalRecords(target);
 
+        // #Sirius Change: wound, organ and full disease details are supplied by Sirius systems.
+        var siriusDiseaseInfo = _siriusWoundInfection.GetAnalyzerLines(target, part);
+        siriusDiseaseInfo.AddRange(_siriusOrganInfection.GetAnalyzerLines(target, part));
+        siriusDiseaseInfo.AddRange(_siriusDisease.GetAnalyzerLines(target, part));
+
         _uiSystem.ServerSendUiMessage(healthAnalyzer, HealthAnalyzerUiKey.Key, new HealthAnalyzerScannedUserMessage(
             GetNetEntity(target),
             bodyTemperature,
@@ -294,7 +303,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
             unrevivable,
             body, // Shitmed Change
             medicalRecord,
-            part != null ? GetNetEntity(part) : null // Shitmed Change
+            part != null ? GetNetEntity(part) : null, // Shitmed Change
+            siriusDiseaseInfo // #Sirius Add
         ));
     }
 }

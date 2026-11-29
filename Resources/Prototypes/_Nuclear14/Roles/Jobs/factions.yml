@@ -36,6 +36,7 @@
   - BoSArchivist                 # Archivist      | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_archivist.yml
   # Head Officers
   - BoSMidPaladinCommander       # Head Paladin   | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_headpaladin.yml
+  - BoSHonorGuard                # Honor Guard    | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_honor_guard.yml #Sirius Change: ниже паладина-командора, WL сохранён
   #Misfits Change /Comment-out/: Washington BoS jobs removed from faction — prototypes commented out.
   #- BoSWashingtonCommander       # Head Knight (old Washington)
   #- BoSHeadKnight                # Head Knight    | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_headknight.yml  #Misfits Change /Add/
@@ -44,12 +45,13 @@
   - BoSMidPaladin                # Senior Paladin | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_seniorpaladin.yml
   - BoSMidKnight                 # Senior Knight  | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_seniorknight.yml
   - BoSMidScribe                 # Senior Scribe  | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_seniorscribe.yml
-  #Misfits Change - the aviator role moved into its own Lancers department below.
+  #Sirius Change: отдел «Лансеры» расформирован, авиатор вернулся в Братство Стали.
   # Members
   #- BoSWashingtonPaladin         # Paladin (old Washington)
   #- BoSWashingtonKnight          # Knight (old Washington)
   #- BoSWashingtonScribe          # Scribe (old Washington)
   - BoSPaladin                   # Paladin        | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_paladin.yml  #Misfits Change /Add/
+  - BoSLancerKnight              # Lancer         | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_lancer_knight.yml #Sirius Change: между рыцарем и паладином
   - BoSKnight                    # Knight         | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_knight.yml  #Misfits Change /Add/
   - BoSScribe                    # Scribe         | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_scribe.yml  #Misfits Change /Add/
   # Recruits
@@ -59,18 +61,7 @@
   - BoSInitiate                  # Initiate       | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_initiate.yml  #Misfits Change /Add/
   - BoSMidSerf                  # Serf       | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_serf.yml  #Misfits Change /Add/
 
-# #Misfits Add - Brotherhood Lancers (aviation): the chapter's aviation branch, styled after the
-# Rangers/MilitaryPolice pattern of a sub-branch with its own department block.
-# The ID deliberately extends BrotherhoodOfSteel so ordinal sorting parks it directly
-# beneath the Brotherhood in the character selection screen.
-# #Misfits Change - Knight-Lancer is the sole role in the Brotherhood aviation branch.
-- type: department
-  id: BrotherhoodOfSteelLancers
-  description: department-BrotherhoodOfSteelLancers-description
-  color: "#2F5D8C" # deeper Wendover blue, distinct from the chapter's #3B72BF
-  uiCategory: MajorFaction
-  roles:
-  - BoSLancerKnight  # Knight-Lancer (player-facing) | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_lancer_knight.yml
+#Sirius Change: отдел «Братство Стали: Лансеры» расформирован.
 
 #- type: department
 #  id: CaravanCompany
@@ -94,9 +85,10 @@
   # Junior Officers (2LT/1LT pins) — repurposed from NCRLT
   - NCRExecutiveOfficer  # NCR Executive Officer   | _Misfits/Roles/Jobs/NCR/ncr_lieutenant.yml
   - NCRPlatoonLeader     # NCR Platoon Leader      | _Misfits/Roles/Jobs/NCR/ncr_platoon_leader.yml
-  - NCRRO                # NCR Requisition Officer | _Misfits/Roles/Jobs/NCR/ncr_requisition_officer.yml
   # Aviation (WO1/CW2/CW3 pins) — ranks on the warrant officer track, outside the command ladder
   - NCRVertibirdPilot    # NCR Vertibird Pilot     | _Misfits/Roles/Jobs/NCR/ncr_vertibird_pilot.yml # #Misfits Add
+  #Sirius Change: квартирмейстер сдвинут на две позиции ниже, рядом с первым сержантом
+  - NCRRO                # NCR Requisition Officer | _Misfits/Roles/Jobs/NCR/ncr_requisition_officer.yml
   # NCOs — 4 map slots, one job (CPL/SGT/SSG/SFC pins)
   - NCRNCO               # NCR NCO (4 slots)       | _Misfits/Roles/Jobs/NCR/ncr_sergeant.yml
   # Specialists (PV2/PFC/SPC pins)
@@ -256,6 +248,9 @@
   - CaesarLegionCenturion       # Centurion           | _Misfits/Roles/Jobs/CaesarLegion/legion_centurion.yml # #Misfits Add
   # Support Officers #Misfits Add: Orator and Priestess sit in their own tier between Command and NCOs.
   - CaesarLegionOrator          # Orator                | _Misfits/Roles/Jobs/CaesarLegion/legion_Orator.yml # #Misfits Add
+  #Sirius Change: Венатор и Фрументарий перенесены в группу Оратора
+  - CaesarLegionHoundmaster     # Venator              | _Misfits/Roles/Jobs/CaesarLegion/legion_houndmaster.yml
+  - CaesarLegionFrumentarii     # Frumentarii          | _Misfits/Roles/Jobs/CaesarLegion/legion_frumentarii.yml
   - CaesarLegionPriestessOfMars # Priestess of Mars   | _Misfits/Roles/Jobs/CaesarLegion/legion_priestess_of_mars.yml # #Misfits Add
   # Senior NCOs
   - CaesarLegionVeteranDecanus  # Veteran Decanus     | _Misfits/Roles/Jobs/CaesarLegion/legion_veteran_decanus.yml # #Misfits Add
@@ -269,15 +264,14 @@
   - CaesarLegionLegionnaireRecruit  # Legionnaire Recruit | _Misfits/Roles/Jobs/CaesarLegion/legion_legionnaire_recruit.yml # #Misfits Add
   - CaesarLegionTempleGuard         # Temple Guard        | _Misfits/Roles/Jobs/CaesarLegion/legion_temple_guard.yml # #Misfits Add
   # Specialists # #Misfits Change /Fix/: Match Character Setup and Latejoin order to the requested Legion rank grouping.
-  - CaesarLegionHoundmaster     # Houndmaster         | _Misfits/Roles/Jobs/CaesarLegion/legion_houndmaster.yml # #Misfits Add
-  - CaesarLegionFrumentarii     # Frumentarii         | _Misfits/Roles/Jobs/CaesarLegion/legion_frumentarii.yml  # #Misfits Fix - renamed from legion_venator.yml to match in-game role name
   - CaesarLegionVexillarius     # Vexillarius         | _Misfits/Roles/Jobs/CaesarLegion/legion_vexillarius.yml # #Misfits Add
   - CaesarLegionExplorer        # Explorer            | _Misfits/Roles/Jobs/CaesarLegion/legion_explorer.yml # #Misfits Add
   - CaesarLegionAuxilia         # Auxilia             | _Misfits/Roles/Jobs/CaesarLegion/legion_auxilia.yml # #Misfits Add
+  #Sirius Fix: гладиатор перенесён из FEV Mutants в Легион Цезаря
+  - SuperMutantGladiator        # Gladiator           | _Misfits/Roles/Jobs/SuperMutant/supermutant.yml
   # Recruits
   # #Misfits Change: CaesarLegionRecruit removed — replaced by Legionnaire (CaesarLegionLegionnaireRecruit).
   # - CaesarLegionRecruit         # Recruit             | _Misfits/Roles/Jobs/CaesarLegion/legion_recruit.yml
-  - SuperMutantGladiator        # Mutant Gladiator    | _Misfits/Roles/Jobs/SuperMutant/supermutant.yml   # Misfits Add
   - CaesarLegionSlave           # Slave               | _Misfits/Roles/Jobs/CaesarLegion/legion_slave.yml # #Misfits Add
   #- CaesarLegionCitizen         # Civilian            | _Misfits/Roles/Jobs/CaesarLegion/legion_civilian.yml # #Misfits Add
   #- CaesarLegionTrader          # Trader              | _Misfits/Roles/Jobs/CaesarLegion/legion_trader.yml # #Misfits Add

@@ -1,7 +1,10 @@
 - type: specialTuning
   id: MisfitsSpecialTuning
-  strengthMeleeDamageMultiplierPerPoint: 0.02
-  strengthUnarmedDamageMultiplierPerPoint: 0.03333333
+  # #Sirius Change: linear ST curve — -2.5% below 5, +3% above 5 per point.
+  strengthMeleeDamageMultiplierPerPoint: 0.025
+  # #Sirius Add: above-baseline ST multiplier; doubled for supermutants in code.
+  strengthMeleeDamageAboveMultiplierPerPoint: 0.03
+  strengthUnarmedDamageMultiplierPerPoint: 0.03333333 # Sirius: kept for catalog compatibility; melee damage uses the linear fields above.
   strengthCarryPullSpeedMultiplierPerPoint: 0.04
   strengthThrowSpeedMultiplierPerPoint: 0.06666667
   perceptionSpreadMultiplierPerPoint: 0.03333333

@@ -95,11 +95,17 @@ public sealed class SuperMutantSystem : EntitySystem
 
     private void OnGetMeleeDamage(EntityUid uid, MeleeWeaponComponent component, ref GetMeleeDamageEvent args)
     {
+        // #Sirius Fix: GetDamage raises the event on the weapon AND on the user. The user has
+        // innate MeleeWeaponComponent (fists), so without this guard the species coefficient
+        // was applied twice: 1.5 * 1.5 = 2.25 instead of 1.5.
+        if (uid != args.Weapon)
+            return;
+
         if (!TryComp<SuperMutantComponent>(args.User, out var sm))
             return;
 
         // Super Mutants and Nightkin: log curve for wielded weapons, hard 160 cap on everything.
-        bool isWielded = TryComp<WieldableComponent>(uid, out var wield) && wield.Wielded;
+        bool isWielded = TryComp<WieldableComponent>(args.Weapon, out var wield) && wield.Wielded;
         bool isSuperMutant = TryComp<HumanoidAppearanceComponent>(args.User, out var appearance) &&
             (appearance.Species == "SuperMutant" || appearance.Species == "Nightkin");
 

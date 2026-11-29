@@ -447,6 +447,7 @@ id-card-access-level-osi = Доступ ОСИ
 id-card-access-level-enclave-role-nco = Доступ сержанта Анклава
 id-card-access-level-enclave-role-junior-officer = Доступ младшего офицера Анклава
 id-card-access-level-enclave-role-senior-officer = Доступ старшего офицера Анклава
-id-card-access-level-enclave-role-commander = Доступ командира Анклава
+#Sirius Change: доступ переименован вместе с ролью
+id-card-access-level-enclave-role-commander = Доступ генерального адьютанта
 
 id-card-access-level-genetics = Генетика

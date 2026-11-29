@@ -16,8 +16,13 @@ public sealed partial class SpecialTuningPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     // Strength: melee output and carry handling.
+    // #Sirius Change: linear ST curve — -2.5% below 5 and +3% above 5 per point.
     [DataField("strengthMeleeDamageMultiplierPerPoint")]
-    public float StrengthMeleeDamageMultiplierPerPoint = 0.02f;
+    public float StrengthMeleeDamageMultiplierPerPoint = 0.025f;
+
+    // #Sirius Add: separate multiplier for Strength values above the baseline of 5.
+    [DataField("strengthMeleeDamageAboveMultiplierPerPoint")]
+    public float StrengthMeleeDamageAboveMultiplierPerPoint = 0.03f;
 
     [DataField("strengthUnarmedDamageMultiplierPerPoint")]
     public float StrengthUnarmedDamageMultiplierPerPoint = 0.03333333f;

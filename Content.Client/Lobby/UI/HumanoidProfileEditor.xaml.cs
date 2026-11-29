@@ -3023,7 +3023,10 @@ namespace Content.Client.Lobby.UI
 
             return stat switch
             {
-                SpecialStat.Strength => GetStrengthEffectDetails(value, tuning),
+                SpecialStat.Strength => GetStrengthEffectDetails(
+                    value,
+                    tuning,
+                    Profile?.Species == "SuperMutant" || Profile?.Species == "Nightkin"),
                 SpecialStat.Perception => GetPerceptionEffectDetails(value, tuning),
                 SpecialStat.Endurance => GetEnduranceEffectDetails(value, tuning),
                 SpecialStat.Charisma => GetCharismaEffectDetails(value, tuning),
@@ -3041,11 +3044,17 @@ namespace Content.Client.Lobby.UI
                 : SpecialTuningPrototype.Fallback;
         }
 
-        private static List<string> GetStrengthEffectDetails(int value, SpecialTuningPrototype tuning)
+        private static List<string> GetStrengthEffectDetails(
+            int value,
+            SpecialTuningPrototype tuning,
+            bool isSuperMutant)
         {
+            // #Sirius Change: melee/unarmed damage uses the linear ST curve; other
+            // Strength effects keep the original curved scaling.
             var delta = SharedSpecialSystem.GetCurvedEffectDelta(value);
-            var melee = delta * tuning.StrengthMeleeDamageMultiplierPerPoint;
-            var unarmed = delta * tuning.StrengthUnarmedDamageMultiplierPerPoint;
+            var meleeDelta = SharedSpecialSystem.GetStrengthMeleeDamageMultiplier(value, tuning, isSuperMutant) - 1f;
+            var melee = meleeDelta;
+            var unarmed = meleeDelta;
             var carry = SharedSpecialSystem.GetCurvedEffectModifier(
                 delta,
                 tuning.StrengthCarryPullSpeedMultiplierPerPoint);

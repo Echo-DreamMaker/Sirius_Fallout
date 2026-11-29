@@ -21,6 +21,10 @@ namespace Content.Server.DetailExaminable
             if (Identity.Name(args.Target, EntityManager) != MetaData(args.Target).EntityName)
                 return;
 
+            // #Sirius Fix: don't show the "Details" verb when no detail text is configured.
+            if (string.IsNullOrWhiteSpace(component.Content))
+                return;
+
             var detailsRange = _examineSystem.IsInDetailsRange(args.User, uid);
 
             var verb = new ExamineVerb()

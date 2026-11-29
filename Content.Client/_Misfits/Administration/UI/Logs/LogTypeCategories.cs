@@ -91,6 +91,7 @@ public static class LogTypeCategories
         { LogType.ChatRateLimited, "Chat" },
 
         // Admin
+        // #Sirius Fix: removed a duplicate AdminAudit entry that crashed the static initializer.
         { LogType.AdminAudit, "Admin" },
         { LogType.AdminMessage, "Admin" },
         { LogType.Vote, "Admin" },
@@ -102,7 +103,6 @@ public static class LogTypeCategories
         { LogType.GhostRoleTaken, "Admin" },
         { LogType.Identity, "Admin" },
         { LogType.RateLimited, "Admin" },
-        { LogType.AdminAudit, "Admin" },
 
         // Construction
         { LogType.Construction, "Construction" },

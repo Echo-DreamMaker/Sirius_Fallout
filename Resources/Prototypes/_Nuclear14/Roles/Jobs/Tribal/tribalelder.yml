@@ -62,7 +62,7 @@
   equipment:
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitTribal
-    suitstorage: N14WeaponSniper45-70BrushGun
+    #Sirius Change: «Очиститель зарослей» перенесён в лоадаут за 5 очков
     outerClothing: N14ClothingOuterTribalCoat
     belt: N14ClothingBeltLeatherPouches
     shoes: N14ClothingShoesTribal

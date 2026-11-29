@@ -14,6 +14,7 @@ using Content.Shared.Showers;
 using Content.Shared.StatusEffect;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
@@ -27,9 +28,33 @@ public sealed class SiriusDirtySystem : EntitySystem
     public const string WashedKey = "SiriusWashed";
     private const string CharismaSource = "SiriusDirty";
 
+    // #Sirius Add: tile prototypes that soil the character. These are tiles only - water entities
+    // (N14FloorWater*, FloorWaterEntity) are handled by GetWaterKind() and are deliberately excluded.
+    private static readonly HashSet<string> DirtTiles = new()
+    {
+        "FloorDirt", "FloorDirtNew", "FloorDirtIndoors", "FloorPlanetDirt",
+    };
+
+    // #Sirius Add: swamps and dirty-water tiles. FloorSteelDirty is a metal floor, not dirt.
+    private static readonly HashSet<string> SwampTiles = new()
+    {
+        "FloorSwampland", "FloorSwamplandBottom", "FloorSwamplandTop", "FloorSwamplandRight",
+        "FloorSwamplandLeft", "FloorSwamplandTopRight", "FloorSwamplandTopLeft",
+        "FloorSwamplandTopRightCorner", "FloorSwamplandTopLeftCorner",
+        "FloorSwamplandBottomRight", "FloorSwamplandBottomLeft",
+        "FloorSwamplandBottomRightCorner", "FloorSwamplandBottomLeftCorner",
+    };
+
+    private static readonly HashSet<string> DirtyWaterTiles = new()
+    {
+        "WaterRiver", "WaterDeep", "WaterMedium", "WaterShallow",
+    };
+
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedMapSystem _maps = default!;
+    [Dependency] private readonly ITileDefinitionManager _tileDefs = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private readonly StatusEffectsSystem _status = default!;
@@ -160,6 +185,9 @@ public sealed class SiriusDirtySystem : EntitySystem
             decayMultiplier *= 0.5f;
         if (HasComp<SiriusPerkStinkyComponent>(ent))
             decayMultiplier *= 3f;
+
+        // #Sirius Add: dirt underfoot also speeds up the loss, on top of perks and bleeding.
+        decayMultiplier *= GetTileDecayMultiplier(ent, comp);
 
         // #Sirius Add: worn clothes make washing harder. Penalties add up across slots.
         if (regen > 0f)
@@ -432,6 +460,32 @@ public sealed class SiriusDirtySystem : EntitySystem
         return WaterKind.None;
     }
 
+    /// <summary>
+    /// #Sirius Add: multiplier from the tile underfoot. Entities without a grid (or in space) are unaffected.
+    /// </summary>
+    private float GetTileDecayMultiplier(Entity<SiriusDirtyComponent> ent, SiriusDirtyComponent comp)
+    {
+        if (!TryComp<TransformComponent>(ent, out var xform) ||
+            !TryComp(xform.GridUid, out MapGridComponent? grid) ||
+            !_maps.TryGetTileRef(xform.GridUid.Value, grid, xform.Coordinates, out var tile))
+            return 1f;
+
+        return TileDecayMultiplier(_tileDefs[tile.Tile.TypeId].ID, comp.DirtTileDecayMultiplier,
+            comp.SwampTileDecayMultiplier);
+    }
+
+    // #Sirius Add: pure tile-id lookup, kept separate so the whitelist can be unit-tested.
+    public static float TileDecayMultiplier(string tileId, float dirtMultiplier, float swampMultiplier)
+    {
+        if (DirtTiles.Contains(tileId))
+            return dirtMultiplier;
+
+        if (SwampTiles.Contains(tileId) || DirtyWaterTiles.Contains(tileId))
+            return swampMultiplier;
+
+        return 1f;
+    }
+
     public static SiriusDirtyState GetState(float cleanliness) => cleanliness switch
     {
         <= 5f => SiriusDirtyState.Animal,
@@ -443,11 +497,12 @@ public sealed class SiriusDirtySystem : EntitySystem
         _ => SiriusDirtyState.Fragrant,
     };
 
-    private static int CharismaModifier(SiriusDirtyState state) => state switch
+    // #Sirius Change: штрафы трёх нижних статусов ослаблены: -3/-2/-1 → -2/-1/0.
+    public static int CharismaModifier(SiriusDirtyState state) => state switch
     {
-        SiriusDirtyState.Animal => -3,
-        SiriusDirtyState.VeryDirty => -2,
-        SiriusDirtyState.Dirty => -1,
+        SiriusDirtyState.Animal => -2,
+        SiriusDirtyState.VeryDirty => -1,
+        SiriusDirtyState.Dirty => 0,
         SiriusDirtyState.Clean => 1,
         SiriusDirtyState.Fragrant => 2,
         _ => 0,

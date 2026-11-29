@@ -1,8 +1,8 @@
 - type: job
   id: Ambassador
-  setPreference: true
+  setPreference: false #Sirius Change: роль закрыта за WL
   whitelisted: true
-  hideWithoutJobWhitelist: false # #Misfits Tweak - visible in all menus (no whitelist gate)
+  hideWithoutJobWhitelist: true #Sirius Change: скрыта без whitelist
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - always visible in selection
   jobWhitelistBypassesRoleTimers: false # #Misfits Change - allow non-whitelisted players to join
   weight: 150

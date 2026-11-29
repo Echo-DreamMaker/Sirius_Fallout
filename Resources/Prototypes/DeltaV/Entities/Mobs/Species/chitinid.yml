@@ -11,7 +11,7 @@
     - HeadTop
 
   - type: Hunger
-    baseDecayRate: 0.0467 #needs to eat more to survive
+    baseDecayRate: 0.03736 # Sirius Change: hunger ÷1.25 (was 0.0467, needs to eat more to survive).
   - type: Thirst
 
   - type: Carriable

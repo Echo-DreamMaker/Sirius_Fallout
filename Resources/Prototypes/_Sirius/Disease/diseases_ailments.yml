@@ -1,0 +1,496 @@
+# #Sirius Change: disease infection chances restored to previous values; swamp gases excluded. 23 new Sirius diseases. Causes are listed as sources; the animal IDs are the
+# #Sirius Add: closest existing creatures to the names from the design table.
+
+# 1. Radiation sickness: only while radiation is present in the body.
+- type: siriusDisease
+  id: SiriusRadiationSickness
+  name: sirius-disease-radiation-name
+  description: sirius-disease-radiation-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusRadiationSource
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Strength
+    amount: -1
+  cures:
+  - !type:SiriusNoRadiationCure
+
+# 2. Brain disease (organ): intelligence loss, from an infected giant ant.
+- type: siriusDisease
+  id: SiriusBrainDisease
+  name: sirius-disease-brain-name
+  description: sirius-disease-brain-desc
+  category: OrganDisease
+  targetOrganSlot: brain
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobGiantAnt, N14MobGiantFireAnt]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Intelligence
+    amount: -2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 3600
+
+# 3. Dysentery: periodic thirst loss.
+- type: siriusDisease
+  id: SiriusDysentery
+  name: sirius-disease-dysentery-name
+  description: sirius-disease-dysentery-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusIngestionSource
+    prototypes: [N14FoodCarrot, FoodCarrot, FoodMeatRotten]
+    chance: 0.125
+  - !type:SiriusPoisonWaterSource
+    chance: 0.05
+  effects:
+  - !type:SiriusDiseaseNutritionEffect
+    kind: Thirst
+    amount: -5
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2700
+
+# 4. Concussion: brief heavy slow after every injury.
+- type: siriusDisease
+  id: SiriusConcussion
+  name: sirius-disease-concussion-name
+  description: sirius-disease-concussion-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobDogFeral, N14MobDeathclaw]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseInjurySlowEffect
+    duration: 10
+    multiplier: 0.5
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2700
+
+# 5. Weeping ulcers: every injury causes bleeding.
+- type: siriusDisease
+  id: SiriusWeepingUlcers
+  name: sirius-disease-ulcers-name
+  description: sirius-disease-ulcers-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobRadscorpion, N14MobYaoguai]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseBleedOnDamageEffect
+    amount: 1
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2700
+
+# 6. Heat flashes: endurance loss.
+- type: siriusDisease
+  id: SiriusHeatFlashes
+  name: sirius-disease-heat-name
+  description: sirius-disease-heat-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobYaoguai]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Endurance
+    amount: -2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2700
+
+# 7. Slime in the lungs (organ): slower movement from a wendigo bite or swamp fumes.
+- type: siriusDisease
+  id: SiriusLungSlime
+  name: sirius-disease-lungs-name
+  description: sirius-disease-lungs-desc
+  category: OrganDisease
+  targetOrganSlot: lungs
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobNightstalker]
+    chance: 0.5
+  - !type:SiriusSwampTileSource
+    chance: 0.025
+  effects:
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 0.75
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2700
+
+# 8. Tremors: worse ranged accuracy.
+- type: siriusDisease
+  id: SiriusTremors
+  name: sirius-disease-tremors-name
+  description: sirius-disease-tremors-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobRadMirelurk]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseGunSpreadEffect
+    multiplier: 1.25
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2700
+
+# 9. Rad-worms: radiation hurts more.
+- type: siriusDisease
+  id: SiriusRadWorms
+  name: sirius-disease-radworms-name
+  description: sirius-disease-radworms-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures:
+    - N14MobGhoulFeral
+    - N14MobGhoulFeralReaver
+    - N14MobGhoulFeralRotter
+    - N14MobDogFeral
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseIncomingDamageEffect
+    damageType: Radiation
+    multiplier: 1.5
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2400
+
+# 10. Plague: every SPECIAL stat suffers.
+- type: siriusDisease
+  id: SiriusPlague
+  name: sirius-disease-plague-name
+  description: sirius-disease-plague-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures:
+    - TribalLegendaryBeast
+    - N14MobBehemoth
+    - MobSloth
+    - N14MobMirelurk
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Strength
+    amount: -1
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Perception
+    amount: -1
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Endurance
+    amount: -1
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Charisma
+    amount: -1
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Intelligence
+    amount: -1
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Agility
+    amount: -1
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Luck
+    amount: -1
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2400
+
+# 11. Swamp gases: one disease with a random 30/40/50 minute course.
+# #Sirius Change: three same-named prototypes could infect a character twice at once.
+# Their chances are merged into one roll and the duration is picked on infection.
+- type: siriusDisease
+  id: SiriusSwampGases
+  name: sirius-disease-swampgas-name
+  description: sirius-disease-swampgas-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusSwampTileSource
+    chance: 0.2297473
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Charisma
+    amount: -2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 2400
+    durations: [1800, 2400, 3000]
+
+# 12. Swamp itch: agility loss after sleeping on a mattress on bare ground.
+- type: siriusDisease
+  id: SiriusSwampItch
+  name: sirius-disease-itch-name
+  description: sirius-disease-itch-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusSleepingMattressSource
+    chance: 0.025
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Agility
+    amount: -2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 1800
+
+# 13. Joint lock: slower melee swings.
+- type: siriusDisease
+  id: SiriusJointLock
+  name: sirius-disease-joint-name
+  description: sirius-disease-joint-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobDogFeral]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseMeleeRateEffect
+    multiplier: 2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 1800
+
+# 14. Nogohlop: strength loss.
+- type: siriusDisease
+  id: SiriusNogoHlop
+  name: sirius-disease-nogohlop-name
+  description: sirius-disease-nogohlop-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobMirelurk]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Strength
+    amount: -2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 1800
+
+# 15. Jelly finger: every DoAfter takes twice as long.
+- type: siriusDisease
+  id: SiriusJellyFinger
+  name: sirius-disease-jelly-name
+  description: sirius-disease-jelly-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobCazador]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseDoAfterEffect
+    multiplier: 2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 16. Ear congestion: perception loss after an infected snelligaster screams.
+- type: siriusDisease
+  id: SiriusEarCongestion
+  name: sirius-disease-ears-name
+  description: sirius-disease-ears-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalScreamSource
+    creatures: [N14MobGecko, N14MobGeckoGolden]
+    radius: 4
+    chance: 0.25
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Perception
+    amount: -2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 17. Iglespin: slight movement slow.
+- type: siriusDisease
+  id: SiriusIglespin
+  name: sirius-disease-iglespin-name
+  description: sirius-disease-iglespin-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobRadLurker]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseSpeedEffect
+    multiplier: 0.9
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 18. Bone worms: limbs take more damage, also from ground spikes.
+- type: siriusDisease
+  id: SiriusBoneWorms
+  name: sirius-disease-boneworms-name
+  description: sirius-disease-boneworms-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobMolerat, N14MobPigrat]
+    chance: 0.5
+  - !type:SiriusSpikeTrapSource
+    chance: 0.25
+  effects:
+  - !type:SiriusDiseasePartDamageEffect
+    multiplier: 1.5
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 19. Blood worms: more incoming damage overall.
+- type: siriusDisease
+  id: SiriusBloodWorms
+  name: sirius-disease-bloodworms-name
+  description: sirius-disease-bloodworms-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobRadroach]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseIncomingDamageEffect
+    multiplier: 1.25
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 20. Fever: weaker melee strikes.
+- type: siriusDisease
+  id: SiriusFever
+  name: sirius-disease-fever-name
+  description: sirius-disease-fever-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobRadLurker, N14MobMirelurk]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseMeleeDamageEffect
+    multiplier: 0.75
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 21. Parasites: periodic hunger loss from bugs, water and bad food.
+- type: siriusDisease
+  id: SiriusParasites
+  name: sirius-disease-parasites-name
+  description: sirius-disease-parasites-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [MobTick, N14MobBloatfly]
+    chance: 0.5
+  - !type:SiriusWaterSource
+    baseChance: 0.025
+    wetChance: 0.005
+  - !type:SiriusIngestionSource
+    prototypes: [N14FloraProduceWildMutfruit]
+    chance: 0.1
+  - !type:SiriusReagentSource
+    reagents: [Cream, WaterDirty]
+    minAmount: 1
+    chance: 0.05
+  effects:
+  - !type:SiriusDiseaseNutritionEffect
+    kind: Hunger
+    amount: -5
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 22. Glowing pustules: injuries bleed off radiation.
+- type: siriusDisease
+  id: SiriusGlowingPustules
+  name: sirius-disease-pustules-name
+  description: sirius-disease-pustules-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobGhoulGlowing, N14MobRadstag]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseRadiationLossEffect
+    amount: 3
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900
+
+# 23. Upsies: luck loss from a baby mirelurk.
+- type: siriusDisease
+  id: SiriusUpsies
+  name: sirius-disease-upies-name
+  description: sirius-disease-upies-desc
+  category: Disease
+  tickTime: 5
+  stages: [0]
+  sources:
+  - !type:SiriusAnimalAttackSource
+    creatures: [N14MobGecko]
+    chance: 0.5
+  effects:
+  - !type:SiriusDiseaseSpecialEffect
+    stat: Luck
+    amount: -2
+  cures:
+  - !type:SiriusTimeCure
+    maxDuration: 900

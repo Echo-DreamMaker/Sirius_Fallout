@@ -1,0 +1,106 @@
+#Sirius Add:Centurion armor-and-helmet loadout sets. Standard set costs 2, elite sets cost 4-6.
+# Each loadout grants a matched armor and helmet pair; exclusive prevents mixing sets.
+
+- type: loadout
+  id: SiriusLoadoutCenturionStandardSet
+  category: Outer
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - N14ClothingOuterHeavyCenturionArmor
+    - N14ClothingHeadHatCenturionHelmet
+
+- type: loadout
+  id: SiriusLoadoutCenturionPaladinSlayerSet
+  category: Outer
+  cost: 6
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - N14ClothingOuterPaladinSlayerCenturionArmor
+    - N14ClothingHeadHatPaladinSlayerCenturionHelmet
+
+- type: loadout
+  id: SiriusLoadoutCenturionRangerHunterSet
+  category: Outer
+  cost: 6
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - N14ClothingOuterRangerHunterCenturionArmor
+    - N14ClothingHeadHatRangerHunterCenturionHelmet
+
+- type: loadout
+  id: SiriusLoadoutCenturionWarforgedSet
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - MisfitsCenturionWarforged
+    - MisfitsCenturionWarforgedHelmet
+
+- type: loadout
+  id: SiriusLoadoutCenturionWarlordSet
+  category: Outer
+  cost: 6
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - MisfitsCenturionWarlord
+    - MisfitsCenturionWarlordHelmet
+
+- type: loadout
+  id: SiriusLoadoutCenturionCinderSet
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - MisfitsCenturionCinderCohort
+    - MisfitsCenturionCinderCohortHelmet
+
+- type: loadout
+  id: SiriusLoadoutCenturionSaltColumnSet
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - MisfitsCenturionSaltColumn
+    - MisfitsCenturionSaltColumnHelmet
+
+- type: loadout
+  id: SiriusLoadoutCenturionUnbrokenSet
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - MisfitsCenturionUnbroken
+    - MisfitsCenturionUnbrokenHelmet

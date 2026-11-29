@@ -20,7 +20,10 @@ public sealed class HealthAnalyzerScannedUserMessage : BoundUserInterfaceMessage
     public Dictionary<TargetBodyPart, TargetIntegrity>? Body; // Shitmed Change
     public MedicalRecord? MedicalRecord; // DeltaV Medical Records
     public NetEntity? Part; // Shitmed Change
-    public HealthAnalyzerScannedUserMessage(NetEntity? targetEntity, float temperature, float bloodLevel, bool? scanMode, bool? bleeding, bool? unrevivable, Dictionary<TargetBodyPart, TargetIntegrity>? body, MedicalRecord? medicalRecord = null, NetEntity? part = null) // Shitmed Change
+    // #Sirius Add: optional disease details; existing callers keep compiling.
+    public List<string>? SiriusDiseaseInfo;
+
+    public HealthAnalyzerScannedUserMessage(NetEntity? targetEntity, float temperature, float bloodLevel, bool? scanMode, bool? bleeding, bool? unrevivable, Dictionary<TargetBodyPart, TargetIntegrity>? body, MedicalRecord? medicalRecord = null, NetEntity? part = null, List<string>? siriusDiseaseInfo = null) // Shitmed Change
     {
         TargetEntity = targetEntity;
         Temperature = temperature;
@@ -30,6 +33,7 @@ public sealed class HealthAnalyzerScannedUserMessage : BoundUserInterfaceMessage
         Body = body; // Shitmed Change
         MedicalRecord = medicalRecord;
         Part = part; // Shitmed Change
+        SiriusDiseaseInfo = siriusDiseaseInfo; // #Sirius Add
         Unrevivable = unrevivable;
     }
 }

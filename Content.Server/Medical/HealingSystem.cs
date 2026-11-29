@@ -82,7 +82,12 @@ public sealed class HealingSystem : EntitySystem
             if (isBleeding != bloodstream.BleedAmount > 0)
             {
                 dontRepeat = true;
-                _popupSystem.PopupEntity(Loc.GetString("medical-item-stop-bleeding"), entity, args.User);
+                // #Sirius Fix: the ru-RU string renders $target (and has a dedicated self variant);
+                // calling it without the argument threw ArgumentOutOfRangeException on every bleed stop.
+                var stopBleedingLoc = entity.Owner == args.User
+                    ? "medical-item-stop-bleeding-self"
+                    : "medical-item-stop-bleeding";
+                _popupSystem.PopupEntity(Loc.GetString(stopBleedingLoc, ("target", entity.Owner)), entity, args.User);
             }
         }
 

@@ -146,7 +146,7 @@
     damage:
       types:
         Blunt: 8
-        Slash: 40
+        Slash: 35 # #Sirius Change: highest non-Structural damage -5.
   - type: GrantActionOnWield       # Misfits Add
     actions: [ MisfitsActionMeleeCharge ]
   - type: Clothing

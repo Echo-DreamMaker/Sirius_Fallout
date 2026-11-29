@@ -51,8 +51,6 @@
   color: "#33FF33"
   departments:
   - BrotherhoodOfSteel
-  - BrotherhoodOfSteelLancers
-  - BoSPersonalWhitelist
   jobs:
   - C27BoS
   leadership:

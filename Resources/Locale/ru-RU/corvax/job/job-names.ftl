@@ -15,16 +15,18 @@ job-name-caesar-legion-prime-decanus = Прайм Декан
 job-description-caesar-legion-prime-decanus = Командуйте отрядом закаленных легионеров в роли Прайм Декануса. Вы — проверенный костяк офицерского корпуса Легиона — опытный в боях, дисциплинированный и пользующийся большим авторитетом, чем обычный Декан.
 job-name-caesar-legion-vexillarius = Вексилларий
 job-description-caesar-legion-vexillarius = Несите знамя Легиона в битву и сплачивайте воинов Цезаря там, где линия обороны начинает рушиться.
-job-name-caesar-legion-explorer = Разведчик Легиона
-job-description-caesar-legion-explorer = Будьте впереди основных сил Легиона в роли разведчика и охотника. Твои глаза и твой клинок — это досягаемость Цезаря до диких земель.
+#Sirius Change: переименование роли Легиона
+job-name-caesar-legion-explorer = Эксплататор
+job-description-caesar-legion-explorer = Будьте впереди основных сил Легиона в роли эксплататора и охотника. Твои глаза и твой клинок — это досягаемость Цезаря до диких земель.
 job-name-caesar-legion-orator = Оратор Легиона
 job-description-caesar-legion-orator = Озвучьте философию Цезаря и распространите доктрину Легиона. Оратор сражается словами не меньше, чем сталью.
 job-name-caesar-legion-optio = Опцион Легиона
 job-description-caesar-legion-optio = Вы второй человек в командовании: ведите дипломатию Легиона и помогайте Центуриону во всех делах. Вы готовитесь стать Центурионом.
 job-name-caesar-legion-dean = Декан Легиона
 job-description-caesar-legion-dean = Возглавьте небольшое боевое подразделение Легиона и держите легионеров под собой готовыми к бою и послушными.
-job-name-caesar-legion-forgemaster = Мастер кузни Легиона
-job-description-caesar-legion-forgemaster = Руководите кузницами и мастерской легиона по производству и обслуживанию оборудования для военной машины Цезаря. Определите, какие приказы отдавать в приоритетном порядке, а какие отклонять, чтобы беспокойные новобранцы не тратили впустую всю сталь.
+#Sirius Change: переименование роли Легиона
+job-name-caesar-legion-forgemaster = Имун Фабер
+job-description-caesar-legion-forgemaster = Как Имун Фабер, руководите кузницами и мастерской Легиона по производству и обслуживанию оборудования для военной машины Цезаря. Определяйте, какие приказы выполнять в первую очередь, а какие отклонять, чтобы беспокойные новобранцы не тратили впустую всю сталь.
 job-name-caesar-legion-legionnaire-veteran = Легионер-ветеран
 job-description-caesar-legion-legionnaire-veteran = Сражайтесь в роли закаленного ветерана Легиона Цезаря, которому доверена самая жестокая работа на передовой.
 job-description-caesar-legionnaire-veteran = Сражайтесь в роли закаленного ветерана Легиона Цезаря, которому доверена самая жестокая работа на передовой.
@@ -33,8 +35,9 @@ job-description-caesar-legion-legionnaire-warrior = Станьте провер�
 job-description-caesar-legionnaire-warrior = Станьте проверенным легионером на главной боевой линии Легиона и поддержите знамя Цезаря в бою.
 job-name-caesar-legion-legionnaire-recruit = Легионер-Рекрут
 job-description-caesar-legionnaire-recruit = Начните свою службу в качестве линейного легионера, изучая дисциплину и насилие под командованием легионера.
-job-name-caesar-legion-houndmaster = Погонщик Легиона
-job-description-caesar-legion-houndmaster = Надзирайте за рабами в лагере и обеспечивайте их бесперебойный труд. Вы так же управляете боевыми собаками Легиона и направляете их против врагов Цезаря.
+#Sirius Change: переименование роли Легиона
+job-name-caesar-legion-houndmaster = Венатор
+job-description-caesar-legion-houndmaster = Как Венатор, надзирайте за рабами в лагере и обеспечивайте их бесперебойный труд. Вы также управляете боевыми собаками Легиона и направляете их против врагов Цезаря.
 job-name-caesar-legion-auxilia = Ауксиляр Легиона
 job-description-caesar-legion-auxilia = Поддерживайте воинов Цезаря в бою с помощью медицины пустошей, медицинской сортировки на поле боя и дисциплины, равной любому другому легионеру.
 job-name-caesar-legion-priestess-of-mars = Жрица Марса

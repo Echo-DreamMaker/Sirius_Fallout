@@ -23,6 +23,8 @@
     noToggleOnWield: true
     soundActivate:
       path: /Audio/Weapons/spinon.ogg
+      params:
+        volume: -6 # #Sirius Change: spin-up sound 2x quieter
     soundDeactivate:
       path: /Audio/Weapons/spinoff.ogg
   - type: ItemToggleActiveSound
@@ -213,6 +215,8 @@
     noToggleOnWield: true
     soundActivate:
       path: /Audio/Weapons/spinon.ogg
+      params:
+        volume: -6 # #Sirius Change: spin-up sound 2x quieter
     soundDeactivate:
       path: /Audio/Weapons/spinoff.ogg
   - type: ItemToggleActiveSound

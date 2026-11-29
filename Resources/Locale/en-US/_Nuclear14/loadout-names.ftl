@@ -10,3 +10,13 @@ loadout-name-SiriusLoadoutEightiesPipeSMG12 = pipe SMG 12mm (Eighties)
 loadout-name-SiriusLoadoutEightiesPipeShotgun = pipe shotgun (Eighties)
 loadout-name-SiriusLoadoutEightiesPipeRifle = pipe assault rifle (Eighties)
 loadout-name-SiriusLoadoutWeaponSniper308PipeRifle = pipe rifle .308
+
+#Sirius Add: Centurion armor-and-helmet sets.
+loadout-name-SiriusLoadoutCenturionStandardSet = standard centurion armor
+loadout-name-SiriusLoadoutCenturionPaladinSlayerSet = paladin-slayer centurion armor
+loadout-name-SiriusLoadoutCenturionRangerHunterSet = ranger-hunter centurion armor
+loadout-name-SiriusLoadoutCenturionWarforgedSet = warforged centurion armor
+loadout-name-SiriusLoadoutCenturionWarlordSet = warlord centurion armor
+loadout-name-SiriusLoadoutCenturionCinderSet = cinder centurion armor
+loadout-name-SiriusLoadoutCenturionSaltColumnSet = salt column centurion armor
+loadout-name-SiriusLoadoutCenturionUnbrokenSet = unbroken centurion armor

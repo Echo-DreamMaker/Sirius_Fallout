@@ -1150,3 +1150,9 @@ loadout-name-N14LoadoutWeaponPistol2mmECPPK12Sirius = пистолет PPK-12 2�
 loadout-name-N14LoadoutWeaponLaserRifleMakeshift = самодельная лазерная винтовка
 loadout-name-N14LoadoutWeaponLaserRifleYk42b = лазерная винтовка YK42B
 loadout-name-N14LoadoutWeaponPlasmaRifleCrude = самодельная плазменная винтовка
+
+#Sirius Add: наборы Братства Стали.
+loadout-name-SiriusLoadoutBoSLancerArmor = броня лансера Братства
+loadout-name-SiriusLoadoutBoSHonorGuardArmor = силовая броня T-51bc почётного караула 509-го Братства Стали
+#Sirius Add: оружие вождя племени.
+loadout-name-SiriusLoadoutTribalElderBrushGun = Очиститель зарослей вождя

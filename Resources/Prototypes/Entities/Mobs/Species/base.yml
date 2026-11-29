@@ -368,6 +368,7 @@
   - type: PersistentPlayerData # Misfits Add - SPECIAL stats, kill/death/round tracking, character history
   - type: Ungibbable  # Misfits Add - No more gibbing
   - type: Hunger # Misfits Change - admeme species like felinids and vulps will starve
+    baseDecayRate: 0.0064 # Sirius Add: hunger decay ÷1.25 (default 0.008), matching the thirst slowdown.
     starvationDamage:
       types:
         Starvation: 0.15
@@ -375,6 +376,7 @@
       types:
         Starvation: -0.30
   - type: Thirst    # Misfits Change - admeme species will dehydrate
+    baseDecayRate: 0.08 # Sirius Add: thirst decay ÷1.25 (default 0.1), so players drink less often.
     dehydrationDamage:
       types:
         Dehydration: 0.25

@@ -21,9 +21,9 @@
     - !type:CharacterPlaytimeRequirement
       tracker: NCRSquadLeader
       min: 28800 # 8 hours as NCO
-  weight: 106 # #Misfits Tweak - requisition officer stays above aviation
-  startingGear: NCRRequisitionOfficerGear
-  icon: "JobIconNcrLeader"
+  weight: 102 #Sirius Change: сдвинут на две позиции ниже, рядом с первым сержантом
+  startingGear: NCRNCOGear #Sirius Change: стартовое снаряжение как у сержанта
+  icon: "JobIconNcrSerg" #Sirius Change: иконка Первого сержанта
   supervisors: job-supervisors-ncr-commander
   requireAdminNotify: true
   alwaysUseSpawner: true

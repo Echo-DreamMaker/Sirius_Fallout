@@ -51,7 +51,7 @@
 - type: entity
   id: N14SpawnPointExplorer
   parent: N14SpawnPointCenturion
-  name: legion explorer
+  name: legion exploiter #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: CaesarLegionExplorer
@@ -87,7 +87,7 @@
 - type: entity
   id: N14SpawnPointForgemaster
   parent: N14SpawnPointCenturion
-  name: legion forgemaster
+  name: legion immun faber #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: CaesarLegionForgemaster
@@ -123,7 +123,7 @@
 - type: entity
   id: N14SpawnPointHoundmaster
   parent: N14SpawnPointCenturion
-  name: legion houndmaster
+  name: legion venator #Sirius Change: переименование спавнера
   components:
   - type: SpawnPoint
     job_id: CaesarLegionHoundmaster

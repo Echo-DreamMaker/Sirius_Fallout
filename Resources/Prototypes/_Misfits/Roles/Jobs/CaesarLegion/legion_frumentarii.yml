@@ -4,7 +4,7 @@
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   whitelisted: true # #Misfits Fix — allow job-whitelist fallback in lobby visibility filter
-  weight: 110
+  weight: 178 #Sirius Change: в группе Оратора
   name: job-name-caesar-legion-frumentarii
   description: job-description-caesar-legion-frumentarii
   playTimeTracker: CaesarLegionFrumentarii
@@ -18,10 +18,7 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-    - !type:CharacterSexRequirement
-      sex: Male
-    - !type:CharacterGenderRequirement
-      gender: Male
+  #Sirius Change: ограничение по полу снято — женщины могут быть Фрументариями
   startingGear: CaesarLegionFrumentariiGear
   alwaysUseSpawner: true
   icon: "JobIconlegionerVenator"

@@ -859,3 +859,9 @@ loadout-description-N14ClothingBackpackVaultRed = В наборе: красны�
 loadout-description-N14ClothingBackpackRadioNCR = В наборе: радиорюкзак НКР.
 loadout-description-MisfitsLoadoutLegionBackpackCapeRed = В наборе: красный флаг Легиона.
 loadout-description-MisfitsLoadoutLegionBackpackCapeBlack = В наборе: чёрный флаг Легиона.
+
+#Sirius Add: наборы Братства Стали.
+loadout-description-SiriusLoadoutBoSLancerArmor = В наборе: броня лансера Братства.
+loadout-description-SiriusLoadoutBoSHonorGuardArmor = В наборе: силовая броня T-51bc почётного караула 509-го Братства Стали.
+#Sirius Add: оружие вождя племени.
+loadout-description-SiriusLoadoutTribalElderBrushGun = В наборе: «Очиститель зарослей».

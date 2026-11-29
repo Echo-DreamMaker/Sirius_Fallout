@@ -887,3 +887,9 @@ loadout-name-LoadoutPatreonEquityPartnerHat = equity partner hat (Patreon)
 loadout-name-LoadoutPatreonVentureCapitalistHat = venture capitalist hat (Patreon)
 loadout-name-LoadoutPatreonShareholderHat = shareholder hat (Patreon)
 loadout-name-LoadoutPatreonPrincipalShareholderHat = principal shareholder hat (Patreon)
+
+#Sirius Add: Brotherhood of Steel loadout sets.
+loadout-name-SiriusLoadoutBoSLancerArmor = Brotherhood lancer armor
+loadout-name-SiriusLoadoutBoSHonorGuardArmor = 509th Honor Guard T-51bc power armor
+#Sirius Add: tribal chieftain weapon.
+loadout-name-SiriusLoadoutTribalElderBrushGun = Chieftain's brush gun
