@@ -3,6 +3,7 @@
 - type: job
   id: EnclaveCommunicationsOfficer
   setPreference: true
+  whitelisted: true # Sirius Change: фракция Анклав — только по WL
   hideWithoutJobWhitelist: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 110

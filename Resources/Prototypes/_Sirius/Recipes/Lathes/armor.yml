@@ -7,12 +7,13 @@
   completetime: 120
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×6 для N14FabricatorEnclave
   materials:
-    Steel: 10000
-    N14Iron: 20
-    Circuitry: 15
-    ScrapElectronic: 15
-    N14Brass: 70
+    Steel: 60000
+    N14Iron: 120
+    Circuitry: 90
+    ScrapElectronic: 90
+    N14Brass: 420
 
 - type: latheRecipe
   id: SiriusClothingOuterPowerArmorT51Enclave
@@ -21,12 +22,13 @@
   completetime: 120
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×6 для N14FabricatorEnclave
   materials:
-    Steel: 13000
-    N14Iron: 60
-    Circuitry: 35
-    ScrapElectronic: 30
-    N14Brass: 135
+    Steel: 78000
+    N14Iron: 360
+    Circuitry: 210
+    ScrapElectronic: 180
+    N14Brass: 810
 
 - type: latheRecipe
   id: SiriusClothingOuterPowerArmorT60Enclave
@@ -35,12 +37,13 @@
   completetime: 120
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×6 для N14FabricatorEnclave
   materials:
-    Steel: 18500
-    N14Iron: 100
-    Circuitry: 50
-    ScrapElectronic: 40
-    N14Brass: 145
+    Steel: 111000
+    N14Iron: 600
+    Circuitry: 300
+    ScrapElectronic: 240
+    N14Brass: 870
 
 - type: latheRecipe
   id: SiriusClothingOuterPowerArmorX01Enclave
@@ -49,12 +52,13 @@
   completetime: 160
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×8 для N14FabricatorEnclave
   materials:
-    Steel: 20000
-    N14Iron: 100
-    Circuitry: 60
-    ScrapElectronic: 50
-    N14Brass: 200
+    Steel: 160000
+    N14Iron: 800
+    Circuitry: 480
+    ScrapElectronic: 400
+    N14Brass: 1600
 
 - type: latheRecipe
   id: SiriusClothingOuterPowerArmorX02Enclave
@@ -63,12 +67,13 @@
   completetime: 360
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×8 для N14FabricatorEnclave
   materials:
-    Steel: 27000
-    N14Iron: 100
-    Circuitry: 60
-    ScrapElectronic: 45
-    N14Brass: 250
+    Steel: 216000
+    N14Iron: 800
+    Circuitry: 480
+    ScrapElectronic: 360
+    N14Brass: 2000
 
 ## Combat Armor
 - type: latheRecipe
@@ -78,10 +83,11 @@
   completetime: 20
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Steel: 2000
-    N14Iron: 10
-    N14Brass: 15
+    Steel: 8000
+    N14Iron: 40
+    N14Brass: 60
 
 - type: latheRecipe
   id: SiriusClothingOuterEnclaveCombatArmor
@@ -90,10 +96,11 @@
   completetime: 20
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Steel: 2500
-    N14Iron: 10
-    N14Brass: 20
+    Steel: 10000
+    N14Iron: 40
+    N14Brass: 80
 
 - type: latheRecipe
   id: SiriusClothingOuterEnclaveCombatArmorMk2
@@ -102,10 +109,11 @@
   completetime: 20
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Steel: 3500
-    N14Iron: 20
-    N14Brass: 25
+    Steel: 14000
+    N14Iron: 80
+    N14Brass: 100
 
 ## Helms
 - type: latheRecipe
@@ -115,9 +123,10 @@
   completetime: 15
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Steel: 1200
-    N14Brass: 15
+    Steel: 4800
+    N14Brass: 60
 
 - type: latheRecipe
   id: SiriusClothingOuterEnclaveHelmetHooded
@@ -126,9 +135,10 @@
   completetime: 15
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Steel: 1600
-    N14Brass: 20
+    Steel: 6400
+    N14Brass: 80
 
 - type: latheRecipe
   id: SiriusClothingOuterEnclaveHelmetMarine
@@ -137,6 +147,7 @@
   completetime: 15
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Steel: 2500
-    N14Brass: 25
+    Steel: 10000
+    N14Brass: 100

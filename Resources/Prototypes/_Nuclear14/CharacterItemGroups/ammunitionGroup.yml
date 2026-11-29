@@ -2,6 +2,7 @@
 # Для записи предметов в группу "Аммуниция" - сюда записываются коробки с патронами, магазины, батареи и всё что питает оружие.
 - type: characterItemGroup
   id: N14LoadoutAmmo
+  maxItems: 999 # Sirius Change: no position limit for ammo, only points limit
   items:
 
 

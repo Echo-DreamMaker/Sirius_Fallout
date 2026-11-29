@@ -92,7 +92,7 @@ public sealed partial class SpecialStatTimelineEffect : EntityEffect
             comp.ReagentId  = reagentId ?? string.Empty;
             comp.Anchor     = now;
             comp.PhaseIndex = 0;
-            comp.Phases     = new List<DrugTimelinePhase>(Phases);
+            comp.Phases     = BuildPhasesForTarget(uid, entMan, reagentId);
             comp.ActiveResistSet = null;
 
             entMan.Dirty(uid, comp);
@@ -100,6 +100,42 @@ public sealed partial class SpecialStatTimelineEffect : EntityEffect
 
         // The system's Update() handles phase advancement, writing stat values,
         // damage resistance management, and component removal.
+    }
+
+    // Sirius: slow metabolism weakens Psycho agility and Buffout strength benefits.
+    private List<DrugTimelinePhase> BuildPhasesForTarget(EntityUid uid, IEntityManager entMan, string? reagentId)
+    {
+        var phases = new List<DrugTimelinePhase>(Phases.Count);
+        var slowMetabolism = entMan.TryGetComponent<Content.Shared._Sirius.Metabolism.SiriusMetabolismComponent>(uid, out var metabolism)
+            && metabolism.ChemMetabolismMultiplier > 1f;
+
+        foreach (var phase in Phases)
+        {
+            var copy = new DrugTimelinePhase
+            {
+                Time = phase.Time,
+                Strength = phase.Strength,
+                Perception = phase.Perception,
+                Endurance = phase.Endurance,
+                Charisma = phase.Charisma,
+                Agility = phase.Agility,
+                Intelligence = phase.Intelligence,
+                Luck = phase.Luck,
+                DamageResistSet = phase.DamageResistSet,
+            };
+
+            if (slowMetabolism)
+            {
+                if (reagentId == "Psycho" && copy.Agility > 0)
+                    copy.Agility -= 1;
+                if (reagentId == "Buffout" && copy.Strength > 0)
+                    copy.Strength -= 1;
+            }
+
+            phases.Add(copy);
+        }
+
+        return phases;
     }
 
     /// <summary>

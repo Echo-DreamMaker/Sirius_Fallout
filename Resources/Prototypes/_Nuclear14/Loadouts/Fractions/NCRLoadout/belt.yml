@@ -17,7 +17,11 @@
         - NCRMedic
         - NCRWS
         - NCRHeavyTrooper
+        - NCRHeavyTrooperLead # Sirius Add
         - NCRCadet
+        - NCRVertibirdPilot # Sirius Add
+        - NCRRO # Sirius Add
+        - NCRLTCol # Sirius Add
 
         - NCRMilitaryPoliceRecruit
         - NCRMilitaryPoliceSergeant
@@ -48,7 +52,11 @@
         - NCRMedic
         - NCRWS
         - NCRHeavyTrooper
+        - NCRHeavyTrooperLead # Sirius Add
         - NCRCadet
+        - NCRVertibirdPilot # Sirius Add
+        - NCRRO # Sirius Add
+        - NCRLTCol # Sirius Add
 
         - NCRMilitaryPoliceRecruit
         - NCRMilitaryPoliceSergeant
@@ -79,7 +87,11 @@
         - NCRMedic
         - NCRWS
         - NCRHeavyTrooper
+        - NCRHeavyTrooperLead # Sirius Add
         - NCRCadet
+        - NCRVertibirdPilot # Sirius Add
+        - NCRRO # Sirius Add
+        - NCRLTCol # Sirius Add
 
         - NCRMilitaryPoliceRecruit
         - NCRMilitaryPoliceSergeant

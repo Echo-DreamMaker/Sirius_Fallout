@@ -23,7 +23,7 @@
             C27: [ 1, 1 ]    # #Misfits Add - C-27 Generic latejoin slot (whitelist gates actual access)/// Increased to 2 from 1.
             #C27NCR: [ 0, 0 ] # #Misfits Add - C-27 NCR variant latejoin slot.
             #C27BoS: [ 0, 0 ] # #Misfits Add - C-27 Brotherhood variant latejoin slot.
-            WastelandScavenger: [ 1, 1 ]
+            VaultSalvageSpecialist: [ 1, 1 ] #Sirius Fix: актуальная роль вместо закрытого Scavenger
             WastelandReporter: [ 1, 1 ]
             # WastelandMusician: [ 0, 0 ]
             WastelandFarmer: [ 2, 3 ]
@@ -39,7 +39,7 @@
             TownDoctor: [ 1, 1 ] # #Misfits Tweak - disabled; FoTA FollowerDoctor slots replace town medical coverage.
             TownMechanic: [ 1, 1 ]
             TownShopkeeper: [ 2, 2 ]
-            #TownShopkeeperHelper: [ 0, 0 ] # Forge-Town
+            TownShopkeeperHelper: [ 2, 2 ] #Sirius Fix: слоты под существующие спавнеры
             Townsperson: [ 4, 5 ]
             #NCRMajor: [ 0, 1 ] # #Misfits Add - whitelist-only command role; 0 active late-join slots
             # NCRCommander: [ 1, 1 ] # #Sirius Add - whitelist-only command role; 0 active late-join slots
@@ -61,7 +61,7 @@
             # NCRDoctor: [ 1, 1 ]
             NCRMedic: [ 1, 1 ]
             # NCRPrivateFirstClass: [ 5, 5 ]
-            NCRSoldier: [ 5, 5 ]
+            NCRSoldier: [ 5, 5 ] #Sirius Fix: роль открыта
             NCRCadet: [ 5, 5 ]
             #NCRPrisoner : [ 5, 5 ]
             #NCRMPinvestigator : [ 1, 1 ]
@@ -84,9 +84,9 @@
             BoSMidPaladin: [ 1, 1 ]  #Misfits Tweak: 1 slot — Senior Paladin is a rare rank
             BoSMidKnight: [ 2, 2 ]
             # BoSMidScribe: [ 1, 1 ]
-            # BoSPaladin: [ 2, 2 ]  #Misfits Tweak: 3 slots — standard Paladin complement
-            # BoSKnight: [ 3, 3 ]  #Misfits Change /Add/
-            # BoSScribe: [ 2, 2 ]  #Misfits Change /Add/
+            BoSPaladin: [ 1, 1 ] #Sirius Fix: слот под существующий спавнер
+            BoSKnight: [ 1, 1 ] #Sirius Fix: слот под существующий спавнер
+            BoSScribe: [ 1, 1 ] #Sirius Fix: слот под существующий спавнер
             BoSMidSquire: [ 1, 1 ]
             # BoSInitiate: [ 2, 2 ]  #Misfits Change /Add/
             # BoSMidSerf: [ 5, 5 ]
@@ -109,7 +109,7 @@
             CaesarLegionPrimeDecanus: [ 1, 1 ] # Misfits-Legion
             CaesarLegionExplorer: [ 2, 2 ] # Misfits-Legion
             #CaesarLegionOrator: [ 1, 1 ] # Misfits-Legion
-            #CaesarLegionPriestessOfMars: [ 1, 1 ] # Misfits-Legion — Priestess of Mars late-join slot
+            CaesarLegionPriestessOfMars: [ 1, 1 ] #Sirius Fix: слот под существующий спавнер
             CaesarLegionHoundmaster: [ 1, 1 ] # Forge-Legion
             CaesarLegionForgemaster: [ 1, 1 ] # Forge-Legion
             CaesarLegionAcolyteOfMars: [ 1, 1 ]

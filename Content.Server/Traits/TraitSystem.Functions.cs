@@ -674,5 +674,15 @@ public sealed partial class TraitModifyUnarmed : TraitFunction
             melee.AttackRate *= AttackRateModifier.Value;
 
         entityManager.Dirty(uid, melee);
+
+        // Sirius: propagate unarmed trait bonuses to fist weapons (castets/knuckles).
+        entityManager.EnsureComponent<Content.Shared._Sirius.Weapons.Melee.SiriusUnarmedBonusComponent>(uid, out var bonus);
+        if (FlatDamageIncrease != null)
+            bonus.FlatDamageIncrease += FlatDamageIncrease;
+        if (RangeModifier != null)
+            bonus.RangeMultiplier *= RangeModifier.Value;
+        if (AttackRateModifier != null)
+            bonus.AttackRateMultiplier *= AttackRateModifier.Value;
+        entityManager.Dirty(uid, bonus);
     }
 }

@@ -103,6 +103,10 @@
       id: N14LoadoutUniversalOuterNCRDressJacketCO
     - type: loadout
       id: N14LoadoutUniversalOuterNCRQuartermaster
+    - type: loadout # Sirius Add: NCR field jackets
+      id: SiriusLoadoutOuterNCRArmoredFieldJacket
+    - type: loadout # Sirius Add: NCR field jackets
+      id: SiriusLoadoutOuterNCRArmoredFieldJacketLogo
     - type: loadout
       id: N14LoadoutUniversalOuterRobeHubologist
 #NCR

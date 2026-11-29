@@ -662,3 +662,38 @@
 #        - N14BrotherBeep
 #      languagesUnderstood:
 #        - N14BrotherBeep
+
+- type: trait
+  id: N14FastMetabolism
+  category: Physical
+  points: 0
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14SlowMetabolism
+  functions:
+    - !type:TraitAddComponent
+      components:
+        - type: SiriusMetabolism
+          needDecayMultiplier: 1.25
+          chemMetabolismMultiplier: 0.25
+          addictionChanceModifier: 0.15
+          addictionDurationMultiplier: 0.5
+
+- type: trait
+  id: N14SlowMetabolism
+  category: Physical
+  points: 0
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14FastMetabolism
+  functions:
+    - !type:TraitAddComponent
+      components:
+        - type: SiriusMetabolism
+          needDecayMultiplier: 0.892857
+          chemMetabolismMultiplier: 2.0
+          addictionChanceModifier: -0.15

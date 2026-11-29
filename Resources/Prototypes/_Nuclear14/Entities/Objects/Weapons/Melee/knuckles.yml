@@ -26,6 +26,7 @@
     animation: WeaponArcFist
     wideAnimation: WeaponArcFist
     mustBeEquippedToUse: true
+  - type: SiriusFistWeapon # Sirius: unarmed bonuses/perks and disarm apply to castets
   - type: StaminaDamageOnHit
     damage: 15
   - type: ClothingSpeedModifier

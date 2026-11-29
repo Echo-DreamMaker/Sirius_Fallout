@@ -1,0 +1,21 @@
+# Sirius Fix: сны спящих брали слова из английских датасетов (new, say, Aaron...).
+# Берём готовые русские переводы из Resources/Locale/ru-RU/datasets,
+# чтобы каждый вариант сообщения приходил игроку уже локализованным.
+
+- type: localizedDataset
+  id: N14DreamAdjectives
+  values:
+    prefix: adjectives-dataset-
+    count: 396
+
+- type: localizedDataset
+  id: N14DreamVerbs
+  values:
+    prefix: verbs-dataset-
+    count: 631
+
+- type: localizedDataset
+  id: N14DreamNames
+  values:
+    prefix: names-first-dataset-
+    count: 1395

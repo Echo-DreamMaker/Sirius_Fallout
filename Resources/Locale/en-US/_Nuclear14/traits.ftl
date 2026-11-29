@@ -373,3 +373,11 @@ trait-description-N14SpecialAgility =
 trait-name-N14SpecialLuck = Luck
 trait-description-N14SpecialLuck =
     Deal slightly more ranged and melee damage, but lose a little stamina resilience.
+trait-name-N14FastMetabolism = Fast Metabolism
+trait-description-N14FastMetabolism =
+    Your metabolism is accelerated: you get hungry and thirsty faster,
+    but chems act faster and addiction chance is higher.
+trait-name-N14SlowMetabolism = Slow Metabolism
+trait-description-N14SlowMetabolism =
+    Your metabolism is slowed: you get hungry and thirsty slower,
+    chems act slower and addiction chance is lower. Psycho gives 1 less Agility, Buffout gives 1 less Strength.

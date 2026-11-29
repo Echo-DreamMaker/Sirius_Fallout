@@ -8,9 +8,12 @@
   - type: Fixtures
     fixtures:
       itemcollide:
+        # #Sirius Fix: ItemPlacer needs a collision mask to detect placed food/items.
         shape:
           !type:PhysShapeAabb
           bounds: "-0.3,-0.2,0.3,0.5"
+        mask:
+        - TabletopMachineMask
         layer:
         - HighImpassable
         hard: false

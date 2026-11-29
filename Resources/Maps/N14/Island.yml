@@ -303711,7 +303711,19 @@ entities:
     - type: Transform
       parent: 2
       pos: 39.5,15.5
-- proto: MisfitsSpawnPointNCRSoldier
+- proto: MisfitsSpawnPointNCRSoldier #Sirius Fix: спавнер открытой роли солдата НКР
+  entities:
+  - uid: 999020
+    components:
+    - type: Transform
+      parent: 2
+      pos: 121.5,-9.5
+  - uid: 999021
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,15.5
+- proto: MisfitsSpawnPointVaultSalvageSpecialist
   entities:
   - uid: 45795
     components:

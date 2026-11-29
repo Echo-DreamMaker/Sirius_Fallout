@@ -1,6 +1,7 @@
 - type: job
   id: NCRProvost
   setPreference: true
+  whitelisted: true # Sirius Change: роль Провоста НКР — только по WL
   hideWithoutJobWhitelist: true   # Whitelist-only; only visible to whitelisted players
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true

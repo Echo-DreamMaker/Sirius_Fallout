@@ -108,11 +108,11 @@ public sealed partial class CCVars
         GameRoleWhitelist = CVarDef.Create("game.role_whitelist", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    /// Sirius Add: временно сделать все ВЛ-роли свободными. Расовый вайтлист
-    /// (SpeciesPrototype.WhitelistRequired) не затрагивается.
+    /// Sirius Change: ВЛ-роли закрыты по умолчанию. CVar может временно открыть их;
+    /// расовый вайтлист (SpeciesPrototype.WhitelistRequired) не затрагивается.
     /// </summary>
     public static readonly CVarDef<bool>
-        SiriusRoleWhitelistFree = CVarDef.Create("sirius.role_whitelist_free", true, CVar.SERVER | CVar.REPLICATED);
+        SiriusRoleWhitelistFree = CVarDef.Create("sirius.role_whitelist_free", false, CVar.SERVER | CVar.REPLICATED);
 
 
     /// <summary>

@@ -18,11 +18,12 @@ namespace Content.Server.Psionics.Dreams
         private float _accumulator = 0f;
         private float _updateRate = 15f;
 
+        // Sirius Fix: раньше здесь были английские датасеты, из-за чего сны приходили непереведёнными.
         public readonly IReadOnlyList<string> DreamSetPrototypes = new[]
         {
-            "adjectives",
-            "names_first",
-            "verbs",
+            "N14DreamAdjectives",
+            "N14DreamNames",
+            "N14DreamVerbs",
         };
 
         public override void Update(float frameTime)
@@ -42,10 +43,11 @@ namespace Content.Server.Psionics.Dreams
 
                 var setName = _random.Pick(DreamSetPrototypes);
 
-                if (!_prototypeManager.TryIndex<DatasetPrototype>(setName, out var set))
+                if (!_prototypeManager.TryIndex<LocalizedDatasetPrototype>(setName, out var set))
                     return;
 
-                var msg = _random.Pick(set.Values) + "..."; //todo... does the seperator need loc?
+                // Sirius Fix: значение датасета — FTL-ключ, завернуть его нужно до отправки в чат.
+                var msg = Loc.GetString(_random.Pick(set.Values)) + "..."; //todo... does the seperator need loc?
 
                 //Begin Nuclear 14 Changes.
                 var messageWrap = Loc.GetString("chat-manager-send-dream-chat-wrap-message",

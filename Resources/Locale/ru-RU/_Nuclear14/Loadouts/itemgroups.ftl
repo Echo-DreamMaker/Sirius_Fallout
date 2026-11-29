@@ -5,6 +5,7 @@ character-item-group-N14LoadoutMask = Маски
 character-item-group-N14LoadoutSmokeables = Курительные принадлежности
 character-item-group-N14LoadoutLighters = Зажигалки
 character-item-group-N14LoadoutGuns = Оружие
+character-item-group-N14LoadoutSecondary = Вторичное оружие
 character-item-group-N14LoadoutAmmo = Боеприпасы
 character-item-group-N14LoadoutMelee = Холодное оружие
 character-item-group-N14LoadoutNeck = Галстуки

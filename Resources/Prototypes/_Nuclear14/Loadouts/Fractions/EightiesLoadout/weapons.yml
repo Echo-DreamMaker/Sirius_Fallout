@@ -1,11 +1,11 @@
 #Sirius Add: pipe weapons for the Eighties gang. Pistols are cheap, SMGs cost more.
 - type: loadout
   id: SiriusLoadoutEightiesPipePistol
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Eighties

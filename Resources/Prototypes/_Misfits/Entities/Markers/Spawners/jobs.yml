@@ -921,6 +921,15 @@
     layers:
     - state: green
 
+#Sirius Fix: отдельный спавнер для актуальной роли Nightkin.
+- type: entity
+  parent: MisfitsSpawnPointSuperMutant
+  id: MisfitsSpawnPointNightkin
+  name: nightkin
+  components:
+  - type: SpawnPoint
+    job_id: Nightkin
+
 - type: entity
   parent: MisfitsSpawnPointSuperMutant
   id: MisfitsSpawnPointSuperMutantGladiator

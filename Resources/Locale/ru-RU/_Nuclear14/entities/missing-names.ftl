@@ -971,7 +971,8 @@ ent-N14CryoBunkerLadder = бункерный люк
     .desc = люк с лестницей, ведущий вниз, в безопасное место, где можно отдохнуть.
 ent-N14CryoGrenade = крио-граната
     .desc = Б-р-р-р.
-ent-N14CurrencyCap = пробка от бутылки
+# Sirius Change: название валюты — «крышки».
+ent-N14CurrencyCap = крышки
     .desc = крышка от бутылки Nuka-Cola.
 ent-N14CurrencyLegionAureus = ауреус
     .desc = золотая монета, используемая Легионом и племенами как валюта.

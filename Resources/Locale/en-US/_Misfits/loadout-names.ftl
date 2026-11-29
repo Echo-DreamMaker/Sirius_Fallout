@@ -893,3 +893,6 @@ loadout-name-SiriusLoadoutBoSLancerArmor = Brotherhood lancer armor
 loadout-name-SiriusLoadoutBoSHonorGuardArmor = 509th Honor Guard T-51bc power armor
 #Sirius Add: tribal chieftain weapon.
 loadout-name-SiriusLoadoutTribalElderBrushGun = Chieftain's brush gun
+loadout-name-SiriusLoadoutHeadNCRBeretReconArmy = NCR recon beret
+loadout-name-SiriusLoadoutOuterNCRArmoredFieldJacket = NCR armored field jacket
+loadout-name-SiriusLoadoutOuterNCRArmoredFieldJacketLogo = NCR armored field jacket (logo)

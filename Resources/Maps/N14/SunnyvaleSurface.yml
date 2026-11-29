@@ -1099309,7 +1099309,7 @@ entities:
     - type: Transform
       pos: -194.10219,-168.66841
       parent: 1
-- proto: MisfitsSpawnPointBoSHeadKnight
+- proto: MisfitsSpawnPointBoSHonorGuard
   entities:
   - uid: 147430
     components:
@@ -1099434,7 +1099434,7 @@ entities:
     - type: Transform
       pos: -200.5,75.5
       parent: 1
-- proto: MisfitsSpawnPointBoSWestScribe
+- proto: MisfitsSpawnPointBoSArchvist
   entities:
   - uid: 147451
     components:
@@ -1099549,16 +1099549,6 @@ entities:
       parent: 1
 - proto: MisfitsSpawnPointEnclaveJuniorOfficer
   entities:
-  - uid: 147470
-    components:
-    - type: Transform
-      pos: 145.5,337.5
-      parent: 1
-  - uid: 147471
-    components:
-    - type: Transform
-      pos: 145.5,341.5
-      parent: 1
   - uid: 147472
     components:
     - type: Transform
@@ -1099568,6 +1099558,13 @@ entities:
     components:
     - type: Transform
       pos: 153.5,341.5
+      parent: 1
+- proto: MisfitsSpawnPointEnclaveVertibirdPilot
+  entities:
+  - uid: 147471
+    components:
+    - type: Transform
+      pos: 145.5,341.5
       parent: 1
 - proto: MisfitsSpawnPointEnclaveJuniorScientist
   entities:
@@ -1099588,7 +1099585,7 @@ entities:
     - type: Transform
       pos: 166.5,323.5
       parent: 1
-- proto: MisfitsSpawnPointEnclaveReformer
+- proto: SiriusSpawnPointEnclaveCommunicationsOfficer #Sirius Fix: спавнер операционного офицера вместо закрытого EnclaveReformer
   entities:
   - uid: 147479
     components:
@@ -1099722,7 +1099719,7 @@ entities:
     - type: Transform
       pos: 144.5,-160.5
       parent: 1
-- proto: MisfitsSpawnPointNCRMPinvestigator
+- proto: MisfitsSpawnPointNCRMilitaryPoliceSergeant
   entities:
   - uid: 147501
     components:
@@ -1099745,11 +1099742,6 @@ entities:
       parent: 1
 - proto: MisfitsSpawnPointSuperMutant
   entities:
-  - uid: 147504
-    components:
-    - type: Transform
-      pos: 129.5,-96.5
-      parent: 1
   - uid: 147505
     components:
     - type: Transform
@@ -1099760,6 +1099752,13 @@ entities:
     - type: Transform
       pos: 135.5,-98.5
       parent: 1
+- proto: MisfitsSpawnPointNightkin
+  entities:
+  - uid: 147504
+    components:
+    - type: Transform
+      pos: 129.5,-96.5
+      parent: 1
 - proto: MisfitsSpawnPointSuperMutantTribal
   entities:
   - uid: 147507
@@ -1099767,7 +1099766,7 @@ entities:
     - type: Transform
       pos: 197.5,177.5
       parent: 1
-- proto: MisfitsSpawnPointSuperMutantTrooper
+- proto: MisfitsSpawnPointSuperMutantNCRTrooper
   entities:
   - uid: 147508
     components:
@@ -1341511,6 +1341510,28 @@ entities:
     - type: Transform
       pos: 163.5,-129.5
       parent: 1
+- proto: N14SpawnPointNCRSoldier #Sirius Fix: спавнер открытой роли солдата НКР
+  entities:
+  - uid: 999000
+    components:
+    - type: Transform
+      pos: 155.5,-133.5
+      parent: 1
+  - uid: 999001
+    components:
+    - type: Transform
+      pos: 159.5,-129.5
+      parent: 1
+  - uid: 999002
+    components:
+    - type: Transform
+      pos: 162.5,-130.5
+      parent: 1
+  - uid: 999003
+    components:
+    - type: Transform
+      pos: 154.5,-135.5
+      parent: 1
 - proto: N14SpawnPointNCRPlatoonLeader
   entities:
   - uid: 182194
@@ -1341530,14 +1341551,14 @@ entities:
     - type: Transform
       pos: -11.5,-192.5
       parent: 1
-- proto: N14SpawnPointRangerRecruit
+- proto: MisfitsSpawnPointNCRRangerRecruit
   entities:
   - uid: 182197
     components:
     - type: Transform
       pos: 209.5,-33.5
       parent: 1
-- proto: N14SpawnPointRangerVeteran
+- proto: N14SpawnPointNCRRanger
   entities:
   - uid: 182198
     components:
@@ -1342232,7 +1342253,7 @@ entities:
     - type: Transform
       pos: 161.5,-10.5
       parent: 1
-- proto: N14SpawnPointWastelandMusician
+- proto: N14SpawnPointWastelandReporter
   entities:
   - uid: 182329
     components:
@@ -1342271,7 +1342292,7 @@ entities:
     - type: Transform
       pos: 253.5,19.5
       parent: 1
-- proto: N14SpawnPointWastelandScavenger
+- proto: N14SpawnPointWastelander
   entities:
   - uid: 182336
     components:

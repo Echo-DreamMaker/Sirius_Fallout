@@ -7,11 +7,12 @@
   availableFaction:
   - Enclave
   completetime: 25
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 1200
-    Steel: 2800
-    ScrapElectronic: 400
-    Glass: 2000
+    Circuitry: 4800
+    Steel: 11200
+    ScrapElectronic: 1600
+    Glass: 8000
 
 - type: latheRecipe
   id: SiriusPlasmaRifleAuto
@@ -20,12 +21,13 @@
   availableFaction:
   - Enclave
   completetime: 40
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 1500
-    Steel: 3500
-    ScrapElectronic: 700
-    Glass: 2500
-    Plastic: 1000
+    Circuitry: 6000
+    Steel: 14000
+    ScrapElectronic: 2800
+    Glass: 10000
+    Plastic: 4000
 
 - type: latheRecipe
   id: SiriusPlasmaPistol
@@ -50,12 +52,13 @@
   availableFaction:
   - Enclave
   completetime: 20
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 110
-    Steel: 2400
-    ScrapElectronic: 400
-    Glass: 200
-    Plastic: 500
+    Circuitry: 440
+    Steel: 9600
+    ScrapElectronic: 1600
+    Glass: 800
+    Plastic: 2000
 
 - type: latheRecipe
   id: SiriusLaserRifleAuto
@@ -79,13 +82,14 @@
   availableFaction:
   - Enclave
   completetime: 27
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 145
-    Steel: 2800
-    ScrapElectronic: 700
-    Glass: 400
-    N14Gold: 150
-    Plastic: 750
+    Circuitry: 580
+    Steel: 11200
+    ScrapElectronic: 2800
+    Glass: 1600
+    N14Gold: 600
+    Plastic: 3000
 
 - type: latheRecipe
   id: SiriusLaserPistol
@@ -94,9 +98,10 @@
   availableFaction:
   - Enclave
   completetime: 12
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 90
-    Steel: 1400
-    ScrapElectronic: 250
-    Glass: 150
-    Plastic: 250
+    Circuitry: 360
+    Steel: 5600
+    ScrapElectronic: 1000
+    Glass: 600
+    Plastic: 1000

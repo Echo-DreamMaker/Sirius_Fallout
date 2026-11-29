@@ -60,8 +60,8 @@ public sealed class JobWhitelistManager : IPostInjectInit
 
     public bool IsAllowed(ICommonSession session, ProtoId<JobPrototype> job)
     {
-        // Sirius Add: временно все ВЛ-роли свободны. IsWhitelisted и рассылка
-        // MsgJobWhitelist не трогаются — они разблокируют вайтлист-расы.
+        // Sirius Change: ВЛ-роли закрыты по умолчанию; CVar может временно открыть их.
+        // IsWhitelisted и рассылка MsgJobWhitelist не трогаются — они разблокируют вайтлист-расы.
         if (_config.GetCVar(CCVars.SiriusRoleWhitelistFree))
             return true;
 

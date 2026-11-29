@@ -243,7 +243,7 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
         return 1f + Math.Clamp(bleedAmount / 2f, 0f, 1f);
     }
 
-    /// <summary>#Sirius Change: 5% of infection chance per cleanliness state; progression still moves 1 tick/minute per state.</summary>
+    /// <summary>#Sirius Change: 10% of infection chance per cleanliness state; progression still moves 1 tick/minute per state.</summary>
     public static int DirtinessDelta(SiriusDirtyState state) => 3 - (int) state;
 
     public static float InfectionTicksPerMinute(LimbTreatment treatment, bool lyingOnBed, SiriusDirtyState dirt)
@@ -360,8 +360,8 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     private void CheckInfectionSources(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
     {
         var dirty = GetDirtState(uid);
-        // #Sirius Change: 5% of infection chance per cleanliness state.
-        var dirtyChance = DirtinessDelta(dirty) * 0.05f;
+        // #Sirius Change: 10% of infection chance per cleanliness state (2x cleanliness influence).
+        var dirtyChance = DirtinessDelta(dirty) * 0.10f;
         TryComp<BloodstreamComponent>(uid, out var blood);
 
         foreach (var part in _body.GetBodyChildren(uid))
@@ -399,14 +399,14 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
             if (carrier.WoundStability[slot] < StabilitySeconds)
                 continue;
 
-            // #Sirius Change: near-destroyed limb = 12.5%, 100% bleeding doubles it.
-            // Cleanliness adds/removes 5% per state, so the maximum is 40%.
+            // #Sirius Change: base infection chance halved, cleanliness influence doubled (10% per state).
+            // Near-destroyed limb = 6.25%, 100% bleeding doubles it; maximum is 45%.
             var maxDamage = Math.Max(part.Component.SeverIntegrity, 1f);
-            var chance = GetDamagePercent(damage, maxDamage) / 800f;
+            var chance = GetDamagePercent(damage, maxDamage) / 1600f;
             chance *= blood is null ? 1f : GetBleedingMultiplier(blood.BleedAmount);
             chance += dirtyChance;
 
-            if (chance > 0f && _random.Prob(Math.Clamp(chance, 0f, 0.4f)))
+            if (chance > 0f && _random.Prob(Math.Clamp(chance, 0f, 0.45f)))
                 InfectPart(uid, part.Id);
         }
     }

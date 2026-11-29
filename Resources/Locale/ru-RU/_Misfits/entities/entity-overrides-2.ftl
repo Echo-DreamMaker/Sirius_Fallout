@@ -493,6 +493,7 @@ ent-MisfitsSpawnPointOffDuty = Братство вне службы
 ent-MisfitsSpawnPointSentientDeathclaw = Бвонзамди
 ent-MisfitsSpawnPointSentientDeathclawRegular = разумный коготь смерти
 ent-MisfitsSpawnPointSuperMutant = супермутант
+ent-MisfitsSpawnPointNightkin = Ночкин
 ent-MisfitsSpawnPointSuperMutantFollowerDoctor = врач-супермутант Последователей
 ent-MisfitsSpawnPointSuperMutantGladiator = супермутант-гладиатор
 ent-MisfitsSpawnPointSuperMutantNCRRanger = супермутант-рейнджер НКР

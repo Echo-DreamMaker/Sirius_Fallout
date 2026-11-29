@@ -1,6 +1,6 @@
 - type: job
   id: NCRSoldier
-  setPreference: false # RETIRED вЂ” replaced by NCRCadet (NCR Trooper)
+  setPreference: true #Sirius Fix: роль солдата НКР снова доступна для выбора
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 20

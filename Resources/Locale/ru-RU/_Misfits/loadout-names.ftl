@@ -1156,3 +1156,6 @@ loadout-name-SiriusLoadoutBoSLancerArmor = броня лансера Братс�
 loadout-name-SiriusLoadoutBoSHonorGuardArmor = силовая броня T-51bc почётного караула 509-го Братства Стали
 #Sirius Add: оружие вождя племени.
 loadout-name-SiriusLoadoutTribalElderBrushGun = Очиститель зарослей вождя
+loadout-name-SiriusLoadoutHeadNCRBeretReconArmy = берет разведчика НКР
+loadout-name-SiriusLoadoutOuterNCRArmoredFieldJacket = бронированная полевая куртка НКР
+loadout-name-SiriusLoadoutOuterNCRArmoredFieldJacketLogo = бронированная полевая куртка НКР (эмблема)

@@ -178,3 +178,30 @@
     min: 72000 # 20 hours veterancy unlock
   items:
   - N14ClothingHeadHatNCRMPBeret
+
+# Sirius Add: recon beret for regular NCR troops
+- type: loadout
+  id: SiriusLoadoutHeadNCRBeretReconArmy
+  category: Head
+  cost: 1
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutHead
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRCadet
+        - NCRNCO
+        - NCRWS
+        - NCREngineer
+        - NCRMedic
+        - NCRHeavyTrooper
+        - NCRHeavyTrooperLead
+        - NCRVertibirdPilot
+        - NCRRO
+        - NCRDoctor
+        - NCRExecutiveOfficer
+        - NCRPlatoonLeader
+        - NCRCommander
+        - NCRLTCol
+  items:
+    - N14ClothingHeadHatNCRBeretRecon

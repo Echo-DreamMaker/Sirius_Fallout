@@ -14,6 +14,7 @@
   subCategories:
   - Energy
   - Firearms
+  - Secondary # Sirius Add
   - Melee
 
 - type: loadoutCategory
@@ -21,6 +22,9 @@
 
 - type: loadoutCategory
   id: Firearms
+
+- type: loadoutCategory
+  id: Secondary # Sirius Add
 
 - type: loadoutCategory
   id: Melee

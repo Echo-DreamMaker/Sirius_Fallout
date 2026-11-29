@@ -23,6 +23,8 @@ using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chat;
+using Content.Shared.Nutrition.Components;
+using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
@@ -74,11 +76,18 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     // #Sirius Add: viral progression is four times slower than the shared disease clock.
     public const float VirusTickRateDivisor = 4f;
 
+    // #Sirius Change: base disease and virus ticks are 2x slower.
+    public const float BaseTickRateDivisor = 2f;
+
     // #Sirius Add: vaccinations need a five-minute observation window before they immunize.
     public const float VaccinationSeconds = 300f;
 
     // #Sirius Add: lethal disease damage is poison; lethal virus damage is cellular.
     public const float LethalDamageAmount = 300f;
+
+    // #Sirius Change: base disease/virus source chances halved; character cleanliness influence doubled.
+    public const float BaseDiseaseSourceChanceMultiplier = 0.5f;
+    public const float CleanlinessChanceInfluencePerDelta = 0.20f;
 
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
@@ -102,6 +111,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     [Dependency] private readonly StandingStateSystem _standing = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly StatusEffectsSystem _status = default!;
+    [Dependency] private readonly HungerSystem _hunger = default!;
+    [Dependency] private readonly ThirstSystem _thirst = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -121,6 +132,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         SubscribeLocalEvent<SiriusDiseaseCarrierComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<SiriusDiseaseCarrierComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<SiriusDiseaseCarrierComponent, MobStateChangedEvent>(OnMobStateChanged);
+        // #Sirius Add: supermutants are immune to diseases.
+        SubscribeLocalEvent<SuperMutantComponent, ComponentStartup>(OnSuperMutantStartup);
     }
 
     private void OnMobInit(Entity<MobStateComponent> ent, ref MapInitEvent args)
@@ -169,6 +182,13 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
             return;
 
         ClearAll(ent.Owner, ent.Comp);
+    }
+
+    // #Sirius Add: supermutants cannot carry or contract diseases.
+    private void OnSuperMutantStartup(Entity<SuperMutantComponent> ent, ref ComponentStartup args)
+    {
+        if (TryComp(ent, out SiriusDiseaseCarrierComponent? carrier))
+            ClearAll(ent.Owner, carrier);
     }
 
     /// <summary>
@@ -240,7 +260,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                 var multiplier = GetSuppressorMultiplier(uid, disease);
                 // #Sirius Add: some viruses advance faster than the global tick clock, but every
                 // virus is four times slower than diseases after the global balance pass.
-                var scaledTime = frameTime * multiplier * disease.TickRateMultiplier;
+                // #Sirius Change: base ticks slowed by 2x for diseases and viruses.
+                var scaledTime = frameTime * multiplier * disease.TickRateMultiplier / BaseTickRateDivisor;
                 if (isVirus)
                     scaledTime /= VirusTickRateDivisor;
 
@@ -345,6 +366,64 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     /// #Sirius Add: virus stage from accumulated ticks. 0–30 incubation, 31–60 mild, 61+ severe.
     /// </summary>
     public static int GetVirusStage(float ticks) => GetStage(VirusStageThresholds, ticks);
+
+    /// <summary>#Sirius Change: incubation has no debuffs; mild applies half; severe applies full.</summary>
+    public static bool IsMildDebuffStage(SiriusDiseasePrototype disease, int stage)
+    {
+        return disease.Stages.Count >= 3 && stage == 1;
+    }
+
+    public static float GetDebuffScale(SiriusDiseasePrototype disease, int stage)
+    {
+        if (disease.Stages.Count <= 1)
+            return 1f;
+        if (stage <= 0)
+            return 0f;
+        if (IsMildDebuffStage(disease, stage))
+            return 0.5f;
+        return 1f;
+    }
+
+    public static int ScaleDebuffInt(SiriusDiseasePrototype disease, int stage, int amount)
+    {
+        if (amount == 0)
+            return 0;
+
+        var scale = GetDebuffScale(disease, stage);
+        if (scale <= 0f)
+            return 0;
+        if (scale >= 1f)
+            return amount;
+
+        var scaled = (int) Math.Ceiling(Math.Abs(amount) * scale);
+        return Math.Sign(amount) * scaled;
+    }
+
+    public static float ScaleDebuffFloat(SiriusDiseasePrototype disease, int stage, float amount, float neutral = 0f)
+    {
+        var scale = GetDebuffScale(disease, stage);
+        if (scale <= 0f)
+            return neutral;
+        if (scale >= 1f)
+            return amount;
+
+        return neutral + (amount - neutral) * scale;
+    }
+
+    /// <summary>#Sirius Change: character cleanliness scales disease/virus catch chances. Doubled influence.</summary>
+    public static float GetCleanlinessChanceMultiplier(SiriusDirtyState state)
+    {
+        var delta = SiriusWoundInfectionSystem.DirtinessDelta(state);
+        return Math.Clamp(1f + delta * CleanlinessChanceInfluencePerDelta, 0.25f, 2.0f);
+    }
+
+    private float GetCleanlinessChanceMultiplier(EntityUid uid)
+    {
+        var state = TryComp(uid, out SiriusDirtyComponent? dirty)
+            ? dirty.State
+            : SiriusDirtyState.SlightlySmelly;
+        return GetCleanlinessChanceMultiplier(state);
+    }
 
     /// <summary>
     /// #Sirius Change: clean and dirty water chances are separate; showers never spread viruses.
@@ -476,11 +555,22 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
             return false;
         if (carrier.Diseases.ContainsKey(diseaseId) || carrier.Immunities.Contains(diseaseId))
             return false;
+        // #Sirius Add: supermutants are immune to diseases.
+        if (HasComp<SuperMutantComponent>(target))
+            return false;
         if (!_proto.TryIndex(diseaseId, out var disease))
             return false;
         if (chance <= 0f)
             return false;
-        if (chance < 1f && !_random.Prob(Math.Clamp(chance, 0f, 1f)))
+
+        // #Sirius Change: base disease/virus catch chances halved, cleanliness influence doubled.
+        var guaranteed = chance >= 1f;
+        var state = TryComp(target, out SiriusDirtyComponent? dirty)
+            ? dirty.State
+            : SiriusDirtyState.SlightlySmelly;
+        chance *= BaseDiseaseSourceChanceMultiplier * GetCleanlinessChanceMultiplier(state);
+
+        if (!guaranteed && chance < 1f && !_random.Prob(Math.Clamp(chance, 0f, 1f)))
             return false;
 
         return AddDiseaseInternal(target, carrier, disease, targetPart);
@@ -503,6 +593,9 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         EntityUid? targetPart)
     {
         if (carrier.Diseases.ContainsKey(disease.ID))
+            return false;
+        // #Sirius Add: supermutants are immune to diseases.
+        if (HasComp<SuperMutantComponent>(target))
             return false;
 
         var slot = ResolveTargetSlot(disease, target, targetPart);
@@ -661,8 +754,13 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         {
             if (effect.Stages.Count > 0 && !effect.Stages.Contains(instance.Stage))
                 continue;
+            if (disease.Stages.Count > 1 && instance.Stage <= 0 && effect.Stages.Count == 0
+                && !IsNonDebuffEffect(effect))
+                continue;
             if (!_random.Prob(effect.Probability))
                 continue;
+
+            var scale = SiriusDiseaseSystem.GetDebuffScale(disease, instance.Stage);
 
             // #Sirius Add: chat emotes and cough fits are server-only.
             if (effect is SiriusDiseaseEmoteEffect emote)
@@ -670,7 +768,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
             else if (effect is SiriusDiseaseCoughEffect cough)
             {
                 _chat.TryEmoteWithChat(args.Target, cough.EmoteId, forceEmote: true);
-                _stun.TryStun(args.Target, TimeSpan.FromSeconds(cough.StunDuration), refresh: true);
+                _stun.TryStun(args.Target, TimeSpan.FromSeconds(cough.StunDuration * scale), refresh: true);
             }
             else if (effect is SiriusDiseaseRageStrikeEffect strike)
                 TryRageStrike(args.Target, strike);
@@ -686,9 +784,55 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                     _chat.TrySendInGameICMessage(args.Target, Loc.GetString(_random.Pick(furrySpeech.Phrases)),
                         InGameICChatType.Speak, hideChat: false, checkRadioPrefix: false);
             }
+            else if (effect is SiriusDiseaseDamageEffect damageEffect)
+            {
+                // #Sirius Change: mild phase applies half debuff damage.
+                var spec = new DamageSpecifier();
+                foreach (var (type, amount) in damageEffect.Damage)
+                    spec.DamageDict[type] = amount * scale;
+
+                var damageTarget = damageEffect.TargetOnly && args.TargetPart is { } part
+                    ? part
+                    : args.Target;
+                _damageable.TryChangeDamage(damageTarget, spec, interruptsDoAfters: false, canSever: false);
+            }
+            else if (effect is SiriusDiseaseNutritionEffect nutrition)
+            {
+                if (nutrition.Kind == SiriusNutritionKind.Hunger)
+                {
+                    _hunger.ModifyHunger(args.Target, nutrition.Amount * scale);
+                }
+                else if (TryComp(args.Target, out ThirstComponent? thirst))
+                {
+                    _thirst.ModifyThirst(args.Target, thirst, nutrition.Amount * scale);
+                }
+            }
+            else if (effect is SiriusDiseaseStatusEffectEffect status)
+            {
+                _status.TryAddStatusEffect(
+                    args.Target,
+                    status.Key,
+                    TimeSpan.FromSeconds(status.Duration * scale),
+                    status.Refresh);
+            }
             else
                 effect.Effect(args);
         }
+    }
+
+    // #Sirius Change: non-debuff flavor/transmission effects may apply in incubation if explicitly unstaged.
+    private static bool IsNonDebuffEffect(SiriusDiseaseEffect effect)
+    {
+        return effect is SiriusDiseasePopupEffect
+            or SiriusDiseaseEmoteEffect
+            or SiriusDiseaseCoughEffect
+            or SiriusDiseaseBloodMutationEffect
+            or SiriusDiseaseSpeciesMutationEffect
+            or SiriusDiseaseFurrySpeechEffect
+            or SiriusDiseaseFurryMarkingEffect
+            or SiriusDiseaseContactSpreadEffect
+            or SiriusDiseaseMeleeSpreadEffect
+            or SiriusDiseaseRageStrikeEffect;
     }
 
     /// <summary>
@@ -921,6 +1065,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         var (inWater, dirtyWater) = GetWaterContact(uid);
         var wet = _status.HasStatusEffect(uid, SiriusDirtySystem.WetKey);
         var shower = IsInActiveShower(uid);
+        var cleanlinessMultiplier = GetCleanlinessChanceMultiplier(uid);
 
         foreach (var disease in _proto.EnumeratePrototypes<SiriusDiseasePrototype>())
         {
@@ -934,7 +1079,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                 switch (source)
                 {
                     case SiriusWetSource wetSource:
-                        if (carrier.WetSeconds >= wetSource.MinSeconds && _random.Prob(source.Chance))
+                        if (carrier.WetSeconds >= wetSource.MinSeconds
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 
@@ -955,7 +1101,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                             && carrier.Diseases.Keys.Any(id => id.Id == waterSource.CarrierDisease))
                             chance = waterSource.CarrierChance;
 
-                        if (chance > 0f && _random.Prob(chance))
+                        if (chance > 0f && _random.Prob(chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 
@@ -980,19 +1126,21 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
 
                         exposed = hasReagent ? exposed + SourceCheckInterval : 0f;
                         carrier.ExposureSeconds[disease.ID] = exposed;
-                        if (exposed >= abuseSource.MinSeconds && _random.Prob(source.Chance))
+                        if (exposed >= abuseSource.MinSeconds
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 
                     // #Sirius Add: radiation sickness lasts exactly as long as radiation in the body.
                     case SiriusRadiationSource:
-                        if (HasRadiation(uid) && _random.Prob(source.Chance))
+                        if (HasRadiation(uid)
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 
                     case SiriusIngestionSource ingestionSource:
                         if (carrier.RecentlyEatenFoods.Overlaps(ingestionSource.Prototypes)
-                            && _random.Prob(source.Chance))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 
@@ -1000,7 +1148,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                         foreach (var reagent in reagentSource.Reagents)
                         {
                             if (GetReagentAmount(uid, reagent) >= reagentSource.MinAmount
-                                && _random.Prob(source.Chance))
+                                && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             {
                                 AddDisease(uid, disease.ID);
                                 break;
@@ -1009,17 +1157,20 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                         break;
 
                     case SiriusPoisonWaterSource:
-                        if (IsInPoisonWater(uid) && _random.Prob(source.Chance))
+                        if (IsInPoisonWater(uid)
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 
                     case SiriusSwampTileSource:
-                        if (IsOnSwampTile(uid) && !HasGasHeadProtection(uid) && _random.Prob(source.Chance))
+                        if (IsOnSwampTile(uid) && !HasGasHeadProtection(uid)
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 
                     case SiriusSleepingMattressSource:
-                        if (IsSleepingOnBareMattress(uid, carrier) && _random.Prob(source.Chance))
+                        if (IsSleepingOnBareMattress(uid, carrier)
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
                             AddDisease(uid, disease.ID);
                         break;
 

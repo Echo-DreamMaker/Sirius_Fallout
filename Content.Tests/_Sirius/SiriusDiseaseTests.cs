@@ -95,14 +95,14 @@ public sealed class SiriusDiseaseTests
     }
 
     [Test]
-    public void WorstPossibleChanceIsTwentyPercent()
+    public void WorstPossibleChanceIsFortyTwoPointFivePercent()
     {
-        // #Sirius Change: damage, dirtiness and the ceiling were halved a second time.
+        // #Sirius Change: base infection chance halved, cleanliness influence doubled.
         var damageChance = SiriusWoundInfectionSystem.GetDamagePercent(90f, 90f) / 1600f;
         var bleedingChance = damageChance * SiriusWoundInfectionSystem.GetBleedingMultiplier(2f);
-        var chance = bleedingChance + SiriusWoundInfectionSystem.DirtinessDelta(SiriusDirtyState.Animal) * 0.025f;
+        var chance = bleedingChance + SiriusWoundInfectionSystem.DirtinessDelta(SiriusDirtyState.Animal) * 0.10f;
 
-        Assert.That(chance, Is.EqualTo(0.2f).Within(0.0001f));
+        Assert.That(chance, Is.EqualTo(0.425f).Within(0.0001f));
     }
 
     [Test]
@@ -141,11 +141,11 @@ public sealed class SiriusDiseaseTests
         var neutral = SiriusDirtyState.SlightlySmelly;
         Assert.Multiple(() =>
         {
-            // #Sirius Change: every organ chance was halved a second time.
-            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(90f, 90f, 0f, neutral), Is.EqualTo(0.03125f).Within(0.0001f));
-            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(45f, 90f, 0f, neutral), Is.EqualTo(0.015625f).Within(0.0001f));
-            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(90f, 90f, 2f, neutral), Is.EqualTo(0.0625f).Within(0.0001f));
-            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(90f, 90f, 2f, SiriusDirtyState.Animal), Is.EqualTo(0.1375f).Within(0.0001f));
+            // #Sirius Change: base infection chance halved, cleanliness influence doubled.
+            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(90f, 90f, 0f, neutral), Is.EqualTo(0.015625f).Within(0.0001f));
+            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(45f, 90f, 0f, neutral), Is.EqualTo(0.0078125f).Within(0.0001f));
+            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(90f, 90f, 2f, neutral), Is.EqualTo(0.03125f).Within(0.0001f));
+            Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(90f, 90f, 2f, SiriusDirtyState.Animal), Is.EqualTo(0.18125f).Within(0.0001f));
             Assert.That(SiriusOrganInfectionSystem.GetInfectionChance(90f, 90f, 2f, SiriusDirtyState.Fragrant), Is.Zero);
         });
     }

@@ -468,22 +468,33 @@ public sealed partial class SiriusLoadoutWindow : FancyWindow
     // #Sirius Change: reset all selected loadouts for this job.
     private void ResetLoadout()
     {
+        // Sirius Fix: clear both job-specific and legacy/global selected prefs that affect
+        // this job. Legacy/global prefs are hidden from the UI but still count for points
+        // and item-group limits, which caused "category occupied" and points restoring.
+        var newPrefs = new HashSet<LoadoutPreference>();
         var changed = false;
-        foreach (var pref in _profile.LoadoutPreferences.ToList())
+        foreach (var pref in _profile.LoadoutPreferences)
         {
-            if (pref.JobName != _job.ID || !pref.Selected)
+            var affectsJob = pref.JobName == _job.ID || string.IsNullOrEmpty(pref.JobName);
+            if (pref.Selected && affectsJob)
+            {
+                changed = true;
                 continue;
+            }
 
-            _profile = _profile.WithLoadoutPreference(
-                pref.LoadoutName, false,
-                pref.CustomName, pref.CustomDescription, pref.CustomColorTint, pref.CustomHeirloom,
-                _job.ID);
-            changed = true;
+            newPrefs.Add(pref);
         }
 
         if (!changed)
             return;
 
+        // Sirius Fix: HumanoidCharacterProfile.LoadoutPreferences is read-only; use WithLoadoutPreference.
+        foreach (var pref in _profile.LoadoutPreferences.ToArray())
+        {
+            var affectsJob = pref.JobName == _job.ID || string.IsNullOrEmpty(pref.JobName);
+            if (pref.Selected && affectsJob)
+                _profile = _profile.WithLoadoutPreference(pref.LoadoutName, false, jobId: pref.JobName);
+        }
         _profile = _applyProfile(_profile);
         _reloadPreview();
         Refresh();

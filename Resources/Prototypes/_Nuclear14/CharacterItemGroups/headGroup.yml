@@ -83,6 +83,8 @@
       id: MisfitsLoadoutHeadArmyBeretRanger
     - type: loadout
       id: MisfitsLoadoutHeadNCRBeretRecon
+    - type: loadout # Sirius Add: recon beret for regular NCR troops
+      id: SiriusLoadoutHeadNCRBeretReconArmy
     - type: loadout
       id: MisfitsLoadoutHeadRanger
     - type: loadout
