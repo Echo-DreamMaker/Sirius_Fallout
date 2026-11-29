@@ -65,11 +65,11 @@ public sealed partial class SiriusDiseasePrototype : IPrototype
 
     /// <summary>#Sirius Add: optional per-virus text visible in details range.</summary>
     [DataField]
-    public LocId ExamineMild { get; private set; } = string.Empty;
+    public LocId? ExamineMild { get; private set; }
 
     /// <summary>#Sirius Add: optional per-virus text for the severe stage.</summary>
     [DataField]
-    public LocId ExamineSevere { get; private set; } = string.Empty;
+    public LocId? ExamineSevere { get; private set; }
 
     [DataField]
     public List<SiriusDiseaseSource> Sources { get; private set; } = new();

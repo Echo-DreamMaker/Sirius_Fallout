@@ -149,10 +149,10 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                 continue;
 
             var text = disease.ExamineMild;
-            if (string.IsNullOrEmpty(text))
+            if (text is not { } mild || string.IsNullOrEmpty(mild.Id))
                 continue;
 
-            args.PushMarkup($"[color=#d38b2a]{Loc.GetString(text)}[/color]");
+            args.PushMarkup($"[color=#d38b2a]{Loc.GetString(mild)}[/color]");
         }
     }
 

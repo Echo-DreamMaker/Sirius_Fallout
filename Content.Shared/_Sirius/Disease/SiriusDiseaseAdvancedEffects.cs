@@ -228,7 +228,7 @@ public sealed partial class SiriusDiseaseSpeciesMutationEffect : SiriusDiseaseEf
 [DataDefinition]
 public sealed partial class SiriusDiseaseFurrySpeechEffect : SiriusDiseaseEffect
 {
-    [DataField]
+    [DataField("owoAccent")]
     public bool OwOAccent { get; private set; } = true;
 
     [DataField]
