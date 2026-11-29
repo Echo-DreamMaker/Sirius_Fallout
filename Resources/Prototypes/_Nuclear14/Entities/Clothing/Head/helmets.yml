@@ -670,13 +670,14 @@
   parent: N14ClothingHeadHatBaseHelmetMetal
   id: N14ClothingHeadHatChineseHelmetMk2
   name: special ops chinese helmet
-  # Misfits Edit - Marked NVGs as broken (never had functional toggle). Desc now says electronics died long ago.
-  description: A chinese rounded black helmet. The integrated night vision electronics died long ago — just a relic now.
+  description: A chinese rounded black helmet with integrated night vision. # Sirius Change: enable NV toggle
   components:
   - type: Sprite
     sprite: _Nuclear14/Clothing/Head/FalloutHelmets/chinesespecialhelmet.rsi
   - type: Clothing
     sprite: _Nuclear14/Clothing/Head/FalloutHelmets/chinesespecialhelmet.rsi
+  - type: NightVision # Sirius Change: NV toggle as described
+    isEquipment: true
 
 - type: entity
   parent: N14ClothingHeadHatBaseHelmetMetal

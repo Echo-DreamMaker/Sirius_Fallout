@@ -4,6 +4,8 @@
 - type: job
   id: EnclaveVertibirdPilot
   setPreference: true
+  whitelisted: true # Sirius Change: фракция Анклав — только по WL
+  hideWithoutJobWhitelist: true # Sirius Change: скрывать роль без WL
   jobWhitelistBypassesRoleTimers: true
   weight: 112
   displayWeight: 127

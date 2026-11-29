@@ -55,6 +55,7 @@
     back:
     - N14BoxPlasticFilledWastelander
     - N14Binoculars
+    - N14Machete # Sirius Add: brush clearer for sheriff
 
 - type: playTimeTracker
   id: TownSheriff

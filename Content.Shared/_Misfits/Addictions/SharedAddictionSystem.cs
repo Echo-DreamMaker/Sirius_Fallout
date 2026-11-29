@@ -119,7 +119,16 @@ public abstract class SharedAddictionSystem : EntitySystem
         }
         else
         {
-            _statusEffects.TryAddTime(uid, StatusEffectKey, TimeSpan.FromSeconds(addictionTime), status);
+            // #Sirius Change: refresh non-permanent addictions to requested duration (30 min default)
+            // instead of accumulating time every metabolism tick. Permanent addictions stay permanent.
+            var refreshTime = permanent
+                ? TimeSpan.FromDays(3650)
+                : TimeSpan.FromSeconds(addictionTime);
+
+            if (!permanent && TryComp<AddictedComponent>(uid, out var existingAddicted) && existingAddicted.Permanent)
+                refreshTime = TimeSpan.FromDays(3650);
+
+            _statusEffects.TrySetTime(uid, StatusEffectKey, refreshTime, status);
         }
 
         // Store drug name and increment dose count on the component

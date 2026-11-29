@@ -20,6 +20,7 @@ character-minPlayers-requirement = Minimum {$min} players required
 loadout-category-Bags = Bags
 loadout-category-Duffel = Duffel Bags
 loadout-category-Satchel = Satchels
+loadout-category-Secondary = Secondary
 
 # Character item groups
 character-item-group-N14LodaoutBags = Bags

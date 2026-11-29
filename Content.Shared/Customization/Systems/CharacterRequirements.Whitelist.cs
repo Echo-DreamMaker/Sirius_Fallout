@@ -32,8 +32,8 @@ public sealed partial class CharacterWhitelistRequirement : CharacterRequirement
         int depth = 0)
     {
         reason = null;
-        // Sirius Add: ВЛ-роли временно свободны. Расовый whitelist этим не
-        // затрагивается — требование проверяется только для джоб.
+        // Sirius Change: ВЛ-роли закрыты по умолчанию; CVar может временно открыть их.
+        // Расовый whitelist этим не затрагивается — требование проверяется только для джоб.
         if (configManager.IsCVarRegistered("sirius.role_whitelist_free") &&
             configManager.GetCVar(CCVars.SiriusRoleWhitelistFree))
             return true;

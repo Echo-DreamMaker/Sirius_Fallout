@@ -301,6 +301,7 @@
   items:
     - N14ClothingUniformNCRMedicVariant
 
+# Sirius Fix: cavalry stetson was gated behind RidingPerk+40h NCR time, making it unselectable for most roles.
 - type: loadout
   id: LoadoutNCRStetson
   category: Head
@@ -320,7 +321,6 @@
         - NCRWS
         - NCRHeavyTrooper
         - NCRCadet
-
         - NCRMilitaryPoliceRecruit
         - NCRMilitaryPoliceSergeant
         - NCRMilitaryPoliceCaptain
@@ -329,17 +329,7 @@
         - NCRVeteranRanger
         - NCRRO
         - NCRCitizen
-
-        - NCRMilitaryPoliceCaptain
-        - NCRMilitaryPoliceSergeant
-        - NCRMilitaryPoliceRecruit
-        - NCRRangerMedic # #Misfits Add - Ranger Medic
-    - !type:CharacterDepartmentTimeRequirement
-      department: NCR
-      min: 144000 # 40 hours, work for that hat!
-    - !type:CharacterTraitRequirement
-      traits:
-      - N14RidingPerk
+        - NCRRangerMedic
   items:
     - N14ClothingHeadHatNCRStetson
 

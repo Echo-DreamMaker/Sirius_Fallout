@@ -285,3 +285,58 @@
     min: 72000 # 20 hours veterancy unlock
   items:
   - N14ClothingNeckNCRMPCoat
+
+# Sirius Add: NCR field jackets available in loadout
+- type: loadout
+  id: SiriusLoadoutOuterNCRArmoredFieldJacket
+  category: Outer
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRCadet
+        - NCRNCO
+        - NCRWS
+        - NCREngineer
+        - NCRMedic
+        - NCRHeavyTrooper
+        - NCRHeavyTrooperLead
+        - NCRVertibirdPilot
+        - NCRRO
+        - NCRDoctor
+        - NCRExecutiveOfficer
+        - NCRPlatoonLeader
+        - NCRCommander
+        - NCRLTCol
+  items:
+    - N14ClothingOuterNCRArmoredFieldJacket
+
+- type: loadout
+  id: SiriusLoadoutOuterNCRArmoredFieldJacketLogo
+  category: Outer
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRCadet
+        - NCRNCO
+        - NCRWS
+        - NCREngineer
+        - NCRMedic
+        - NCRHeavyTrooper
+        - NCRHeavyTrooperLead
+        - NCRVertibirdPilot
+        - NCRRO
+        - NCRDoctor
+        - NCRExecutiveOfficer
+        - NCRPlatoonLeader
+        - NCRCommander
+        - NCRLTCol
+  items:
+    - N14ClothingOuterNCRArmoredFieldJacketLogo

@@ -8,52 +8,7 @@
 
 
     ##MARK: Револьверы
-    - type: loadout
-      id: N14LoadoutWeaponRevolver9mm
-    - type: loadout
-      id: N14LoadoutWeaponRevolver44Magnun
-    - type: loadout
-      id: N14LoadoutWeaponRevolver10mm
-    - type: loadout
-      id: N14LoadoutWeaponRevolver44Tribal
-    - type: loadout
-      id: N14LoadoutWeaponRevolver44TribalUpgraded
-    - type: loadout
-      id: N14LoadoutWeaponRevolver44TribalUpgradedExtra
-    - type: loadout
-      id: N14LoadoutWeaponRevolver45-70Handcannon
-    - type: loadout
-      id: N14LoadoutWeaponRevolver45-70HandcannonUpgraded
-    - type: loadout
-      id: N14LoadoutWeaponRevolver45-70Hunter
-    - type: loadout
-      id: N14LoadoutWeaponRevolverWebley
-
-
-
     ##MARK: Пистолеты
-    - type: loadout # #Sirius Add: Eighties pipe weapons
-      id: SiriusLoadoutEightiesPipePistol
-    - type: loadout
-      id: N14LoadoutWeaponPistol10mmPipe
-    - type: loadout
-      id: N14LoadoutWeaponPistol9mm
-    - type: loadout
-      id: N14LoadoutWeaponPistol9mmChinese
-    - type: loadout
-      id: N14LoadoutWeaponPistolWebley
-    - type: loadout
-      id: N14LoadoutWeaponPistol22lr
-    - type: loadout
-      id: N14LoadoutWeaponPistol45Colt
-    - type: loadout
-      id: N14LoadoutWeaponDesertEagle44
-    - type: loadout
-      id: N14LoadoutWeaponPistol10mm
-
-
-
-
     ##MARK: Дробовики
     - type: loadout # #Sirius Add: Eighties pipe weapons
       id: SiriusLoadoutEightiesPipeShotgun
@@ -132,12 +87,6 @@
       id: N14LoadoutWeaponSniper556TribalUpgraded
     - type: loadout
       id: N14LoadoutWeaponRifle556Pipe
-    - type: loadout
-      id: N14LoadoutWeaponPistol12mm
-    - type: loadout
-      id: N14LoadoutWeaponPistol9mmSigSauerSirius
-    - type: loadout
-      id: N14LoadoutWeaponPistol9mmSigSauerSiriusAgent
     - type: loadout
       id: N14LoadoutWeaponRifle556Pipe
     - type: loadout
@@ -266,17 +215,6 @@
 
 
     ##MARK: Пистолеты
-    - type: loadout
-      id: N14LoadoutWeaponPistol2mmECPPK12Sirius
-    - type: loadout
-      id: N14LoadoutWeaponLaserPistol
-    - type: loadout
-      id: N14LoadoutWeaponLaserPistolRecharger
-    - type: loadout
-      id: N14LoadoutWeaponPlasmaDefender
-    - type: loadout
-      id: N14LoadoutWeaponLaserRevolver
-
     ##MARK: Автоматы
     - type: loadout
       id: N14LoadoutWeaponLaserRifleRecharger
@@ -317,6 +255,74 @@
 
 
 # Тут начинается новая группа, которая будет называться "Холодное оружие". В неё будут входить ножи, топоры, дубины, мечи и всё что не стреляет.
+# Sirius Add: secondary weapons (pistols/revolvers) get their own slot.
+- type: characterItemGroup
+  id: N14LoadoutSecondary
+  items:
+    - type: loadout
+      id: N14LoadoutWeaponDesertEagle44
+    - type: loadout
+      id: N14LoadoutWeaponRevolverCalico
+    - type: loadout
+      id: N14LoadoutWeaponRevolver9mm
+    - type: loadout
+      id: N14LoadoutWeaponRevolver44Magnun
+    - type: loadout
+      id: N14LoadoutWeaponRevolver10mm
+    - type: loadout
+      id: N14LoadoutWeaponRevolver44Tribal
+    - type: loadout
+      id: N14LoadoutWeaponRevolver44TribalUpgraded
+    - type: loadout
+      id: N14LoadoutWeaponRevolver44TribalUpgradedExtra
+    - type: loadout
+      id: N14LoadoutWeaponRevolver45-70Handcannon
+    - type: loadout
+      id: N14LoadoutWeaponRevolver45-70HandcannonUpgraded
+    - type: loadout
+      id: N14LoadoutWeaponRevolver45-70Hunter
+    - type: loadout
+      id: N14LoadoutWeaponRevolverWebley
+
+
+
+    - type: loadout # #Sirius Add: Eighties pipe weapons
+      id: SiriusLoadoutEightiesPipePistol
+    - type: loadout
+      id: N14LoadoutWeaponPistol10mmPipe
+    - type: loadout
+      id: N14LoadoutWeaponPistol9mm
+    - type: loadout
+      id: N14LoadoutWeaponPistol9mmChinese
+    - type: loadout
+      id: N14LoadoutWeaponPistolWebley
+    - type: loadout
+      id: N14LoadoutWeaponPistol22lr
+    - type: loadout
+      id: N14LoadoutWeaponPistol45Colt
+    - type: loadout
+      id: N14LoadoutWeaponPistol10mm
+
+
+
+
+    - type: loadout
+      id: N14LoadoutWeaponPistol12mm
+    - type: loadout
+      id: N14LoadoutWeaponPistol9mmSigSauerSirius
+    - type: loadout
+      id: N14LoadoutWeaponPistol9mmSigSauerSiriusAgent
+    - type: loadout
+      id: N14LoadoutWeaponPistol2mmECPPK12Sirius
+    - type: loadout
+      id: N14LoadoutWeaponLaserPistol
+    - type: loadout
+      id: N14LoadoutWeaponLaserPistolRecharger
+    - type: loadout
+      id: N14LoadoutWeaponPlasmaDefender
+    - type: loadout
+      id: N14LoadoutWeaponLaserRevolver
+
 - type: characterItemGroup
   id: N14LoadoutMelee
   items:

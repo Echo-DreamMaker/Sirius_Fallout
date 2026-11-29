@@ -1404463,7 +1404463,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -20.5,-105.5
-- proto: MisfitsSpawnPointBoSHeadKnight
+- proto: MisfitsSpawnPointBoSHonorGuard
   entities:
   - uid: 78314
     components:
@@ -1404627,7 +1404627,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -90.5,209.5
-- proto: MisfitsSpawnPointBoSWestScribe
+- proto: MisfitsSpawnPointBoSArchvist
   entities:
   - uid: 78341
     components:
@@ -1405041,6 +1405041,18 @@ entities:
     - type: Transform
       parent: 1
       pos: -131.5,-218.5
+- proto: MisfitsSpawnPointNCRSoldier #Sirius Fix: спавнер открытой роли солдата НКР
+  entities:
+  - uid: 999010
+    components:
+    - type: Transform
+      parent: 1
+      pos: -131.5,-219.5
+  - uid: 999011
+    components:
+    - type: Transform
+      parent: 1
+      pos: -131.5,-218.5
 - proto: MisfitsSpawnPointNCRCaptain
   entities:
   - uid: 207079
@@ -1405048,7 +1405060,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -110.5,-187.5
-- proto: MisfitsSpawnPointNCRCitizen
+- proto: N14SpawnPointNCRCadet
   entities:
   - uid: 78398
     components:
@@ -1405269,7 +1405281,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -104.5,-236.5
-- proto: MisfitsSpawnPointNCRTrader
+- proto: N14SpawnPointWasterTrader
   entities:
   - uid: 208212
     components:
@@ -1405293,7 +1405305,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -123.5,-220.5
-- proto: MisfitsSpawnPointOffDuty
+- proto: MisfitsSpawnPointBoSInitiate
   entities:
   - uid: 186804
     components:
@@ -1405361,6 +1405373,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 270.5,-88.5
+- proto: MisfitsSpawnPointNightkin
+  entities:
+  - uid: 294780
+    components:
+    - type: Transform
+      parent: 1
+      pos: 272.5,-88.5
 - proto: MisfitsSpawnPointSuperMutantFollowerDoctor
   entities:
   - uid: 54511
@@ -1405393,7 +1405412,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -38.5,-251.5
-- proto: MisfitsSpawnPointSuperMutantRanger
+- proto: MisfitsSpawnPointSuperMutantNCRRanger
   entities:
   - uid: 78437
     components:
@@ -1405412,7 +1405431,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 324.5,-1.5
-- proto: MisfitsSpawnPointSuperMutantTrooper
+- proto: MisfitsSpawnPointSuperMutantNCRTrooper
   entities:
   - uid: 78439
     components:
@@ -1826209,7 +1826228,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 321.5,105.5
-- proto: N14SpawnPointRangerRecruit
+- proto: MisfitsSpawnPointNCRRangerRecruit
   entities:
   - uid: 278327
     components:
@@ -1826588,7 +1826607,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -81.5,-115.5
-- proto: N14SpawnPointWastelandScavenger
+- proto: N14SpawnPointWastelander
   entities:
   - uid: 140021
     components:
@@ -2321417,7 +2321436,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 386.5,215.5
-- proto: SpawnPointCaesarLegionCitizen
+- proto: MisfitsSpawnPointCaesarLegionAuxilia
   entities:
   - uid: 199206
     components:
@@ -2321439,7 +2321458,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 196.5,118.5
-- proto: SpawnPointCaesarLegionTrader
+- proto: MisfitsSpawnPointCaesarLegionAuxilia
   entities:
   - uid: 199210
     components:

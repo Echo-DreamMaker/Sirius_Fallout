@@ -34969,16 +34969,18 @@ entities:
       pos: 17.5,32.5
 - proto: MisfitsSpawnPointEnclaveJuniorOfficer
   entities:
-  - uid: 10852
-    components:
-    - type: Transform
-      parent: 2
-      pos: 24.5,25.5
   - uid: 10853
     components:
     - type: Transform
       parent: 2
       pos: 24.5,23.5
+- proto: SiriusSpawnPointEnclaveCommunicationsOfficer
+  entities:
+  - uid: 10852
+    components:
+    - type: Transform
+      parent: 2
+      pos: 24.5,25.5
 - proto: MisfitsSpawnPointEnclaveJuniorScientist
   entities:
   - uid: 10854

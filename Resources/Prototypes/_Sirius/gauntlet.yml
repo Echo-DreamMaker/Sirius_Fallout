@@ -24,3 +24,4 @@
       types:
         Piercing: 18
         Slash: 32
+  - type: SiriusFistWeapon # Sirius: unarmed bonuses/perks and disarm apply to castets

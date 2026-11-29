@@ -70,13 +70,26 @@ public sealed partial class SpecialStatBoostEffect : EntityEffect
         // drug's stats stuck on forever).
         var sourceKey = (args as EntityEffectReagentArgs)?.Reagent?.ID ?? "metabolism-boost";
 
+        var strength = StrengthBoost;
+        var agility = AgilityBoost;
+
+        // Sirius: slow metabolism weakens Psycho agility and Buffout strength benefits.
+        if (args.EntityManager.TryGetComponent<Content.Shared._Sirius.Metabolism.SiriusMetabolismComponent>(uid, out var metabolism)
+            && metabolism.ChemMetabolismMultiplier > 1f)
+        {
+            if (sourceKey == "Psycho" && agility > 0)
+                agility -= 1;
+            if (sourceKey == "Buffout" && strength > 0)
+                strength -= 1;
+        }
+
         var signature = new StatSignature(
-            StrengthBoost,
+            strength,
             PerceptionBoost,
             EnduranceBoost,
             CharismaBoost,
             IntelligenceBoost,
-            AgilityBoost,
+            agility,
             LuckBoost);
 
         // Upsert + resolve through the boost system. Effective fields only dirty when they

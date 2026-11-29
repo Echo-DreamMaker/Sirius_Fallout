@@ -214,6 +214,16 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         return DamageSpecifier.ApplyModifierSets(ev.Damage, ev.Modifiers);
     }
 
+    // Sirius: unarmed/fist-weapon perks (range) apply to castets/knuckles.
+    private float GetEffectiveRange(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent component)
+    {
+        var range = component.Range;
+        if (HasComp<_Sirius.Weapons.Melee.SiriusFistWeaponComponent>(weaponUid)
+            && TryComp<_Sirius.Weapons.Melee.SiriusUnarmedBonusComponent>(user, out var bonus))
+            range *= bonus.RangeMultiplier;
+        return range;
+    }
+
     public float GetAttackRate(EntityUid uid, EntityUid user, MeleeWeaponComponent? component = null)
     {
         if (!Resolve(uid, ref component))
@@ -470,7 +480,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
                     throw new NotImplementedException();
             }
 
-            DoLungeAnimation(user, weaponUid, weapon.Angle, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), weapon.Range, animation);
+            DoLungeAnimation(user, weaponUid, weapon.Angle, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), GetEffectiveRange(user, weaponUid, weapon), animation); // Sirius: fist weapon range bonus
         }
 
         var attackEv = new MeleeAttackEvent(weaponUid);
@@ -482,13 +492,13 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
 
     protected abstract bool InRange(EntityUid user, EntityUid target, float range, ICommonSession? session, GameTick? lastRealTick = null);
 
-    protected bool CanDoLightAttack(EntityUid user, [NotNullWhen(true)] EntityUid? target, MeleeWeaponComponent component, [NotNullWhen(true)] out TransformComponent? targetXform, ICommonSession? session = null, GameTick? lastRealTick = null)
+    protected bool CanDoLightAttack(EntityUid user, [NotNullWhen(true)] EntityUid? target, EntityUid weaponUid, MeleeWeaponComponent component, [NotNullWhen(true)] out TransformComponent? targetXform, ICommonSession? session = null, GameTick? lastRealTick = null)
     {
         targetXform = null;
         if (Deleted(target) ||
             !TryComp<TransformComponent>(target, out targetXform) ||
             // Not in LOS.
-            !InRange(user, target.Value, component.Range, session, lastRealTick))
+            !InRange(user, target.Value, GetEffectiveRange(user, weaponUid, component), session, lastRealTick)) // Sirius: fist weapon range bonus
         {
             return false;
         }
@@ -511,7 +521,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         var resistanceBypass = GetResistanceBypass(meleeUid, user, component);
 
         // For consistency with wide attacks stuff needs damageable.
-        if (!CanDoLightAttack(user, target, component, out var targetXform, session, ev.LastRealTick))
+        if (!CanDoLightAttack(user, target, meleeUid, component, out var targetXform, session, ev.LastRealTick)) // Sirius: fist weapon range bonus
         {
             // Leave IsHit set to true, because the only time it's set to false
             // is when a melee weapon is examined. Misses are inferred from an
@@ -630,7 +640,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         var direction = targetMap.Position - userPos;
         // [Changed by MisfitsCrew/Operator] Wide swings use the cursor for direction, not reach;
         // otherwise the swing only hits when the cursor is placed over the target.
-        var distance = component.Range * component.HeavyRangeModifier;
+        var distance = GetEffectiveRange(user, meleeUid, component) * component.HeavyRangeModifier; // Sirius: fist weapon range bonus
 
         var damage = GetDamage(meleeUid, user, component);
         var entities = GetEntityList(ev.Entities);

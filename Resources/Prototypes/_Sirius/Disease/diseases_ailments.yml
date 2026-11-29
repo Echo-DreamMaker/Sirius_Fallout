@@ -8,7 +8,7 @@
   description: sirius-disease-radiation-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusRadiationSource
     chance: 0.5
@@ -27,7 +27,7 @@
   category: OrganDisease
   targetOrganSlot: brain
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobGiantAnt, N14MobGiantFireAnt]
@@ -47,7 +47,7 @@
   description: sirius-disease-dysentery-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusIngestionSource
     prototypes: [N14FoodCarrot, FoodCarrot, FoodMeatRotten]
@@ -69,7 +69,7 @@
   description: sirius-disease-concussion-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobDogFeral, N14MobDeathclaw]
@@ -89,7 +89,7 @@
   description: sirius-disease-ulcers-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobRadscorpion, N14MobYaoguai]
@@ -108,7 +108,7 @@
   description: sirius-disease-heat-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobYaoguai]
@@ -129,7 +129,7 @@
   category: OrganDisease
   targetOrganSlot: lungs
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobNightstalker]
@@ -150,7 +150,7 @@
   description: sirius-disease-tremors-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobRadMirelurk]
@@ -169,7 +169,7 @@
   description: sirius-disease-radworms-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures:
@@ -193,7 +193,7 @@
   description: sirius-disease-plague-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures:
@@ -237,7 +237,7 @@
   description: sirius-disease-swampgas-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusSwampTileSource
     chance: 0.2297473
@@ -257,7 +257,7 @@
   description: sirius-disease-itch-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusSleepingMattressSource
     chance: 0.025
@@ -276,7 +276,7 @@
   description: sirius-disease-joint-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobDogFeral]
@@ -295,7 +295,7 @@
   description: sirius-disease-nogohlop-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobMirelurk]
@@ -315,7 +315,7 @@
   description: sirius-disease-jelly-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobCazador]
@@ -334,7 +334,7 @@
   description: sirius-disease-ears-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalScreamSource
     creatures: [N14MobGecko, N14MobGeckoGolden]
@@ -355,7 +355,7 @@
   description: sirius-disease-iglespin-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobRadLurker]
@@ -374,7 +374,7 @@
   description: sirius-disease-boneworms-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobMolerat, N14MobPigrat]
@@ -395,7 +395,7 @@
   description: sirius-disease-bloodworms-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobRadroach]
@@ -414,7 +414,7 @@
   description: sirius-disease-fever-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobRadLurker, N14MobMirelurk]
@@ -433,7 +433,7 @@
   description: sirius-disease-parasites-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [MobTick, N14MobBloatfly]
@@ -463,7 +463,7 @@
   description: sirius-disease-pustules-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobGhoulGlowing, N14MobRadstag]
@@ -482,7 +482,7 @@
   description: sirius-disease-upies-desc
   category: Disease
   tickTime: 5
-  stages: [0]
+  stages: [0, 20, 60]
   sources:
   - !type:SiriusAnimalAttackSource
     creatures: [N14MobGecko]

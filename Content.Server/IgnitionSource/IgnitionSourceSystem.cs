@@ -23,7 +23,13 @@ public sealed class IgnitionSourceSystem : EntitySystem
 
     private void OnIsHot(Entity<IgnitionSourceComponent> ent, ref IsHotEvent args)
     {
-        SetIgnited((ent.Owner, ent.Comp), args.IsHot);
+        // Sirius Fix: IsHotEvent is used both as a query ("is this hot?") and as a
+        // notification ("this became hot"). Only ignite on true notifications; queries
+        // must report current state without extinguishing the source.
+        if (args.IsHot)
+            SetIgnited((ent.Owner, ent.Comp), true);
+
+        args.IsHot = ent.Comp.Ignited;
     }
     private void OnItemToggle(Entity<ItemToggleHotComponent> ent, ref ItemToggledEvent args)
     {

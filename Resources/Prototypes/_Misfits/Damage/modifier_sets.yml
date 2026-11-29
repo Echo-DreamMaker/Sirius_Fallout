@@ -1,22 +1,35 @@
 # #Misfits Add - C-27 silicon chassis damage modifier set.
-# Mirrors the upstream Metallic set exactly but adds full radiation immunity.
-# C-27 units are sealed robot chassis with no organic components, so ionising
-# radiation has no biological effect on them.
-
+# Sirius Change: normal C27 resists - mechanics(Brute) 0.8, physics(Burn except Shock) 0.8, Shock 2, Poison 0, Cellular 0, Structural 1.2.
 - type: damageModifierSet
   id: MisfitsC27Silicon
   coefficients:
-    Shock: 1.0       # vulnerable вЂ” electrical disrupts motor control / circuitry # Temp disabled untill someone fixes plasma.
-    Radiation: 0.0   # full immunity вЂ” sealed chassis, no organic components
-  # #Misfits Tweak - stripped physical coefficients and flat reductions; physical DR now
-  # comes entirely from armor tier (Armor component on clothing). Bare chassis = 400 eHP
-  # (raw HP only). Keeps flavor: Shock weakness, Radiation immunity.
+    Blunt: 0.8
+    Slash: 0.8
+    Piercing: 0.8
+    Heat: 0.8
+    Cold: 0.8
+    Caustic: 0.8
+    Shock: 2.0
+    Poison: 0.0
+    Cellular: 0.0
+    Radiation: 0.0
+    Structural: 1.2
 
+# Sirius Change: ZAX-faction C27 - same as normal except mechanics 0.6, physics 0.7.
 - type: damageModifierSet
   id: MisfitsC27ZAXSilicon
   coefficients:
-    Shock: 1.45
+    Blunt: 0.6
+    Slash: 0.6
+    Piercing: 0.6
+    Heat: 0.7
+    Cold: 0.7
+    Caustic: 0.7
+    Shock: 2.0
+    Poison: 0.0
+    Cellular: 0.0
     Radiation: 0.0
+    Structural: 1.2
 
 # Integrator вЂ” reduced shock/caustic, heat weakness
 - type: damageModifierSet

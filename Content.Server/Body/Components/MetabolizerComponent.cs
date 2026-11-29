@@ -10,7 +10,7 @@ namespace Content.Server.Body.Components
     /// <summary>
     ///     Handles metabolizing various reagents with given effects.
     /// </summary>
-    [RegisterComponent, Access(typeof(MetabolizerSystem), typeof(Content.Server._Misfits.Genetics.Abilities.MetabolismSpeedMutationSystem))]
+    [RegisterComponent, Access(typeof(MetabolizerSystem), typeof(Content.Server._Misfits.Genetics.Abilities.MetabolismSpeedMutationSystem), typeof(Content.Server._Sirius.Metabolism.SiriusMetabolismSystem))] // Sirius: metabolism traits adjust chem processing rate
     public sealed partial class MetabolizerComponent : Component
     {
         /// <summary>

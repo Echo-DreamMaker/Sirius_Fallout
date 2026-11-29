@@ -112,8 +112,23 @@ public sealed partial class Addicting : EntityEffect
 
         // #Misfits Change /Add:/ Per-dose chance gate — roll DoseChance once per NEW dose,
         // not on every metabolism tick.
+        // Sirius: metabolism traits modify addiction chance.
+        var doseChance = DoseChance;
+        if (args.EntityManager.TryGetComponent<Content.Shared._Sirius.Metabolism.SiriusMetabolismComponent>(args.TargetEntity, out var siriusMetabolism))
+            doseChance = Math.Clamp(doseChance + siriusMetabolism.AddictionChanceModifier, 0f, 1f);
+
+        // #Sirius Change: non-permanent addictions last 30 minutes and expire.
+        // Fast metabolism cuts addiction duration to 15 minutes. Jet/permanent unchanged.
+        var addictionTime = time;
+        if (!Permanent)
+        {
+            addictionTime = 1800f;
+            if (args.EntityManager.TryGetComponent<Content.Shared._Sirius.Metabolism.SiriusMetabolismComponent>(args.TargetEntity, out var metabolismComp))
+                addictionTime *= MathF.Max(0.01f, metabolismComp.AddictionDurationMultiplier);
+        }
+
         bool? isNewExposure = null;
-        if (DoseChance < 1.0f)
+        if (doseChance < 1.0f)
         {
             if (!addictionSys.MarkExposureAndIsNewDose(args.TargetEntity, drugId, currentQuantity, TimeSpan.FromSeconds(DoseGap)))
                 return;
@@ -124,13 +139,13 @@ public sealed partial class Addicting : EntityEffect
             // an addiction with threshold > 1 and DoseChance < 1 can never be applied.
             isNewExposure = true;
 
-            if (!IoCManager.Resolve<IRobustRandom>().Prob(DoseChance))
+            if (!IoCManager.Resolve<IRobustRandom>().Prob(doseChance))
                 return;
         }
 
         if (!addictionSys.TryApplyAddiction(
                 args.TargetEntity,
-                time,
+                addictionTime,
                 drugId,
                 drugName,
                 AddictionThreshold,

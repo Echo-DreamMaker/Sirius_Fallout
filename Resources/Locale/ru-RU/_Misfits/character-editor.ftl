@@ -24,6 +24,7 @@ loadout-category-Satchel = Ранцы
 loadout-category-Ammunition = Боеприпасы 
 loadout-category-Energy = Энергетическое
 loadout-category-Firearms = Огнестрельное
+loadout-category-Secondary = Вторичное
 loadout-category-Melee = Ближний бой
 loadout-category-SmallCaliber = Малый калибр
 loadout-category-MediumCaliber = Средний калибр

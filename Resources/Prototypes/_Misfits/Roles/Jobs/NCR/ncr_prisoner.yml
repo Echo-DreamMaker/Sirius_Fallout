@@ -11,15 +11,15 @@
   overwatchCategory: OverwatchNcrCivilian
   description: job-description-ncr-prisoner
   playTimeTracker: NCRPrisoner
-  requirements: # TEMP REMOVED - all requirements removed
-   # - !type:MinPlayersRequirement
-   #   min: 55
+  requirements: #Sirius Fix: узник НКР доступен только при 30+ игроках
+    - !type:MinPlayersRequirement
+      min: 30 #Sirius Fix: не менее 30 игроков на сервере
     - !type:CharacterSpeciesRequirement
       species:
       - Human
       - Ghoul
-   # - !type:CharacterOverallTimeRequirement
-   #   min: 3600
+    # - !type:CharacterOverallTimeRequirement
+    #   min: 3600
   startingGear: NCRPrisonerGear
   icon: "JobIconNCRPrisoner"
   supervisors: job-supervisors-ncr-prisoners

@@ -3,6 +3,8 @@
 - type: job
   id: EnclaveCommander
   setPreference: true
+  whitelisted: true # Sirius Change: фракция Анклав — только по WL
+  hideWithoutJobWhitelist: true # Sirius Change: скрывать роль без WL
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 120
   displayWeight: 129

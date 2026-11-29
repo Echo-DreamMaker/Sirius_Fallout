@@ -234,7 +234,7 @@ namespace Content.Client.LateJoin
                         var job = _prototypeManager.Index<JobPrototype>(jobId);
                         var jobWhitelisted = _jobRequirements.IsJobWhitelisted(job.ID);
 
-                        // Sirius Add: ВЛ-роли временно свободны — не прячем их в лобби.
+                        // Sirius Change: прячем ВЛ-роли, пока они не открыты CVar.
                         var roleWhitelistFree = _configManager.GetCVar(CCVars.SiriusRoleWhitelistFree);
 
                         // #Misfits Change - hide whitelist-gated jobs from non-whitelisted players

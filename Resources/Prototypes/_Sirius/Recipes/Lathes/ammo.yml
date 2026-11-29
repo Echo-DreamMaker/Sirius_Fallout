@@ -6,10 +6,11 @@
   completetime: 15
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 60
-    Steel: 160
-    N14Gold: 2
+    Circuitry: 240
+    Steel: 640
+    N14Gold: 8
 
 - type: latheRecipe
   id: SiriusPlasmaCartridgeMultiplas
@@ -18,10 +19,11 @@
   completetime: 25
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 50
-    Steel: 175
-    N14Gold: 50
+    Circuitry: 200
+    Steel: 700
+    N14Gold: 200
 
 - type: latheRecipe
   id: SiriusMicrofusionCell
@@ -30,10 +32,11 @@
   completetime: 7
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 70
-    Steel: 200
-    N14Silver: 200
+    Circuitry: 280
+    Steel: 800
+    N14Silver: 800
 
 - type: latheRecipe
   id: SiriusPowerCellSmall
@@ -42,10 +45,11 @@
   completetime: 5
   availableFaction:
   - Enclave
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Circuitry: 45
-    Steel: 150
-    N14Silver: 100
+    Circuitry: 180
+    Steel: 600
+    N14Silver: 400
 
 # 5mm
 - type: latheRecipe
@@ -53,18 +57,20 @@
   result: N14CartridgePistol5
   category: N14Ammo
   completetime: 2
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Lead: 1
-    Steel: 2
-    N14Gunpowder: 2
+    Lead: 4
+    Steel: 8
+    N14Gunpowder: 8
 
 - type: latheRecipe
   id: SiriusMagazineMinigun5mm
   result: N14MagazineMinigun5mm
   category: N14AmmoMagazine
   completetime: 5
+  # Sirius Change: стоимость ×4 для N14FabricatorEnclave
   materials:
-    Lead: 500
-    Steel: 1100
-    N14Gunpowder: 1000
+    Lead: 2000
+    Steel: 4400
+    N14Gunpowder: 4000
 

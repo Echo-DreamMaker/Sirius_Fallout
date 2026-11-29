@@ -10,7 +10,7 @@
   playTimeTracker: CaesarLegionSlave
   requirements:
   - !type:MinPlayersRequirement
-    min: 0
+    min: 30 #Sirius Fix: раб Легиона доступен только при 30+ игроках
   - !type:CharacterSpeciesRequirement
     species:
     - Human

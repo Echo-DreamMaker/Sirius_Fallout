@@ -5,6 +5,7 @@ character-item-group-N14LoadoutMask = Masks
 character-item-group-N14LoadoutSmokeables = Smokeables
 character-item-group-N14LoadoutLighters = Lighters
 character-item-group-N14LoadoutGuns = Guns
+character-item-group-N14LoadoutSecondary = Secondary Weapons
 character-item-group-N14LoadoutAmmo = Ammo
 character-item-group-N14LoadoutMelee = Melee Weapons
 character-item-group-N14LoadoutNeck = Neckwear

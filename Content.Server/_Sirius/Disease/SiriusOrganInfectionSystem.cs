@@ -214,13 +214,13 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
         }
     }
 
-    /// <summary>#Sirius Change: all chances halved again — 3.125% at a destroyed host part, 20% ceiling.</summary>
+    /// <summary>#Sirius Change: base chance halved and cleanliness influence doubled — 1.5625% at a destroyed host part, 25% ceiling.</summary>
     public static float GetInfectionChance(float damage, float maxDamage, float bleedAmount, SiriusDirtyState dirt)
     {
-        var chance = SiriusWoundInfectionSystem.GetDamagePercent(damage, maxDamage) / 3200f;
+        var chance = SiriusWoundInfectionSystem.GetDamagePercent(damage, maxDamage) / 6400f;
         chance *= SiriusWoundInfectionSystem.GetBleedingMultiplier(bleedAmount);
-        chance += SiriusWoundInfectionSystem.DirtinessDelta(dirt) * 0.025f;
-        return Math.Clamp(chance, 0f, 0.2f);
+        chance += SiriusWoundInfectionSystem.DirtinessDelta(dirt) * 0.05f;
+        return Math.Clamp(chance, 0f, 0.25f);
     }
 
     /// <summary>#Sirius Add: base progression is half the wound rate; dirtiness still applies.</summary>

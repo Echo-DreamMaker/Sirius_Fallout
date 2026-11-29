@@ -56,7 +56,7 @@
             NCRFieldRanger: [ 1, 1 ]   #Sirius Change - restored Field Ranger role slot
 
             #NCRPatrolRanger: [ 2, 2 ]  # #Misfits Change - renamed from RangerRecruit (was Patrol Ranger by FTL)
-            #NCRRangerRecruit: [ 2, 2 ] # #Misfits Add - entry-level Ranger Recruit slot
+            NCRRangerRecruit: [ 1, 1 ] #Sirius Fix: слот под актуальный спавнер рекрута
             #NCRFirstSergeant: [ 1, 1 ]
             #NCRStaffSergeant: [ 1, 1 ] # #Misfits Removed - replaced by NCRHeavyTrooper as T5 specialist slot
             NCRHeavyTrooper: [ 2, 2 ] # #Misfits Add - Heavy Trooper: 2 slots, between Specialist and Sergeant
@@ -66,7 +66,7 @@
             NCRDoctor: [ 1, 1 ]
             NCRMedic: [ 3, 3 ]
             #NCRPrivateFirstClass: [ 0, 0 ]
-            #NCRSoldier: [ 0, 0 ]
+            NCRSoldier: [ 4, 4 ] #Sirius Fix: роль открыта
             NCRCadet: [ 15, 15 ]
             #NCRPrisoner : [ 5, 5 ]
             #NCRMPinvestigator : [ 1, 1 ]
@@ -84,8 +84,8 @@
             # BoSWashingtonKnight: [ 2, 2 ]
             # BoSWashingtonInitiate: [ 0, 2 ]
             BoSMidPaladinCommander: [ 1, 1 ]
-            # BoSHeadKnight: [ 1, 1 ]  #Misfits Change /Add/: New consolidated BoS jobs
-            # BoSWestScribe: [ 1, 1 ] # Misfits Change
+            BoSHonorGuard: [ 1, 1 ] #Sirius Fix: актуальная WL-роль вместо BoSHeadKnight
+            BoSArchivist: [ 1, 1 ] #Sirius Fix: актуальная роль вместо BoSWestScribe
             BoSMidPaladin: [ 1, 1 ]  #Misfits Tweak: 1 slot — Senior Paladin is a rare rank
             BoSMidKnight: [ 1, 1 ]
             BoSMidScribe: [ 1, 1 ]
@@ -141,11 +141,12 @@
             SyntheticSentryBot: [ 1, 0 ] # #Misfits Add: sentry bot late join slots
             SyntheticRobobrain: [ 1, 1 ] # #Misfits Add: robobrain late join slots
             # #Misfits Add - Enclave faction activation: whitelist-only roles. Spawns at Vault bunker (~-92.5, 50.5).
-            EnclaveReformer: [ 1, 1 ]      # admin-only leader (The Reformer); 0 active latejoin slots
+            EnclaveReformer: [ 0, 0 ] #Sirius Fix: закрытая роль
             EnclaveCommander: [ 1, 1 ]
-            EnclaveSeniorOfficer: [ 1, 1 ]
+            EnclaveSeniorOfficer: [ 0, 0 ] #Sirius Fix: закрытая роль
             EnclaveCommunicationsOfficer: [ 1, 1 ]
-            EnclaveJuniorOfficer: [ 2, 2 ]
+            EnclaveJuniorOfficer: [ 0, 0 ] #Sirius Fix: закрытая роль
+            EnclaveVertibirdPilot: [ 1, 1 ] #Sirius Fix: актуальная роль Анклава
             EnclaveNCO: [ 4, 4 ]
             EnclaveEnlisted: [ 9, 9 ]
             EnclaveHeadScientist: [ 1, 1 ]

@@ -207,12 +207,12 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: N14PowerCellSmall
+        startingItem: N14MicrofusionCellRed # Sirius Change: use microfusion cell like AER9
         insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
         whitelist:
           tags:
-            - N14PowerCellSmall
+            - N14MicrofusionCell # Sirius Change: use microfusion cell like AER9
   - type: Item
     size: Small
     shape:

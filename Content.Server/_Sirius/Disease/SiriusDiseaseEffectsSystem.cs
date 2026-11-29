@@ -6,6 +6,7 @@ using Content.Server.Speech.Components;
 using Content.Shared._Misfits.Special;
 using Content.Shared._Sirius.Disease;
 using Content.Shared._Sirius.Disease.Components;
+using Content.Shared._Sirius.Disease.Effects;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Damage;
@@ -133,7 +134,7 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
             state.AddedOwoAccent = !HasComp<OwOAccentComponent>(uid);
         }
 
-        var wantsAccent = speechEffects.Any(effect => effect.OwOAccent);
+        var wantsAccent = speechEffects.Any(effect => effect.Effect.OwOAccent);
         if (state!.AddedOwoAccent)
         {
             if (wantsAccent)
@@ -144,7 +145,7 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
 
         if (TryComp<SpeechComponent>(uid, out var speech))
         {
-            foreach (var effect in speechEffects)
+            foreach (var (effect, _) in speechEffects)
             {
                 if (effect.SpeechVerb is { } verb)
                     speech.SpeechVerb = verb;
@@ -153,7 +154,7 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
             }
         }
 
-        var desired = markingEffects.SelectMany(effect => effect.Markings).Distinct().ToList();
+        var desired = markingEffects.SelectMany(effect => effect.Effect.Markings).Distinct().ToList();
         if (desired.Count == 0)
         {
             RemoveFurryMarkings(uid);
@@ -230,15 +231,20 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
             {
                 if (effect.Stages.Count > 0 && !effect.Stages.Contains(instance.Stage))
                     continue;
+                if (disease.Stages.Count > 1 && instance.Stage <= 0 && effect.Stages.Count == 0)
+                    continue;
 
-                _special.TryModifyTemporary(uid, effect.Stat, effect.Amount, source: SpecialSource(id));
+                var amount = SiriusDiseaseSystem.ScaleDebuffInt(disease, instance.Stage, effect.Amount);
+                if (amount == 0)
+                    continue;
+                _special.TryModifyTemporary(uid, effect.Stat, amount, source: SpecialSource(id));
             }
         }
     }
 
     private static string SpecialSource(ProtoId<SiriusDiseasePrototype> diseaseId) => $"sirius-disease:{diseaseId.Id}";
 
-    private IEnumerable<T> ActiveEffects<T>(EntityUid uid) where T : SiriusDiseaseEffect
+    private IEnumerable<(T Effect, float Scale)> ActiveEffects<T>(EntityUid uid) where T : SiriusDiseaseEffect
     {
         if (!TryComp<SiriusDiseaseCarrierComponent>(uid, out var carrier))
             yield break;
@@ -254,17 +260,42 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
                     continue;
                 if (effect.Stages.Count > 0 && !effect.Stages.Contains(instance.Stage))
                     continue;
+                if (disease.Stages.Count > 1 && instance.Stage <= 0 && effect.Stages.Count == 0
+                    && !SiriusDiseaseSystemIsNonDebuff(effect))
+                    continue;
 
-                yield return typed;
+                var scale = SiriusDiseaseSystem.GetDebuffScale(disease, instance.Stage);
+                if (scale <= 0f)
+                    continue;
+                yield return (typed, scale);
             }
         }
+    }
+
+    private static bool SiriusDiseaseSystemIsNonDebuff(SiriusDiseaseEffect effect)
+    {
+        return effect is SiriusDiseasePopupEffect
+            or SiriusDiseaseEmoteEffect
+            or SiriusDiseaseCoughEffect
+            or SiriusDiseaseBloodMutationEffect
+            or SiriusDiseaseSpeciesMutationEffect
+            or SiriusDiseaseFurrySpeechEffect
+            or SiriusDiseaseFurryMarkingEffect
+            or SiriusDiseaseContactSpreadEffect
+            or SiriusDiseaseMeleeSpreadEffect
+            or SiriusDiseaseRageStrikeEffect;
+    }
+
+    private static float ScaleMultiplier(float multiplier, float scale)
+    {
+        return 1f + (multiplier - 1f) * scale;
     }
 
     private float Product<T>(EntityUid uid, Func<T, float> selector) where T : SiriusDiseaseEffect
     {
         var result = 1f;
-        foreach (var effect in ActiveEffects<T>(uid))
-            result *= selector(effect);
+        foreach (var (effect, scale) in ActiveEffects<T>(uid))
+            result *= ScaleMultiplier(selector(effect), scale);
 
         return result <= 0f ? 1f : result;
     }
@@ -286,11 +317,12 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
         var damage = new DamageSpecifier(args.Damage);
         var modified = false;
 
-        foreach (var effect in ActiveEffects<SiriusDiseaseIncomingDamageEffect>(ent.Owner))
+        foreach (var (effect, scale) in ActiveEffects<SiriusDiseaseIncomingDamageEffect>(ent.Owner))
         {
+            var multiplier = ScaleMultiplier(effect.Multiplier, scale);
             if (effect.DamageType is null)
             {
-                damage *= effect.Multiplier;
+                damage *= multiplier;
                 modified = true;
                 continue;
             }
@@ -298,7 +330,7 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
             if (!damage.DamageDict.TryGetValue(effect.DamageType, out var value) || value <= FixedPoint2.Zero)
                 continue;
 
-            damage.DamageDict[effect.DamageType] = value * effect.Multiplier;
+            damage.DamageDict[effect.DamageType] = value * multiplier;
             modified = true;
         }
 
@@ -311,24 +343,24 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
         if (!args.DamageIncreased)
             return;
 
-        foreach (var effect in ActiveEffects<SiriusDiseaseBleedOnDamageEffect>(ent.Owner))
-            _blood.TryModifyBleedAmount(ent.Owner, effect.Amount);
+        foreach (var (effect, scale) in ActiveEffects<SiriusDiseaseBleedOnDamageEffect>(ent.Owner))
+            _blood.TryModifyBleedAmount(ent.Owner, effect.Amount * scale);
 
-        foreach (var effect in ActiveEffects<SiriusDiseaseRadiationLossEffect>(ent.Owner))
+        foreach (var (effect, scale) in ActiveEffects<SiriusDiseaseRadiationLossEffect>(ent.Owner))
         {
             var loss = new DamageSpecifier();
-            loss.DamageDict["Radiation"] = FixedPoint2.New(-MathF.Abs(effect.Amount));
+            loss.DamageDict["Radiation"] = FixedPoint2.New(-MathF.Abs(effect.Amount) * scale);
             _damageable.TryChangeDamage(ent.Owner, loss, ignoreResistances: true,
                 interruptsDoAfters: false, doPartDamage: false);
         }
 
-        foreach (var effect in ActiveEffects<SiriusDiseaseInjurySlowEffect>(ent.Owner))
+        foreach (var (effect, scale) in ActiveEffects<SiriusDiseaseInjurySlowEffect>(ent.Owner))
         {
             if (effect.StatusKey != "SlowedDown")
                 continue;
 
-            _stun.TrySlowdown(ent.Owner, TimeSpan.FromSeconds(effect.Duration), true,
-                effect.Multiplier, effect.Multiplier);
+            _stun.TrySlowdown(ent.Owner, TimeSpan.FromSeconds(effect.Duration * scale), true,
+                ScaleMultiplier(effect.Multiplier, scale), ScaleMultiplier(effect.Multiplier, scale));
         }
     }
 
@@ -360,13 +392,13 @@ public sealed partial class SiriusDiseaseEffectsSystem : EntitySystem
         var weaponPrototype = MetaData(args.Weapon).EntityPrototype?.ID;
         var modifier = 1f;
 
-        foreach (var effect in ActiveEffects<SiriusDiseaseMeleeDamageEffect>(args.User))
+        foreach (var (effect, scale) in ActiveEffects<SiriusDiseaseMeleeDamageEffect>(args.User))
         {
             if (!SiriusDiseaseMeleeHelper.AppliesTo(effect.RestrictWeapons, effect.AllowBareHands,
                     effect.Weapons, bareHands, weaponPrototype))
                 continue;
 
-            modifier *= effect.Multiplier;
+            modifier *= ScaleMultiplier(effect.Multiplier, scale);
         }
 
         if (MathHelper.CloseTo(modifier, 1f))

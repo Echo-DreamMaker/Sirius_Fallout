@@ -28,11 +28,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol22lr
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -52,11 +52,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol10mmPipe
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -76,11 +76,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol9mm
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement # Corvax-Change
       inverted: true
       departments:
@@ -100,11 +100,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol10mm
-  category: Firearms
+  category: Secondary
   cost: 3
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement # Corvax-Change
       inverted: true
       departments:
@@ -124,11 +124,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol45Colt
-  category: Firearms
+  category: Secondary
   cost: 3
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       inverted: true
       departments:
@@ -148,7 +148,7 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol9mmChinese
-  category: Firearms
+  category: Secondary
   cost: 3
   requirements:
     - !type:CharacterTraitRequirement
@@ -156,7 +156,7 @@
       - LanguageChinese
       - LanguageNerd
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       inverted: true
       departments:
@@ -176,11 +176,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistolWebley
-  category: Firearms
+  category: Secondary
   cost: 4
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       inverted: true
       departments:
@@ -200,11 +200,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol12mm
-  category: Firearms
+  category: Secondary
   cost: 5
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - BrotherhoodOfSteel
@@ -223,11 +223,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol9mmSigSauerSirius
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement # Sirius Change: available to Brotherhood of Steel
       departments:
         - BrotherhoodOfSteel
@@ -246,11 +246,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponPistol9mmSigSauerSiriusAgent
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterJobRequirement # Sirius Change: available to agent roles
       jobs:
         - OSIAgent
@@ -269,11 +269,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponDesertEagle44
-  category: Firearms
+  category: Secondary
   cost: 5
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Enclave
@@ -298,11 +298,11 @@
 ##MARK: Revolvers
 - type: loadout
   id: N14LoadoutWeaponRevolver9mm
-  category: Firearms
+  category: Secondary
   cost: 1
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -326,11 +326,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolver10mm
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - CaesarLegion
@@ -357,11 +357,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolverCalico
-  category: Firearms
+  category: Secondary
   cost: 4
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - CaesarLegion
@@ -388,11 +388,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolver44Tribal
-  category: Firearms
+  category: Secondary
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -416,11 +416,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolver44TribalUpgraded
-  category: Firearms
+  category: Secondary
   cost: 4
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -444,13 +444,13 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolver44Magnun
-  category: Firearms
+  category: Secondary
   cost: 4
   requirements:
     - !type:OverallTimeRequirement
       min: 6800
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       inverted: true
       departments:
@@ -478,11 +478,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolver44TribalUpgradedExtra
-  category: Firearms
+  category: Secondary
   cost: 6
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -506,11 +506,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolver45-70Handcannon
-  category: Firearms
+  category: Secondary
   cost: 5
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -535,11 +535,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolverWebley
-  category: Firearms
+  category: Secondary
   cost: 6
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -563,11 +563,11 @@
 
 - type: loadout
   id: N14LoadoutWeaponRevolver45-70HandcannonUpgraded
-  category: Firearms
+  category: Secondary
   cost: 9
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
@@ -2425,7 +2425,7 @@
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - BrotherhoodOfSteel
@@ -2453,7 +2453,7 @@
   cost: 2
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement # Sirius Change: energy weapons unavailable to Caesar's Legion
       inverted: true
       departments:
@@ -2481,7 +2481,7 @@
   cost: 4
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterJobRequirement
       jobs:
         - BoSMidPaladinCommander
@@ -2515,7 +2515,7 @@
   cost: 4
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Enclave
@@ -2542,7 +2542,7 @@
   cost: 4
   requirements:
     - !type:CharacterItemGroupRequirement
-      group: N14LoadoutGuns
+      group: N14LoadoutSecondary
     - !type:CharacterDepartmentRequirement
       departments:
         - Enclave

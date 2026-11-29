@@ -13,7 +13,7 @@
   playTimeTracker: BoSMidSerf
   requirements:
     - !type:MinPlayersRequirement
-      min: 0
+      min: 30 #Sirius Fix: служитель Братства доступен только при 30+ игроках
     - !type:CharacterSpeciesRequirement #Sirius Change - allow SuperMutant/Nightkin with WL access
       species:
       - Human
