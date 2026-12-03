@@ -1,0 +1,93 @@
+# #Sirius Add: metabolism-related perks.
+
+- type: trait
+  id: SiriusEconomer
+  category: Physical
+  points: -3
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - SiriusEatAndDrinkLover
+    - !type:CharacterSpeciesRequirement
+      species:
+        - Human
+        - Ghoul
+        - GhoulGlowing
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: Hunger
+          actualDecayRate: 0.0044
+          baseDecayRate: 0.0044
+        - type: Thirst
+          actualDecayRate: 0.0555
+          baseDecayRate: 0.0555
+
+- type: trait
+  id: SiriusEatAndDrinkLover
+  category: Physical
+  points: 4
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - SiriusEconomer
+    - !type:CharacterSpeciesRequirement
+      species:
+        - Human
+        - Ghoul
+        - GhoulGlowing
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: Hunger
+          actualDecayRate: 0.0088
+          baseDecayRate: 0.0088
+        - type: Thirst
+          actualDecayRate: 0.11
+          baseDecayRate: 0.11
+
+- type: trait
+  id: SiriusEconomerSuperMutant
+  category: Physical
+  points: -3
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - SiriusEatAndDrinkLoverSuperMutant
+    - !type:CharacterSpeciesRequirement
+      species:
+        - SuperMutant
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: Hunger
+          actualDecayRate: 0.0129
+          baseDecayRate: 0.0129
+        - type: Thirst
+          actualDecayRate: 0.08
+          baseDecayRate: 0.08
+
+- type: trait
+  id: SiriusEatAndDrinkLoverSuperMutant
+  category: Physical
+  points: 4
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - SiriusEconomerSuperMutant
+    - !type:CharacterSpeciesRequirement
+      species:
+        - SuperMutant
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: Hunger
+          actualDecayRate: 0.0255
+          baseDecayRate: 0.0255
+        - type: Thirst
+          actualDecayRate: 0.16
+          baseDecayRate: 0.16
