@@ -280,7 +280,7 @@ public sealed class SpiritBoardSystem : EntitySystem
     }
 
     // #Misfits Fix - resolved against the target department's role list so dual-citizenship tribe jobs
-    // (SuperMutantTribal, SyntheticProtectronTribal) receive spirit board broadcasts.
+    // (Tribal, SyntheticProtectronTribal) receive spirit board broadcasts.
     private bool IsInDepartment(EntityUid uid, string departmentId)
     {
         if (!_mind.TryGetMind(uid, out var mindId, out _))

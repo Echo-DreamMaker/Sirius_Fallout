@@ -3,6 +3,8 @@
 - type: job
   id: NCRChiefRanger
   setPreference: true
+  # #Sirius Change: the Chief Ranger is a whitelist role again.
+  whitelisted: true
   hideWithoutJobWhitelist: true
   jobWhitelistBypassesRoleTimers: true # bypass faction timelocks — admin-only
   alwaysUseSpawner: true

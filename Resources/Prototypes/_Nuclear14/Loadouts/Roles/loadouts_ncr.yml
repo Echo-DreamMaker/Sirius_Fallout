@@ -30,8 +30,7 @@
         - NCRRangerRecruit
         - NCRRangerStandard
         - NCRVeteranRanger
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
 
         - NCRMilitaryPoliceCaptain
         - NCRMilitaryPoliceSergeant
@@ -786,8 +785,7 @@
         - NCRRangerStandard
         - NCRVeteranRanger
         - NCRRO
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
         - NCRRangerMedic # #Misfits Add - Ranger Medic
   items:
     - ClothingBeltNCRPouches
@@ -819,8 +817,7 @@
         - NCRRangerStandard
         - NCRVeteranRanger
         - NCRRO
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
         - NCRRangerMedic # #Misfits Add - Ranger Medic
   items:
     - ClothingBeltNCRBandolier
@@ -852,8 +849,7 @@
         - NCRRangerStandard
         - NCRVeteranRanger
         - NCRRO
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
         - NCRRangerMedic # #Misfits Add - Ranger Medic
   items:
     - ClothingBeltMilitary
@@ -885,8 +881,7 @@
         - NCRRangerStandard
         - NCRVeteranRanger
         - NCRRO
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
         - NCRRangerMedic # #Misfits Add - Ranger Medic
   items:
     - ClothingBeltRevolver

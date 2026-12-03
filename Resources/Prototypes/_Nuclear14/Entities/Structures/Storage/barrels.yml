@@ -67,7 +67,23 @@
         maxVol: 500
   - type: DrainableSolution
     solution: barrel
+  # #Sirius Add: open barrels can be filled from buckets/canteens at a water source.
+  - type: RefillableSolution
+    solution: barrel
+  # #Sirius Add: and emptied again, either into a held container (click transfer) or
+  # onto the floor via the right-click "spill" verb. Without this a filled open barrel
+  # was a one-way container.
+  - type: Spillable
+    solution: barrel
+    spillDelay: 2
   - type: ReagentTank
+  # #Sirius Add: every open barrel catches rainwater into its solution.
+  # Blue barrels are the intended clean-water collectors; the component is
+  # generic so map-makers can override reagent/rate on any open barrel.
+  - type: SiriusRainCollector
+    reagent: Water
+    interval: 10
+    amountPerInterval: 5
 
 # Closed
 - type: entity
@@ -223,6 +239,28 @@
   - type: RadiationSource #Misfits Change - full of unknown dark waste; highest intensity of the set
     intensity: 1.2
     slope: 1
+
+# #Sirius Add: craftable water barrel. Uses the open-lid sprite until a dedicated
+# blue-full state is drawn.
+- type: entity
+  parent: N14BlueBarrelOpen
+  id: N14BlueBarrelFull
+  suffix: full
+  description: A blue barrel with a warning sign of. It is full of clean water.
+  components:
+  - type: Construction
+    graph: N14Barrels
+    node: barrelbluefull
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/barrels.rsi
+    state: blue-open
+  - type: SolutionContainerManager
+    solutions:
+      barrel:
+        maxVol: 500
+        reagents:
+        - ReagentId: Water
+          Quantity: 500
 
 - type: entity
   parent: N14RedBarrelOpen

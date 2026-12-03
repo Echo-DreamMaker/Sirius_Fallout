@@ -1886,6 +1886,13 @@
               amount: 4
               doAfter: 4
           completed: []
+        # #Sirius Add: craftable water-filled blue barrel.
+        - to: barrelbluefull
+          steps:
+            - material: Steel
+              amount: 4
+              doAfter: 4
+          completed: []
         - to: barrelredfull
           steps:
             - material: Steel
@@ -2005,6 +2012,20 @@
 
     - node: barrelblackfull
       entity: N14BlackBarrelFull
+      edges:
+        - to: start
+          steps:
+            - tool: Prying
+              doAfter: 5
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 4
+            - !type:DeleteEntity
+
+    # #Sirius Add: craftable water-filled blue barrel.
+    - node: barrelbluefull
+      entity: N14BlueBarrelFull
       edges:
         - to: start
           steps:

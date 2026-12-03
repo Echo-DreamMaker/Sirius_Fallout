@@ -199,3 +199,6 @@ sirius-disease-pustules-name = Glowing pustules
 sirius-disease-pustules-desc = Wounds wash radiation out of the body.
 sirius-disease-upies-name = Upsies
 sirius-disease-upies-desc = Misfortune follows you everywhere.
+
+# #Sirius Add: disease protection line in the armor examine details.
+sirius-armor-examine-disease = - [color=green]Disease protection[/color]: [color=lightblue]{ $value }%[/color].

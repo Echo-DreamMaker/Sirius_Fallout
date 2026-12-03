@@ -9,15 +9,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantGladiatorLoincloth
 
@@ -29,15 +30,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantSkullHelmetTribal
 
@@ -49,15 +51,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantTribalGloves
 
@@ -69,15 +72,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantZootSuit
 
@@ -89,15 +93,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantZootHat
 
@@ -109,15 +114,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantZootBoot
 
@@ -129,15 +135,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantLeatherBoots
 
@@ -149,15 +156,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantVaultSuit
 
@@ -169,15 +177,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantTribalLoincloth
 
@@ -190,15 +199,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantGladiatorArmor
 
@@ -210,8 +220,12 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
+        - NCRRangerStandard
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantRangerArmor
 
@@ -223,8 +237,12 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
+        - NCRRangerStandard
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantCustomizedCombatArmor
 
@@ -236,8 +254,12 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
+        - NCRRangerStandard
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantCustomDuster
 
@@ -249,8 +271,12 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
+        - NCRRangerStandard
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantRangerGasmaskAlt
 
@@ -262,8 +288,12 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutantRanger
-        - SuperMutantNCRRanger
+        - Wastelander
+        - NCRRangerStandard
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantRangerHatAlt
 
@@ -275,8 +305,12 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutantTrooper
-        - SuperMutantNCRTrooper
+        - Wastelander
+        - NCRSoldier
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantTrooperArmor
 
@@ -288,15 +322,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantOutfitC
 
@@ -308,15 +343,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantGladiatorBoots
 
@@ -328,15 +364,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantGladiatorHelmet
 
@@ -348,15 +385,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantNeck
 
@@ -368,15 +406,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantNeckTrinket
 
@@ -388,15 +427,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantNeckCapeTribal
 
@@ -408,15 +448,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantScavengedGloves
 
@@ -428,15 +469,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - SupermutantBlackGloves
 
@@ -448,15 +490,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantScavengedArmor
 
@@ -468,15 +511,16 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantScavengedHelmet
 
@@ -488,14 +532,69 @@
   requirements:
     - !type:CharacterJobRequirement
       jobs:
-        - SuperMutant
-        - Nightkin
-        - SuperMutantGladiator
-        - SuperMutantRanger
-        - SuperMutantTrooper
-        - SuperMutantNCRRanger
-        - SuperMutantNCRTrooper
-        - SuperMutantTribal
-        - SuperMutantFollowerDoctor
+        - Wastelander
+        - N14LegionGladiator
+        - NCRRangerStandard
+        - NCRSoldier
+        - Tribal
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
   items:
     - ClothingSuperMutantScavengedBoots
+
+#Sirius Add: верхняя одежда, вынесенная из starting gear супермутантов.
+- type: loadout
+  id: MisfitsLoadoutSuperMutantOuterClothing
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - Wastelander
+        - Outcast
+        - WastelandFarmer
+        - WastelandBartender
+        - BoSMidSquire
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+  items:
+    - ClothingSuperMutantOuterClothing
+
+- type: loadout
+  id: MisfitsLoadoutSuperMutantArmoredLabcoat
+  category: Outer
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownDoctor
+        - FollowerDoctor
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+  items:
+    - MisfitsFOTASuperMutantArmoredLabcoat
+
+- type: loadout
+  id: MisfitsLoadoutSuperMutantEnclavePowerArmor
+  category: Outer
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveEnlisted
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+  items:
+    - MisfitsEnclavePowerArmor

@@ -11,6 +11,8 @@
   requirements:
     - !type:CharacterSpeciesRequirement
       species:
+      - SuperMutant #Sirius Add: роль доступна для супермутантов
+      - Nightkin #Sirius Add: роль доступна для супермутантов
       - Human
       - Ghoul
     - !type:CharacterDepartmentTimeRequirement
@@ -42,7 +44,7 @@
         warcryMessageCount: 6
         buffPopup: warcry-popup-buffed-tribal
         excludedJobs:
-        - SuperMutantTribal
+        - Tribal
         - SyntheticProtectronTribal
       - type: TribalHuntParticipant
         targetDepartment: Tribe
@@ -59,6 +61,8 @@
 
 - type: startingGear
   id: TribalElderGear
+  subGear: # #Sirius Add - SuperMutant/Nightkin roundstart clothing
+  - SuperMutantTribalGear
   equipment:
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitTribal
@@ -74,8 +78,6 @@
   satchel: N14ClothingBackpackSatchelTribalFilled
   storage: # Corvax-Change
     back:
-    - Torch
-    - Torch
     - Torch
     - N14Bandage
     - Ointment

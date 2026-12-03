@@ -22,8 +22,6 @@
   weight: -100
   uiCategory: Whitelist
   roles:
-  - SuperMutant
-  - Nightkin            # #Misfits Add - separate Nightkin whitelist under FEV Mutants
   - SentientDeathclawRegular # ordinary sentient Deathclaw whitelist
   - SentientDeathclaw  # Bwonsamdi; original ID retained for whitelist compatibility
   #Sirius Fix: удалены лишние роли — гладиатор перенесён в Легион, врач остаётся у Последователей, рейнджер и солдат удалены
@@ -50,7 +48,7 @@
   - EnclaveNCO
   - EnclaveEnlisted
   - EnclaveRecruit       # #Misfits Add - hidden job for per-round recruitment playtime tracking
-  # - SuperMutantEnclave
+  # - EnclaveEnlisted
 
 #Sirius Change: отдел «Братство Стали - Белый список ОК» расформирован.
 

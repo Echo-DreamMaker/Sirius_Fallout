@@ -2,13 +2,23 @@
 # Sirius Add: Hunger/Thirst perk names and descriptions.
 
 trait-name-SiriusPerkKeenSmell = Острый нюх
-trait-description-SiriusPerkKeenSmell = Вы прирождённый парфюмер: вы чувствуете запахи острее, чем другие.
+trait-description-SiriusPerkKeenSmell =
+    Вы чувствуете запахи острее остальных: эффекты настроения от запахов применяются с двойной силой.
+    -5 становится -10, -3 — -6, -1 — -2, а +1 и +3 — +2 и +6 соответственно.
+    Учитываются как ваш собственный запах, так и запах ближайшего персонажа в радиусе 3 тайлов.
+    На скорость загрязнения и харизму perk не влияет.
 
 trait-name-SiriusPerkChronicRhinitis = Хронический насморк
-trait-description-SiriusPerkChronicRhinitis = Вы страдаете сильной заложенностью носа и не различаете запахи.
+trait-description-SiriusPerkChronicRhinitis =
+    Заложенность носа почти полностью отключает настроение от запахов: обычные эффекты запаха не применяются.
+    Исключение — крайне тяжёлое состояние «Животное»: его -5 вы всё равно ощущаете.
+    Штраф харизмы за грязь и скорость загрязнения остаются прежними.
 
 trait-name-SiriusPerkCleanFreak = Чистюля
-trait-description-SiriusPerkCleanFreak = Вы от природы чистоплотны.
+trait-description-SiriusPerkCleanFreak =
+    Чистота убывает вдвое медленнее: 0,25 вместо 0,5 единицы в минуту.
+    Стартовых 30 единиц при базовых условиях хватает примерно на 120 минут.
+    Эффект складывается с влиянием расы, крови, грязи под ногами и одежды.
 
 trait-name-SiriusPerkStinky = Вонючка
 trait-description-SiriusPerkStinky = Вы всегда неопрятны и к тому же сильно потеете.

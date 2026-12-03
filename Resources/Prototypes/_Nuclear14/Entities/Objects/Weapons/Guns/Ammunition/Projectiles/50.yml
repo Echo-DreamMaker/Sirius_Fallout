@@ -30,6 +30,9 @@
     damage:
       types:
         Piercing: 50 #sirius change
+  # #Sirius Add: .50 HEIAP получил 60% пробития через N14 ArmorPenetration.
+  - type: ArmorPenetration
+    penetration: 0.60
   # Misfits Add - .50 HEIAP; same caliber as AP, same minimal falloff on direct hit damage
   - type: BallisticDamageFalloff
     falloffStartTiles: 12.0

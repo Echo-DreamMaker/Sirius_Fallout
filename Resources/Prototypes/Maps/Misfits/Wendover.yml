@@ -31,15 +31,9 @@
         - Townsperson # #Misfits Change - Townsperson is now the default starter overflow role
         availableJobs:
           #Sirius Fix: SuperMutantEnclave устарела; Анклав только по WL
-          SuperMutantFollowerDoctor: [ 1, 1 ] # #Misfits Add: FOTA-aligned supermutant.
           Wastelander: [ -1, -1 ]
+          N14LegionGladiator: [ 0, 1 ] #Sirius Add: миграция с удалённой SM-роли
           WasterTrader: [ 2, 2 ] #Sirius Fix: вбирает слоты NCRTrader
-          SuperMutant: [ 5, 5 ] # #Misfits Change /Fix/: make the FEV Mutant role available for mid-round joins.
-          Nightkin: [ 0, 1 ] # #Misfits Add - Nightkin variant, whitelist gated.
-          SuperMutantGladiator: [ 0, 1 ] # #Misfits Add: Gladiator variant.
-          SuperMutantNCRRanger: [ 0, 1 ] # #Misfits Add: NCR Ranger variant.
-          # SuperMutantNCRTrooper: [ 0, 0 ] # #Misfits Add: NCR Trooper variant.
-          SuperMutantTribal: [ 1, 1 ] # #Misfits Add: Tribal variant.
           SentientDeathclawRegular: [ 0, 0 ] # Two ordinary sentient Deathclaw slots; administrators open them manually when appropriate.
           SentientDeathclaw: [ 0, 0 ] # #Cythisiax Add - sentient deathclaw whitelist boss slot (admin-only; no map spawner placed yet).
           C27: [ 2, 2 ]    # #Misfits Add - C-27 Generic slot (whitelist gates actual access)/// Increased to 2 from 1.
@@ -72,7 +66,8 @@
           NCRProvost: [ 1, 1 ]
           NCRExecutiveOfficer: [ 1, 1 ]
           NCRPlatoonLeader: [ 1, 1 ]
-          NCRVertibirdPilot: [ 1, 1 ] # #Misfits Add
+          # #Sirius Change: closed role kept for compatibility, no late-join slots.
+          NCRVertibirdPilot: [ 0, 0 ] # #Misfits Add
           NCRRO: [ 1, 1 ]
           NCRChiefRanger: [ 1, 0 ]  # #Misfits Change - admin-only Chief Ranger; renamed from ChiefRanger
           NCRDagger: [ 1, 1 ] # #Cythisiax Added - DAGGER slot alongside Chief Ranger

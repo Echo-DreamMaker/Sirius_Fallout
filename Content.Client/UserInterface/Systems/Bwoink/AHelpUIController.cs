@@ -147,15 +147,19 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
 
         EnsureUIHelper();
 
-        // #Misfits Change — bwoink sound only plays for players, not admins
-        if (message.PlaySound && localPlayer.UserId != message.TrueSender && !UIHelper!.IsOpen && !_adminManager.HasFlag(AdminFlags.Adminhelp))
+        // #Sirius Change — replayed history is silent and does not mark the button unread
+        if (!message.IsReplay)
         {
-            _audio.PlayGlobal(AHelpReceiveSound, Filter.Local(), false);
-            _clyde.RequestWindowAttention();
-        }
+            // #Misfits Change — bwoink sound only plays for players, not admins
+            if (message.PlaySound && localPlayer.UserId != message.TrueSender && !UIHelper!.IsOpen && !_adminManager.HasFlag(AdminFlags.Adminhelp))
+            {
+                _audio.PlayGlobal(AHelpReceiveSound, Filter.Local(), false);
+                _clyde.RequestWindowAttention();
+            }
 
-        if (!UIHelper!.IsOpen)
-            UnreadAHelpReceived();
+            if (!UIHelper!.IsOpen)
+                UnreadAHelpReceived();
+        }
 
         UIHelper!.Receive(message);
     }
@@ -358,7 +362,9 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
     {
         var panel = EnsurePanel(message.UserId);
         panel.ReceiveLine(message);
-        Control?.OnBwoink(message.UserId);
+        // #Sirius Add — replayed history must not reorder the ticket list as if new mail arrived
+        if (!message.IsReplay)
+            Control?.OnBwoink(message.UserId);
     }
 
     private void OpenWindow()
@@ -528,7 +534,9 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
         DebugTools.Assert(message.UserId == _ownerId);
         EnsureInit(_discordRelayActive);
         _chatPanel!.ReceiveLine(message);
-        _window!.OpenCentered();
+        // #Sirius Change — do not steal focus when restoring old history
+        if (!message.IsReplay)
+            _window!.OpenCentered();
     }
 
     public void Close()

@@ -539,6 +539,9 @@
     sprite: _Misfits/Clothing/SuperMutant/follower_labcoat.rsi
   - type: Clothing
     sprite: _Misfits/Clothing/SuperMutant/follower_labcoat.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Tag
     tags:
     - SuperMutantWearable
@@ -553,6 +556,9 @@
     sprite: _Misfits/Clothing/SuperMutant/follower_mask.rsi
   - type: Clothing
     sprite: _Misfits/Clothing/SuperMutant/follower_mask.rsi
+  # #Sirius Add: стерильная маска — медицинская, 40% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.4
   - type: Tag
     tags:
     - SuperMutantWearable
@@ -633,6 +639,9 @@
     sprite: _Misfits/Clothing/SuperMutant/follower_Armored_labcoat.rsi
   - type: Clothing
     sprite: _Misfits/Clothing/SuperMutant/follower_Armored_labcoat.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Tag
     tags:
     - SuperMutantWearable

@@ -330,6 +330,10 @@
     price: 25
   - proto: MisfitsWendoverMap
     price: 19
+  - proto: SiriusSunnyvaleMap # #Sirius Add: area map available wherever Wendover maps are sold
+    price: 19
+  - proto: SiriusNewIslandMap # #Sirius Add: area map available wherever Wendover maps are sold
+    price: 19
   - proto: N14Binoculars
     price: 25
   - proto: OreBag
@@ -621,6 +625,10 @@
   - proto: ClothingBeltMilitary
     price: 13
   - proto: MisfitsWendoverMap
+    price: 10
+  - proto: SiriusSunnyvaleMap # #Sirius Add: area map available wherever Wendover maps are sold
+    price: 10
+  - proto: SiriusNewIslandMap # #Sirius Add: area map available wherever Wendover maps are sold
     price: 10
   - proto: N14Binoculars
     price: 13

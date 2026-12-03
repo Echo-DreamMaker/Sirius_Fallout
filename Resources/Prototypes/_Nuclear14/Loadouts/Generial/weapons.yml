@@ -2054,7 +2054,6 @@
         - NCRRangerMedic
         - NCRPatrolRanger
         - NCRRangerRecruit
-        - SuperMutantNCRRanger
         - NCRCommander
         - NCRLTCol
         - NCRExecutiveOfficer
@@ -3397,8 +3396,6 @@
       - CaesarLegionSlave
       - NCRPrisoner
   items:
-    - ThrowingKnife
-    - ThrowingKnife
     - ThrowingKnife
 
 - type: loadout

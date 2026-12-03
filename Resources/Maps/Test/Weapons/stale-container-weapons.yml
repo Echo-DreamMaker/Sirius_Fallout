@@ -10,7 +10,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 19/11/2026 00:00:00
-  entityCount: 3
+  entityCount: 4
 maps:
 - 1
 grids: []
@@ -76,6 +76,41 @@ entities:
     - type: Transform
       parent: 1
       pos: 1,0
+    - type: ContainerContainer
+      containers:
+        gun_top: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        gun_muzzle: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        gun_bottom: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        gun_handle: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: False
+        gun_magazine: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
+        gun_chamber: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
+- proto: N14WeaponSMGAmerican180
+  entities:
+  - uid: 4
+    components:
+    - type: MetaData
+      name: stale container American 180
+    - type: Transform
+      parent: 1
+      pos: 2,0
     - type: ContainerContainer
       containers:
         gun_top: !type:ContainerSlot

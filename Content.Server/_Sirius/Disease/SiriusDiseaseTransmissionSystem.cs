@@ -60,7 +60,7 @@ public sealed partial class SiriusDiseaseTransmissionSystem : EntitySystem
         // to HandleHealingDone. Two subscriptions on the same component/event crash EntityEventBus.
     }
 
-    /// <summary>#Sirius Change: 7.5% of animals and wild ghouls become disease carriers on MapInit.</summary>
+    /// <summary>#Sirius Change: 3.75% of animals and wild ghouls become disease carriers on MapInit.</summary>
     public void TryMakeAnimalCarrier(EntityUid uid)
     {
         if (HasComp<SiriusDiseaseAnimalCarrierComponent>(uid))
@@ -87,9 +87,9 @@ public sealed partial class SiriusDiseaseTransmissionSystem : EntitySystem
         if (!_random.Prob(CarrierChance))
             return;
 
+        // #Sirius Fix: маркер не networked — Dirty здесь only ASSERT в DebugOpt.
         var marker = AddComp<SiriusDiseaseAnimalCarrierComponent>(uid);
         marker.Diseases = diseases;
-        Dirty(uid, marker);
     }
 
     /// <summary>
@@ -102,15 +102,17 @@ public sealed partial class SiriusDiseaseTransmissionSystem : EntitySystem
 
         var target = ent.Owner;
         var origin = args.Origin;
-        if (origin is null || origin == target)
+        // #Sirius Fix: источник урона мог быть удалён до обработки события — MetaData() на нём
+        // бросает и роняет сервер.
+        if (origin is not { } originUid || originUid == target || !EntityManager.EntityExists(originUid))
             return;
 
-        var attackerPrototype = MetaData(origin.Value).EntityPrototype?.ID;
+        var attackerPrototype = MetaData(originUid).EntityPrototype?.ID;
         if (attackerPrototype is not null)
         {
-            // #Sirius Change: ordinary animal diseases need the 7.5% carrier marker; endemic ones
+            // #Sirius Change: ordinary animal diseases need the 3.75% carrier marker; endemic ones
             // such as rabies roll their own (halved) chance on every bite from the right species.
-            TryComp<SiriusDiseaseAnimalCarrierComponent>(origin.Value, out var marker);
+            TryComp<SiriusDiseaseAnimalCarrierComponent>(originUid, out var marker);
             var diseaseSystem = EntitySystem.Get<SiriusDiseaseSystem>();
             foreach (var (id, chance, ignoreCarrier) in AttackSources(attackerPrototype))
             {
@@ -254,7 +256,6 @@ public sealed partial class SiriusDiseaseTransmissionSystem : EntitySystem
             return;
 
         carrier.OintmentMemorySeconds = 10f;
-        Dirty(target, carrier);
     }
 
     /// <summary>
@@ -316,7 +317,6 @@ public sealed partial class SiriusDiseaseTransmissionSystem : EntitySystem
             carrier.RecentlyEatenFoods.Add("Soup");
 
         carrier.FoodMemorySeconds = FoodMemoryDuration;
-        Dirty(args.User, carrier);
     }
 
     private IEnumerable<(ProtoId<SiriusDiseasePrototype> Id, float Chance, bool IgnoreCarrier)> AttackSources(string creature)

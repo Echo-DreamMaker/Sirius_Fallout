@@ -414,15 +414,14 @@ public sealed class DiseaseSystem : EntitySystem
 
     // -- Equipment protection event handlers --
 
+    // #Sirius Fix: DiseaseProtectionComponent не networked — Dirty здесь падал в DebugOpt.
     private void OnProtectionEquipped(EntityUid uid, DiseaseProtectionComponent comp, GotEquippedEvent args)
     {
         comp.IsActive = true;
-        Dirty(uid, comp);
     }
 
     private void OnProtectionUnequipped(EntityUid uid, DiseaseProtectionComponent comp, GotUnequippedEvent args)
     {
         comp.IsActive = false;
-        Dirty(uid, comp);
     }
 }

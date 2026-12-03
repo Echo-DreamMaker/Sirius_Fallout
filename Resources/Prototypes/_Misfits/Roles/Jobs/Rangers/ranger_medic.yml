@@ -1,10 +1,10 @@
-# #Misfits Add - Ranger Medic: the Rangers' medical specialist. Whitelist-only like
-# the rest of the ranger ladder, posts at the ranger base, carries the NCR medical
+# #Misfits Add - Ranger Medic: the Rangers' medical specialist. Posts at the ranger base,
+# carries the NCR medical
 # access tag instead of extra combat access, and issues a medical loadout kit.
 - type: job
   id: NCRRangerMedic
   setPreference: true
-  whitelisted: true # #Misfits Add - all Ranger rungs are whitelist-only
+  # #Sirius Change: only Dagger and Chief Ranger stay whitelist-only.
   alwaysUseSpawner: true
   jobWhitelistBypassesRoleTimers: true
   weight: 7 # #Misfits Add - below Ranger Lead (10) and Ranger (8), above Patrol Ranger (6)

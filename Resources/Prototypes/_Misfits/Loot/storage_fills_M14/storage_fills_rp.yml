@@ -1232,6 +1232,10 @@
           maxAmount: 3
         - id: MisfitsWendoverMap # #Misfits Add вЂ” rare chance to find a Wendover area map in junk piles
           prob: 0.10
+        - id: SiriusSunnyvaleMap # #Sirius Add: rare chance to find a Sunnyvale area map in junk piles
+          prob: 0.06
+        - id: SiriusNewIslandMap # #Sirius Add: rare chance to find a New Island area map in junk piles
+          prob: 0.06
         - id: N14Binoculars # #Misfits Add вЂ” rare binoculars find in junkpiles
           prob: 0.02
 #        # #Misfits Add: rare uncraftable 80mm mortar rounds.

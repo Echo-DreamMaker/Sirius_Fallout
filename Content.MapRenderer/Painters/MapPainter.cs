@@ -265,71 +265,87 @@ namespace Content.MapRenderer.Painters
                 }
                 else
                 {
-                    // Quadrant rendering: split grid into 2x2 sections, render each
-                    // at full resolution (each under ~636 MB), then downscale and
-                    // composite into the final image.
-                    const int scaleDivisor = 4; // 32px/tile → 8px/tile
+                    // #Sirius Perf: adaptive NxN split. Fixed 2x2 left Sunnyvale at
+                    // ~4.7 GB per quadrant (18.7 GB total); NxN keeps every chunk
+                    // under 800 MB (~751 MB for Sunnyvale).
+                    var splitCount = Math.Max(2, (int) Math.Ceiling(Math.Sqrt((double) imageBytes / maxSingleImageBytes)));
+                    // #Sirius Change: very large maps use 1/8 scale so the composited
+                    // image stays bounded; normal large maps keep the old 1/4 scale.
+                    var scaleDivisor = splitCount > 2 ? 8 : 4;
                     var finalW = Math.Max(1, w / scaleDivisor);
                     var finalH = Math.Max(1, h / scaleDivisor);
 
                     Console.WriteLine($"Image too large ({imageBytes / (1024 * 1024)} MB). " +
-                                      $"Using 2x2 quadrant rendering, output {finalW}x{finalH} (1/{scaleDivisor} scale).");
+                                      $"Using {splitCount}x{splitCount} chunk rendering, output " +
+                                      $"{finalW}x{finalH} (1/{scaleDivisor} scale).");
 
-                    var midX = (float) Math.Ceiling((left + right) / 2.0);
-                    var midY = (float) Math.Ceiling((bottom + top) / 2.0);
-
-                    var quadrants = new[]
+                    var xs = new float[splitCount + 1];
+                    var ys = new float[splitCount + 1];
+                    for (var i = 0; i <= splitCount; i++)
                     {
-                        new Box2(left, bottom, midX, midY),  // 0: bottom-left
-                        new Box2(midX, bottom, right, midY), // 1: bottom-right
-                        new Box2(left, midY, midX, top),     // 2: top-left
-                        new Box2(midX, midY, right, top),    // 3: top-right
-                    };
+                        xs[i] = i == 0
+                            ? left
+                            : i == splitCount
+                                ? right
+                                : (float) Math.Floor(left + (right - left) * ((double) i / splitCount));
+                        ys[i] = i == 0
+                            ? bottom
+                            : i == splitCount
+                                ? top
+                                : (float) Math.Floor(bottom + (top - bottom) * ((double) i / splitCount));
+                    }
 
                     gridCanvas = new Image<Rgba32>(finalW, finalH);
                     var aabbProp = typeof(MapGridComponent)
                         .GetProperty(nameof(MapGridComponent.LocalAABB))!;
 
-                    for (var qi = 0; qi < 4; qi++)
+                    var chunkCount = splitCount * splitCount;
+                    var chunkIndex = 0;
+
+                    for (var xi = 0; xi < splitCount; xi++)
                     {
-                        var qBounds = quadrants[qi];
-                        var qW = (int) Math.Ceiling(qBounds.Width) * tileXSize;
-                        var qH = (int) Math.Ceiling(qBounds.Height) * tileYSize;
-
-                        if (qW <= 0 || qH <= 0)
-                            continue;
-
-                        Console.WriteLine($"  Quadrant {qi + 1}/4: {qW}x{qH} px " +
-                                          $"({qW * (long) qH * 4 / (1024 * 1024)} MB)...");
-
-                        // Set grid AABB to quadrant bounds for TilePainter offsets.
-                        aabbProp.SetValue(grid, qBounds);
-
-                        // Entity/decal positions were precomputed with the full AABB
-                        // origin. Shift them to the quadrant's coordinate space.
-                        var entityOffsetX = (int) ((left - qBounds.Left) * tileXSize);
-                        var entityOffsetY = (int) ((bottom - qBounds.Bottom) * tileYSize);
-
-                        using var qCanvas = new Image<Rgba32>(qW, qH);
-                        await server.WaitPost(() =>
+                        for (var yi = 0; yi < splitCount; yi++)
                         {
-                            tilePainter.Run(qCanvas, uid, grid);
-                            entityPainter.Run(qCanvas, uid, grid, entityOffsetX, entityOffsetY);
-                        });
+                            chunkIndex++;
+                            var qBounds = new Box2(xs[xi], ys[yi], xs[xi + 1], ys[yi + 1]);
+                            var qW = (int) Math.Ceiling(qBounds.Width) * tileXSize;
+                            var qH = (int) Math.Ceiling(qBounds.Height) * tileYSize;
 
-                        // Flip, downscale, and composite into the final image.
-                        qCanvas.Mutate(e => e.Flip(FlipMode.Vertical));
+                            if (qW <= 0 || qH <= 0)
+                                continue;
 
-                        var scaledW = Math.Max(1, qW / scaleDivisor);
-                        var scaledH = Math.Max(1, qH / scaleDivisor);
-                        qCanvas.Mutate(e => e.Resize(scaledW, scaledH));
+                            Console.WriteLine($"  Chunk {chunkIndex}/{chunkCount}: {qW}x{qH} px " +
+                                              $"({qW * (long) qH * 4 / (1024 * 1024)} MB)...");
 
-                        // Position in final image (y=0 at top, matching visual orientation).
-                        var fx = (int) ((qBounds.Left - left) * tileXSize) / scaleDivisor;
-                        var fy = (int) ((top - qBounds.Top) * tileYSize) / scaleDivisor;
+                            // Set grid AABB to chunk bounds for TilePainter offsets.
+                            aabbProp.SetValue(grid, qBounds);
 
-                        gridCanvas.Mutate(e => e.DrawImage(qCanvas, new Point(fx, fy), 1));
-                        Console.WriteLine($"  Quadrant {qi + 1} composited at ({fx}, {fy}), {scaledW}x{scaledH}");
+                            // Entity/decal positions were precomputed with the full AABB
+                            // origin. Shift them to the chunk's coordinate space.
+                            var entityOffsetX = (int) ((left - qBounds.Left) * tileXSize);
+                            var entityOffsetY = (int) ((bottom - qBounds.Bottom) * tileYSize);
+
+                            using var qCanvas = new Image<Rgba32>(qW, qH);
+                            await server.WaitPost(() =>
+                            {
+                                tilePainter.Run(qCanvas, uid, grid);
+                                entityPainter.Run(qCanvas, uid, grid, entityOffsetX, entityOffsetY);
+                            });
+
+                            // Flip, downscale, and composite into the final image.
+                            qCanvas.Mutate(e => e.Flip(FlipMode.Vertical));
+
+                            var scaledW = Math.Max(1, (int) Math.Ceiling(qW / (double) scaleDivisor));
+                            var scaledH = Math.Max(1, (int) Math.Ceiling(qH / (double) scaleDivisor));
+                            qCanvas.Mutate(e => e.Resize(scaledW, scaledH));
+
+                            // Position in final image (y=0 at top, matching visual orientation).
+                            var fx = (int) Math.Floor((qBounds.Left - left) * tileXSize / (double) scaleDivisor);
+                            var fy = (int) Math.Floor((top - qBounds.Top) * tileYSize / (double) scaleDivisor);
+
+                            gridCanvas.Mutate(e => e.DrawImage(qCanvas, new Point(fx, fy), 1));
+                            Console.WriteLine($"  Chunk {chunkIndex} composited at ({fx}, {fy}), {scaledW}x{scaledH}");
+                        }
                     }
 
                     // Restore the full AABB.

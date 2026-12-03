@@ -29,10 +29,7 @@
   special:
     - !type:AddComponentSpecial
       components:
-        - type: BibleUser #Lets them heal with bibles
-        - type: NpcFactionMember
-          factions:
-            - CaesarLegion
+        - type: BibleUser #Lets them heal with bibles #Sirius Fix: у BibleUserComponent нет поля factions
         - type: ReplacementAccent
           accent: latin
         - type: Warcry
@@ -47,7 +44,7 @@
           warcryMessageCount: 6
           buffPopup: warcry-popup-buffed-legion
           excludedJobs:
-          - SuperMutantGladiator
+          - N14LegionGladiator
           cautionPopup: true
           activatorJobs:
           - CaesarLegionVexillarius
@@ -81,8 +78,6 @@
     back:
     - N14BoxPlasticFilledMilitaryLegion
     - N14HealingPowder
-    - N14HealingPowder
-    - N14HealingPoultice
     - N14HealingPoultice
     - BibleMars
 

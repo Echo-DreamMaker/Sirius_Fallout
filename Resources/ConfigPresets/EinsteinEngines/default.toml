@@ -47,7 +47,8 @@ rules_file   = "DefaultRuleset"
 preload = false
 
 [ooc]
-enable_during_round = true
+# #Sirius Change: OOC is disabled during the round and restored at round end.
+enable_during_round = false
 
 [vote]
 restart_required_ratio = 0.7

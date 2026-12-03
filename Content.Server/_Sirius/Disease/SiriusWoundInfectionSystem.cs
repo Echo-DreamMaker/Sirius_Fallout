@@ -1,5 +1,6 @@
 // #Sirius Add: per-limb wound infection — infection rolls, treatment, immunity, stages and cures.
 using System.Linq;
+using Content.Server.Bed.Components;
 using Content.Server.Body.Components;
 using Content.Server.Chat.Systems;
 using Content.Server.Medical;
@@ -30,6 +31,7 @@ using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._Sirius.Disease;
@@ -59,6 +61,15 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     /// <summary>#Sirius Add: hypospray reagents heal over time, so keep the window open longer.</summary>
     private const float HyposprayTreatmentSeconds = 30f;
 
+    /// <summary>#Sirius Add: bed rest speeds up immunity buildup and its rollback by 2x.</summary>
+    public const float BedRestMultiplier = 2f;
+
+    /// <summary>#Sirius Add: a mattress gives 1.5x immunity speed.</summary>
+    public const float MattressRestMultiplier = 1.5f;
+
+    /// <summary>#Sirius Add: a daybed/roll gives 1.25x immunity speed.</summary>
+    public const float DaybedRestMultiplier = 1.25f;
+
     /// <summary>#Sirius Add: symptoms are rolled/reapplied once per second.</summary>
     private const float SymptomInterval = 1f;
 
@@ -71,6 +82,7 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private readonly SharedSpecialSystem _special = default!;
@@ -101,14 +113,18 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
         var query = EntityQueryEnumerator<SiriusDiseaseCarrierComponent>();
         while (query.MoveNext(out var uid, out var carrier))
         {
+            // #Sirius Fix: вторая линия защиты от carrier, оставшихся после старых сохранений.
+            if (!SiriusDiseaseCharacter.IsEligible(uid, EntityManager))
+                continue;
             if (_mobState.IsDead(uid))
                 continue;
 
             carrier.MedicalTreatmentSeconds = MathF.Max(0f, carrier.MedicalTreatmentSeconds - frameTime);
-            carrier.EnvironmentAccumulator += frameTime;
-            if (carrier.EnvironmentAccumulator >= SiriusDiseaseSystem.SourceCheckInterval)
+            // #Sirius Fix: отдельный таймер ран — раньше раны и болезни сбрасывали общий accumulator.
+            carrier.WoundEnvironmentAccumulator += frameTime;
+            if (carrier.WoundEnvironmentAccumulator >= SiriusDiseaseSystem.SourceCheckInterval)
             {
-                carrier.EnvironmentAccumulator = 0f;
+                carrier.WoundEnvironmentAccumulator = 0f;
                 CheckInfectionSources(uid, carrier);
             }
 
@@ -133,19 +149,21 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
                     continue;
                 }
 
-                var damageable = Comp<DamageableComponent>(part.Value);
-                var damage = damageable.TotalDamage.Float();
+                // #Sirius Fix: часть может исчезнуть между поиском и чтением урона.
+                var damage = DamageOf(part.Value);
                 TrackDamage(uid, carrier, slot, ref infection, damage, frameTime);
                 infection.Stage = GetInfectionStage(infection.Ticks);
 
                 var treatment = GetTreatment(infection, damage);
                 var dirt = GetDirtState(uid);
                 var lying = IsLyingOnBed(uid);
+                // #Sirius Change: the rest surface now sets the immunity/rollback speed instead of a flat lying bonus.
+                var restMultiplier = GetRestImmunityMultiplier(uid);
 
                 if (infection.Immune)
                 {
                     // #Sirius Add: immunity stops the infection and slowly rolls the ticks back.
-                    var recovery = lying ? 10f : 5f;
+                    var recovery = 5f * restMultiplier;
                     infection.Ticks = MathF.Max(0f, infection.Ticks - recovery / 60f * frameTime);
                     if (infection.Ticks <= 0f)
                     {
@@ -162,7 +180,8 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
 
                     if (treatment == LimbTreatment.Full)
                     {
-                        var immunityRate = ImmunityTicksPerMinute(HasAntiseptic(uid), dirt);
+                        // #Sirius Change: bed/mattress/daybed accelerate immunity buildup.
+                        var immunityRate = ImmunityTicksPerMinute(HasAntiseptic(uid), dirt) * restMultiplier;
                         infection.ImmunityTicks = MathF.Min(MaxTicks, infection.ImmunityTicks + immunityRate / 60f * frameTime);
                         if (infection.ImmunityTicks >= MaxTicks)
                         {
@@ -174,7 +193,6 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
                     if (infection.Ticks >= MaxTicks)
                     {
                         Kill(uid);
-                        Dirty(uid, carrier);
                         return;
                     }
                 }
@@ -194,7 +212,6 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
             // #Sirius Add: recompute after removals so the last cured part clears mood/crawl effects too.
             RefreshGlobalEffects(uid, carrier);
 
-            Dirty(uid, carrier);
         }
     }
 
@@ -267,6 +284,8 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     /// <summary>#Sirius Add: directly infect a limb, bypassing the chance roll (admin/tests).</summary>
     public bool InfectPart(EntityUid uid, EntityUid part)
     {
+        if (!SiriusDiseaseCharacter.IsEligible(uid, EntityManager))
+            return false;
         if (!TryComp<BodyPartComponent>(part, out var partComp) || partComp.Body != uid)
             return false;
 
@@ -280,7 +299,6 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
         carrier.WoundStability.Remove(slot);
         carrier.WoundBaselineDamage.Remove(slot);
         _alerts.ShowAlert(uid, carrier.DiseaseAlert);
-        Dirty(uid, carrier);
         return true;
     }
 
@@ -296,7 +314,6 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
         carrier.MedicalTreatmentSeconds = 0f;
         // #Sirius Add: keep the old level so RefreshGlobalEffects can remove the mood/crawl effect.
         RefreshGlobalEffects(uid, carrier);
-        Dirty(uid, carrier);
     }
 
     /// <summary>
@@ -405,6 +422,9 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
             var chance = GetDamagePercent(damage, maxDamage) / 1600f;
             chance *= blood is null ? 1f : GetBleedingMultiplier(blood.BleedAmount);
             chance += dirtyChance;
+
+            // #Sirius Add: correctly worn clothing reduces the wound infection roll too.
+            chance *= 1f - EntitySystem.Get<SiriusDiseaseSystem>().GetClothingProtection(uid);
 
             if (chance > 0f && _random.Prob(Math.Clamp(chance, 0f, 0.45f)))
                 InfectPart(uid, part.Id);
@@ -525,7 +545,6 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
         carrier.WoundBaselineDamage.Remove(slot);
         if (carrier.WoundInfections.Count == 0)
             _alerts.ClearAlert(uid, carrier.DiseaseAlert);
-        Dirty(uid, carrier);
     }
 
     public void HandleStandAttempt(Entity<SiriusDiseaseCarrierComponent> ent, ref StandAttemptEvent args)
@@ -680,6 +699,40 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
             return false;
 
         return _standing.IsDown(uid);
+    }
+
+    /// <summary>
+    /// #Sirius Add: the surface a carrier lies on controls how fast immunity builds and rolls back.
+    /// Bed gives 2x, mattress 1.5x, daybed/roll 1.25x; anything else gives no bonus.
+    /// </summary>
+    public float GetRestImmunityMultiplier(EntityUid uid)
+    {
+        if (!TryComp<BuckleComponent>(uid, out var buckle) || buckle.BuckledTo is not { } strap)
+            return 1f;
+        if (!TryComp<StrapComponent>(strap, out var strapComp) || strapComp.Position != StrapPosition.Down)
+            return 1f;
+        if (!_standing.IsDown(uid))
+            return 1f;
+
+        var prototype = MetaData(strap).EntityPrototype;
+        if (prototype is null)
+            return 1f;
+
+        var id = prototype.ID;
+        if (id.Equals("Mattress", StringComparison.OrdinalIgnoreCase)
+            || id.StartsWith("N14BedMattress", StringComparison.OrdinalIgnoreCase))
+            return MattressRestMultiplier;
+
+        foreach (var parent in _proto.EnumerateParents(prototype, includeSelf: true))
+        {
+            var parentId = parent.ID;
+            if (parentId is "RollerBed" or "N14Bedroll")
+                return DaybedRestMultiplier;
+            if (parentId == "Bed" || HasComp<StasisBedComponent>(strap))
+                return BedRestMultiplier;
+        }
+
+        return 1f;
     }
 
     private bool HasAntiseptic(EntityUid uid)

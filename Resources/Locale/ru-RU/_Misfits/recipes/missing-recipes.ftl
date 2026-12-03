@@ -44,6 +44,8 @@ recipe-N14BlackBarrelFull-name = { ent-N14BlackBarrelFull }
 recipe-N14BlackBarrelOpen-name = { ent-N14BlackBarrelOpen }
 recipe-N14BlueBarrel-name = { ent-N14BlueBarrel }
 recipe-N14BlueBarrelOpen-name = { ent-N14BlueBarrelOpen }
+# #Sirius Add: craftable water barrel.
+recipe-N14BlueBarrelFull-name = { ent-N14BlueBarrelFull }
 recipe-N14DecorConcreteBarrier-name = { ent-N14DecorConcreteBarrier }
 recipe-N14DecorFloorBoard1-name = { ent-N14DecorFloorBoard1 }
 recipe-N14DecorFloorBoard10-name = { ent-N14DecorFloorBoard10 }

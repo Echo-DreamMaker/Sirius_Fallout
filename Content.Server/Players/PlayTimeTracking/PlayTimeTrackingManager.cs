@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Shared.CCVar;
+using Content.Shared._Sirius.Preferences; // #Sirius Add: миграция старых SM-таймеров
 using Content.Shared.Players;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles;
@@ -350,7 +351,13 @@ public sealed partial class PlayTimeTrackingManager : ISharedPlaytimeManager, IP
         cancel.ThrowIfCancellationRequested();
 
         foreach (var timer in playTimes)
-            data.TrackerTimes.Add(timer.Tracker, timer.TimeSpent);
+        {
+            // #Sirius Add: старые таймеры SM-ролей переносятся на новые ID до валидации/сохранения.
+            var tracker = SiriusJobMigration.MigrateJobId(timer.Tracker);
+            if (tracker != timer.Tracker)
+                data.DbTrackersDirty.Add(tracker);
+            data.TrackerTimes[tracker] = data.TrackerTimes.GetValueOrDefault(tracker) + timer.TimeSpent;
+        }
 
         ApplyLegacyRoleTimerMigration(session, data);
 

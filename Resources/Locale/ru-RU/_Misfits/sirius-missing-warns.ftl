@@ -1240,6 +1240,8 @@ recipe-N14AmmoBox45Incendiary-name = коробка патронов (.45, за�
 recipe-N14AmmoBox45JHP-name = коробка патронов (.45, экспансивные)
 recipe-N14AmmoBox45Scrap-name = коробка патронов (.45, самодельные)
 recipe-N14AmmoBox45Tracer-name = коробка патронов (.45, трассирующие)
+# #Sirius Add: рецепты .50 AP для АМР.
+recipe-N14AmmoBox50AP-name = коробка патронов (.50, бронебойные)
 recipe-N14AmmoBox50FMJ-name = коробка патронов (.50, ЦМО)
 recipe-N14AmmoBox50Incendiary-name = коробка патронов (.50, зажигательные)
 recipe-N14AmmoBox50JHP-name = коробка патронов (.50, экспансивные)
@@ -2144,6 +2146,7 @@ recipe-N14Magazine45SubMachineGunJHP-name = магазин (.45, пистоле�
 recipe-N14Magazine45SubMachineGunScrap-name = магазин (.45, пистолет-пулемётный, самодельный)
 recipe-N14Magazine45SubMachineGunTracer-name = магазин (.45, пистолет-пулемётный, трассирующий)
 recipe-N14Magazine50AMR-name = магазин (.50 BMG)
+recipe-N14Magazine50AMRAP-name = магазин (.50, винтовочный, бронебойный)
 recipe-N14Magazine50AMRFMJ-name = магазин (.50, винтовочный, ЦМО)
 recipe-N14Magazine50AMRIncendiary-name = магазин (.50, винтовочный, зажигательный)
 recipe-N14Magazine50AMRJHP-name = магазин (.50, винтовочный, экспансивный)

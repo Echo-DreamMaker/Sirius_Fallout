@@ -3,6 +3,7 @@
 - type: job
   id: NCRDagger
   setPreference: true
+  # #Sirius Change: kept whitelist-only together with the Chief Ranger.
   whitelisted: true
   hideWithoutJobWhitelist: true
   jobWhitelistBypassesRoleTimers: true

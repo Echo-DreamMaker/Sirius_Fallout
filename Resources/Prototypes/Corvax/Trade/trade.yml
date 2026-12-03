@@ -825,6 +825,10 @@
     price: 40
   - proto: MisfitsWendoverMap
     price: 75
+  - proto: SiriusSunnyvaleMap # #Sirius Add: area map available wherever Wendover maps are sold
+    price: 75
+  - proto: SiriusNewIslandMap # #Sirius Add: area map available wherever Wendover maps are sold
+    price: 75
   - proto: CrateRadioStationVinyls
     price: 150
   - proto: BoxTapeRecorder

@@ -49,7 +49,7 @@
         warcryMessageCount: 6
         buffPopup: warcry-popup-buffed-legion
         excludedJobs:
-        - SuperMutantGladiator
+        - N14LegionGladiator
         cautionPopup: true
         activatorJobs:
         - CaesarLegionVexillarius

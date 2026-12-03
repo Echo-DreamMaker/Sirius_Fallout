@@ -549,8 +549,9 @@
   parent: N14Bullet50
   categories: [ HideSpawnMenu ]
   components:
+  # #Sirius Change: .50 ЦМО — 70% пробития вместо 10%.
   - type: ArmorPenetration
-    penetration: 0.10
+    penetration: 0.70
 - type: entity
   id: N14Cartridge50FMJ
   name: патрон (.50 ЦМО)

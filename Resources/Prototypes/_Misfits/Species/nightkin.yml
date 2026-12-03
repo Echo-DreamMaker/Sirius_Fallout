@@ -35,7 +35,7 @@
   - Language
   - Pets
   # #Misfits Fix - Nightkin need their own whitelist entry under FEV Mutants.
-  jobWhitelistUnlock: Nightkin
+  jobWhitelistUnlock: N14LegionGladiator # #Sirius Change: бывшая SM-вайтлиста гладиатора открывает найткина
   #Sirius Change - removed restrictedJobs so nightkin can take wastelander/townsfolk/BoS/ranger roles (Nightkin remains WL-only species)
   prototype: N14MobNightkinPlayer
   sprites: MobSuperMutantSprites

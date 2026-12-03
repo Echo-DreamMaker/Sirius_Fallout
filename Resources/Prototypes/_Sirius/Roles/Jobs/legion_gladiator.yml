@@ -1,0 +1,53 @@
+#Sirius Add: бывшая роль супермутанта-гладиатора Легиона. Теперь доступна и людям.
+# Вайтлист и таймер сохраняются через миграцию старых ID (SiriusJobMigration).
+- type: job
+  id: N14LegionGladiator
+  jobWhitelistBypassesRoleTimers: true
+  name: job-name-n14-legion-gladiator
+  description: job-description-n14-legion-gladiator
+  playTimeTracker: N14LegionGladiator
+  icon: JobIconLegionSlave
+  supervisors: job-supervisor-caesar-legion-slaves
+  alwaysUseSpawner: true
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  whitelisted: true
+  hideWithoutWhitelist: true
+  showBorder: true
+  spawnLoadout: true
+  applyTraits: true
+  startingGear: N14LegionGladiatorGear
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+        - Human
+        - SuperMutant
+        - Nightkin
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+          - CaesarLegion
+          - Wastelander
+  - !type:AddTraitSpecial
+    traits: [ LanguageLatin ]
+
+- type: startingGear
+  id: N14LegionGladiatorGear
+  subGear:
+  - SuperMutantLegionGladiatorGear
+  equipment:
+    wallet: N14Wallet
+    ears: N14ClothingHeadsetLegion
+    jumpsuit: ClothingUniformJumpsuitGladiator
+    head: ClothingHeadHatGladiator
+    shoes: ClothingShoesCult
+    outerClothing: ClothingOuterArmorBone
+    id: N14IDLegionaryBadgeSlave # Gladiator serves under Legion authority
+    back: N14ClothingBackpackMilitary
+    suitstorage: N14WastelandTribalSpear
+
+- type: playTimeTracker
+  id: N14LegionGladiator

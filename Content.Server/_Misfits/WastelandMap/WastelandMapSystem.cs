@@ -89,8 +89,7 @@ public sealed class WastelandMapSystem : EntitySystem
     private static readonly HashSet<string> FollowersCommunicationsJobs =
     [
         "FollowerDoctor",
-        "SuperMutantFollowerDoctor",
-    ];
+            ];
 
     private static readonly HashSet<string> VaultCommunicationsJobs =
     [

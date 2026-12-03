@@ -936,7 +936,7 @@
   name: super mutant gladiator
   components:
   - type: SpawnPoint
-    job_id: SuperMutantGladiator
+    job_id: N14LegionGladiator
 
 - type: entity
   parent: MisfitsSpawnPointSuperMutant
@@ -944,7 +944,7 @@
   name: super mutant ranger
   components:
   - type: SpawnPoint
-    job_id: SuperMutantRanger
+    job_id: Wastelander
 
 - type: entity
   parent: MisfitsSpawnPointSuperMutant
@@ -952,7 +952,7 @@
   name: super mutant trooper
   components:
   - type: SpawnPoint
-    job_id: SuperMutantTrooper
+    job_id: Wastelander
 
 - type: entity
   parent: MisfitsSpawnPointSuperMutant
@@ -960,7 +960,7 @@
   name: super mutant NCR ranger
   components:
   - type: SpawnPoint
-    job_id: SuperMutantNCRRanger
+    job_id: NCRRangerStandard
 
 - type: entity
   parent: MisfitsSpawnPointSuperMutant
@@ -968,7 +968,7 @@
   name: super mutant NCR trooper
   components:
   - type: SpawnPoint
-    job_id: SuperMutantNCRTrooper
+    job_id: NCRSoldier
 
 - type: entity
   parent: MisfitsSpawnPointSuperMutant
@@ -976,7 +976,7 @@
   name: super mutant tribal
   components:
   - type: SpawnPoint
-    job_id: SuperMutantTribal
+    job_id: Tribal
 
 # Followers of the Apocalypse ranked spawn points. The base N14 marker is the
 # entry-level volunteer marker; these keep ranked roles at the Followers base.
@@ -1010,7 +1010,7 @@
   name: super mutant follower doctor
   components:
   - type: SpawnPoint
-    job_id: SuperMutantFollowerDoctor
+    job_id: FollowerDoctor
 
 # Bwonsamdi spawn point (original prototype ID retained; not placed on Wendover).
 - type: entity

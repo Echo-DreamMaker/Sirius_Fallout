@@ -108,3 +108,6 @@
         Slash: 0.8
         Piercing: 0.85
         Heat: 0.85
+  # #Sirius Add: шлем скаутского костюма даёт 50% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.5

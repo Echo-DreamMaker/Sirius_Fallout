@@ -9,6 +9,9 @@
     slots: [innerclothing]
     equipSound:
       path: /Audio/Items/jumpsuit_equip.ogg
+  # #Sirius Add: любой надетый комбинезон/нижний слой даёт 10% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.1
   - type: EmitSoundOnPickup # Not sure why this wasn't set to the base; as all clothes should have clothing sounds.
     sound: /Audio/SimpleStation14/Items/Handling/cloth_pickup.ogg
   - type: EmitSoundOnDrop

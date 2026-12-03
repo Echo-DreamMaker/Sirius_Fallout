@@ -100,20 +100,18 @@ namespace Content.Server.Administration.Systems
         // #Misfits Add вЂ” 1-minute cooldown per player after ticket resolution
         private readonly Dictionary<NetUserId, DateTime> _ticketCooldowns = new();
 
-        // #Misfits Add вЂ” per-channel message history for the current round so late-joining
-        // admins can see the full conversation when they open the bwoink panel.
-        private readonly Dictionary<NetUserId, List<BwoinkTextMessage>> _messageHistory = new();
+        // #Sirius Change — per-channel AHelp history lives for four hours and survives
+        // round restarts/reconnects. AdminOnly marks system/status lines that players must never see.
+        private readonly Dictionary<NetUserId, List<SharedBwoinkSystem.BwoinkHistoryEntry>> _messageHistory = new();
+        private static readonly TimeSpan HistoryLifetime = TimeSpan.FromHours(4);
 
-        // #Misfits Fix вЂ” cap per-channel history to prevent unbounded memory growth during
-        // long rounds. When an admin reconnects, ALL history is replayed in a tight loop;
-        // thousands of messages cause the client to freeze and crash on F2.
-        private const int MaxHistoryPerChannel = 100;
+        // #Sirius Change — keep a generous cap in addition to the TTL; replay is batched,
+        // but a pathological four-hour channel still must not freeze a client.
+        private const int MaxHistoryPerChannel = 500;
 
-        // #Misfits Fix вЂ” track sessions that have already received a history replay this
-        // connection cycle. Prevents double-replay when both OnPlayerStatusChanged and
-        // OnAdminPermsChanged fire on the same connect event, which floods the client
-        // and crashes it before it finishes loading.
-        private readonly HashSet<NetUserId> _replayedSessions = new();
+        // #Sirius Add — replay is deferred to Update so it is sent after the client-side
+        // RoundRestartCleanupEvent has cleared its panels.
+        private readonly HashSet<NetUserId> _replayQueue = new();
 
         public override void Initialize()
         {
@@ -143,12 +141,12 @@ namespace Content.Server.Administration.Systems
             SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
             {
                 _activeConversations.Clear();
-                // #Misfits Add вЂ” reset tickets on round restart
-                _tickets.Clear();
-                _nextTicketId = 1;
-                // #Misfits Add вЂ” clear message history so stale conversations don't leak across rounds
-                _messageHistory.Clear();
+                // #Sirius Change — tickets and history must survive a round restart for four hours.
+                PruneHistory();
                 _ticketCooldowns.Clear();
+                // #Sirius Add — re-send history after the network cleanup reaches clients.
+                foreach (var session in _playerManager.Sessions)
+                    QueueReplay(session.UserId);
             });
             // #Misfits Add вЂ” ghost-follow from the AHelp/Bwoink panel
             SubscribeNetworkEvent<BwoinkAdminGhostFollowMessage>(OnBwoinkAdminGhostFollow);
@@ -222,9 +220,6 @@ namespace Content.Server.Administration.Systems
         {
             if (e.NewStatus == SessionStatus.Disconnected)
             {
-                // #Misfits Fix вЂ” clear the replay-dedup set so a reconnect gets a fresh replay
-                _replayedSessions.Remove(e.Session.UserId);
-
                 if (_activeConversations.TryGetValue(e.Session.UserId, out var lastMessageTime))
                 {
                     var timeSinceLastMessage = DateTime.Now - lastMessageTime;
@@ -278,45 +273,104 @@ namespace Content.Server.Administration.Systems
                 NotifyAdmins(e.Session, message, statusType);
             }
 
+            // #Sirius Add — a reconnecting player must get their own recent AHelp history.
+            // Queue de-duplicates the Connected/InGame/perms events.
+            if (e.NewStatus is SessionStatus.Connected or SessionStatus.InGame)
+                QueueReplay(e.Session.UserId);
+
             if (e.NewStatus != SessionStatus.InGame)
                 return;
 
             RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(!string.IsNullOrWhiteSpace(_webhookUrl)), e.Session);
-
-            // #Misfits Fix вЂ” history replay is now handled solely by OnAdminPermsChanged to
-            // avoid double-replaying (OnPlayerStatusChanged fires before admin data finishes
-            // loading, then OnPermsChanged fires again when it does). We just mark that the
-            // session connected so OnAdminPermsChanged knows to replay.
         }
 
-        // #Misfits Fix вЂ” when an admin gains (or regains) the Adminhelp flag, replay ticket
-        // list and message history. This is the SOLE replay path вЂ” it covers both initial
-        // connect (admin data loads after InGame) and readmin (deadmin в†’ readmin mid-round).
+        // #Sirius Change — readmin (deadmin → readmin) also needs a fresh batched replay.
         private void OnAdminPermsChanged(AdminPermsChangedEventArgs args)
         {
-            // When someone LOSES admin, clear the dedup set so re-gaining triggers a replay
             if (args.Flags == null || !args.Flags.Value.HasFlag(AdminFlags.Adminhelp))
-            {
-                _replayedSessions.Remove(args.Player.UserId);
                 return;
+
+            QueueReplay(args.Player.UserId);
+        }
+
+        private void QueueReplay(NetUserId userId) => _replayQueue.Add(userId);
+
+        // #Sirius Add — send one batched message per channel. Players only receive their own
+        // channel and never the admin-only status/system lines.
+        private void SendReplay(ICommonSession session)
+        {
+            var isAdmin = _adminManager.GetAdminData(session)?.HasFlag(AdminFlags.Adminhelp) ?? false;
+
+            if (isAdmin)
+            {
+                var list = _tickets.Values.ToList();
+                if (list.Count > 0)
+                    RaiseNetworkEvent(new HelpTicketListMessage(list, HelpTicketType.AdminHelp), session.Channel);
             }
 
-            // Skip if we already replayed for this session (guard against multiple
-            // OnPermsChanged invocations during the same connection cycle)
-            if (!_replayedSessions.Add(args.Player.UserId))
-                return;
-
-            // Push current ticket list
-            var list = _tickets.Values.ToList();
-            if (list.Count > 0)
-                RaiseNetworkEvent(new HelpTicketListMessage(list, HelpTicketType.AdminHelp), args.Player.Channel);
-
-            // Replay message history so the admin sees past conversations
-            foreach (var (_, messages) in _messageHistory)
+            foreach (var (userId, entries) in _messageHistory)
             {
-                foreach (var historyMsg in messages)
+                if (!isAdmin && userId != session.UserId)
+                    continue;
+
+                var replay = new List<SharedBwoinkSystem.BwoinkHistoryEntry>();
+                foreach (var entry in entries)
                 {
-                    RaiseNetworkEvent(historyMsg, args.Player.Channel);
+                    if (!isAdmin && entry.AdminOnly)
+                        continue;
+
+                    replay.Add(new SharedBwoinkSystem.BwoinkHistoryEntry(
+                        new SharedBwoinkSystem.BwoinkTextMessage(
+                            entry.Message.UserId,
+                            entry.Message.TrueSender,
+                            entry.Message.Text,
+                            entry.Message.SentAt,
+                            playSound: false,
+                            countUnread: false,
+                            isReplay: true),
+                        entry.AdminOnly));
+                }
+
+                if (replay.Count > 0)
+                    RaiseNetworkEvent(new BwoinkHistoryMessage(replay), session.Channel);
+            }
+        }
+
+        // #Sirius Add — store a replay-safe copy with a UTC timestamp for TTL checks.
+        private void RecordHistory(NetUserId userId, string text, NetUserId sender, DateTime sentAt, bool adminOnly)
+        {
+            var replayMsg = new SharedBwoinkSystem.BwoinkTextMessage(
+                userId, sender, text, sentAt, playSound: false, countUnread: false, isReplay: true);
+
+            if (!_messageHistory.TryGetValue(userId, out var entries))
+                _messageHistory[userId] = entries = new List<SharedBwoinkSystem.BwoinkHistoryEntry>();
+
+            entries.Add(new SharedBwoinkSystem.BwoinkHistoryEntry(replayMsg, adminOnly));
+            while (entries.Count > MaxHistoryPerChannel)
+                entries.RemoveAt(0);
+        }
+
+        // #Sirius Add — drop history and tickets older than four hours.
+        private void PruneHistory()
+        {
+            var cutoff = DateTime.UtcNow - HistoryLifetime;
+
+            foreach (var userId in _messageHistory.Keys.ToArray())
+            {
+                var entries = _messageHistory[userId];
+                entries.RemoveAll(e => e.Message.SentAt < cutoff);
+                while (entries.Count > MaxHistoryPerChannel)
+                    entries.RemoveAt(0);
+                if (entries.Count == 0)
+                    _messageHistory.Remove(userId);
+            }
+
+            foreach (var (userId, ticket) in _tickets.ToArray())
+            {
+                if ((ticket.ResolvedAt ?? ticket.CreatedAt) < cutoff)
+                {
+                    _tickets.Remove(userId);
+                    _ticketCooldowns.Remove(userId);
                 }
             }
         }
@@ -371,17 +425,8 @@ namespace Content.Server.Administration.Systems
                 playSound: false
             );
 
-            // #Misfits Add вЂ” store status messages in history for late-joining admin replay
-            if (!_messageHistory.TryGetValue(session.UserId, out var statusHistory))
-            {
-                statusHistory = new List<BwoinkTextMessage>();
-                _messageHistory[session.UserId] = statusHistory;
-            }
-            statusHistory.Add(bwoinkMessage);
-
-            // #Misfits Fix вЂ” trim old messages to prevent unbounded growth
-            if (statusHistory.Count > MaxHistoryPerChannel)
-                statusHistory.RemoveRange(0, statusHistory.Count - MaxHistoryPerChannel);
+            // #Sirius Change — status lines are admin-only in the four-hour history
+            RecordHistory(session.UserId, inGameMessage, SystemUserId, DateTime.UtcNow, adminOnly: true);
 
             var admins = GetTargetAdmins();
             foreach (var admin in admins)
@@ -507,7 +552,7 @@ namespace Content.Server.Administration.Systems
                         PlayerName = playerName,
                         Status = HelpTicketStatus.Open,
                         Type = HelpTicketType.AdminHelp,
-                        CreatedAt = DateTime.Now,
+                        CreatedAt = DateTime.UtcNow,
                     };
                     _tickets[playerId] = newTicket;
                     BroadcastTicketUpdate(newTicket);
@@ -526,7 +571,7 @@ namespace Content.Server.Administration.Systems
                 PlayerName = playerName,
                 Status = HelpTicketStatus.Open,
                 Type = HelpTicketType.AdminHelp,
-                CreatedAt = DateTime.Now,
+                CreatedAt = DateTime.UtcNow,
             };
             _tickets[playerId] = ticket;
             BroadcastTicketUpdate(ticket);
@@ -559,17 +604,8 @@ namespace Content.Server.Administration.Systems
                 playSound: false
             );
 
-            // #Misfits Add вЂ” store system messages in history for late-joining admin replay
-            if (!_messageHistory.TryGetValue(playerId, out var sysHistory))
-            {
-                sysHistory = new List<BwoinkTextMessage>();
-                _messageHistory[playerId] = sysHistory;
-            }
-            sysHistory.Add(sysMsg);
-
-            // #Misfits Fix вЂ” trim old messages to prevent unbounded growth
-            if (sysHistory.Count > MaxHistoryPerChannel)
-                sysHistory.RemoveRange(0, sysHistory.Count - MaxHistoryPerChannel);
+            // #Sirius Change — ticket lifecycle system lines are admin-only in history
+            RecordHistory(playerId, sysMsg.Text, SystemUserId, DateTime.UtcNow, adminOnly: true);
 
             foreach (var admin in GetTargetAdmins())
             {
@@ -637,13 +673,13 @@ namespace Content.Server.Administration.Systems
             ticket.Status = HelpTicketStatus.Resolved;
             ticket.ResolvedByName = args.SenderSession.Name;
             ticket.ResolvedById = args.SenderSession.UserId;
-            ticket.ResolvedAt = DateTime.Now;
+            ticket.ResolvedAt = DateTime.UtcNow;
             BroadcastTicketUpdate(ticket);
             // #Misfits Tweak вЂ” send resolve notice only to the player (no admin panel spam); set 1-minute cooldown
-            _ticketCooldowns[ticket.PlayerId] = DateTime.Now.AddMinutes(1);
+            _ticketCooldowns[ticket.PlayerId] = DateTime.UtcNow.AddMinutes(1);
             SendPlayerSystemMessage(ticket.PlayerId, Loc.GetString("ticket-system-resolved-with-cooldown"));
             // #Misfits Add вЂ” persist resolutions with timing to support promotion/performance reviews.
-            var age = (DateTime.Now - ticket.CreatedAt).TotalMinutes;
+            var age = (DateTime.UtcNow - ticket.CreatedAt).TotalMinutes;
             LogAHelpTicketEvent(ticket, $"resolved ({age:F1}m since created)", args.SenderSession.Name, LogImpact.Medium);
             PersistTicketEvent(ticket, HelpTicketEventType.Resolved, args.SenderSession.Name, args.SenderSession.UserId.UserId);
         }
@@ -1208,9 +1244,24 @@ namespace Content.Server.Administration.Systems
         private const float TicketReminderInterval = 60f; // seconds between reminders
         private float _ticketReminderTimer;
 
+        // #Sirius Add — enforce the four-hour AHelp history TTL even during long rounds
+        private const float HistoryPruneInterval = 60f;
+        private float _historyPruneTimer;
+
         public override void Update(float frameTime)
         {
             base.Update(frameTime);
+
+            // #Sirius Add — send queued AHelp history after this tick's cleanup messages.
+            if (_replayQueue.Count > 0)
+            {
+                foreach (var userId in _replayQueue.ToArray())
+                {
+                    _replayQueue.Remove(userId);
+                    if (_playerManager.TryGetSessionById(userId, out var replaySession))
+                        SendReplay(replaySession);
+                }
+            }
 
             foreach (var userId in _messageQueues.Keys.ToArray())
             {
@@ -1225,6 +1276,14 @@ namespace Content.Server.Administration.Systems
                 _processingChannels.Add(userId);
 
                 ProcessQueue(userId, queue);
+            }
+
+            // #Sirius Add — periodic four-hour history expiry
+            _historyPruneTimer += frameTime;
+            if (_historyPruneTimer >= HistoryPruneInterval)
+            {
+                _historyPruneTimer = 0f;
+                PruneHistory();
             }
 
             // #Misfits Add вЂ” periodically remind admins about unclaimed tickets
@@ -1306,7 +1365,7 @@ namespace Content.Server.Administration.Systems
             {
                 // #Misfits Add вЂ” enforce 1-minute cooldown after ticket resolution; block silently on admin side
                 if (_ticketCooldowns.TryGetValue(bwoinkParams.Message.UserId, out var cooldownEnd)
-                    && DateTime.Now < cooldownEnd)
+                    && DateTime.UtcNow < cooldownEnd)
                 {
                     SendPlayerSystemMessage(bwoinkParams.Message.UserId, Loc.GetString("ticket-system-cooldown-blocked"));
                     return; // Don't forward the message or create a ticket
@@ -1400,21 +1459,8 @@ namespace Content.Server.Administration.Systems
             var playSound = bwoinkParams.SenderAdmin == null || bwoinkParams.Message.PlaySound;
             var msg = new BwoinkTextMessage(bwoinkParams.Message.UserId, bwoinkParams.SenderId, bwoinkText, playSound: playSound);
 
-            // #Misfits Add вЂ” store message in per-channel history for late-joining admin replay.
-            // Sound is suppressed on replayed messages so admins don't hear a burst of bwoinks.
-            var historyMsg = new BwoinkTextMessage(msg.UserId, msg.TrueSender, msg.Text, msg.SentAt, playSound: false);
-            if (!_messageHistory.TryGetValue(msg.UserId, out var history))
-            {
-                history = new List<BwoinkTextMessage>();
-                _messageHistory[msg.UserId] = history;
-            }
-            history.Add(historyMsg);
-
-            // #Misfits Fix вЂ” trim old messages to prevent unbounded growth during long rounds.
-            // Late-joining admins still see the most recent 100 messages per channel;
-            // full history is available via the audit log DB.
-            if (history.Count > MaxHistoryPerChannel)
-                history.RemoveRange(0, history.Count - MaxHistoryPerChannel);
+            // #Sirius Change — retain normal AHelp messages for four-hour reconnect replay.
+            RecordHistory(msg.UserId, msg.Text, msg.TrueSender, DateTime.UtcNow, adminOnly: false);
 
             // #Misfits Add вЂ” persist each AHELP message for long-term moderation audits.
             var senderIsStaff = bwoinkParams.SenderAdmin?.HasFlag(AdminFlags.Adminhelp) ?? false;

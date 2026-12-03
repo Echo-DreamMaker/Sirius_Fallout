@@ -13,6 +13,8 @@
   requirements:
     - !type:CharacterSpeciesRequirement
       species:
+      - SuperMutant #Sirius Add: роль доступна для супермутантов
+      - Nightkin #Sirius Add: роль доступна для супермутантов
       - Human
       - Ghoul
     - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T2 faction timelock (4h NCR)
@@ -37,6 +39,8 @@
 
 - type: startingGear
   id: NCRSoldierGear
+  subGear: # #Sirius Add - SuperMutant/Nightkin roundstart clothing
+  - SuperMutantNCRSoldierGear
   equipment:
     wallet: N14Wallet
     head: N14ClothingHeadHatNCRHelmetMetalDesert # Corvax-Change

@@ -56,9 +56,16 @@ public sealed class CarSpriteRotationSystem : EntitySystem
 
             var offset = (worldRot - canonical).Reduced();
 
-            sprite.EnableDirectionOverride = true;
-            sprite.DirectionOverride = stateDir;
-            sprite.Rotation = offset;
+            // #Sirius Perf: O(N) присваиваний в кадр → только реально изменившиеся спрайты.
+            // Оба свойства помечают SpriteComponent грязным, поэтому early-out убирает лишнюю
+            // отправку состояний даже когда машина стоит неподвижно.
+            if (!sprite.EnableDirectionOverride || sprite.DirectionOverride != stateDir)
+            {
+                sprite.EnableDirectionOverride = true;
+                sprite.DirectionOverride = stateDir;
+            }
+            if (!sprite.Rotation.Equals(offset))
+                sprite.Rotation = offset;
         }
     }
 }

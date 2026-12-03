@@ -3,7 +3,9 @@
 
 - type: job
   id: NCRVertibirdPilot
-  setPreference: true
+  # #Sirius Change: the role is kept for existing saves/loadouts, but is no longer
+  # selectable in character preferences or late join.
+  setPreference: false
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true
   weight: 104 # #Misfits Tweak - aviation remains above platoon leadership

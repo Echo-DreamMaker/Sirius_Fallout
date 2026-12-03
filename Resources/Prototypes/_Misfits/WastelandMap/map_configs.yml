@@ -15,8 +15,5 @@
   # Computed from Vault grid tile AABB (2026-06-28 render)
   worldBounds: "-233,-60,142,78"
 
-# Placeholder for Sunnyvale - needs a rendered map image.
-#- type: wastelandMapConfig
-#  id: Sunnyvale
-#  mapTexturePath: _Misfits/Maps/sunnyvale_map.png
-#  worldBounds: "..."
+# #Sirius Change: Sunnyvale and NewIsland configs now live in
+# Resources/Prototypes/_Sirius/WastelandMap/map_configs.yml with rendered images.

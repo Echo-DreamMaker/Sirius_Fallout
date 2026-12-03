@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using Content.Client.Stylesheets;
 using Content.Shared.Clothing.Loadouts.Prototypes;
@@ -17,6 +18,9 @@ namespace Content.Client._Sirius.Lobby.UI.Loadouts;
 [GenerateTypedNameReferences]
 public sealed partial class SiriusLoadoutItem : BoxContainer
 {
+    // #Sirius Perf: превью спавнится один раз на уникальный прототип, а не на каждую строку.
+    private static readonly Dictionary<string, EntityUid> PreviewCache = new();
+
     private readonly IEntityManager _entManager;
     private EntityUid? _entity;
     private string _description = string.Empty;
@@ -55,9 +59,17 @@ public sealed partial class SiriusLoadoutItem : BoxContainer
         {
             try
             {
-                preview = _entManager.SpawnEntity(proto.Items[0], MapCoordinates.Nullspace);
-                _entity = preview;
-                Sprite.SetEntity(preview);
+                var previewId = proto.Items[0].Id;
+                if (!PreviewCache.TryGetValue(previewId, out var cached)
+                    || !_entManager.EntityExists(cached))
+                {
+                    cached = _entManager.SpawnEntity(previewId, MapCoordinates.Nullspace);
+                    PreviewCache[previewId] = cached;
+                }
+
+                preview = cached;
+                _entity = cached;
+                Sprite.SetEntity(cached);
             }
             catch
             {
@@ -139,10 +151,7 @@ public sealed partial class SiriusLoadoutItem : BoxContainer
         base.Dispose(disposing);
         if (!disposing)
             return;
-        if (_entity != null)
-        {
-            _entManager.QueueDeleteEntity(_entity.Value);
-            _entity = null;
-        }
+        // #Sirius Fix: превью общее для всех строк — удалять его при Dispose строки нельзя.
+        _entity = null;
     }
 }

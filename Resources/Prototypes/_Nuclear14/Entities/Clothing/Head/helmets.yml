@@ -719,6 +719,9 @@
     modifiers:
       coefficients:
         Radiation: 0.75
+  # #Sirius Add: шлем радиационного костюма даёт 50% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.5
   - type: Tag
     tags:
     - HidesHair
@@ -874,6 +877,9 @@
     modifiers:
       coefficients:
         Radiation: 0.75
+  # #Sirius Add: шлем VMHE даёт 50% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.75
   - type: Tag

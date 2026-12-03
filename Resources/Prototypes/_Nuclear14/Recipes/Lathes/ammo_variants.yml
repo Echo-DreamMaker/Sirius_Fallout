@@ -1128,6 +1128,28 @@
     N14Gunpowder: 125
     Steel: 188
 
+# #Sirius Add: .50 AP для АМР.
+- type: latheRecipe
+  id: N14AmmoBox50AP
+  result: N14AmmoBox50AP
+  category: N14AmmoAP
+  completetime: 5
+  materials:
+    Cardboard: 100
+    Lead: 150
+    N14Gunpowder: 150
+    Steel: 400
+
+- type: latheRecipe
+  id: N14Magazine50AMRAP
+  result: N14Magazine50AMRAP
+  category: N14AmmoAP
+  completetime: 5
+  materials:
+    Lead: 25
+    N14Gunpowder: 25
+    Steel: 100
+
 - type: latheRecipe
   id: N14SpeedLoader45-70AP
   result: N14SpeedLoader45-70AP
