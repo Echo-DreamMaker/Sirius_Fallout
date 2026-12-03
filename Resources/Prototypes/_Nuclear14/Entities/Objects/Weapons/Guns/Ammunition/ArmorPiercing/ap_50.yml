@@ -1,0 +1,42 @@
+# #Sirius Add: .50 AP-вариант для АМР: 85% пробития, урон -10% от базовой пули (30/20 -> 27/18).
+- type: entity
+  id: N14Bullet50AP
+  name: пуля (.50 бронебойная)
+  parent: N14Bullet50
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ArmorPenetration
+    penetration: 0.85
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 27
+        Blunt: 18
+- type: entity
+  id: N14Cartridge50AP
+  name: патрон (.50 бронебойный)
+  parent: N14Cartridge50
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet50AP
+- type: entity
+  id: N14AmmoBox50AP
+  name: коробка патронов (.50, бронебойные)
+  parent: MagazineBox50
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14Cartridge50AP
+- type: entity
+  id: N14Magazine50AMRAP
+  name: магазин (.50, винтовочный, бронебойный)
+  parent: N14Magazine50AMR
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14Cartridge50AP
+- type: entity
+  id: N14Magazine50ammoBeltAP
+  name: пулемётная лента (.50, бронебойная)
+  parent: Magazine50ammoBelt
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14Cartridge50AP

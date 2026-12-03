@@ -121,6 +121,9 @@ ent-N14BlueBarrel = blue barrel
     .desc = A blue barrel with a warning sign of. Maybe it contains water?
 ent-N14BlueBarrelOpen = blue barrel
     .desc = A blue barrel with a warning sign of. The lid is off and you can see inside.
+# #Sirius Add: craftable water barrel.
+ent-N14BlueBarrelFull = blue water barrel
+    .desc = A blue barrel with a warning sign of. It is full of clean water.
 ent-N14RedBarrel = red barrel
     .desc = A red barrel with an explosive warning sign on. Better be careful.
 ent-N14RedBarrelOpen = red barrel

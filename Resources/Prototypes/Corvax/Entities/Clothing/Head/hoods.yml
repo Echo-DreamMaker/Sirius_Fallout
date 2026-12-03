@@ -54,6 +54,9 @@
     modifiers:
       coefficients:
         Radiation: 0.75
+  # #Sirius Add: шлем противорадиационного костюма Анклава даёт 50% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.5
   - type: Tag
     tags:
     - HidesHair

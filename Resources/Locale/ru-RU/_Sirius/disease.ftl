@@ -199,3 +199,6 @@ sirius-disease-pustules-name = Сияющие пустулы
 sirius-disease-pustules-desc = Ранения вымывают радиацию из организма.
 sirius-disease-upies-name = Упсики
 sirius-disease-upies-desc = Невезение преследует повсюду.
+
+# #Sirius Add: disease protection line in the armor examine details.
+sirius-armor-examine-disease = - [color=green]Защита от болезней[/color]: [color=lightblue]{ $value }%[/color].

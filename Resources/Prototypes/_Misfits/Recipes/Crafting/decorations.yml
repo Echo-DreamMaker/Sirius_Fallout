@@ -1289,6 +1289,21 @@
   objectType: Structure
   placementMode: PlaceFree
 
+# #Sirius Add: craftable water-filled blue barrel.
+- type: construction
+  name: blue water barrel
+  id: N14BlueBarrelFull
+  graph: N14Barrels
+  startNode: start
+  targetNode: barrelbluefull
+  description: A blue barrel filled with clean water.
+  hide: false
+  icon:
+    sprite: _Nuclear14/Structures/Storage/barrels.rsi
+    state: blue-open
+  objectType: Structure
+  placementMode: PlaceFree
+
 - type: construction
   name: yellow barrel
   id: N14YellowBarrelFull

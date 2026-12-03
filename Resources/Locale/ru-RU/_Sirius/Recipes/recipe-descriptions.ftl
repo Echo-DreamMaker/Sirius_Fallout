@@ -63,6 +63,8 @@ recipe-N14BlackBarrelFull-desc = { ent-N14BlackBarrelFull.desc }
 recipe-N14BlackBarrelOpen-desc = { ent-N14BlackBarrelOpen.desc }
 recipe-N14BlueBarrel-desc = { ent-N14BlueBarrel.desc }
 recipe-N14BlueBarrelOpen-desc = { ent-N14BlueBarrelOpen.desc }
+# #Sirius Add: craftable water barrel.
+recipe-N14BlueBarrelFull-desc = { ent-N14BlueBarrelFull.desc }
 recipe-N14Blunt-desc = Сушёные измельчённые листья, свёрнутые в высушенный табачный лист.
 recipe-N14CleansingPowder-desc = { ent-N14CleansingPowder.desc }
 recipe-N14ClothingHandsGlovesCloth-desc = { ent-N14ClothingHandsGlovesCloth.desc }

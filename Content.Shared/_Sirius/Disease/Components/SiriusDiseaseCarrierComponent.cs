@@ -5,7 +5,7 @@ namespace Content.Shared._Sirius.Disease.Components;
 
 /// <summary>
 /// #Sirius Add: active diseases, permanent immunities and the accumulators used by
-/// environmental infection sources. Added automatically to mobs on MapInit.
+/// environmental infection sources. Added to characters on MapInit only.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SiriusDiseaseCarrierComponent : Component
@@ -24,6 +24,11 @@ public sealed partial class SiriusDiseaseCarrierComponent : Component
     /// <summary>One global source check every N seconds.</summary>
     [DataField, AutoNetworkedField]
     public float EnvironmentAccumulator;
+
+    // #Sirius Fix: отдельный таймер источников ран. Общий accumulator с болезнями приводил к
+    // тому, что одна система съедала проверку другой.
+    [DataField]
+    public float WoundEnvironmentAccumulator;
 
     /// <summary>Consecutive seconds spent wet, used by the common-cold source.</summary>
     [DataField, AutoNetworkedField]

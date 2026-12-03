@@ -136,6 +136,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -156,6 +159,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat_chem.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat_chem.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -176,6 +182,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat_viro.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat_viro.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -196,6 +205,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat_gene.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat_gene.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -216,6 +228,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat_cmo.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat_cmo.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -238,6 +253,9 @@
     sprite: DeltaV/Clothing/OuterClothing/Coats/epicoat.rsi # DeltaV - Epistemic lab coat
   - type: Clothing
     sprite: DeltaV/Clothing/OuterClothing/Coats/epicoat.rsi # DeltaV - Epistemic lab coat
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -258,6 +276,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat_robo.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat_robo.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -278,6 +299,9 @@
     sprite: Clothing/OuterClothing/Coats/rd_coat.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/rd_coat.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -412,6 +436,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat_senior_researcher.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat_senior_researcher.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -427,6 +454,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat_senior_physician.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat_senior_physician.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:

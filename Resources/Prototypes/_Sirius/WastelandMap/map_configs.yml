@@ -1,0 +1,15 @@
+#Sirius Add: wasteland map rendering configs for Sirius game maps.
+# Keys match gameMap prototype IDs so WastelandMap viewers auto-resolve
+# the correct static texture and world bounds on these maps.
+
+- type: wastelandMapConfig
+  id: Sunnyvale
+  mapTexturePath: _Sirius/Maps/sunnyvale_map.png
+  # #Sirius Add: computed from the SunnyvaleSurface grid tile AABB.
+  worldBounds: "-1280,-1420,1040,556"
+
+- type: wastelandMapConfig
+  id: NewIsland
+  mapTexturePath: _Sirius/Maps/newisland_map.png
+  # #Sirius Add: computed from the Island grid tile AABB.
+  worldBounds: "-208,-24,192,349"

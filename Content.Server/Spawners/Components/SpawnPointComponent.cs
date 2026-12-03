@@ -18,7 +18,20 @@ public sealed partial class SpawnPointComponent : Component, ISpawnPoint
     [DataField("spawn_type"), ViewVariables(VVAccess.ReadWrite)]
     public SpawnPointType SpawnType { get; set; } = SpawnPointType.Unset;
 
-    public JobPrototype? Job => string.IsNullOrEmpty(_jobId) ? null : _prototypeManager.Index<JobPrototype>(_jobId);
+    /// <summary>
+    ///     #Sirius Add - the raw job id. Unlike <see cref="Job"/> this never
+    ///     throws when a map carries a stale or unknown job prototype.
+    /// </summary>
+    public string? JobId
+    {
+        get => string.IsNullOrEmpty(_jobId) ? null : _jobId;
+        // #Sirius Add — tests and runtime callers can set a job id without touching the prototype manager.
+        set => _jobId = value;
+    }
+
+    public JobPrototype? Job => JobId is { } jobId && _prototypeManager.TryIndex<JobPrototype>(jobId, out var job)
+        ? job
+        : null;
 
     public override string ToString()
     {

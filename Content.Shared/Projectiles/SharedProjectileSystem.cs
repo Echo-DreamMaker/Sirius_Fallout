@@ -13,7 +13,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
-using Content.Shared._Misfits.Weapons; // #Misfits Add - ArmorPiercingComponent
+using Content.Shared._N14.Weapons; // #Sirius Change: пробитие берётся из N14 ArmorPenetrationComponent патрона
 using Content.Shared._Misfits.Weapons.Ranged.Prediction;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Throwing;
@@ -114,8 +114,8 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         var otherName = ToPrettyString(target);
         var direction = ourBody.LinearVelocity.Normalized();
 
-        // #Misfits Add - let the firing weapon pierce part of the target's worn armor
-        var armorPiercing = TryComp<ArmorPiercingComponent>(component.Weapon, out var piercingComp) ? piercingComp.Piercing : 0f;
+        // #Sirius Change: N14-пробитие зависит от пули, а не от оружия (Misfits ArmorPiercingComponent удалён)
+        var armorPiercing = CompOrNull<ArmorPenetrationComponent>(uid)?.Penetration ?? 0f;
 
         // nullable for some reason and why dont we want client to do trychange? need to check later
         var modifiedDamage = (_netManager.IsServer

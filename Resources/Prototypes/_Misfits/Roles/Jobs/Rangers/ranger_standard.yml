@@ -3,7 +3,7 @@
 - type: job
   id: NCRRangerStandard
   setPreference: true
-  whitelisted: true # #Misfits Add - user requested: Rangers are whitelist-only
+  # #Sirius Change: only Dagger and Chief Ranger stay whitelist-only.
   alwaysUseSpawner: true
   jobWhitelistBypassesRoleTimers: true
   weight: 8 # #Misfits Add - below Ranger Lead, above Ranger Recruit

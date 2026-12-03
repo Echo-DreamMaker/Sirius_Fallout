@@ -196,7 +196,7 @@ public sealed class WarcrySystem : EntitySystem
             return false;
 
         // #Misfits Fix - resolved against the target department's role list so dual-citizenship tribe jobs
-        // (SuperMutantTribal, SyntheticProtectronTribal) count as tribe members for warcries.
+        // (Tribal, SyntheticProtectronTribal) count as tribe members for warcries.
         return _prototype.TryIndex<DepartmentPrototype>(component.TargetDepartment, out var department)
             && department.Roles.Contains(jobPrototype.ID);
     }

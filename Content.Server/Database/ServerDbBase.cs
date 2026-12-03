@@ -1864,33 +1864,40 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         public async Task<List<string>> GetJobWhitelists(Guid player, CancellationToken cancel)
         {
             await using var db = await GetDb(cancel);
-            return await db.DbContext.RoleWhitelists
+            var whitelists = await db.DbContext.RoleWhitelists
                 .Where(w => w.PlayerUserId == player)
                 .Select(w => w.RoleId)
                 .ToListAsync(cancellationToken: cancel);
+
+            // #Sirius Add: читаем старые SM-вайтлисты как новые роли, не перезаписывая БД.
+            return whitelists.Select(SiriusJobMigration.MigrateJobId).Distinct().ToList();
         }
 
         public async Task<bool> IsJobWhitelisted(Guid player, ProtoId<JobPrototype> job)
         {
             await using var db = await GetDb();
+            // #Sirius Add: старый ID вайтлиста удовлетворяет запросу о новой роли.
+            var roles = SiriusJobMigration.LegacyIdsFor(job.Id).ToList();
             return await db.DbContext.RoleWhitelists
                 .Where(w => w.PlayerUserId == player)
-                .Where(w => w.RoleId == job.Id)
+                .Where(w => roles.Contains(w.RoleId))
                 .AnyAsync();
         }
 
         public async Task<bool> RemoveJobWhitelist(Guid player, ProtoId<JobPrototype> job)
         {
             await using var db = await GetDb();
-            var entry = await db.DbContext.RoleWhitelists
+            // #Sirius Fix: снимаем WL и с legacy-ID, иначе старая запись продолжает открывать роль.
+            var roles = SiriusJobMigration.LegacyIdsFor(job.Id).ToList();
+            var entries = await db.DbContext.RoleWhitelists
                 .Where(w => w.PlayerUserId == player)
-                .Where(w => w.RoleId == job.Id)
-                .SingleOrDefaultAsync();
+                .Where(w => roles.Contains(w.RoleId))
+                .ToListAsync();
 
-            if (entry == null)
+            if (entries.Count == 0)
                 return false;
 
-            db.DbContext.RoleWhitelists.Remove(entry);
+            db.DbContext.RoleWhitelists.RemoveRange(entries);
             await db.DbContext.SaveChangesAsync();
             return true;
         }
@@ -1902,14 +1909,18 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             CancellationToken cancel)
         {
             await using var db = await GetDb(cancel);
-            var roleList = roles.ToList();
+            // #Sirius Add: учитываем старые SM-ID при поиске обладателей вайтлистов.
+            var roleList = roles.SelectMany(SiriusJobMigration.LegacyIdsFor).Distinct().ToList();
             var rows = await db.DbContext.RoleWhitelists
                 .Where(w => roleList.Contains(w.RoleId))
                 .Select(w => new { w.PlayerUserId, w.Player.LastSeenUserName, w.RoleId })
                 .ToListAsync(cancel);
 
             return rows
-                .Select(r => new JobWhitelistHolder(r.PlayerUserId, r.LastSeenUserName, r.RoleId))
+                // #Sirius Add: в реестре показываем уже новую роль.
+                .Select(r => new JobWhitelistHolder(r.PlayerUserId, r.LastSeenUserName,
+                    SiriusJobMigration.MigrateJobId(r.RoleId)))
+                .Distinct()
                 .ToList();
         }
 

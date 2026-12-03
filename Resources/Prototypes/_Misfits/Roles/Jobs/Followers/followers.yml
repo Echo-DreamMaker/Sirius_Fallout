@@ -14,7 +14,6 @@
   - FollowerGuard
   - FollowerVolunteer
   - FollowerDirector #Sirius Add: роль директора теперь доступна в лобби
-  - SuperMutantFollowerDoctor
 
 # ─── Follower Head ────────────────────────────────────────────────────────────
 - type: job
@@ -110,6 +109,8 @@
     min: 10800 # 3 hours in faction
   - !type:CharacterSpeciesRequirement
     species:
+    - SuperMutant #Sirius Add: роль доступна для супермутантов
+    - Nightkin #Sirius Add: роль доступна для супермутантов
     - Human
     - Ghoul
   special:
@@ -126,6 +127,8 @@
 
 - type: startingGear
   id: FollowerDoctorGear
+  subGear: # #Sirius Add - SuperMutant/Nightkin roundstart clothing
+  - SuperMutantFollowerDoctorGear
   equipment:
     jumpsuit: N14ClothingUniformJumpsuitFollowers
     back: ClothingBackpackDuffelSurgeryFilled

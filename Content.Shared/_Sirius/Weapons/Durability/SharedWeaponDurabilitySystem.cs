@@ -39,6 +39,8 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
 {
     private const string StockContainer = "craft_stock";
     private const string GripContainer = "craft_grip";
+    private const string MagazineContainer = "gun_magazine";
+    private const string CraftMagazineContainer = "craft_magazine";
 
     // Fraction of the barrel's per-shot wear that is recoverable.
     private const float BarrelDeferredFraction = 0.9f;
@@ -59,6 +61,7 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
 
     private readonly List<(EntityUid Uid, WeaponPartDurabilityComponent Comp)> _parts = new();
+    private readonly List<WeaponPartDestroyedEvent> _destroyedParts = new();
 
     public override void Initialize()
     {
@@ -132,6 +135,16 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
                 continue;
 
             _container.MakeContainer<Container>(uid, containerId);
+        }
+
+        // #Sirius Fix - a detachable magazine needs its construction slot even
+        // when the prototype's ContainerFill does not seed it (the American 180
+        // fills only grip/bolt/barrel). Map-saved weapons can lose that slot too,
+        // and construction then has nowhere to put the magazine while stripping.
+        if (_container.TryGetContainer(uid, MagazineContainer, out _)
+            && !_container.TryGetContainer(uid, CraftMagazineContainer, out _))
+        {
+            _container.MakeContainer<Container>(uid, CraftMagazineContainer);
         }
     }
 
@@ -435,23 +448,31 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
 
     private void AfterWear(EntityUid uid, WeaponDurabilityComponent comp)
     {
-        DestroyWornParts(uid);
+        var weaponReplaced = DestroyWornParts(uid);
+
+        // #Sirius Change - a broken stock can swap the weapon entity through
+        // construction. The new entity has had the durability transferred to it;
+        // recomputing the old one here would dirty an entity queued for deletion.
+        if (weaponReplaced)
+            return;
+
         Recompute(uid, comp);
         UpdateModifiers(uid, comp);
         TryCollapse(uid, comp);
     }
 
     /// <summary>
-    ///     Removes any fitted part that has been worn down to zero. A destroyed
-    ///     grip drops the weapon; a destroyed barrel or bolt simply stops it
-    ///     firing (checked on the next shot attempt).
+    ///     Removes any fitted part worn down to zero and lets the server decide
+    ///     what the destruction means: a stock swaps the weapon to its NoStock
+    ///     prototype, while any other failure spills the gun and deletes it.
     /// </summary>
-    private void DestroyWornParts(EntityUid uid)
+    /// <returns>True when a handler replaced the weapon entity.</returns>
+    private bool DestroyWornParts(EntityUid uid)
     {
         if (!TryComp<ContainerManagerComponent>(uid, out var manager))
-            return;
+            return false;
 
-        var destroyedGrip = false;
+        _destroyedParts.Clear();
 
         foreach (var container in manager.Containers.Values.ToArray())
         {
@@ -460,16 +481,53 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
                 if (!TryComp<WeaponPartDurabilityComponent>(contained, out var part) || part.Current > 0f)
                     continue;
 
-                if (part.Role == WeaponPartRole.Grip)
-                    destroyedGrip = true;
-
                 _container.Remove(contained, container, reparent: true);
+                _destroyedParts.Add(new WeaponPartDestroyedEvent(uid, contained, part.Role, part.BurstDamage));
                 QueueDel(contained);
             }
         }
 
-        if (destroyedGrip)
-            Drop(uid);
+        if (_destroyedParts.Count == 0)
+            return false;
+
+        // A barrel must burst before a simultaneous stock swap replaces the
+        // weapon entity; the stock comes last so the swap still has a target.
+        _destroyedParts.Sort((left, right) => DestructionPriority(left.Role).CompareTo(DestructionPriority(right.Role)));
+
+        // #Sirius Fix - a destroyed non-stock part makes the receiver unusable.
+        // Do not also swap it to a stockless variant when the same wear tick
+        // destroyed both the stock and something vital.
+        var fatal = false;
+        foreach (var ev in _destroyedParts)
+        {
+            if (ev.Role == WeaponPartRole.Stock)
+                continue;
+
+            fatal = true;
+            break;
+        }
+
+        var weaponReplaced = false;
+        foreach (var ev in _destroyedParts)
+        {
+            if (fatal && ev.Role == WeaponPartRole.Stock)
+                continue;
+
+            RaiseLocalEvent(uid, ev);
+            weaponReplaced |= ev.Handled;
+        }
+
+        return weaponReplaced;
+    }
+
+    private static int DestructionPriority(WeaponPartRole role)
+    {
+        return role switch
+        {
+            WeaponPartRole.Barrel => 0,
+            WeaponPartRole.Stock => 2,
+            _ => 1,
+        };
     }
 
     private void Drop(EntityUid uid)

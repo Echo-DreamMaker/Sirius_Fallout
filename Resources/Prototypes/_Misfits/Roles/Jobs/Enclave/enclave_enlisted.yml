@@ -16,6 +16,8 @@
   requirements:
     - !type:CharacterSpeciesRequirement
       species:
+      - SuperMutant #Sirius Add: роль доступна для супермутантов
+      - Nightkin #Sirius Add: роль доступна для супермутантов
       - Human
     - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T2 faction timelock (4h Enclave)
       department: Enclave
@@ -39,6 +41,8 @@
 
 - type: startingGear
   id: EnclaveEnlistedGear
+  subGear: # #Sirius Add - SuperMutant/Nightkin roundstart clothing
+  - SuperMutantEnclaveGear
   equipment:
     wallet: N14Wallet
     head: N14ClothingHeadHatEnclavePeacekeeperCap

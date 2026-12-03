@@ -34,7 +34,7 @@
   - type: AccessReader
     access: [["NCR"]]
   - type: ActivatableUIRequiresAccess
-  - type: Destructible
+  - type: Destructible #Sirius Fix: поле thresholds принадлежит Destructible, а не ActivatableUIRequiresAccess
     thresholds:
     - trigger:
         !type:DamageTrigger
@@ -90,7 +90,6 @@
     tacticalFeed: Followers
     communicationsJobs:
     - FollowerDoctor
-    - SuperMutantFollowerDoctor
   # #Misfits Fix - Override the OverwatchConsole inherited from N14BrotherhoodTacticalmap
   # so this map's Overwatch tab only tracks Followers (IdCardFollowers), not Brotherhood
   # members. The child component replaces the parent's trackedTags.
@@ -101,7 +100,7 @@
   - type: AccessReader
     access: [["FotA"]]
   - type: ActivatableUIRequiresAccess
-  - type: Destructible
+  - type: Destructible #Sirius Fix: поле thresholds принадлежит Destructible, а не ActivatableUIRequiresAccess
     thresholds:
     - trigger:
         !type:DamageTrigger
@@ -128,7 +127,6 @@
     tacticalFeed: Followers
     communicationsJobs:
     - FollowerDoctor
-    - SuperMutantFollowerDoctor
   # #Misfits Fix - Override the OverwatchConsole inherited from N14BrotherhoodTacticalmapBroken
   # (which was repurposed as an NCR map) so this broken Followers map's Overwatch tab only
   # tracks Followers (IdCardFollowers), not NCR personnel.
@@ -169,7 +167,7 @@
   - type: AccessReader
     access: [["NCRRanger"]]
   - type: ActivatableUIRequiresAccess
-  - type: Destructible
+  - type: Destructible #Sirius Fix: поле thresholds принадлежит Destructible, а не ActivatableUIRequiresAccess
     thresholds:
     - trigger:
         !type:DamageTrigger

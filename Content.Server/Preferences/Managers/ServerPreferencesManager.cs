@@ -413,8 +413,14 @@ namespace Content.Server.Preferences.Managers
         {
             // Clean up preferences in case of changes to the game,
             // such as removed jobs still being selected.
+            // #Sirius Add: сначала переносим удалённые SM-роли на новые ID — Validated просто выбросит старые.
             return new PlayerPreferences(prefs.Characters.Select(p => new KeyValuePair<int, ICharacterProfile>(p.Key,
-                    p.Value.Validated(session, collection))), prefs.SelectedCharacterIndex, prefs.AdminOOCColor, prefs.AnonymousRoundEndReport);
+                    MigrateProfile(p.Value).Validated(session, collection))), prefs.SelectedCharacterIndex, prefs.AdminOOCColor, prefs.AnonymousRoundEndReport);
+
+            ICharacterProfile MigrateProfile(ICharacterProfile profile)
+                => profile is HumanoidCharacterProfile humanoid
+                    ? SiriusJobMigration.MigrateProfile(humanoid)
+                    : profile;
         }
 
         public IEnumerable<KeyValuePair<NetUserId, ICharacterProfile>> GetSelectedProfilesForPlayers(

@@ -232,15 +232,17 @@ public sealed class WeaponDurabilityRegressionTest
             var query = entMan.EntityQueryEnumerator<WeaponDurabilityComponent, MetaDataComponent>();
             while (query.MoveNext(out var uid, out _, out var meta))
             {
-                if (meta.EntityName is "stale container M14" or "stale container M16A1")
+                if (meta.EntityName is "stale container M14" or "stale container M16A1"
+                    or "stale container American 180")
                     weapons.Add(uid);
             }
 
-            Assert.That(weapons.Count, Is.EqualTo(2),
-                "both rifles reported on NewIsland must be present in the fixture");
+            Assert.That(weapons.Count, Is.EqualTo(3),
+                "both rifles and the American 180 must be present in the fixture");
 
-            // ContainerFill only seats these four on the M14/M16A1 (craft_magazine
-            // is an empty construction slot and is not needed to fire).
+            // ContainerFill only seats these four on the rifles. The American 180's
+            // fill omits craft_magazine even though it has a detachable drum, so
+            // ComponentStartup must restore that slot as well.
             var craftIds = new[] { "craft_grip", "craft_bolt", "craft_barrel", "craft_stock" };
 
             foreach (var weapon in weapons)
@@ -252,6 +254,12 @@ public sealed class WeaponDurabilityRegressionTest
                 {
                     Assert.That(manager.Containers.ContainsKey(id), Is.True,
                         $"{id} must be restored on {name}");
+                }
+
+                if (name == "stale container American 180")
+                {
+                    Assert.That(manager.Containers.ContainsKey("craft_magazine"), Is.True,
+                        "the detachable drum needs its construction slot even when ContainerFill omits it");
                 }
 
                 var parts = GetParts(entMan, weapon);

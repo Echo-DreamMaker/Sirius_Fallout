@@ -67,7 +67,7 @@ public sealed partial class SiriusAnimalAttackSource : SiriusDiseaseSource
     public List<string> Creatures { get; private set; } = new();
 
     /// <summary>
-    /// #Sirius Add: roll the chance on every bite instead of requiring the 15% animal carrier flag.
+    /// #Sirius Add: roll the chance on every bite instead of requiring the 3.75% animal carrier flag.
     /// Used by diseases that are endemic to a species, such as rabies in wild dogs.
     /// </summary>
     [DataField]

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -15,6 +16,9 @@ namespace Content.Server.Speech.EntitySystems
     /// </summary>
     public sealed class ReplacementAccentSystem : EntitySystem
     {
+        // #Sirius Perf: один скомпилированный regex на строку-источник вместо 42*2 regex на реплику.
+        private static readonly ConcurrentDictionary<string, Regex> ReplacementRegexes = new();
+
         [Dependency] private readonly IPrototypeManager _proto = default!;
         [Dependency] private readonly IRobustRandom _random = default!;
         [Dependency] private readonly ILocalizationManager _loc = default!;
@@ -59,14 +63,20 @@ namespace Content.Server.Speech.EntitySystems
                 foreach (var (first, replace) in prototype.WordReplacements)
                 {
                     var f = _loc.GetString(first);
+                    // #Sirius Fix: пустой источник давал regex, совпадающий с каждой позицией.
+                    if (string.IsNullOrEmpty(f))
+                        continue;
+
                     var r = _loc.GetString(replace);
-                    // this is kind of slow but its not that bad
-                    // essentially: go over all matches, try to match capitalization where possible, then replace
-                    // rather than using regex.replace
-                    for (int i = Regex.Count(maskMessage, $@"(?<!\w){f}(?!\w)", RegexOptions.IgnoreCase); i > 0; i--)
+                    // #Sirius Perf: O(2N) на совпадение (Count + Match) → O(N) с одним скомпилированным regex.
+                    // Локализованные строки экранируются: раньше они подставлялись в regex как есть.
+                    var regex = ReplacementRegexes.GetOrAdd(f, key =>
+                        new Regex($@"(?<!\w){Regex.Escape(key)}(?!\w)",
+                            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled));
+
+                    Match match;
+                    while ((match = regex.Match(maskMessage)).Success)
                     {
-                        // fetch the match again as the character indices may have changed
-                        Match match = Regex.Match(maskMessage, $@"(?<!\w){f}(?!\w)", RegexOptions.IgnoreCase);
                         var replacement = r;
 
                         // Intelligently replace capitalization

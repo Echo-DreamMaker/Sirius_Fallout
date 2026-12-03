@@ -2,6 +2,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Database;
+using Content.Shared._Sirius.Preferences; // #Sirius Add: миграция старых SM-вайтлистов
 using Content.Shared.CCVar;
 using Content.Shared.Players.JobWhitelist;
 using Content.Shared.Roles;
@@ -34,7 +35,10 @@ public sealed class JobWhitelistManager : IPostInjectInit
     {
         var whitelists = await _db.GetJobWhitelists(session.UserId, cancel);
         cancel.ThrowIfCancellationRequested();
-        _whitelists[session.UserId] = whitelists.ToHashSet();
+        // #Sirius Add: старые SM-вайтлисты продолжают действовать на новые роли.
+        _whitelists[session.UserId] = whitelists
+            .Select(SiriusJobMigration.MigrateJobId)
+            .ToHashSet();
     }
 
     private void FinishLoad(ICommonSession session)

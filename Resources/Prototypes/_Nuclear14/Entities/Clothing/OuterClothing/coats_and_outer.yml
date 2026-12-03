@@ -9,6 +9,9 @@
     - outerClothing
   - type: Sprite
     state: icon
+  # #Sirius Add: любой надетый верхний слой одежды (плащи, куртки) даёт 20% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.2
   # - type: Craftable  # #Misfits Remove: Stalker14 crafting system
   - type: Storage
     grid:
@@ -164,6 +167,9 @@
     sprite: _Nuclear14/Clothing/OuterClothing/Coats/falloutfollowerlabcoat.rsi
   - type: Clothing
     sprite: _Nuclear14/Clothing/OuterClothing/Coats/falloutfollowerlabcoat.rsi
+  # #Sirius Add: халат Последователей — медицинский, 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Tag # For crafting
     tags:
       - FollowerLabcoat
@@ -371,6 +377,9 @@
     sprite: Clothing/OuterClothing/Coats/labcoat.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/labcoat.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:
@@ -685,6 +694,9 @@
     sprite: _Nuclear14/Clothing/OuterClothing/Coats/midwestbosmedicalscribe.rsi
   - type: Clothing
     sprite: _Nuclear14/Clothing/OuterClothing/Coats/midwestbosmedicalscribe.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor # #Misfits Tweak - Standardize scribe coat armor to slightly less than Knight armor.
     modifiers:
       coefficients:
@@ -964,6 +976,9 @@
       coefficients:
         Heat: 0.90
         Radiation: 0.001
+  # #Sirius Add: противорадиационный костюм даёт 80% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.8
   # #Misfits Add - Suppress the wearer's own RadiationSource (e.g. glowing ghouls)
   # so they don't irradiate people nearby while wearing the suit.
   - type: RadiationSourceSuppression
@@ -993,6 +1008,9 @@
         Heat: 1
         Caustic: 1
         Radiation: 4
+  # #Sirius Add: hazmat-костюм считается биозащитой и даёт 90% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.9
   - type: ClothingSpeedModifier
     walkModifier: 1
     sprintModifier: 1

@@ -7,6 +7,7 @@ using Content.Server.Medical.Components;
 using Content.Server._Sirius.Dirtiness;
 using Content.Shared._Misfits.Special;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared._Sirius.Disease;
 using Content.Shared._Sirius.Disease.Components;
 using Content.Shared._Sirius.Dirtiness;
 using Content.Shared.Alert;
@@ -103,6 +104,9 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
         var query = EntityQueryEnumerator<SiriusDiseaseCarrierComponent>();
         while (query.MoveNext(out var uid, out var carrier))
         {
+            // #Sirius Fix: вторая линия защиты от carrier, оставшихся после старых сохранений.
+            if (!SiriusDiseaseCharacter.IsEligible(uid, EntityManager))
+                continue;
             if (_mobState.IsDead(uid))
                 continue;
 
@@ -150,6 +154,8 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
                 var treatment = GetTreatment(infection, damage);
                 var dirt = GetDirtState(uid);
                 var lying = IsLyingOnBed(uid);
+                // #Sirius Change: reuse the wound rest-surface multiplier for organ immunity and rollback.
+                var restMultiplier = _wounds.GetRestImmunityMultiplier(uid);
                 var medicine = MedicineForPart(part.PartType);
                 if (medicine is not null && HasReagent(uid, medicine))
                     infection.MedicineSeconds = MedicineWindowSeconds;
@@ -158,8 +164,8 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
 
                 if (infection.Immune)
                 {
-                    // #Sirius Add: the same rollback as limbs — the drug only gates building immunity.
-                    var recovery = lying ? 10f : 5f;
+                    // #Sirius Change: the same rest-surface rollback as limbs — the drug only gates building immunity.
+                    var recovery = 5f * restMultiplier;
                     infection.Ticks = MathF.Max(0f, infection.Ticks - recovery / 60f * frameTime);
                     if (infection.Ticks <= 0f)
                     {
@@ -177,7 +183,8 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
                     if (treatment == SiriusWoundInfectionSystem.LimbTreatment.Full &&
                         medicine is not null && infection.MedicineSeconds > 0f)
                     {
-                        var immunityRate = ImmunityTicksPerMinute(HasReagent(uid, "Antiseptic"), dirt);
+                        // #Sirius Change: bed/mattress/daybed accelerate immunity buildup here too.
+                        var immunityRate = ImmunityTicksPerMinute(HasReagent(uid, "Antiseptic"), dirt) * restMultiplier;
                         infection.ImmunityTicks = MathF.Min(SiriusWoundInfectionSystem.MaxTicks,
                             infection.ImmunityTicks + immunityRate / 60f * frameTime);
                         if (infection.ImmunityTicks >= SiriusWoundInfectionSystem.MaxTicks)
@@ -192,7 +199,6 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
                     if (infection.Ticks >= SiriusWoundInfectionSystem.MaxTicks)
                     {
                         Kill(uid);
-                        Dirty(uid, carrier);
                         return;
                     }
                 }
@@ -210,7 +216,6 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
             }
 
             _wounds.RefreshGlobalEffects(uid, carrier);
-            Dirty(uid, carrier);
         }
     }
 
@@ -274,6 +279,11 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
     /// <summary>#Sirius Add: directly infect an organ, bypassing the chance roll (admin/tests).</summary>
     public bool InfectOrgan(EntityUid uid, EntityUid organ)
     {
+        if (!SiriusDiseaseCharacter.IsEligible(uid, EntityManager))
+            return false;
+        // #Sirius Change: supermutants and nightkin are immune to organ diseases.
+        if (SiriusDiseaseSystem.IsImmuneToCategory(uid, SiriusDiseaseCategory.OrganDisease, EntityManager))
+            return false;
         if (!TryComp<OrganComponent>(organ, out var organComp) || organComp.Body != uid)
             return false;
 
@@ -288,7 +298,6 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
         carrier.OrganStability.Remove(slot);
         carrier.OrganBaselineDamage.Remove(slot);
         _wounds.RefreshGlobalEffects(uid, carrier);
-        Dirty(uid, carrier);
         return true;
     }
 
@@ -303,7 +312,6 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
         carrier.OrganBaselineDamage.Clear();
         carrier.OrganMedicalTreatmentSeconds = 0f;
         _wounds.RefreshGlobalEffects(uid, carrier);
-        Dirty(uid, carrier);
     }
 
     /// <summary>#Sirius Add: localized analyzer lines. Organ infections are never shown by examine.</summary>
@@ -396,6 +404,8 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
 
             var maxDamage = Math.Max(Comp<BodyPartComponent>(hostUid).SeverIntegrity, 1f);
             var chance = GetInfectionChance(damage, maxDamage, blood, dirty);
+            // #Sirius Add: correctly worn clothing reduces the organ infection roll too.
+            chance *= 1f - EntitySystem.Get<SiriusDiseaseSystem>().GetClothingProtection(uid);
             if (chance > 0f && _random.Prob(Math.Clamp(chance, 0f, 1f)))
                 InfectOrgan(uid, organ.Id);
         }
@@ -564,7 +574,6 @@ public sealed class SiriusOrganInfectionSystem : EntitySystem
         if (clearAlert || carrier.OrganInfections.Count == 0 && carrier.WoundInfections.Count == 0)
             _alerts.ClearAlert(uid, carrier.DiseaseAlert);
         _wounds.RefreshGlobalEffects(uid, carrier);
-        Dirty(uid, carrier);
     }
 
     private void ApplyStageEffects(EntityUid uid, string slot, EntityUid host, int stage)

@@ -60,7 +60,9 @@ public sealed partial class PuddleSystem
         }
 
         // Take reagents from target
-        if (!TryComp<DrainableSolutionComponent>(args.Target, out var drainable))
+        //Sirius Fix: condition was inverted, so dragging a bucket onto a drainable target
+        //(well, open barrel, water tank) silently did nothing instead of filling the bucket.
+        if (TryComp<DrainableSolutionComponent>(args.Target, out var drainable))
         {
             if (!_solutionContainerSystem.TryGetDrainableSolution((args.Target, drainable, null), out var drainableSolution, out _))
                 return;

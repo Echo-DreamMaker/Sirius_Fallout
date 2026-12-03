@@ -41,6 +41,9 @@
     modifiers:
       coefficients:
         Radiation: 0.95
+  # #Sirius Add: маска hazmat-костюма считается биозащитой и даёт 60% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.6
   - type: Tag
     tags:
     - HidesHair

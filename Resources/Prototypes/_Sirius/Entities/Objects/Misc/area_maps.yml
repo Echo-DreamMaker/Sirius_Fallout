@@ -1,0 +1,51 @@
+#Sirius Add: paper area maps for Sunnyvale and New Island
+
+# Handheld paper map of Sunnyvale, modeled after MisfitsWendoverMap.
+- type: entity
+  parent: MisfitsWendoverMap
+  id: SiriusSunnyvaleMap
+  name: Sunnyvale map
+  description: A weathered paper map of the Sunnyvale area. Useful for navigating the wasteland.
+  components:
+  - type: WastelandMap
+    mapTexturePath: _Sirius/Maps/sunnyvale_map.png
+    mapTitle: Sunnyvale Area Map
+    # #Sirius Add: world tile bounds from the SunnyvaleSurface grid AABB.
+    worldBounds: "-1280,-1420,1040,556"
+    mapConfigId: Sunnyvale
+
+- type: entity
+  parent: SiriusSunnyvaleMap
+  id: SiriusSunnyvaleMapFolded
+  name: folded Sunnyvale map
+  description: A folded paper map of Sunnyvale. Looks like it covers the local area.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/clutter.rsi
+    layers:
+    - state: trifold
+
+# Handheld paper map of New Island, modeled after MisfitsWendoverMap.
+- type: entity
+  parent: MisfitsWendoverMap
+  id: SiriusNewIslandMap
+  name: New Island map
+  description: A weathered paper map of New Island. Useful for navigating the wasteland.
+  components:
+  - type: WastelandMap
+    mapTexturePath: _Sirius/Maps/newisland_map.png
+    mapTitle: New Island Area Map
+    # #Sirius Add: world tile bounds from the Island grid AABB.
+    worldBounds: "-208,-24,192,349"
+    mapConfigId: NewIsland
+
+- type: entity
+  parent: SiriusNewIslandMap
+  id: SiriusNewIslandMapFolded
+  name: folded New Island map
+  description: A folded paper map of New Island. Looks like it covers the local area.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/clutter.rsi
+    layers:
+    - state: trifold

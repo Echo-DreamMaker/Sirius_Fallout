@@ -12,6 +12,8 @@
   requirements:
     - !type:CharacterSpeciesRequirement
       species:
+      - SuperMutant #Sirius Add: роль доступна для супермутантов
+      - Nightkin #Sirius Add: роль доступна для супермутантов
       - Human
       - Ghoul
     #- !type:CharacterPlaytimeRequirement # TEMP REMOVED
@@ -31,7 +33,7 @@
           - Wastelander
           - Tribal
       - type: CPRTraining
-      - type: Warcry
+      - type: Warcry #Sirius Fix: поля варкри вынесены из CPRTraining в отдельный компонент Warcry
         action: ActionTribalWarcry
         targetDepartment: Tribe
         range: 6
@@ -43,7 +45,7 @@
         warcryMessageCount: 6
         buffPopup: warcry-popup-buffed-tribal
         excludedJobs:
-        - SuperMutantTribal
+        - Tribal
         - SyntheticProtectronTribal
       - type: TribalHuntParticipant
         targetDepartment: Tribe
@@ -52,6 +54,8 @@
 
 - type: startingGear
   id: TribalShamanGear # #Misfits Change - renamed from TribalHealerGear
+  subGear: # #Sirius Add - SuperMutant/Nightkin roundstart clothing
+  - SuperMutantTribalGear
   equipment:
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitTribal
@@ -67,14 +71,9 @@
   storage: # Corvax-Change
     back:
     - Torch
-    - Torch
-    - Torch
-    - N14Bandage
     - N14Bandage
     - Ointment
     - N14HealingPowder
-    - N14HealingPowder
-    - N14HealingPoultice
     - N14HealingPoultice
     - MisfitsTribalSpiritBoard # #Misfits Add - Shaman starts with spirit board in backpack
 

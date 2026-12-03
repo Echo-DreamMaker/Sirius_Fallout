@@ -110,7 +110,6 @@ public sealed partial class SiriusVaccineSystem : EntitySystem
 
         comp.Disease = _random.Pick(viruses).Id;
         comp.Used = true;
-        Dirty(uid, comp);
 
         _popup.PopupEntity(Loc.GetString("sirius-disease-sample-collected"), uid, args.User);
         args.Handled = true;
@@ -153,7 +152,6 @@ public sealed partial class SiriusVaccineSystem : EntitySystem
             return;
 
         comp.Analyzed = true;
-        Dirty(uid, comp);
 
         _popup.PopupEntity(Loc.GetString("sirius-disease-analysis-finished"), uid, args.User);
         args.Handled = true;
@@ -199,7 +197,6 @@ public sealed partial class SiriusVaccineSystem : EntitySystem
             var comp = EnsureComp<SiriusVaccineComponent>(vaccine);
             comp.Disease = diseaseId;
             comp.Used = false;
-            Dirty(vaccine, comp);
 
             _meta.SetEntityName(vaccine,
                 Loc.GetString("sirius-disease-vaccine-named", ("disease", Loc.GetString(disease.Name))));
@@ -238,7 +235,6 @@ public sealed partial class SiriusVaccineSystem : EntitySystem
 
         _disease.Vaccinate(args.Target.Value, comp.Disease);
         comp.Used = true;
-        Dirty(uid, comp);
 
         _popup.PopupEntity(Loc.GetString("sirius-disease-vaccine-injected"), uid, args.User);
         args.Handled = true;
@@ -280,7 +276,6 @@ public sealed partial class SiriusVaccineSystem : EntitySystem
         }
 
         comp.Used = true;
-        Dirty(uid, comp);
         QueueDel(uid);
 
         _popup.PopupEntity(Loc.GetString("sirius-disease-vaccination-injected"), uid, args.User);

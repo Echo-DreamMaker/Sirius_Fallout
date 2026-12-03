@@ -89,6 +89,21 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     public const float BaseDiseaseSourceChanceMultiplier = 0.5f;
     public const float CleanlinessChanceInfluencePerDelta = 0.20f;
 
+    // #Sirius Add: disease protection from correctly worn clothing. Values are the fraction of
+    // the infection chance removed; layers multiply and the combined reduction is capped at 95%.
+    public const float FaceCoverProtection = 0.20f;
+    public const float GasMaskProtection = 0.50f;
+    public const float OuterClothingProtection = 0.20f;
+    public const float MedicalCoatProtection = 0.75f;
+    public const float InnerClothingProtection = 0.10f;
+    public const float MaxClothingProtection = 0.95f;
+
+    // #Sirius Add: inventory slot IDs used for worn-slot protection checks.
+    private const string MaskSlot = "mask";
+    private const string HeadSlot = "head";
+    private const string OuterClothingSlot = "outerClothing";
+    private const string InnerClothingSlot = "jumpsuit";
+
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly ITileDefinitionManager _tiles = default!;
@@ -126,20 +141,25 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     {
         base.Initialize();
 
-        // #Sirius Add: every mob can carry a disease; characters only become sick through sources.
+        // #Sirius Fix: only characters carry diseases now; animals and AI mobs can still be sources.
         SubscribeLocalEvent<MobStateComponent, MapInitEvent>(OnMobInit);
         SubscribeLocalEvent<SiriusDiseaseCarrierComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<SiriusDiseaseCarrierComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<SiriusDiseaseCarrierComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<SiriusDiseaseCarrierComponent, MobStateChangedEvent>(OnMobStateChanged);
-        // #Sirius Add: supermutants are immune to diseases.
-        SubscribeLocalEvent<SuperMutantComponent, ComponentStartup>(OnSuperMutantStartup);
     }
 
     private void OnMobInit(Entity<MobStateComponent> ent, ref MapInitEvent args)
     {
-        EnsureComp<SiriusDiseaseCarrierComponent>(ent);
-        EnsureComp<SiriusDiseaseEffectsComponent>(ent);
+        // #Sirius Fix: О(мобы) носителей → О(персонажи) носителей. NPC, звери, роботы и источники
+        // больше не получают carrier/effects, поэтому три UPDATE-а не перебирают их каждый тик.
+        if (SiriusDiseaseCharacter.IsEligible(ent.Owner, EntityManager))
+        {
+            EnsureComp<SiriusDiseaseCarrierComponent>(ent);
+            EnsureComp<SiriusDiseaseEffectsComponent>(ent);
+        }
+
+        // #Sirius Add: источники всё равно должны помечаться, даже если они не болеют.
         _transmission.TryMakeAnimalCarrier(ent);
     }
 
@@ -182,13 +202,6 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
             return;
 
         ClearAll(ent.Owner, ent.Comp);
-    }
-
-    // #Sirius Add: supermutants cannot carry or contract diseases.
-    private void OnSuperMutantStartup(Entity<SuperMutantComponent> ent, ref ComponentStartup args)
-    {
-        if (TryComp(ent, out SiriusDiseaseCarrierComponent? carrier))
-            ClearAll(ent.Owner, carrier);
     }
 
     /// <summary>
@@ -335,7 +348,6 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                 carrier.Diseases[id] = instance;
             }
 
-            Dirty(uid, carrier);
         }
 
         // #Sirius Add: spread happens after the carrier query so EnsureComp cannot mutate it mid-iteration.
@@ -544,7 +556,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         _damageable.TryChangeDamage(uid, GetLethalDamage(isVirus), interruptsDoAfters: false, canSever: false);
     }
 
-    /// <summary>#Sirius Add: roll a disease with a chance, respecting immunity.</summary>
+    /// <summary>#Sirius Add: roll a disease with a chance, respecting immunity and worn clothing.</summary>
     public bool TryInfect(
         EntityUid target,
         ProtoId<SiriusDiseasePrototype> diseaseId,
@@ -553,12 +565,16 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     {
         if (!TryComp(target, out SiriusDiseaseCarrierComponent? carrier))
             return false;
+        // #Sirius Fix: вторая линия защиты — даже существующий carrier не должен болеть, если
+        // это AI/NPC, животное-источник или негуманоид.
+        if (!SiriusDiseaseCharacter.IsEligible(target, EntityManager))
+            return false;
         if (carrier.Diseases.ContainsKey(diseaseId) || carrier.Immunities.Contains(diseaseId))
             return false;
-        // #Sirius Add: supermutants are immune to diseases.
-        if (HasComp<SuperMutantComponent>(target))
-            return false;
         if (!_proto.TryIndex(diseaseId, out var disease))
+            return false;
+        // #Sirius Change: supermutants and nightkin no longer catch Disease/OrganDisease.
+        if (IsImmuneToCategory(target, disease.Category))
             return false;
         if (chance <= 0f)
             return false;
@@ -570,15 +586,24 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
             : SiriusDirtyState.SlightlySmelly;
         chance *= BaseDiseaseSourceChanceMultiplier * GetCleanlinessChanceMultiplier(state);
 
+        // #Sirius Add: correctly worn clothing filters the airborne/contact route. A chance of
+        // exactly 1 is a scripted/admin guarantee and stays untouched (tests rely on it).
+        if (!guaranteed)
+            chance *= 1f - GetClothingProtection(target);
+
         if (!guaranteed && chance < 1f && !_random.Prob(Math.Clamp(chance, 0f, 1f)))
             return false;
 
         return AddDiseaseInternal(target, carrier, disease, targetPart);
     }
 
-    /// <summary>#Sirius Add: add a disease directly, bypassing the chance roll (sources, admin, tests).</summary>
+    /// <summary>#Sirius Add: add a disease directly, bypassing the chance roll and clothing (admin, tests).</summary>
     public bool AddDisease(EntityUid target, ProtoId<SiriusDiseasePrototype> diseaseId, EntityUid? targetPart = null)
     {
+        // #Sirius Fix: запрещаем прямое заражение NPC/животных до EnsureComp, иначе любые
+        // administrators/tests снова создадут carrier у моба, который не должен болеть.
+        if (!SiriusDiseaseCharacter.IsEligible(target, EntityManager))
+            return false;
         if (!_proto.TryIndex(diseaseId, out var disease))
             return false;
 
@@ -594,8 +619,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     {
         if (carrier.Diseases.ContainsKey(disease.ID))
             return false;
-        // #Sirius Add: supermutants are immune to diseases.
-        if (HasComp<SuperMutantComponent>(target))
+        // #Sirius Change: supermutants and nightkin no longer catch Disease/OrganDisease.
+        if (IsImmuneToCategory(target, disease.Category))
             return false;
 
         var slot = ResolveTargetSlot(disease, target, targetPart);
@@ -615,7 +640,6 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         carrier.Diseases[disease.ID] = instance;
         _alerts.ShowAlert(target, carrier.DiseaseAlert);
         _effects.OnDiseaseAdded(target, disease.ID);
-        Dirty(target, carrier);
 
         _popup.PopupEntity(
             Loc.GetString("sirius-disease-contracted", ("disease", Loc.GetString(disease.Name))),
@@ -668,17 +692,19 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         if (carrier.Diseases.Count == 0)
             _alerts.ClearAlert(uid, carrier.DiseaseAlert);
 
-        Dirty(uid, carrier);
     }
 
     /// <summary>#Sirius Add: a vaccine grants full viral immunity and cures an active case.</summary>
     public void Vaccinate(EntityUid uid, ProtoId<SiriusDiseasePrototype> diseaseId)
     {
+        // #Sirius Fix: вакцины и прививки тоже только для персонажей.
+        if (!SiriusDiseaseCharacter.IsEligible(uid, EntityManager))
+            return;
+
         var carrier = EnsureComp<SiriusDiseaseCarrierComponent>(uid);
         carrier.Immunities.Add(diseaseId);
         if (carrier.Diseases.ContainsKey(diseaseId))
             CureDisease(uid, carrier, diseaseId, grantImmunity: false);
-        Dirty(uid, carrier);
     }
 
     /// <summary>
@@ -687,6 +713,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     /// </summary>
     public bool StartVaccination(EntityUid uid, ProtoId<SiriusDiseasePrototype> diseaseId, string statusKey)
     {
+        if (!SiriusDiseaseCharacter.IsEligible(uid, EntityManager))
+            return false;
         if (!_proto.TryIndex(diseaseId, out var disease) || disease.Category != SiriusDiseaseCategory.Virus)
             return false;
 
@@ -701,7 +729,6 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
 
         carrier.Vaccinations[statusKey] =
             new SiriusVaccinationState(diseaseId, _timing.CurTime + TimeSpan.FromSeconds(VaccinationSeconds));
-        Dirty(uid, carrier);
 
         _popup.PopupEntity(
             Loc.GetString("sirius-disease-vaccination-started", ("disease", Loc.GetString(disease.Name))),
@@ -717,7 +744,6 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
             _status.TryRemoveStatusEffect(uid, key);
 
         carrier.Vaccinations.Clear();
-        Dirty(uid, carrier);
     }
 
     private void ProcessVaccinations(EntityUid uid, SiriusDiseaseCarrierComponent carrier)
@@ -741,7 +767,6 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                     uid);
             }
 
-            Dirty(uid, carrier);
         }
     }
 
@@ -1066,6 +1091,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         var wet = _status.HasStatusEffect(uid, SiriusDirtySystem.WetKey);
         var shower = IsInActiveShower(uid);
         var cleanlinessMultiplier = GetCleanlinessChanceMultiplier(uid);
+        // #Sirius Add: correctly worn clothing filters every passive environmental source.
+        var protection = 1f - GetClothingProtection(uid);
 
         foreach (var disease in _proto.EnumeratePrototypes<SiriusDiseasePrototype>())
         {
@@ -1080,7 +1107,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                 {
                     case SiriusWetSource wetSource:
                         if (carrier.WetSeconds >= wetSource.MinSeconds
-                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             AddDisease(uid, disease.ID);
                         break;
 
@@ -1127,20 +1154,20 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                         exposed = hasReagent ? exposed + SourceCheckInterval : 0f;
                         carrier.ExposureSeconds[disease.ID] = exposed;
                         if (exposed >= abuseSource.MinSeconds
-                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             AddDisease(uid, disease.ID);
                         break;
 
                     // #Sirius Add: radiation sickness lasts exactly as long as radiation in the body.
                     case SiriusRadiationSource:
                         if (HasRadiation(uid)
-                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             AddDisease(uid, disease.ID);
                         break;
 
                     case SiriusIngestionSource ingestionSource:
                         if (carrier.RecentlyEatenFoods.Overlaps(ingestionSource.Prototypes)
-                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             AddDisease(uid, disease.ID);
                         break;
 
@@ -1148,7 +1175,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
                         foreach (var reagent in reagentSource.Reagents)
                         {
                             if (GetReagentAmount(uid, reagent) >= reagentSource.MinAmount
-                                && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                                && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             {
                                 AddDisease(uid, disease.ID);
                                 break;
@@ -1158,19 +1185,19 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
 
                     case SiriusPoisonWaterSource:
                         if (IsInPoisonWater(uid)
-                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             AddDisease(uid, disease.ID);
                         break;
 
                     case SiriusSwampTileSource:
                         if (IsOnSwampTile(uid) && !HasGasHeadProtection(uid)
-                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             AddDisease(uid, disease.ID);
                         break;
 
                     case SiriusSleepingMattressSource:
                         if (IsSleepingOnBareMattress(uid, carrier)
-                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier))
+                            && _random.Prob(source.Chance * BaseDiseaseSourceChanceMultiplier * cleanlinessMultiplier * protection))
                             AddDisease(uid, disease.ID);
                         break;
 
@@ -1192,7 +1219,8 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
 
     private void SpreadVirus(EntityUid uid, ProtoId<SiriusDiseasePrototype> id, float chance, float radius)
     {
-        // #Sirius Add: a worn mask cuts the chance; the disease decides how much.
+        // #Sirius Add: the source's mask filters what they exhale; the disease decides how much.
+        // The target's own clothing is applied inside TryInfect.
         if (_inventory.TryGetSlotEntity(uid, "mask", out _))
         {
             if (_proto.TryIndex(id, out var proto))
@@ -1381,7 +1409,127 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     private bool IsOnSwampTile(EntityUid uid) =>
         GetTileId(uid)?.StartsWith("FloorSwampland", StringComparison.OrdinalIgnoreCase) == true;
 
-    /// <summary>#Sirius Add: a gas mask or filtering helmet protects from swamp fumes.</summary>
+    /// <summary>
+    /// #Sirius Add: combined infection-chance reduction from clothing worn in its intended
+    /// slots. Masks/scarves 20%, medical masks 40%, gas masks 50%, headgear 0-60% depending on
+    /// the authored component, outer clothing 20%, medical and lab coats 75%, any inner clothing
+    /// 10%. Layers multiply, capped at 95%.
+    /// </summary>
+    public float GetClothingProtection(EntityUid uid)
+    {
+        var mask = GetMaskProtection(uid);
+        var head = GetHeadProtection(uid);
+        var outer = GetOuterProtection(uid);
+        var inner = GetWornProtection(uid, InnerClothingSlot, InnerClothingProtection);
+
+        var immunity = 1f;
+        immunity *= 1f - mask;
+        immunity *= 1f - head;
+        immunity *= 1f - outer;
+        immunity *= 1f - inner;
+        return Math.Clamp(1f - immunity, 0f, MaxClothingProtection);
+    }
+
+    /// <summary>#Sirius Add: a healthy super mutant or nightkin never catches these categories.</summary>
+    public static bool IsImmuneToCategory(EntityUid uid, SiriusDiseaseCategory category, IEntityManager entities)
+    {
+        // #Sirius Change: viruses and wound infections still affect super mutants.
+        if (category is not (SiriusDiseaseCategory.Disease or SiriusDiseaseCategory.OrganDisease))
+            return false;
+
+        return IsSuperMutant(uid, entities);
+    }
+
+    /// <summary>#Sirius Add: both the marker component and the species IDs are checked, because
+    /// Nightkin has its own species ID while sharing the SuperMutant body.</summary>
+    public static bool IsSuperMutant(EntityUid uid, IEntityManager entities)
+    {
+        if (entities.HasComponent<SuperMutantComponent>(uid))
+            return true;
+
+        return entities.TryGetComponent(uid, out HumanoidAppearanceComponent? appearance)
+               && (appearance.Species.Id == "SuperMutant" || appearance.Species.Id == "Nightkin");
+    }
+
+    private bool IsImmuneToCategory(EntityUid uid, SiriusDiseaseCategory category) =>
+        IsImmuneToCategory(uid, category, EntityManager);
+
+    private float GetMaskProtection(EntityUid uid)
+    {
+        if (!_inventory.TryGetSlotEntity(uid, MaskSlot, out var mask))
+            return 0f;
+
+        // #Sirius Add: components sit on the item itself, so a mask in a pocket never counts.
+        return GetProtectionValue(mask.Value, FaceCoverProtection, isMask: true);
+    }
+
+    private float GetHeadProtection(EntityUid uid)
+    {
+        if (!_inventory.TryGetSlotEntity(uid, HeadSlot, out var head))
+            return 0f;
+
+        // #Sirius Add: helmets and hoods carry their own authored value; anything without the
+        // component gives nothing, so ordinary hats do not become disease protection.
+        return GetProtectionValue(head.Value, 0f);
+    }
+
+    private float GetOuterProtection(EntityUid uid)
+    {
+        if (!_inventory.TryGetSlotEntity(uid, OuterClothingSlot, out var worn))
+            return 0f;
+
+        // #Sirius Add: any worn outer layer gives 20%; medical/lab coats give 75%.
+        return GetProtectionValue(worn.Value, OuterClothingProtection, isMedicalCoat: IsMedicalCoat(worn.Value));
+    }
+
+    private float GetWornProtection(EntityUid uid, string slot, float fallback)
+    {
+        if (!_inventory.TryGetSlotEntity(uid, slot, out var worn))
+            return 0f;
+
+        return GetProtectionValue(worn.Value, fallback);
+    }
+
+    private float GetProtectionValue(
+        EntityUid item,
+        float fallback,
+        bool isMask = false,
+        bool isMedicalCoat = false)
+    {
+        // #Sirius Add: prototype-authored values win, so medical coats and gas masks can differ
+        // from the generic 20% without a hardcoded ID list. The fallbacks cover clothing that
+        // has not been given the component yet.
+        if (TryComp(item, out SiriusDiseaseProtectionComponent? protection))
+            return Math.Clamp(protection.Protection, 0f, 1f);
+
+        if (isMedicalCoat)
+            return MedicalCoatProtection;
+
+        // #Sirius Add: GasFilterMask is the reliable marker for a gas mask; plain BreathMask
+        // covers scarves, bandanas and balaclavas, which must stay at the generic 20%.
+        if (isMask && HasComp<GasFilterMaskComponent>(item))
+            return GasMaskProtection;
+
+        return fallback;
+    }
+
+    /// <summary>#Sirius Add: fallback classifier for medical/lab coats that lack the component.</summary>
+    private bool IsMedicalCoat(EntityUid item)
+    {
+        return MetaData(item).EntityPrototype?.ID is
+            "ClothingOuterCoatLab" or "ClothingOuterCoatLabChem" or "ClothingOuterCoatLabViro"
+            or "ClothingOuterCoatLabGene" or "ClothingOuterCoatLabCmo" or "ClothingOuterCoatRnd"
+            or "ClothingOuterCoatRobo" or "ClothingOuterCoatRD" or "ClothingOuterCoatAMG"
+            or "ClothingOuterCoatLabSeniorResearcher" or "ClothingOuterCoatLabSeniorPhysician"
+            or "N14ClothingOuterCoatLab" or "N14ClothingOuterCoatFollowerLab"
+            or "N14ClothingOuterBrotherhoodMidwestMedicalScribeRobes"
+            or "MisfitsClothingOuterNCRMedicLabCoat" or "ClothingSuperMutantLabcoat"
+            or "MisfitsFOTASuperMutantArmoredLabcoat";
+    }
+
+    /// <summary>
+    /// #Sirius Add: a gas mask or filtering helmet protects from swamp fumes.
+    /// </summary>
     private bool HasGasHeadProtection(EntityUid uid)
     {
         if (_inventory.TryGetSlotEntity(uid, "head", out var head)

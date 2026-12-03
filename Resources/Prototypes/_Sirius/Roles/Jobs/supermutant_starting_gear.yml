@@ -48,7 +48,6 @@
   equipment:
     jumpsuit: ClothingSuperMutantJumpsuit
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantOuterClothing
   innerClothingSkirt: ClothingSuperMutantJumpsuit
 
 - type: startingGear
@@ -74,7 +73,6 @@
     head: ClothingSuperMutantZootHat
     jumpsuit: ClothingSuperMutantZootSuit
     shoes: ClothingSuperMutantZootBoot
-    outerClothing: ClothingSuperMutantOuterClothing
   innerClothingSkirt: ClothingSuperMutantZootSuit
 
 - type: startingGear
@@ -112,7 +110,6 @@
     jumpsuit: ClothingSuperMutantLabcoat
     shoes: ClothingSuperMutantShoes
     gloves: SupermutantFollowerGloves
-    outerClothing: MisfitsFOTASuperMutantArmoredLabcoat
   innerClothingSkirt: ClothingSuperMutantLabcoat
 
 - type: startingGear
@@ -177,7 +174,6 @@
     jumpsuit: ClothingSuperMutantJumpsuit
     shoes: ClothingSuperMutantLeatherBoots
     head: ClothingSuperMutantHead
-    outerClothing: ClothingSuperMutantOuterClothing
   innerClothingSkirt: ClothingSuperMutantJumpsuit
 
 - type: startingGear
@@ -191,7 +187,6 @@
     jumpsuit: ClothingSuperMutantJumpsuit
     shoes: ClothingSuperMutantScavengedBoots
     head: ClothingSuperMutantScavengedHelmet
-    outerClothing: ClothingSuperMutantCustomizedCombatArmor
     gloves: ClothingSuperMutantScavengedGloves
   innerClothingSkirt: ClothingSuperMutantJumpsuit
 
@@ -221,7 +216,6 @@
     mask: ClothingSuperRangerGasmask
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantRangerArmor
     gloves: SupermutantBlackGloves
   innerClothingSkirt: ClothingSuperMutantRangerShirt
 
@@ -237,7 +231,6 @@
     mask: ClothingSuperRangerGasmask
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantRangerArmor
     gloves: SupermutantBlackGloves
   innerClothingSkirt: ClothingSuperMutantRangerShirt
 
@@ -253,7 +246,6 @@
     mask: ClothingSuperRangerGasmask
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantRangerArmor
     gloves: SupermutantFollowerGloves
   innerClothingSkirt: ClothingSuperMutantRangerShirt
 
@@ -268,7 +260,6 @@
     head: ClothingSuperMutantRangerHat
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantRangerArmor
     gloves: SupermutantBlackGloves
   innerClothingSkirt: ClothingSuperMutantRangerShirt
 
@@ -283,7 +274,6 @@
     head: ClothingSuperMutantRangerHat
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantRangerArmor
     gloves: SupermutantBlackGloves
   innerClothingSkirt: ClothingSuperMutantRangerShirt
 
@@ -299,7 +289,6 @@
     mask: ClothingSuperRangerGasmask
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantCustomizedCombatArmor
     gloves: SupermutantBlackGloves
     neck: ClothingSuperMutantCustomDuster
   innerClothingSkirt: ClothingSuperMutantRangerShirt
@@ -316,7 +305,6 @@
     mask: ClothingSuperMutantRangerGasmaskAlt
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantCustomizedCombatArmor
     gloves: SupermutantBlackGloves
     neck: ClothingSuperMutantCustomDuster
   innerClothingSkirt: ClothingSuperMutantRangerShirt
@@ -333,7 +321,6 @@
     mask: ClothingSuperRangerGasmask
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantRangerArmor
     gloves: SupermutantBlackGloves
   innerClothingSkirt: ClothingSuperMutantRangerShirt
 
@@ -349,7 +336,6 @@
     mask: ClothingSuperRangerGasmask
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantRangerArmor
     gloves: SupermutantBlackGloves
     neck: ClothingSuperMutantCustomDuster
   innerClothingSkirt: ClothingSuperMutantRangerShirt
@@ -366,7 +352,6 @@
     mask: ClothingSuperRangerGasmask
     jumpsuit: ClothingSuperMutantRangerShirt
     shoes: ClothingSuperMutantLeatherBoots
-    outerClothing: ClothingSuperMutantCustomizedCombatArmor
     gloves: SupermutantBlackGloves
   innerClothingSkirt: ClothingSuperMutantRangerShirt
 
@@ -396,4 +381,97 @@
     jumpsuit: ClothingSuperMutantZootSuit
     shoes: ClothingSuperMutantZootBoot
   innerClothingSkirt: ClothingSuperMutantZootSuit
+
+# #Sirius Add: бывшие выделенные SM-роли. Верхняя одежда теперь выдаётся через лодауты.
+- type: startingGear
+  id: SuperMutantLegionGladiatorGear
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - SuperMutant
+    - Nightkin
+  equipment:
+    ears: N14ClothingHeadsetLegion
+    jumpsuit: ClothingSuperMutantGladiatorLoincloth
+    shoes: ClothingSuperMutantGladiatorBoots
+    head: ClothingSuperMutantGladiatorHelmet
+    back: N14ClothingBackpackMilitary
+    suitstorage: N14WastelandTribalSpear
+
+- type: startingGear
+  id: SuperMutantFollowerDoctorGear
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - SuperMutant
+    - Nightkin
+  equipment:
+    wallet: N14Wallet
+    jumpsuit: ClothingSuperMutantLabcoat
+    mask: ClothingSuperMutantSterileMask
+    head: ClothingSuperMutantDoctorBeret
+    back: ClothingBackpackDuffelSurgeryFilled
+    belt: N14ClothingBeltMedicalFilled
+    shoes: ClothingSuperMutantGladiatorBoots
+    gloves: SupermutantFollowerGloves
+    neck: ClothingNeckStethoscope
+    id: N14IDDoctorFollower
+    ears: N14ClothingHeadsetFollowers
+    pocket1: N14HandheldHealthAnalyzer
+    pocket2: SurgicalSterilanSpray
+
+- type: startingGear
+  id: SuperMutantNCRSoldierGear
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - SuperMutant
+    - Nightkin
+  equipment:
+    wallet: N14Wallet
+    head: ClothingSuperMutantTrooperHelmet
+    shoes: ClothingSuperMutantGladiatorBoots
+    jumpsuit: ClothingSuperMutantJumpsuit
+    ears: N14ClothingHeadsetNCR
+    id: N14IDNCRDogtagSoldier
+    back: N14ClothingBackpackNCR
+
+- type: startingGear
+  id: SuperMutantTribalGear
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - SuperMutant
+    - Nightkin
+  equipment:
+    wallet: N14Wallet
+    hands: ClothingSuperMutantTribalGloves
+    head: ClothingSuperMutantSkullHelmetTribal
+    jumpsuit: ClothingSuperMutantTribalLoincloth
+    shoes: ClothingSuperMutantGladiatorBoots
+    back: N14ClothingBackpackTrekker
+    neck: ClothingSuperMutantNeckCapeTribal
+    pocket1: N14TribalKnife
+    id: N14IDTribeBulletsPendant
+  satchel: N14ClothingBackpackSatchelTribalFilled
+  storage:
+    back:
+    - Torch
+    - Torch
+    - Torch
+    - N14Bandage
+    - Ointment
+    - N14HealingPowder
+
+- type: startingGear
+  id: SuperMutantEnclaveGear
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - SuperMutant
+    - Nightkin
+  equipment:
+    jumpsuit: ClothingSuperMutantJumpsuit
+    ears: N14ClothingHeadsetEnclave
+    id: N14EnclaveTrooperPipboy
 

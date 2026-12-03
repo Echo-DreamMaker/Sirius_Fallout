@@ -427,8 +427,7 @@ public sealed partial class GunSystem : SharedGunSystem
         EntityUid? user,
         ICommonSession? userSession)
     {
-        // #Misfits Add - fraction of worn armor this gun's shots ignore
-        var armorPiercing = TryComp<ArmorPiercingComponent>(gunUid, out var piercingComp) ? piercingComp.Piercing : 0f;
+        // #Sirius Remove: Misfits ArmorPiercingComponent больше не используется; пробитие только из N14 ArmorPenetrationComponent
 
         EntityUid lastHit = EntityUid.Invalid;
 
@@ -508,7 +507,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
             var hitName = ToPrettyString(hitEntity);
             if (dmg != null)
-                dmg = Damageable.TryChangeDamage(hitEntity, dmg, origin: user, armorPiercing: armorPiercing); // #Misfits Add
+                dmg = Damageable.TryChangeDamage(hitEntity, dmg, origin: user); // #Sirius Change: убрано Misfits-пробитие оружия
 
             // check null again, as TryChangeDamage returns modified damage values
             if (dmg != null)

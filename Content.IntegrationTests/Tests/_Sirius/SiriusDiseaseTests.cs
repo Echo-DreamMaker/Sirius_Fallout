@@ -19,6 +19,8 @@ using Content.Shared.Alert;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Buckle;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
@@ -26,9 +28,11 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Armor;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
+using Content.Shared.Inventory;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -473,8 +477,9 @@ public sealed class SiriusDiseaseTests
             system.AddDisease(source, virus);
         });
 
-        // #Sirius Change: viruses tick four times slower, so one spread tick needs ~4 seconds.
-        await pair.RunSeconds(5f);
+        // #Sirius Fix: the global 2x slowdown plus the 4x virus divisor makes a one-second
+        // virus tick take about eight seconds. Five seconds never reached the spread tick.
+        await pair.RunSeconds(9f);
 
         await server.WaitAssertion(() =>
         {
@@ -568,6 +573,106 @@ public sealed class SiriusDiseaseTests
         {
             var infection = entities.GetComponent<SiriusDiseaseCarrierComponent>(uid).WoundInfections[slot];
             Assert.That(infection.Ticks, Is.LessThan(5f));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task RestSurfaceSetsImmunityMultiplier()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var buckle = entities.System<SharedBuckleSystem>();
+        var wounds = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<SiriusWoundInfectionSystem>();
+
+        EntityUid human = default;
+        await server.WaitAssertion(() =>
+        {
+            human = entities.SpawnEntity("MobHuman", testMap.MapCoords);
+            Assert.That(wounds.GetRestImmunityMultiplier(human), Is.EqualTo(1f));
+        });
+
+        var cases = new (string Prototype, float Expected)[]
+        {
+            ("N14Bed", SiriusWoundInfectionSystem.BedRestMultiplier),
+            ("Mattress", SiriusWoundInfectionSystem.MattressRestMultiplier),
+            ("RollerBed", SiriusWoundInfectionSystem.DaybedRestMultiplier),
+        };
+
+        foreach (var (prototype, expected) in cases)
+        {
+            await server.WaitAssertion(() =>
+            {
+                var surface = entities.SpawnEntity(prototype, testMap.MapCoords);
+                Assert.That(buckle.TryBuckle(human, human, surface), Is.True, $"could not buckle to {prototype}");
+                Assert.That(wounds.GetRestImmunityMultiplier(human), Is.EqualTo(expected), prototype);
+                // #Sirius Fix: bypass the buckle delay — this test checks the surface helper, not unbuckling rules.
+                buckle.Unbuckle(human, human);
+                entities.DeleteEntity(surface);
+            });
+        }
+
+        await pair.CleanReturnAsync();
+    }
+
+    // #Sirius Add: only characters (including admin-spawned ones) may become carriers; AI mobs,
+    // animals, robots and animal-carrier sources must stay healthy while still infecting others.
+    [Test]
+    public async Task DiseaseEligibilityIsLimitedToCharacters()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var diseases = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<SiriusDiseaseSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var human = entities.SpawnEntity("MobHuman", testMap.MapCoords);
+
+            // #Sirius Add: MobHuman is an admin-spawned character with no AI — the intended patient.
+            Assert.Multiple(() =>
+            {
+                Assert.That(SiriusDiseaseCharacter.IsEligible(human, entities), Is.True);
+                Assert.That(entities.HasComponent<SiriusDiseaseCarrierComponent>(human), Is.True);
+                Assert.That(entities.HasComponent<SiriusDiseaseEffectsComponent>(human), Is.True);
+            });
+
+            var ineligible = new[]
+            {
+                entities.SpawnEntity("N14MobDogFeral", testMap.MapCoords),
+                entities.SpawnEntity("N14MobGhoulFeral", testMap.MapCoords),
+                entities.SpawnEntity("N14MobRaiderPsycho", testMap.MapCoords),
+                entities.SpawnEntity("N14MobRobotSecuritronHostile", testMap.MapCoords),
+            };
+
+            foreach (var uid in ineligible)
+            {
+                Assert.Multiple(() =>
+                {
+                    Assert.That(SiriusDiseaseCharacter.IsEligible(uid, entities), Is.False);
+                    Assert.That(entities.HasComponent<SiriusDiseaseCarrierComponent>(uid), Is.False);
+                    Assert.That(entities.HasComponent<SiriusDiseaseEffectsComponent>(uid), Is.False);
+                    Assert.That(diseases.AddDisease(uid, "SiriusTestVirus"), Is.False);
+                    Assert.That(diseases.TryInfect(uid, "SiriusTestVirus", 1f), Is.False);
+                    Assert.That(entities.HasComponent<SiriusDiseaseCarrierComponent>(uid), Is.False);
+                });
+            }
+
+            // #Sirius Add: an animal-carrier marker never becomes a patient either.
+            var source = entities.SpawnEntity("MobHuman", testMap.MapCoords);
+            var marker = entities.AddComponent<SiriusDiseaseAnimalCarrierComponent>(source);
+            marker.Diseases.Add("SiriusTestVirus");
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(SiriusDiseaseCharacter.IsEligible(source, entities), Is.False);
+                Assert.That(diseases.AddDisease(source, "SiriusTestVirus"), Is.False);
+                Assert.That(diseases.TryInfect(source, "SiriusTestVirus", 1f), Is.False);
+            });
         });
 
         await pair.CleanReturnAsync();
@@ -1118,10 +1223,11 @@ public sealed class SiriusDiseaseTests
             bareSevere = RaiseMeleeDamage(entities, uid, uid);
         });
 
+        // #Sirius Fix: mild-stage debuffs are halved, so the 1.25x rabies bonus is 1.125x here.
         Assert.Multiple(() =>
         {
-            Assert.That(bareMild.Float(), Is.EqualTo(12.5f).Within(0.001f));
-            Assert.That(knuckleMild.Float(), Is.EqualTo(12.5f).Within(0.001f));
+            Assert.That(bareMild.Float(), Is.EqualTo(11.25f).Within(0.001f));
+            Assert.That(knuckleMild.Float(), Is.EqualTo(11.25f).Within(0.001f));
             Assert.That(knifeMild.Float(), Is.EqualTo(10f).Within(0.001f));
             Assert.That(bareSevere.Float(), Is.EqualTo(15f).Within(0.001f));
         });
@@ -1168,8 +1274,9 @@ public sealed class SiriusDiseaseTests
             carrier.Diseases[virus] = instance;
         });
 
-        // #Sirius Change: a raging strike is applied on a virus tick, now four times slower.
-        await pair.RunSeconds(5f);
+        // #Sirius Fix: a rage strike needs a real virus tick — about eight seconds after the
+        // global 2x slowdown and the 4x virus divisor. Five seconds never reached it.
+        await pair.RunSeconds(9f);
 
         await server.WaitAssertion(() =>
         {
@@ -1655,6 +1762,7 @@ public sealed class SiriusDiseaseTests
         var entities = server.ResolveDependency<IEntityManager>();
         var systems = server.ResolveDependency<IEntitySystemManager>();
         var diseases = systems.GetEntitySystem<SiriusDiseaseSystem>();
+        var effects = systems.GetEntitySystem<SiriusDiseaseEffectsSystem>();
         var special = systems.GetEntitySystem<SharedSpecialSystem>();
 
         EntityUid uid = default;
@@ -1663,15 +1771,31 @@ public sealed class SiriusDiseaseTests
         {
             uid = entities.SpawnEntity("MobHuman", testMap.MapCoords);
             var comp = entities.EnsureComponent<SpecialComponent>(uid);
+            var carrier = entities.GetComponent<SiriusDiseaseCarrierComponent>(uid);
 
-            diseases.AddDisease(uid, new ProtoId<SiriusDiseasePrototype>("SiriusRadiationSickness"));
+            // #Sirius Fix: debuffs are gated off during incubation. Jump to the severe stage
+            // before asserting full-strength modifiers, the same way staged effects are applied.
+            void SetStage(ProtoId<SiriusDiseasePrototype> id, int stage)
+            {
+                var instance = carrier.Diseases[id];
+                instance.Elapsed = stage == 2 ? 60f : 20f;
+                instance.Stage = stage;
+                carrier.Diseases[id] = instance;
+                effects.OnStageChanged(uid);
+            }
+
+            var radiation = new ProtoId<SiriusDiseasePrototype>("SiriusRadiationSickness");
+            diseases.AddDisease(uid, radiation);
+            SetStage(radiation, 2);
             Assert.That(comp.TemporaryStrengthModifier, Is.EqualTo(-1));
 
             var delay = new SiriusDoAfterDelayEvent(uid);
             entities.EventBus.RaiseLocalEvent(uid, ref delay, true);
             Assert.That(delay.Multiplier, Is.EqualTo(1f));
 
-            diseases.AddDisease(uid, new ProtoId<SiriusDiseasePrototype>("SiriusJellyFinger"));
+            var jelly = new ProtoId<SiriusDiseasePrototype>("SiriusJellyFinger");
+            diseases.AddDisease(uid, jelly);
+            SetStage(jelly, 2);
             delay = new SiriusDoAfterDelayEvent(uid);
             entities.EventBus.RaiseLocalEvent(uid, ref delay, true);
             Assert.That(delay.Multiplier, Is.EqualTo(2f));
@@ -1811,8 +1935,9 @@ public sealed class SiriusDiseaseTests
             entities.EventBus.RaiseLocalEvent(puller, pull);
         });
 
-        // #Sirius Change: contact spreading follows a virus tick, now four times slower.
-        await pair.RunSeconds(5f);
+        // #Sirius Fix: contact spreading follows a virus tick, which now takes about eight
+        // seconds with the global 2x slowdown and the 4x virus divisor.
+        await pair.RunSeconds(9f);
 
         await server.WaitAssertion(() =>
         {
@@ -1941,8 +2066,9 @@ public sealed class SiriusDiseaseTests
             xforms.SetWorldPosition(far, origin + new Vector2(20f, 0f));
         });
 
-        // #Sirius Fix: two seconds are enough for one slow viral spread tick.
-        await pair.RunSeconds(2f);
+        // #Sirius Fix: this virus has a 2x tick rate, so one viral tick takes about four
+        // seconds after the global slowdown. Two seconds never reached the spread tick.
+        await pair.RunSeconds(5f);
 
         await server.WaitAssertion(() =>
         {
@@ -2182,6 +2308,243 @@ public sealed class SiriusDiseaseTests
                 Assert.That(carrier.Immunities.Contains(cold), Is.True);
                 Assert.That(carrier.Immunities.Contains(flu), Is.False);
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    // #Sirius Add: super mutants and nightkin are immune to ordinary and organ diseases only;
+    // viruses and wound infections still affect them.
+    [Test]
+    public async Task SuperMutantAndNightkinIgnoreDiseaseAndOrganDiseaseOnly()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var systems = server.ResolveDependency<IEntitySystemManager>();
+        var diseases = systems.GetEntitySystem<SiriusDiseaseSystem>();
+        var body = systems.GetEntitySystem<SharedBodySystem>();
+        var wounds = systems.GetEntitySystem<SiriusWoundInfectionSystem>();
+        var organs = systems.GetEntitySystem<SiriusOrganInfectionSystem>();
+
+        var cold = new ProtoId<SiriusDiseasePrototype>("SiriusCommonCold"); // Disease
+        var brain = new ProtoId<SiriusDiseasePrototype>("SiriusBrainDisease"); // OrganDisease
+        var virus = new ProtoId<SiriusDiseasePrototype>("SiriusTestVirus"); // Virus
+
+        await server.WaitAssertion(() =>
+        {
+            foreach (var model in new[] { "N14MobSuperMutant", "N14MobNightkinPlayer" })
+            {
+                var uid = entities.SpawnEntity(model, testMap.MapCoords);
+                Assert.That(entities.HasComponent<MobStateComponent>(uid), Is.True,
+                    $"{model} must be a mob");
+
+                var arm = body.GetBodyChildren(uid).First(part => part.Component.PartType == BodyPartType.Arm).Id;
+                var liver = body.GetBodyOrgans(uid).First(organ => organ.Component.SlotId == "liver").Id;
+
+                Assert.Multiple(() =>
+                {
+                    Assert.That(diseases.AddDisease(uid, cold), Is.False,
+                        $"{model} caught an ordinary disease");
+                    Assert.That(diseases.AddDisease(uid, brain), Is.False,
+                        $"{model} caught an organ disease");
+                    Assert.That(diseases.AddDisease(uid, virus), Is.True,
+                        $"{model} failed to catch a virus");
+                    Assert.That(wounds.InfectPart(uid, arm), Is.True,
+                        $"{model} failed to get a wound infection");
+                    Assert.That(organs.InfectOrgan(uid, liver), Is.False,
+                        $"{model} caught an organ infection");
+                });
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    // #Sirius Add: clothing protects only when worn in its intended slot, and layers multiply.
+    [Test]
+    public async Task ClothingProtectionRequiresWornSlotAndMultipliesAcrossLayers()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var inventory = entities.System<InventorySystem>();
+        var diseases = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<SiriusDiseaseSystem>();
+
+        var virus = new ProtoId<SiriusDiseasePrototype>("SiriusTestVirus");
+        EntityUid uid = default;
+
+        await server.WaitAssertion(() =>
+        {
+            uid = entities.SpawnEntity("MobHuman", testMap.MapCoords);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0f).Within(0.0001f),
+                "A naked character has no protection");
+
+            // Worn gas mask: 50%.
+            var gasMask = entities.SpawnEntity("ClothingMaskGas", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, gasMask, "mask"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.5f).Within(0.0001f),
+                "Worn gas mask");
+            Assert.That(inventory.TryUnequip(uid, "mask"), Is.True);
+
+            // The N14 hazmat mask carries an authored bio-protection value: 60%.
+            var hazmatMask = entities.SpawnEntity("N14ClothingMaskHazmatHelmet", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, hazmatMask, "mask"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.6f).Within(0.0001f),
+                "Authored hazmat mask");
+            Assert.That(inventory.TryUnequip(uid, "mask"), Is.True);
+
+            // Medical mask: 40%.
+            var medicalMask = entities.SpawnEntity("ClothingMaskBreathMedical", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, medicalMask, "mask"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.4f).Within(0.0001f),
+                "Medical mask");
+            Assert.That(inventory.TryUnequip(uid, "mask"), Is.True);
+
+            // Sterile mask is medical too: 40%.
+            var sterileMask = entities.SpawnEntity("ClothingMaskSterile", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, sterileMask, "mask"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.4f).Within(0.0001f),
+                "Sterile mask");
+            Assert.That(inventory.TryUnequip(uid, "mask"), Is.True);
+
+            // Generic face cover (balaclava) is not medical: 20%.
+            var balaclava = entities.SpawnEntity("N14ClothingMaskBrownBalaclava", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, balaclava, "mask"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.2f).Within(0.0001f),
+                "Generic face cover");
+            Assert.That(inventory.TryUnequip(uid, "mask"), Is.True);
+
+            // Any outer clothing: 20%.
+            var jacket = entities.SpawnEntity("ClothingOuterCoatBomber", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, jacket, "outerClothing"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.2f).Within(0.0001f),
+                "Bomber jacket");
+            Assert.That(inventory.TryUnequip(uid, "outerClothing"), Is.True);
+
+            // Medical/lab coat: 75%.
+            var labCoat = entities.SpawnEntity("ClothingOuterCoatLab", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, labCoat, "outerClothing"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.75f).Within(0.0001f),
+                "Lab coat");
+            Assert.That(inventory.TryUnequip(uid, "outerClothing"), Is.True);
+
+            // Any inner clothing: 10%.
+            var jumpsuit = entities.SpawnEntity("ClothingUniformJumpsuitColorGrey", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, jumpsuit, "jumpsuit"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.1f).Within(0.0001f),
+                "Jumpsuit");
+
+            // A mask carried in a pocket is not worn and must not protect.
+            var pocketMask = entities.SpawnEntity("ClothingMaskGas", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, pocketMask, "pocket1"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.1f).Within(0.0001f),
+                "Mask in pocket");
+
+            // Layers multiply: 50% mask + 20% outer + 10% inner -> 1 - 0.5*0.8*0.9 = 0.64.
+            var wornGasMask = entities.SpawnEntity("ClothingMaskGas", testMap.MapCoords);
+            var wornJacket = entities.SpawnEntity("ClothingOuterCoatBomber", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, wornGasMask, "mask"), Is.True);
+            Assert.That(inventory.TryEquip(uid, wornJacket, "outerClothing"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.64f).Within(0.0001f),
+                "Layers must multiply");
+
+            // A scripted/admin guarantee (chance >= 1) bypasses clothing, as before.
+            Assert.That(diseases.TryInfect(uid, virus, 1f), Is.True,
+                "A guaranteed infection must bypass clothing protection");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task RadiationAndBioGearProtectIncludingHeadSlot()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var inventory = entities.System<InventorySystem>();
+        var diseases = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<SiriusDiseaseSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var uid = entities.SpawnEntity("MobHuman", testMap.MapCoords);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0f).Within(0.0001f),
+                "A naked character has no protection");
+
+            // Radiation suit 80%, hood 50%: 1 - 0.2 * 0.5 = 0.9.
+            var radSuit = entities.SpawnEntity("ClothingOuterSuitRad", testMap.MapCoords);
+            var radHood = entities.SpawnEntity("ClothingHeadHatHoodRad", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, radSuit, "outerClothing"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.8f).Within(0.0001f),
+                "Radiation suit");
+            Assert.That(inventory.TryEquip(uid, radHood, "head"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.9f).Within(0.0001f),
+                "Radiation hood must add its head-slot protection");
+            Assert.That(inventory.TryUnequip(uid, "head"), Is.True);
+            Assert.That(inventory.TryUnequip(uid, "outerClothing"), Is.True);
+
+            // Bio suit 90%, bio hood 60%: 1 - 0.1 * 0.4 = 0.96, capped at 95%.
+            var bioSuit = entities.SpawnEntity("ClothingOuterBioGeneral", testMap.MapCoords);
+            var bioHood = entities.SpawnEntity("ClothingHeadHatHoodBioGeneral", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, bioSuit, "outerClothing"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.9f).Within(0.0001f),
+                "Bio suit");
+            Assert.That(inventory.TryEquip(uid, bioHood, "head"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.95f).Within(0.0001f),
+                "Bio hood must add protection and the combined value is capped");
+            Assert.That(inventory.TryUnequip(uid, "head"), Is.True);
+            Assert.That(inventory.TryUnequip(uid, "outerClothing"), Is.True);
+
+            // N14 hazmat suit 90% plus its mask 60% is also capped at 95%.
+            var hazmatSuit = entities.SpawnEntity("N14ClothingOuterHazmatSuit", testMap.MapCoords);
+            var hazmatMask = entities.SpawnEntity("N14ClothingMaskHazmatHelmet", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, hazmatSuit, "outerClothing"), Is.True);
+            Assert.That(inventory.TryEquip(uid, hazmatMask, "mask"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.95f).Within(0.0001f),
+                "Hazmat suit and mask must combine and cap");
+
+            // The same helmet carried in a pocket does not protect because it is not worn.
+            // Pockets only open once a jumpsuit is worn, and the jumpsuit itself adds 10%.
+            Assert.That(inventory.TryUnequip(uid, "mask", silent: true), Is.True);
+            var jumpsuit = entities.SpawnEntity("ClothingUniformJumpsuitColorGrey", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, jumpsuit, "jumpsuit"), Is.True);
+            var spareHelmet = entities.SpawnEntity("N14ClothingHeadHatHelmetRadHelmet", testMap.MapCoords);
+            Assert.That(inventory.TryEquip(uid, spareHelmet, "pocket1"), Is.True);
+            Assert.That(diseases.GetClothingProtection(uid), Is.EqualTo(0.91f).Within(0.0001f),
+                "A helmet in a pocket must not add head protection");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task DiseaseProtectionShowsInArmorExamine()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+
+        await server.WaitAssertion(() =>
+        {
+            var expected = FormattedMessage.FromMarkupOrThrow(
+                Loc.GetString("sirius-armor-examine-disease", ("value", 90f))).ToString();
+
+            var bioSuit = entities.SpawnEntity("ClothingOuterBioGeneral", testMap.MapCoords);
+            var ev = new ArmorExamineEvent(new FormattedMessage());
+            entities.EventBus.RaiseLocalEvent(bioSuit, ref ev);
+            Assert.That(ev.Msg.ToString(), Does.Contain(expected),
+                "The bio suit must show its disease protection in the armor examine");
+
+            var plainHelmet = entities.SpawnEntity("N14ClothingHeadHatHelmetFirefighterHelmet", testMap.MapCoords);
+            var noProtection = new ArmorExamineEvent(new FormattedMessage());
+            entities.EventBus.RaiseLocalEvent(plainHelmet, ref noProtection);
+            Assert.That(noProtection.Msg.ToString(), Does.Not.Contain(expected),
+                "Gear without disease protection must not show the extra line");
         });
 
         await pair.CleanReturnAsync();

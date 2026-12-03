@@ -195,7 +195,7 @@ public sealed class SmokeSignalSystem : EntitySystem
     }
 
     // #Misfits Fix - department membership is resolved against the target department's role list so
-    // dual-citizenship tribe jobs (SuperMutantTribal, SyntheticProtectronTribal) authorize correctly.
+    // dual-citizenship tribe jobs (Tribal, SyntheticProtectronTribal) authorize correctly.
     internal bool CanUse(EntityUid uid, SmokeSignalComponent component)
     {
         if (IsBwonsamdiTribalSignal(uid, component))
@@ -213,7 +213,7 @@ public sealed class SmokeSignalSystem : EntitySystem
     }
 
     // #Misfits Fix - recipients resolved against the target department's role list so dual-citizenship
-    // tribe jobs (SuperMutantTribal, SyntheticProtectronTribal) receive broadcasts.
+    // tribe jobs (Tribal, SyntheticProtectronTribal) receive broadcasts.
     internal bool IsInDepartment(EntityUid uid, SmokeSignalComponent component)
     {
         if (IsBwonsamdiTribalSignal(uid, component))

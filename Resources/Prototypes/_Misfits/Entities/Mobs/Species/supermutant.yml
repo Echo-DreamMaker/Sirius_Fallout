@@ -159,7 +159,7 @@
         Piercing: 1.5
         Shock: 1.5
   - type: MeleeThrowOnHit
-    speed: 15
+    speed: 7.5 # Sirius Change: halve super mutant melee knockback (was 15)
     lifetime: 0.025
   # Misfits Change - stuns the grabbed target for 1 second on successful carry.
   - type: GrabStun

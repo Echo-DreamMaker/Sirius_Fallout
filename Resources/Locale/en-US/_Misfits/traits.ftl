@@ -125,18 +125,26 @@ trait-description-MisfitsPetDogEnclave =
 
 # #Misfits Edited - Riding perk also covers riding brahmin/brahdo (horse) mounts, not just motorcycles.
 trait-name-N14RidingPerk = Riding
+# #Sirius Change: describe the concrete unlock.
 trait-description-N14RidingPerk =
     You know how to handle wasteland motorcycles and ride the beasts of the wastes.
     Old engines, bad roads, improvised frames, and stubborn brahmin or brahdo are all familiar enough that you can keep moving without wrecking yourself.
+    Effect: unlocks mounting vehicles and animals that require the riding skill.
+    Not available to the EightiesRoadRash role, which already rides by default.
 
 trait-name-N14VertibirdPilotPerk = Vertibird Pilot
+# #Sirius Change: describe the concrete unlock.
 trait-description-N14VertibirdPilotPerk =
     You know enough about pre-War tilt-rotor aircraft to get a vertibird off the ground and back down again.
+    Effect: without this perk you cannot take the pilot seat, start a vertibird or use its controls.
+    The same pilot marker also unlocks hot air balloons.
 
 trait-name-N14BalloonPilotPerk = Balloonist
+# #Sirius Change: describe the concrete unlock.
 trait-description-N14BalloonPilotPerk =
     You know how to coax a pre-War hot air balloon into the sky and bring it back down without spilling the basket.
     Handles the burner, ballast, and drift well enough to fly.
+    Effect: grants the same pilot marker as the vertibird perk and unlocks balloon controls.
 
 trait-name-LanguageTribalGeneral = Tribal Language
 trait-description-LanguageTribalGeneral = You can understand and speak the local Tribal language. Were you from the Tribe?

@@ -14,11 +14,18 @@ namespace Content.Shared.Administration
             base.Initialize();
 
             SubscribeNetworkEvent<BwoinkTextMessage>(OnBwoinkTextMessage);
+            // #Sirius Add — AHelp history replay survives round restart and reconnect
+            SubscribeNetworkEvent<BwoinkHistoryMessage>(OnBwoinkHistoryMessage);
         }
 
         protected virtual void OnBwoinkTextMessage(BwoinkTextMessage message, EntitySessionEventArgs eventArgs)
         {
             // Specific side code in target.
+        }
+
+        // #Sirius Add — batched history replay
+        protected virtual void OnBwoinkHistoryMessage(BwoinkHistoryMessage message, EntitySessionEventArgs eventArgs)
+        {
         }
 
         protected void LogBwoink(BwoinkTextMessage message)
@@ -40,14 +47,48 @@ namespace Content.Shared.Administration
 
             public bool PlaySound { get; }
 
-            public BwoinkTextMessage(NetUserId userId, NetUserId trueSender, string text, DateTime? sentAt = default, bool playSound = true)
+            // #Sirius Add — replayed history must not bump unread counters or pop windows open
+            public bool CountUnread { get; }
+            public bool IsReplay { get; }
+
+            public BwoinkTextMessage(NetUserId userId, NetUserId trueSender, string text, DateTime? sentAt = default,
+                bool playSound = true, bool countUnread = true, bool isReplay = false)
             {
                 SentAt = sentAt ?? DateTime.Now;
                 UserId = userId;
                 TrueSender = trueSender;
                 Text = text;
                 PlaySound = playSound;
+                CountUnread = countUnread;
+                IsReplay = isReplay;
             }
+        }
+
+        // #Sirius Add — one history entry carries its audience so admin-only status/system
+        // messages cannot leak to a player on reconnect.
+        [Serializable, NetSerializable]
+        public sealed class BwoinkHistoryEntry
+        {
+            public BwoinkTextMessage Message { get; }
+            public bool AdminOnly { get; }
+
+            public BwoinkHistoryEntry(BwoinkTextMessage message, bool adminOnly)
+            {
+                Message = message;
+                AdminOnly = adminOnly;
+            }
+        }
+    }
+
+    // #Sirius Add — batched replay instead of one network message per stored line.
+    [Serializable, NetSerializable]
+    public sealed class BwoinkHistoryMessage : EntityEventArgs
+    {
+        public List<SharedBwoinkSystem.BwoinkHistoryEntry> Entries { get; }
+
+        public BwoinkHistoryMessage(List<SharedBwoinkSystem.BwoinkHistoryEntry> entries)
+        {
+            Entries = entries;
         }
     }
 

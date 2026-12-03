@@ -14,12 +14,11 @@
           overflowJobs:
             - Wastelander
           availableJobs:
-            #SuperMutantFollowerDoctor: [ 0, 0 ] # #Misfits Add: FOTA-aligned supermutant Doctor latejoin slot.
             Wastelander: [ -1, -1 ]
-            SuperMutant: [ 3, 3 ] # #Misfits Change /Fix/: make the FEV Mutant role available for mid-round joins.
-            #SuperMutantNCRRanger: [ 0, 0 ] # #Misfits Add: NCR Ranger variant latejoin slot.
-            #SuperMutantNCRTrooper: [ 0, 0 ] # #Misfits Add: NCR Trooper variant latejoin slot.
-            SuperMutantTribal: [ 1, 1 ] # #Misfits Add: Tribal variant latejoin slot.
+            FollowerDoctor: [ 0, 1 ] #Sirius Add: миграция с удалённой SM-роли
+            NCRRangerStandard: [ 0, 1 ] #Sirius Add: миграция с удалённой SM-роли
+            N14LegionGladiator: [ 0, 1 ] #Sirius Add: миграция с удалённой SM-роли
+            Tribal: [ 1, 1 ] #Sirius Add: миграция с удалённой SM-роли
             C27: [ 1, 1 ]    # #Misfits Add - C-27 Generic latejoin slot (whitelist gates actual access)/// Increased to 2 from 1.
             #C27NCR: [ 0, 0 ] # #Misfits Add - C-27 NCR variant latejoin slot.
             #C27BoS: [ 0, 0 ] # #Misfits Add - C-27 Brotherhood variant latejoin slot.
@@ -113,7 +112,6 @@
             CaesarLegionHoundmaster: [ 1, 1 ] # Forge-Legion
             CaesarLegionForgemaster: [ 1, 1 ] # Forge-Legion
             CaesarLegionAcolyteOfMars: [ 1, 1 ]
-            #SuperMutantGladiator: [ 1, 1 ]
             # #Misfits Change: CaesarLegionRecruit slot removed — CaesarLegionLegionnaireRecruit (line 103) already covers entry-level.
             #CaesarLegionAuxilia: [ 4, 4 ] # #Misfits Change - activated
             #CaesarLegionSlave: [ 8, 8 ] # Forge-Legion
@@ -148,4 +146,3 @@
             # EnclaveHeadScientist: [ 1, 1 ]
             # EnclaveScientist: [ 2, 2 ]
             # EnclaveJuniorScientist: [ 3, 3 ]
-            # SuperMutantEnclave: [ 0, 0 ] # #Misfits Add - Enclave-aligned supermutant latejoin slot
