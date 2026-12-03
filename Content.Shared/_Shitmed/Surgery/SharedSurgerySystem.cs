@@ -133,9 +133,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     {
         if (!HasComp<IncisionOpenComponent>(args.Part) ||
             !HasComp<BleedersClampedComponent>(args.Part) ||
-            !HasComp<SkinRetractedComponent>(args.Part) ||
-            !HasComp<BodyPartReattachedComponent>(args.Part) ||
-            !HasComp<InternalBleedersClampedComponent>(args.Part))
+            !HasComp<SkinRetractedComponent>(args.Part))
         {
             args.Cancelled = true;
         }
