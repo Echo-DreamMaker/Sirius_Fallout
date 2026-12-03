@@ -502,7 +502,7 @@ public sealed class TribalHuntSystem : EntitySystem
     }
 
     // #Misfits Fix - resolved against the target department's role list so dual-citizenship tribe jobs
-    // (SuperMutantTribal, SyntheticProtectronTribal) count as tribe members for hunts.
+    // (Tribal, SyntheticProtectronTribal) count as tribe members for hunts.
     private bool IsInDepartment(EntityUid uid, string departmentId)
     {
         if (!_mind.TryGetMind(uid, out var mindId, out _))

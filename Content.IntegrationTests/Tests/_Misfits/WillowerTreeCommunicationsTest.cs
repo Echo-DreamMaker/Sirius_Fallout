@@ -217,7 +217,7 @@ public sealed class WillowerTreeCommunicationsTest
             var shaman = SpawnWithJob("TribalShaman");
             var elder = SpawnWithJob("TribalElder");
             var tribal = SpawnWithJob("Tribal");
-            var superMutant = SpawnWithJob("SuperMutantTribal");
+            var superMutant = SpawnWithJob("Tribal");
             var protectron = SpawnWithJob("SyntheticProtectronTribal");
             var outsider = SpawnWithJob("Wastelander");
             var deadTribal = SpawnWithJob("Tribal", dead: true);
@@ -237,7 +237,7 @@ public sealed class WillowerTreeCommunicationsTest
                 entities.SpawnEntity("MisfitsTribalSignalFire", map.GridCoords));
             Assert.Multiple(() =>
             {
-                // #Misfits Fix - dual-citizenship tribe jobs (SuperMutantTribal, SyntheticProtectronTribal)
+                // #Misfits Fix - dual-citizenship tribe jobs (Tribal, SyntheticProtectronTribal)
                 // now count as full tribe members for signal fires.
                 Assert.That(signals.CanUse(superMutant, defaultSignal), Is.True);
                 Assert.That(signals.CanUse(protectron, defaultSignal), Is.True);

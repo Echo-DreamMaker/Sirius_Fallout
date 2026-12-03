@@ -180,6 +180,9 @@
     sprite: _Misfits/Clothing/OuterClothing/Armor/ncr_mediclabcoat.rsi
   - type: Clothing
     sprite: _Misfits/Clothing/OuterClothing/Armor/ncr_mediclabcoat.rsi
+  # #Sirius Add: медицинский халат даёт 75% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.75
   - type: Armor
     modifiers:
       coefficients:

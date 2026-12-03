@@ -149,20 +149,6 @@ public sealed class CarHeadlightsSystem : EntitySystem
         _transform.SetWorldRotation(comp.LeftLight.Value, rot);
     }
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        // #Sirius Change - keep beams glued to the car while turning in place.
-        var query = EntityQueryEnumerator<CarHeadlightsComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var comp, out var xform))
-        {
-            if (xform.MapID == MapId.Nullspace)
-                continue;
-            if (comp.LeftLight == null || comp.RightLight == null)
-                continue;
-
-            UpdateLightPositions(uid, comp);
-        }
-    }
+    // #Sirius Perf: O(N) обновлений в тик → 0. MoveEvent уже вызывается при любом изменении
+    // позиции/поворота, поэтому дублирующий Update только переставлял свет без нужды.
 }

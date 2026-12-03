@@ -13,6 +13,9 @@
     modifiers:
       coefficients:
         Caustic: 0.5
+  # #Sirius Add: биокостюм даёт 90% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.9
 
 - type: entity
   parent: ClothingOuterBioGeneral

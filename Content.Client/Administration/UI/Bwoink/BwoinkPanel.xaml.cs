@@ -67,7 +67,8 @@ namespace Content.Client.Administration.UI.Bwoink
 
         public void ReceiveLine(SharedBwoinkSystem.BwoinkTextMessage message)
         {
-            if (!Visible)
+            // #Sirius Add — history replay must not bump unread counters
+            if (!Visible && message.CountUnread)
                 Unread++;
 
             var formatted = new FormattedMessage(1);

@@ -679,6 +679,9 @@
   parent: N14Bullet50
   categories: [ HideSpawnMenu ]
   components:
+  # #Sirius Change: .50 трассирующий — явно 60% пробития.
+  - type: ArmorPenetration
+    penetration: 0.60
   - type: Projectile
     damage:
       types:

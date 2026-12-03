@@ -19,6 +19,8 @@
       species:
       - Human
       - Ghoul
+      - SuperMutant #Sirius Add: роль доступна для супермутантов
+      - Nightkin #Sirius Add: роль доступна для супермутантов
     - !type:CharacterDepartmentTimeRequirement # #Misfits Add - sagely elders are senior tribal members
       department: Tribe
       min: 43200 # 12 hours
@@ -47,7 +49,7 @@
         warcryMessageCount: 6
         buffPopup: warcry-popup-buffed-tribal
         excludedJobs:
-        - SuperMutantTribal
+        - Tribal
         - SyntheticProtectronTribal
       - type: TribalHuntParticipant
         targetDepartment: Tribe
@@ -56,6 +58,8 @@
 
 - type: startingGear
   id: SuperElderGear
+  subGear: # #Sirius Add - SuperMutant/Nightkin roundstart clothing
+  - SuperMutantTribalGear
   equipment:
     wallet: N14Wallet
     head: ClothingHeadBandRed #Sirius Change: красная бандана в слоте головы
@@ -72,7 +76,6 @@
   storage: # Corvax-Change
     back:
     - WarhornBrahmin
-    - Torch
     - Torch
     - N14Bandage
     - Ointment

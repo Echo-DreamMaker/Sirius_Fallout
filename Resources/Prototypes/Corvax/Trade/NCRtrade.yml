@@ -776,5 +776,9 @@
     price: 200
   - proto: MisfitsWendoverMap
     price: 300
+  - proto: SiriusSunnyvaleMap # #Sirius Add: area map available wherever Wendover maps are sold
+    price: 300
+  - proto: SiriusNewIslandMap # #Sirius Add: area map available wherever Wendover maps are sold
+    price: 300
 
 

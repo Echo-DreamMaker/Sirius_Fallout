@@ -8,7 +8,7 @@
 #   leadership    - player-facing leadership jobs that may write the MOTD (always members)
 #
 # Jobs no factionMotd claims (Wastelanders, FEV Mutants, Great Khans, robots, C-27 Units...)
-# are not in a faction and get no MOTD. A faction-aligned variant (e.g. SuperMutantNCRTrooper,
+# are not in a faction and get no MOTD. A faction-aligned variant (e.g. NCRSoldier,
 # C27NCR) is a member because its faction's department or job list includes it.
 
 - type: factionMotd

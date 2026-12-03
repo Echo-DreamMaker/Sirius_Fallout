@@ -86,7 +86,8 @@
   - NCRExecutiveOfficer  # NCR Executive Officer   | _Misfits/Roles/Jobs/NCR/ncr_lieutenant.yml
   - NCRPlatoonLeader     # NCR Platoon Leader      | _Misfits/Roles/Jobs/NCR/ncr_platoon_leader.yml
   # Aviation (WO1/CW2/CW3 pins) — ranks on the warrant officer track, outside the command ladder
-  - NCRVertibirdPilot    # NCR Vertibird Pilot     | _Misfits/Roles/Jobs/NCR/ncr_vertibird_pilot.yml # #Misfits Add
+  # #Sirius Change: closed — kept as a prototype, but removed from jobs and late join.
+  #- NCRVertibirdPilot    # NCR Vertibird Pilot     | _Misfits/Roles/Jobs/NCR/ncr_vertibird_pilot.yml # #Misfits Add
   #Sirius Change: квартирмейстер сдвинут на две позиции ниже, рядом с первым сержантом
   - NCRRO                # NCR Requisition Officer | _Misfits/Roles/Jobs/NCR/ncr_requisition_officer.yml
   # NCOs — 4 map slots, one job (CPL/SGT/SSG/SFC pins)
@@ -97,7 +98,6 @@
   - NCRWS                # NCR Weapon Specialist   | _Misfits/Roles/Jobs/NCR/ncr_specialist.yml
   - NCRHeavyTrooperLead  # NCR Heavy Trooper Lead  | _Misfits/Roles/Jobs/NCR/ncr_heavy_trooper_lead.yml # #Misfits Add
   - NCRHeavyTrooper      # NCR Heavy Trooper       | _Misfits/Roles/Jobs/NCR/ncr_heavy_trooper.yml
-  - SuperMutantNCRTrooper # Super Mutant Trooper   | _Misfits/Roles/Jobs/SuperMutant/supermutant.yml # Misfits Add
   # Entry
   - NCRCadet             # NCR Recruit             | _Misfits/Roles/Jobs/NCR/ncr_recruit.yml
   # Special
@@ -125,7 +125,6 @@
 
   - NCRRangerStandard # Ranger                   | _Misfits/Roles/Jobs/Rangers/ranger_standard.yml  # #Misfits Add - main Ranger rung; patrol ranger keeps its job but has no station slots
   - NCRRangerMedic  # Ranger Medic              | _Misfits/Roles/Jobs/Rangers/ranger_medic.yml  # #Misfits Add - medical rung of the Ranger ladder
-  - SuperMutantNCRRanger # Mutant Ranger         | _Misfits/Roles/Jobs/SuperMutant/supermutant.yml # Misfits Add
 #  - NCRPatrolRanger  # Patrol Ranger             | _Misfits/Roles/Jobs/Rangers/ranger_recruit.yml
   - NCRRangerRecruit # Ranger Recruit            | _Misfits/Roles/Jobs/Rangers/ncr_ranger_recruit.yml
   #- NCRRanger       # NCR Desert Ranger (whitelist-only, outside the ladder) | _Misfits/Roles/Jobs/Rangers/ncr_ranger.yml  # #Misfits Removed - separate whitelist role, not part of station ladder
@@ -163,7 +162,6 @@
   roles:
   - TribalElder
   - SuperElder # #Misfits Add - sagely old tribal, second-in-command to the Chieftan | _Misfits/Roles/Jobs/Tribe/super_elder.yml
-  - SuperMutantTribal # Misfits Change - dual departmental citizenship for mutants
   - TribalShaman # #Misfits Change - renamed from TribalHealer
   - TribalFarmer
   - Tribal
@@ -268,7 +266,6 @@
   - CaesarLegionExplorer        # Explorer            | _Misfits/Roles/Jobs/CaesarLegion/legion_explorer.yml # #Misfits Add
   - CaesarLegionAuxilia         # Auxilia             | _Misfits/Roles/Jobs/CaesarLegion/legion_auxilia.yml # #Misfits Add
   #Sirius Fix: гладиатор перенесён из FEV Mutants в Легион Цезаря
-  - SuperMutantGladiator        # Gladiator           | _Misfits/Roles/Jobs/SuperMutant/supermutant.yml
   # Recruits
   # #Misfits Change: CaesarLegionRecruit removed — replaced by Legionnaire (CaesarLegionLegionnaireRecruit).
   # - CaesarLegionRecruit         # Recruit             | _Misfits/Roles/Jobs/CaesarLegion/legion_recruit.yml

@@ -43,13 +43,11 @@
     - !type:AddComponentSpecial
       components:
         - type: BibleUser #Lets them heal with bibles
-        - type: NpcFactionMember
           factions:
             - CaesarLegion
         - type: ReplacementAccent
           accent: latin
         - type: CPRTraining # Priestess is a former Auxilia and serves as Legion support officer; retains medical training.
-        - type: Warcry
           action: ActionMarsWarcry
           targetDepartment: CaesarLegion
           range: 6
@@ -61,7 +59,7 @@
           warcryMessageCount: 6
           buffPopup: warcry-popup-buffed-mars
           excludedJobs:
-          - SuperMutantGladiator
+          - N14LegionGladiator
           cautionPopup: true
           activatorJobs:
           - CaesarLegionVexillarius

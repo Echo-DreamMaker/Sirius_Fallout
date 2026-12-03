@@ -362,6 +362,9 @@
     - N14AmmoBox45-70AP
     - N14SpeedLoader45-70AP
     - N14SpeedLoader45-70TubeAP
+    # #Sirius Add: .50 AP для АМР.
+    - N14AmmoBox50AP
+    - N14Magazine50AMRAP
     - N14ShellShotgun12AP
     - N14AmmoBox12gaugeAP
     - N14MagazineShotgun12AP

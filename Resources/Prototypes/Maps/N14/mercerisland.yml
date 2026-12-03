@@ -20,12 +20,7 @@
             - Wastelander
           availableJobs:
             Wastelander: [ -1, -1 ]
-            SuperMutant: [ 0, 1 ] # #Misfits Change /Fix/: make the FEV Mutant role available for mid-round joins.
-            Nightkin: [ 0, 1 ] # #Misfits Add - Nightkin variant, whitelist gated.
-            SuperMutantGladiator: [ 0, 1 ] # #Misfits Add: Gladiator variant latejoin slot.
-            SuperMutantNCRRanger: [ 0, 1 ] # #Misfits Add: NCR Ranger variant latejoin slot.
-            SuperMutantNCRTrooper: [ 0, 1 ] # #Misfits Add: NCR Trooper variant latejoin slot.
-            SuperMutantTribal: [ 0, 1 ] # #Misfits Add: Tribal variant latejoin slot.
+            N14LegionGladiator: [ 0, 1 ] #Sirius Add: миграция с удалённой SM-роли
             TribalElder: [ 1, 1 ]
             Tribal: [ 2, 4 ]
             TribalFarmer: [ 2, 2 ]

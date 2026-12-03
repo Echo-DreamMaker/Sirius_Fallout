@@ -19,8 +19,10 @@ public sealed partial class CCVars
     /// <summary>
     ///     Whether or not OOC chat should be enabled during a round.
     /// </summary>
+    // #Sirius Change: OOC is off by default during a round. ChatSystem turns it
+    // back on at PostRound, when the end-of-round manifest is shown.
     public static readonly CVarDef<bool> OocEnableDuringRound =
-        CVarDef.Create("ooc.enable_during_round", true, CVar.NOTIFY | CVar.REPLICATED | CVar.SERVER);
+        CVarDef.Create("ooc.enable_during_round", false, CVar.NOTIFY | CVar.REPLICATED | CVar.SERVER);
 
     public static readonly CVarDef<bool> ShowOocPatronColor =
         CVarDef.Create("ooc.show_ooc_patron_color", true, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT);

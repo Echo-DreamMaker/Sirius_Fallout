@@ -132,7 +132,6 @@
         - FollowerDoctor
         - FollowerGuard
         - FollowerVolunteer
-        - SuperMutantFollowerDoctor
         - CaesarLegionPriestessOfMars
         - CaesarLegionAuxilia
         - EnclaveJuniorScientist

@@ -248,15 +248,12 @@
   cost: 4
   exclusive: true
   requirements:
-  - !type:CharacterJobRequirement
+  # #Sirius Change: вместо списка удалённых SM-ролей — фильтр по виду.
+  - !type:CharacterSpeciesRequirement
     inverted: true
-    jobs:
+    species:
     - SuperMutant
     - Nightkin
-    - SuperMutantGladiator
-    - SuperMutantRanger
-    - SuperMutantTrooper
-    - SuperMutantTribal
   - !type:CharacterJobRequirement
     jobs:
     - NCRNCO

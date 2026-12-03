@@ -8,6 +8,9 @@
     - outerClothing
   - type: Sprite
     state: icon
+  # #Sirius Add: любой надетый верхний слой одежды даёт 20% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.2
   # - type: Craftable # Corvax-Change  # #Misfits Remove: Stalker14 crafting system
 
 - type: entity

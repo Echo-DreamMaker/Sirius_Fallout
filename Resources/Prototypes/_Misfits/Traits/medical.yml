@@ -12,7 +12,6 @@
     - FollowerDoctor
     - FollowerGuard
     - FollowerVolunteer
-    - SuperMutantFollowerDoctor
   - !type:CharacterSpeciesRequirement # #Misfits Add - these get it innately, don't sell it to them
     inverted: true
     species:

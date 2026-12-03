@@ -111,9 +111,18 @@ public sealed class SolutionTransferSystem : EntitySystem
 
         var (uid, comp) = ent;
 
+        //Sirius Fix: an open barrel is both refillable and drainable. Because the "pour into target"
+        //branch below runs for every refillable target, clicking an empty bucket/canteen on a barrel
+        //tried to transfer zero into the barrel and never drained it. Track whether the held container
+        //is empty so an empty container prefers draining the target, which is what the player wants.
+        var heldIsEmpty = TryComp<RefillableSolutionComponent>(uid, out var heldRefill)
+            && _solution.TryGetRefillableSolution((uid, heldRefill, null), out _, out var heldSolution)
+            && heldSolution.Volume == 0;
+
         //Special case for reagent tanks, because normally clicking another container will give solution, not take it.
         if (comp.CanReceive
-            && !HasComp<RefillableSolutionComponent>(target) // target must not be refillable (e.g. Reagent Tanks)
+            // target must not be refillable (e.g. Reagent Tanks), unless the held container is empty
+            && (!HasComp<RefillableSolutionComponent>(target) || heldIsEmpty)
             && _solution.TryGetDrainableSolution(target, out var targetSoln, out _) // target must be drainable
             && TryComp<RefillableSolutionComponent>(uid, out var refill)
             && _solution.TryGetRefillableSolution((uid, refill, null), out var ownerSoln, out var ownerRefill))
@@ -123,6 +132,14 @@ public sealed class SolutionTransferSystem : EntitySystem
             // if the receiver has a smaller transfer limit, use that instead
             if (refill?.MaxRefill is {} maxRefill)
                 transferAmount = FixedPoint2.Min(transferAmount, maxRefill);
+
+            //Sirius Fix: a target that is both drainable and refillable (open barrel) has no
+            //way to tell "keep filling me" from "now pour into me" on repeated clicks. Make a
+            //single dip draw as much as the held container can take, so filling it takes one
+            //click; a partially filled container then pours back as usual instead of the two
+            //directions fighting each other. Reagent tanks keep their configured transfer amount.
+            if (HasComp<RefillableSolutionComponent>(target))
+                transferAmount = ownerRefill.AvailableVolume;
 
             var transferred = Transfer(args.User, target, targetSoln.Value, uid, ownerSoln.Value, transferAmount);
             if (transferred > 0)

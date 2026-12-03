@@ -1,5 +1,6 @@
 using Content.Server.CrewManifest;
 using Content.Server.Station.Systems;
+using Content.Server._Sirius.CrewManifest;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.CCVar;
@@ -70,8 +71,13 @@ public sealed class CrewManifestCartridgeSystem : EntitySystem
 
     private void OnInstallationAttempt(ref ProgramInstallationAttempt args)
     {
-        if (args.Prototype == CartridgePrototypeName && !_unsecureViewersAllowed)
+        // #Sirius Change: admin PDA keeps the manifest even when unsecure viewers are disabled.
+        if (args.Prototype == CartridgePrototypeName
+            && !_unsecureViewersAllowed
+            && !HasComp<CrewManifestAccessComponent>(args.LoaderUid))
+        {
             args.Cancelled = true;
+        }
     }
 
     private void OnCrewManifestUnsecureChanged(bool unsecureViewersAllowed)

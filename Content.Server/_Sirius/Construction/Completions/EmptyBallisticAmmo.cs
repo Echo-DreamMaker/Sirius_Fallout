@@ -33,6 +33,21 @@ namespace Content.Server._Sirius.Construction.Completions
             var containerSys = entityManager.EntitySysManager.GetEntitySystem<ContainerSystem>();
             var handSys = entityManager.EntitySysManager.GetEntitySystem<HandsSystem>();
 
+            // #Sirius Fix - map-saved weapons can hold their rounds as
+            // UnspawnedCount instead of entity cartridges. Emptying only the
+            // container deleted that ammunition with the old weapon. Spawn the
+            // virtual rounds into the provider's container first so they can be
+            // dropped (or picked up) with the rest of the loose cartridges.
+            if (provider.UnspawnedCount > 0 && provider.Proto is not null)
+            {
+                var coordinates = entityManager.GetComponent<TransformComponent>(uid).Coordinates;
+                var unspawned = provider.UnspawnedCount;
+                provider.UnspawnedCount = 0;
+
+                for (var i = 0; i < unspawned; i++)
+                    containerSys.Insert(entityManager.SpawnEntity(provider.Proto.Value, coordinates), provider.Container);
+            }
+
             HandsComponent? hands = null;
             var pickup = Pickup && entityManager.TryGetComponent(userUid, out hands);
 

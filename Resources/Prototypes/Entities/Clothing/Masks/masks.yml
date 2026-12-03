@@ -10,6 +10,9 @@
     sprite: Clothing/Mask/gas.rsi
   - type: BreathMask
   - type: GasFilterMask # Misfits Change
+  # #Sirius Add: противогаз даёт 50% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.5
   - type: IngestionBlocker
   - type: IdentityBlocker
   - type: Tag
@@ -167,6 +170,9 @@
   - type: Clothing
     sprite: Clothing/Mask/medical.rsi
   - type: BreathMask
+  # #Sirius Add: медицинская маска даёт 40% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.4
   - type: IngestionBlocker
   - type: Tag
     tags:
@@ -316,6 +322,9 @@
     sprite: Clothing/Mask/sterile.rsi
   - type: Clothing
     sprite: Clothing/Mask/sterile.rsi
+  # #Sirius Add: стерильная маска — тоже медицинская, 40% защиты от заражения.
+  - type: SiriusDiseaseProtection
+    protection: 0.4
   - type: IngestionBlocker
   - type: Item
     size: Tiny

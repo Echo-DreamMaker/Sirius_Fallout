@@ -48,4 +48,39 @@ public sealed partial class WeaponPartDurabilityComponent : Component
     /// </summary>
     [DataField]
     public float Deferred;
+
+    /// <summary>
+    ///     #Sirius Add - Fallout-calibre damage dealt to the shooter when this
+    ///     part bursts. Only barrels carry a non-zero value.
+    /// </summary>
+    [DataField]
+    public float BurstDamage;
+}
+
+/// <summary>
+///     #Sirius Add - raised on the weapon when a fitted part reaches zero. The
+///     server uses it to spill and delete a gun that lost a vital part, swap a
+///     broken stock for its NoStock prototype, or burst a barrel.
+/// </summary>
+public sealed class WeaponPartDestroyedEvent : EntityEventArgs
+{
+    public EntityUid Weapon { get; }
+    public EntityUid Part { get; }
+    public WeaponPartRole Role { get; }
+    public float BurstDamage { get; }
+
+    /// <summary>
+    ///     Set by the server when it has replaced the weapon with a new entity,
+    ///     so the shared wear path does not recompute an entity that is about
+    ///     to be deleted.
+    /// </summary>
+    public bool Handled { get; set; }
+
+    public WeaponPartDestroyedEvent(EntityUid weapon, EntityUid part, WeaponPartRole role, float burstDamage)
+    {
+        Weapon = weapon;
+        Part = part;
+        Role = role;
+        BurstDamage = burstDamage;
+    }
 }

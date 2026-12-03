@@ -61,6 +61,13 @@ namespace Content.Client.Administration.Systems
             OnBwoinkTextMessageRecieved?.Invoke(this, message);
         }
 
+        // #Sirius Add — replay history through the same UI path, but with replay flags set
+        protected override void OnBwoinkHistoryMessage(BwoinkHistoryMessage message, EntitySessionEventArgs eventArgs)
+        {
+            foreach (var entry in message.Entries)
+                OnBwoinkTextMessageRecieved?.Invoke(this, entry.Message);
+        }
+
         // #Misfits Add вЂ” relay ticket updates to the UI and show toast notifications
         private void OnTicketUpdatedMsg(HelpTicketUpdatedMessage msg)
         {

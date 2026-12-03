@@ -452,7 +452,7 @@
   - type: GunDamageBonus
     bonusDamage:
       types:
-        Piercing: 20
+        Piercing: 25
   - type: StrengthRequirement
     requiredStrength: 6
 - type: entity

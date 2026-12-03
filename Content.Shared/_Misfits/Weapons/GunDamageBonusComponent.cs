@@ -58,11 +58,5 @@ public sealed partial class HitscanSpreadComponent : Component
     public int Count = 3;
 }
 
-/// #Misfits Add - Lets a weapon cut through part of the armour its shots hit, or lose ground to it.
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class ArmorPiercingComponent : Component
-{
-    /// Armour shift from -1 to 1. Positive ignores that fraction of armour, negative adds it instead.
-    [DataField, AutoNetworkedField]
-    public float Piercing = 0.5f;
-}
+// #Sirius Remove: Misfits ArmorPiercingComponent удалён. Пробитие брони теперь только через
+// Content.Shared._N14.Weapons.ArmorPenetrationComponent (значения задаются в патронах).
