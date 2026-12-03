@@ -165,3 +165,50 @@
       - CaesarLegionSlave
       - NCRPrisoner
       
+- type: loadout
+  id: TerraGClothingMaskGasmaskOldMiner
+  category: Mask
+  cost: 2
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutMask
+    - !type:CharacterJobRequirement 
+      inverted: true
+      jobs:
+      - BoSMidSerf
+      - CaesarLegionSlave
+      - NCRPrisoner
+  items:
+    - TerraGClothingMaskGasmaskOldMiner
+
+- type: loadout
+  id: TerraGClothingMaskGasmaskMiner
+  category: Mask
+  cost: 3
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutMask
+    - !type:CharacterJobRequirement 
+      inverted: true
+      jobs:
+      - BoSMidSerf
+      - CaesarLegionSlave
+      - NCRPrisoner
+  items:
+    - TerraGClothingMaskGasmaskMiner
+
+- type: loadout
+  id: TerraGClothingMaskGasmaskOld
+  category: Mask
+  cost: 2
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutMask
+    - !type:CharacterJobRequirement 
+      inverted: true
+      jobs:
+      - BoSMidSerf
+      - CaesarLegionSlave
+      - NCRPrisoner
+  items:
+    - TerraGClothingMaskGasmaskOld

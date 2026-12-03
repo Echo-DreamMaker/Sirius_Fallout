@@ -1,0 +1,85 @@
+- type: entity
+  parent: ClothingMaskBase
+  id: TerraGClothingMaskGasmaskOldMiner
+  name: старый шахтёрский противогаз
+  description: Старый пошарпанный шахтёрский противогаз, одевается на всю площадь головы, защищает кожу от ожогов и кислот
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Mask/GasMasks/OldMinerGasMask.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Mask/GasMasks/OldMinerGasMask.rsi
+    equipDelay: 1.5
+    unequipDelay: 1.5
+  - type: IdentityBlocker
+  - type: BreathMask
+  - type: GasFilterMask 
+  - type: Armor
+    modifiers:
+      coefficients:
+        Radiation: 0.95
+        Heat: 0.95
+        Caustic: 0.95
+  - type: Tag
+    tags:
+    - HidesHair
+    - HidesBeard
+  - type: StaticPrice
+    price: 35
+
+- type: entity
+  parent: ClothingMaskBase
+  id: TerraGClothingMaskGasmaskMiner
+  name: шахтёрский противогаз
+  description: Шахтёрский противогаз, одевается на всю площадь головы, защищает кожу от ожогов и кислот
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Mask/GasMasks/MinerGasMask.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Mask/GasMasks/MinerGasMask.rsi
+    equipDelay: 1.5
+    unequipDelay: 1.5
+  - type: IdentityBlocker
+  - type: BreathMask
+  - type: GasFilterMask 
+  - type: Armor
+    modifiers:
+      coefficients:
+        Radiation: 0.9
+        Heat: 0.95
+        Caustic: 0.9
+  - type: Tag
+    tags:
+    - HidesHair
+    - HidesBeard
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: ClothingMaskBase
+  id: TerraGClothingMaskGasmaskOld
+  name: старый противогаз 
+  description: древняя модель пехотного противогаза, нормально защищает от всего по немногу, отлично подходит для своего назначения, однако шланг немного мешает свободному передвижению
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Mask/GasMasks/OldGasMask.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Mask/GasMasks/OldGasMask.rsi
+    equipDelay: 1.25
+    unequipDelay: 1.25
+  - type: IdentityBlocker
+  - type: BreathMask
+  - type: GasFilterMask 
+  - type: Armor
+    modifiers:
+      coefficients:
+        Radiation: 0.9
+        Heat: 0.95
+        Caustic: 0.9
+  - type: Tag
+    tags:
+    - HidesBeard
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: StaticPrice
+    price: 40

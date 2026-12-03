@@ -418,3 +418,28 @@
     - BrotherhoodOfSteel
   items:
   - N14ClothingBrotherhoodSidecapTan
+
+- type: loadout
+  id: SiriusClothingHeadHatFiendHelmet
+  category: Head
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutHead
+    - !type:CharacterJobRequirement
+      inverted: true
+      jobs:
+      - BoSMidSerf
+      - CaesarLegionSlave
+      - NCRPrisoner
+    - !type:CharacterDepartmentRequirement
+       inverted: true
+       departments:
+       - Vault
+       - BrotherhoodOfSteel
+       - NCR
+       - CaesarLegion
+       - Rangers
+  items:
+    - SiriusClothingHeadHatFiendHelmet

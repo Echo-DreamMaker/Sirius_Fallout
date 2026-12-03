@@ -1,0 +1,25 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: TerraGClothingUniformJumpsuitPalto
+  name: пальто без рукав
+  description: обычная одежда, штаны, футболка И ПАЛЬТО БЕЗ РУКАВ
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Jumpsuits/JacketPalto.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Jumpsuits/JacketPalto.rsi
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: ClothingUniformBase
+  id: TerraGClothingUniformJumpsuitXuynya
+  name: вычурный костюм
+  description: Кожанные штаны, потрёпанная футболка и капюшон с синим искусственным мехом, выглядит... необычно
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Jumpsuits/Xuynya.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Jumpsuits/Xuynya.rsi
+  - type: StaticPrice
+    price: 30
