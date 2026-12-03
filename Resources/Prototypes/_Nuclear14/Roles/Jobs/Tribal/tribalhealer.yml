@@ -33,6 +33,7 @@
           - Wastelander
           - Tribal
       - type: CPRTraining
+      - type: Warcry #Sirius Fix: поля варкри вынесены из CPRTraining в отдельный компонент Warcry
         action: ActionTribalWarcry
         targetDepartment: Tribe
         range: 6

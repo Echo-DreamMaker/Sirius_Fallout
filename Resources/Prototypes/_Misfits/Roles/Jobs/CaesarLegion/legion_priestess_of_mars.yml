@@ -42,12 +42,11 @@
   special:
     - !type:AddComponentSpecial
       components:
-        - type: BibleUser #Lets them heal with bibles
-          factions:
-            - CaesarLegion
+        - type: BibleUser #Lets them heal with bibles #Sirius Fix: у BibleUserComponent нет поля factions
         - type: ReplacementAccent
           accent: latin
         - type: CPRTraining # Priestess is a former Auxilia and serves as Legion support officer; retains medical training.
+        - type: Warcry #Sirius Fix: поля варкри вынесены из CPRTraining в отдельный компонент Warcry
           action: ActionMarsWarcry
           targetDepartment: CaesarLegion
           range: 6

@@ -29,9 +29,7 @@
   special:
     - !type:AddComponentSpecial
       components:
-        - type: BibleUser #Lets them heal with bibles
-          factions:
-            - CaesarLegion
+        - type: BibleUser #Lets them heal with bibles #Sirius Fix: у BibleUserComponent нет поля factions
         - type: ReplacementAccent
           accent: latin
         - type: Warcry

@@ -94,7 +94,13 @@ public sealed class CrewManifestCartridgeSystem : EntitySystem
             }
 
             if (_cartridgeLoader.TryGetProgram<CrewManifestCartridgeComponent>(loaderUid, out var program, true, comp, cont))
+            {
+                // #Sirius Change: admin PDAs keep the manifest even when unsecure viewers are disabled.
+                if (HasComp<CrewManifestAccessComponent>(loaderUid))
+                    continue;
+
                 _cartridgeLoader.UninstallProgram(loaderUid, program.Value, comp);
+            }
         }
     }
 }

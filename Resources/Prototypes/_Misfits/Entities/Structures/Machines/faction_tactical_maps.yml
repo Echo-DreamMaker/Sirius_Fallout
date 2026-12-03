@@ -34,6 +34,7 @@
   - type: AccessReader
     access: [["NCR"]]
   - type: ActivatableUIRequiresAccess
+  - type: Destructible #Sirius Fix: поле thresholds принадлежит Destructible, а не ActivatableUIRequiresAccess
     thresholds:
     - trigger:
         !type:DamageTrigger
@@ -99,6 +100,7 @@
   - type: AccessReader
     access: [["FotA"]]
   - type: ActivatableUIRequiresAccess
+  - type: Destructible #Sirius Fix: поле thresholds принадлежит Destructible, а не ActivatableUIRequiresAccess
     thresholds:
     - trigger:
         !type:DamageTrigger
@@ -165,6 +167,7 @@
   - type: AccessReader
     access: [["NCRRanger"]]
   - type: ActivatableUIRequiresAccess
+  - type: Destructible #Sirius Fix: поле thresholds принадлежит Destructible, а не ActivatableUIRequiresAccess
     thresholds:
     - trigger:
         !type:DamageTrigger
