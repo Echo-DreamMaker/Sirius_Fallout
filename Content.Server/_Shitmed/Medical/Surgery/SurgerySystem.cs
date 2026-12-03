@@ -55,6 +55,7 @@ public sealed class SurgerySystem : SharedSurgerySystem
         base.Initialize();
 
         SubscribeLocalEvent<SurgeryToolComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
+        SubscribeLocalEvent<SurgeryToolComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<SurgeryTargetComponent, SurgeryStepDamageEvent>(OnSurgeryStepDamage);
         SubscribeLocalEvent<SurgeryTargetComponent, SurgeryDirtinessEvent>(OnSurgeryDirtiness); // #Misfits Fix - was SurgeryContaminableComponent (humanoids only), so animal surgery never dirtied tools
         // You might be wondering "why aren't we using StepEvent for these two?" reason being that StepEvent fires off regardless of success on the previous functions
@@ -81,9 +82,10 @@ public sealed class SurgerySystem : SharedSurgerySystem
                 if (ev.Cancelled)
                     continue;
 
+                if (GetNextStep(body, part.Id, surgeryEnt) == null)
+                    continue;
                 surgeries.GetOrNew(GetNetEntity(part.Id)).Add(surgery);
             }
-
         }
         _ui.SetUiState(body, SurgeryUIKey.Key, new SurgeryBuiState(surgeries));
         /*
@@ -150,7 +152,7 @@ public sealed class SurgerySystem : SharedSurgerySystem
 
         _ui.OpenUi(target, SurgeryUIKey.Key, user);
         RefreshUI(target);
-        
+
         // Delay 1 tick before refreshing UI state to ensure contents load on first open.
         // remove when actual underlying problem is found
         Timer.Spawn(TimeSpan.Zero, () =>
@@ -185,6 +187,19 @@ public sealed class SurgerySystem : SharedSurgerySystem
         };
 
         args.Verbs.Add(verb);
+    }
+
+    // #Sirius Add: left-click a patient while holding a surgery tool to open the surgery UI.
+    private void OnAfterInteract(Entity<SurgeryToolComponent> ent, ref AfterInteractEvent args)
+    {
+        if (args.Handled
+            || args.Target is not { } target
+            || !args.CanReach
+            || !HasComp<SurgeryTargetComponent>(target))
+            return;
+
+        AttemptStartSurgery(ent, args.User, target);
+        args.Handled = true;
     }
 
     private void OnSurgeryStepDamage(Entity<SurgeryTargetComponent> ent, ref SurgeryStepDamageEvent args) =>
