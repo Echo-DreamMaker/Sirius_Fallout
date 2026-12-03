@@ -1,5 +1,5 @@
 # #Sirius Add: cleanliness perk names and descriptions.
-# #Sirius Change: descriptions now state the exact mechanical effects.
+# Sirius Add: Hunger/Thirst perk names and descriptions.
 
 trait-name-SiriusPerkKeenSmell = Keen Smell
 trait-description-SiriusPerkKeenSmell =
@@ -21,7 +21,20 @@ trait-description-SiriusPerkCleanFreak =
     This stacks with species, blood, ground dirt and clothing modifiers.
 
 trait-name-SiriusPerkStinky = Stinky
-trait-description-SiriusPerkStinky =
-    Cleanliness decays three times as fast: 1.5 instead of 0.5 units per minute.
-    The starting 30 units last about 20 minutes under baseline conditions.
-    This stacks with species, blood, ground dirt and clothing modifiers.
+trait-description-SiriusPerkStinky = You are always untidy and sweat heavily.
+
+# Connection add (Hunger/Thirst)
+
+trait-name-SiriusEconomer = Dietitian
+trait-description-SiriusEconomer = You have trained your body well by refraining from food and water. You are fasting and experiencing thirst at a rate of ~33% slower.
+
+trait-name-SiriusEatAndDrinkLover = Snack Lover
+trait-description-SiriusEatAndDrinkLover = Your body is accustomed to large portions and large amounts of liquid intake. You feel hungry and thirsty ~33% faster.
+
+trait-name-SiriusEconomerSuperMutant = Dietitian (For super-mutants)
+trait-description-SiriusEconomerMutant = You have trained your body well by refraining from food and water. You are fasting and experiencing thirst at a rate of ~33% slower.
+
+trait-name-SiriusEatAndDrinkLoverSuperMutant = Snack Lover (For super-mutants)
+trait-description-SiriusEatAndDrinkLoverMutant = Your body is accustomed to large portions and large amounts of liquid intake. You feel hungry and thirsty ~33% faster.
+
+# Connection end

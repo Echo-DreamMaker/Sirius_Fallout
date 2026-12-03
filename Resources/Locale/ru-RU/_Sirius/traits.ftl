@@ -1,5 +1,5 @@
 # Sirius Add: cleanliness perk names and descriptions.
-# #Sirius Change: descriptions now state the exact mechanical effects.
+# Sirius Add: Hunger/Thirst perk names and descriptions.
 
 trait-name-SiriusPerkKeenSmell = Острый нюх
 trait-description-SiriusPerkKeenSmell =
@@ -21,7 +21,20 @@ trait-description-SiriusPerkCleanFreak =
     Эффект складывается с влиянием расы, крови, грязи под ногами и одежды.
 
 trait-name-SiriusPerkStinky = Вонючка
-trait-description-SiriusPerkStinky =
-    Чистота убывает втрое быстрее: 1,5 вместо 0,5 единицы в минуту.
-    Стартовых 30 единиц при базовых условиях хватает примерно на 20 минут.
-    Эффект складывается с влиянием расы, крови, грязи под ногами и одежды.
+trait-description-SiriusPerkStinky = Вы всегда неопрятны и к тому же сильно потеете.
+
+# Connection add (Hunger/Thirst)
+
+trait-name-SiriusEconomer = Пищевой экономист
+trait-description-SiriusEconomer = Вы хорошо натренировали своё тело, сдерживаясь от еды и воды. Вы голодаете и испытываете жажду на ~33% медленнее
+
+trait-name-SiriusEatAndDrinkLover = Любитель перекусить
+trait-description-SiriusEatAndDrinkLover = Ваше тело привыкло к большим порциям и большому количеству выпиваемой жидкости. Вы голодаете и испытываете жажду на ~33% быстрее
+
+trait-name-SiriusEconomerSuperMutant = Пищевой экономист (Для супер-мутантов)
+trait-description-SiriusEconomerMutant = Вы хорошо натренировали своё тело, сдерживаясь от еды и воды. Вы голодаете и испытываете жажду на ~33% медленнее
+
+trait-name-SiriusEatAndDrinkLoverSuperMutant = Любитель перекусить (Для супер-мутантов)
+trait-description-SiriusEatAndDrinkLoverMutant = Ваше тело привыкло к большим порциям и большому количеству выпиваемой жидкости. Вы голодаете и испытываете жажду на ~33% быстрее
+
+# Connection end
