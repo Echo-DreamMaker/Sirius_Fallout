@@ -6,14 +6,30 @@
   strengthMeleeDamageAboveMultiplierPerPoint: 0.03
   strengthUnarmedDamageMultiplierPerPoint: 0.03333333 # Sirius: kept for catalog compatibility; melee damage uses the linear fields above.
   strengthCarryPullSpeedMultiplierPerPoint: 0.04
+  # #Sirius Add: Strength-gated pulling. 5 Strength carries 450 kg, each point adds 80 kg.
+  # Loads above half of capacity slow the puller down, reaching 40% speed at full capacity.
+  pullBaseCapacity: 450
+  pullCapacityPerStrength: 80
+  pullFreeLoadRatio: 0.5
+  pullHeavySpeedMultiplier: 0.4
+  # Objects larger than 1 tile gain 150 effective kg per extra tile.
+  pullSizeFree: 1
+  pullSizeWeight: 150
+  # Fixture mass underestimates vehicles and mechs; these are effective weight floors.
+  pullVehicleWeight: 400
+  pullMechWeight: 750
   strengthThrowSpeedMultiplierPerPoint: 0.06666667
+  # #Sirius Add: +1 health threshold per Strength point above 5, -1 below 5.
+  # Supermutants double this contribution in code.
+  strengthHealthModifierPerPoint: 1
   perceptionSpreadMultiplierPerPoint: 0.03333333
   perceptionVehicleSpreadMultiplierLow: 1.30
   perceptionVehicleSpreadMultiplierHigh: 1.06
   perceptionHeavyGunMultiplierPerPoint: 0.01333333
   perceptionMineDelayMultiplierPerPoint: 0.03333333
   perceptionFireDelayMultiplierPerPoint: 0.01333333
-  enduranceHealthModifierPerPoint: 2.6666667
+  # #Sirius Change: health thresholds are linear: +/-4 per Endurance point from 5.
+  enduranceHealthModifierPerPoint: 4
   enduranceNeedDecayMultiplierPerPoint: 0.016
   enduranceStaminaRecoveryMultiplierPerPoint: 0.02666667
   enduranceToxinDamageMultiplierPerPoint: 0.02

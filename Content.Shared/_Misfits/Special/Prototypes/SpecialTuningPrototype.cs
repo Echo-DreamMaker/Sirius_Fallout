@@ -30,6 +30,54 @@ public sealed partial class SpecialTuningPrototype : IPrototype
     [DataField("strengthCarryPullSpeedMultiplierPerPoint")]
     public float StrengthCarryPullSpeedMultiplierPerPoint = 0.04f;
 
+    // #Sirius Add: Strength-gated pulling. Load is measured in kilograms, with 5 Strength as the baseline.
+    [DataField("pullBaseCapacity")]
+    public float PullBaseCapacity = 450f;
+
+    [DataField("pullCapacityPerStrength")]
+    public float PullCapacityPerStrength = 80f;
+
+    /// <summary>
+    /// Fraction of the puller's capacity that can be dragged without a speed penalty.
+    /// </summary>
+    [DataField("pullFreeLoadRatio")]
+    public float PullFreeLoadRatio = 0.5f;
+
+    /// <summary>
+    /// Movement multiplier at the puller's maximum capacity. Lower values make heavy objects harder to drag.
+    /// </summary>
+    [DataField("pullHeavySpeedMultiplier")]
+    public float PullHeavySpeedMultiplier = 0.4f;
+
+    /// <summary>
+    /// Objects wider or taller than this many tiles start counting as bulky.
+    /// </summary>
+    [DataField("pullSizeFree")]
+    public float PullSizeFree = 1f;
+
+    /// <summary>
+    /// Additional effective kilograms per tile above <see cref="PullSizeFree"/>.
+    /// </summary>
+    [DataField("pullSizeWeight")]
+    public float PullSizeWeight = 150f;
+
+    /// <summary>
+    /// Minimum effective pull weight for entities with <see cref="Content.Shared.Vehicles.VehicleComponent"/>.
+    /// </summary>
+    [DataField("pullVehicleWeight")]
+    public float PullVehicleWeight = 400f;
+
+    /// <summary>
+    /// Minimum effective pull weight for entities with <see cref="Content.Shared.Mech.Components.MechComponent"/>.
+    /// </summary>
+    [DataField("pullMechWeight")]
+    public float PullMechWeight = 750f;
+
+    // #Sirius Add: Strength contributes to health thresholds one point per point above 5.
+    // Supermutants double this contribution in SpecialEnduranceSystem.
+    [DataField("strengthHealthModifierPerPoint")]
+    public float StrengthHealthModifierPerPoint = 1f;
+
     [DataField("strengthThrowSpeedMultiplierPerPoint")]
     public float StrengthThrowSpeedMultiplierPerPoint = 0.06666667f;
 
@@ -56,8 +104,9 @@ public sealed partial class SpecialTuningPrototype : IPrototype
     [DataField("enduranceStaminaCritThresholdPerPoint")]
     public float EnduranceStaminaCritThresholdPerPoint = 4f;
 
+    // #Sirius Change: health thresholds use the linear stat delta: 4 per point above/below 5.
     [DataField("enduranceHealthModifierPerPoint")]
-    public float EnduranceHealthModifierPerPoint = 2.6666667f;
+    public float EnduranceHealthModifierPerPoint = 4f;
 
     [DataField("enduranceNeedDecayMultiplierPerPoint")]
     public float EnduranceNeedDecayMultiplierPerPoint = 0.016f;

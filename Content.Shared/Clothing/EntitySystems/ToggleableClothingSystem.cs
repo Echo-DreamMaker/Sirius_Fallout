@@ -106,7 +106,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (comp.StripDelay == null)
             return;
 
-        var (time, stealth) = _strippable.GetStripTimeModifiers(user, wearer, comp.StripDelay.Value);
+        var (time, stealth, _) = _strippable.GetStripTimeModifiers(user, wearer, comp.StripDelay.Value); // #Sirius Change: tuple now carries HideProgressBar
 
         bool hidden = stealth == ThievingStealth.Hidden;
 

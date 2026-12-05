@@ -1,6 +1,7 @@
 - type: job
   id: RangerChief #admin lead
-  setPreference: false
+  setPreference: true # Sirius Change: WL role remains selectable for whitelisted players
+  whitelisted: true # Sirius Change
   alwaysUseSpawner: true
   name: job-name-ranger-chief
   overwatchCategory: OverwatchNcrRangers

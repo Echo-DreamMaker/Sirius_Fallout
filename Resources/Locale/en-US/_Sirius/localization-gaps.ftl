@@ -101,6 +101,17 @@ loadout-name-N14LoadoutWeaponPistol9mmSigSauerSirius = Sig Sauer pistol (Sirius)
 loadout-name-N14LoadoutWeaponPistol9mmSigSauerSiriusAgent = Sig Sauer pistol (Sirius agent)
 loadout-name-N14LoadoutWeaponRifle556CarbineLegion = 5.56 assault carbine (Legion)
 
+#Sirius Add: missing loadout names.
+loadout-name-MisfitsLoadoutSuperMutantOuterClothing = Large Makeshift Armored Coat
+loadout-name-MisfitsLoadoutSuperMutantArmoredLabcoat = Super Follower Armored Lab Coat
+loadout-name-MisfitsLoadoutSuperMutantEnclavePowerArmor = APA MK I Power Armor
+loadout-name-LoadoutClothingBeltEnclave = Enclave belt
+loadout-name-N14LoadoutClothingOuterMarineArmor = marine armor
+loadout-name-N14LoadoutClothingHeadHatEnclaveHelmet = U.S. Army helmet
+loadout-name-N14LoadoutClothingHeadHatEnclaveHelmetMarine = U.S. Army marine helmet
+loadout-name-N14LoadoutClothingHeadHatEnclaveHelmetHood = U.S. Army hooded helmet
+loadout-name-LoadoutClothingBeltNCR = NCR belt
+
 # Sirius Add: missing keys for jobs shown in the lobby.
 job-name-lieutenant-colonel = Lieutenant Colonel
 job-description-ltcol = You are a lieutenant colonel of the New California Republic Army. Coordinate officers, approve operational decisions and answer only to high command.

@@ -1,5 +1,7 @@
 using Content.Shared._Misfits.Special;
 using Content.Shared._Misfits.Special.Components;
+using Content.Shared._Sirius.Movement.Pulling;
+using Content.Shared.Movement.Pulling.Components;
 
 namespace Content.Shared._Misfits.SpecialStats;
 
@@ -9,6 +11,7 @@ namespace Content.Shared._Misfits.SpecialStats;
 public sealed class SpecialStrengthSystem : EntitySystem
 {
     [Dependency] private readonly SharedSpecialSystem _special = default!;
+    [Dependency] private readonly SiriusHeavyPullSystem _heavyPull = default!;
 
     public override void Initialize()
     {
@@ -29,6 +32,10 @@ public sealed class SpecialStrengthSystem : EntitySystem
             tuning.StrengthCarryPullSpeedMultiplierPerPoint,
             special);
         var multiplier = MathF.Max(0.1f, 1f + modifier);
+
+        // #Sirius Add: heavy/bulky pulled objects scale down the final carry/pull speed.
+        if (TryComp<PullerComponent>(args.User, out var puller) && puller.Pulling != null)
+            multiplier *= _heavyPull.GetHeavyPullSpeedMultiplier(args.User, puller.Pulling.Value);
 
         args.ModifySpeed(multiplier);
     }

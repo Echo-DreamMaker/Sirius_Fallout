@@ -24,6 +24,20 @@
   items:
     - N14ClothingOuterEnclavePeacekeeper
 
+# Sirius Add: marine armor for Enclave roles.
+- type: loadout
+  id: N14LoadoutClothingOuterMarineArmor
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - Enclave
+  items:
+    - N14ClothingOuterMarineArmor
+
 - type: loadout
   id: N14LoadoutClothingOuterEnclaveArmor
   category: Outer

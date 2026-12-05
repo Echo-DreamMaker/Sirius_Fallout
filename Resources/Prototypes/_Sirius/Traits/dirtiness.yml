@@ -3,6 +3,7 @@
 # Each perk carries a unique marker component because TraitAddComponent skips a component type
 # that is already present.
 # #Sirius Fix: Clean Freak takes points away (-5), Stinky gives them (+4); the old values were reversed.
+# #Sirius Change: Clean Freak cost lowered from -5 to -2.
 
 - type: trait
   id: SiriusPerkKeenSmell
@@ -25,7 +26,7 @@
 - type: trait
   id: SiriusPerkCleanFreak
   category: Physical
-  points: -5
+  points: -2
   functions:
     - !type:TraitAddComponent
       components:

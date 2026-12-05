@@ -1,5 +1,6 @@
 using Content.Shared._Misfits.Special;
 using Content.Shared._Misfits.Special.Components;
+using Content.Shared._N14.SuperMutant;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.FixedPoint;
@@ -12,7 +13,7 @@ using Robust.Shared.Maths;
 namespace Content.Shared._Misfits.SpecialStats;
 
 /// <summary>
-/// Applies Endurance health bonuses when S.P.E.C.I.A.L. changes.
+/// Applies Endurance and Strength health threshold effects when S.P.E.C.I.A.L. changes.
 /// </summary>
 public sealed class SpecialEnduranceSystem : EntitySystem
 {
@@ -106,14 +107,7 @@ public sealed class SpecialEnduranceSystem : EntitySystem
         if (!TryComp<MobThresholdsComponent>(ent.Owner, out var thresholds))
             return;
 
-        var tuning = _special.GetTuning();
-        var desired = reset
-            ? 0f
-            : _special.GetCurvedEffectModifier(
-                ent.Owner,
-                SpecialStat.Endurance,
-                tuning.EnduranceHealthModifierPerPoint,
-                ent.Comp);
+        var desired = reset ? 0f : GetHealthThresholdModifier(ent);
         var adjustment = desired - ent.Comp.AppliedHealthThresholdModifier;
 
         if (MathHelper.CloseTo(adjustment, 0f))
@@ -131,6 +125,24 @@ public sealed class SpecialEnduranceSystem : EntitySystem
         ent.Comp.AppliedHealthThresholdModifier = desired;
 
         Dirty(ent.Owner, ent.Comp);
+    }
+
+    private float GetHealthThresholdModifier(Entity<SpecialComponent> ent)
+    {
+        var tuning = _special.GetTuning();
+
+        // #Sirius Change: health thresholds use the flat distance from 5 so the
+        // endpoint values match the intended +/-4 END and +/-1 STR per point.
+        var endurance = _special.GetEffectDelta(ent.Owner, SpecialStat.Endurance, ent.Comp);
+        var strength = _special.GetEffectDelta(ent.Owner, SpecialStat.Strength, ent.Comp);
+        var strengthPerPoint = tuning.StrengthHealthModifierPerPoint;
+
+        // #Sirius Add: supermutants get double the per-point Strength health swing.
+        if (HasComp<SuperMutantComponent>(ent.Owner))
+            strengthPerPoint *= 2f;
+
+        return endurance * tuning.EnduranceHealthModifierPerPoint
+               + strength * strengthPerPoint;
     }
 
     private void ApplyHungerDecay(Entity<SpecialComponent> ent, bool reset)

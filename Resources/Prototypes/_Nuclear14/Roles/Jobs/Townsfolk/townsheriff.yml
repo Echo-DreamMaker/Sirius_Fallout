@@ -49,7 +49,7 @@
     back: N14ClothingBackpackSatchelMilitary
     shoes: N14ClothingBootsLeatherFilled
     id: N14IDBadgeTownSheriff
-    belt: ClothingBeltRevolverWildWhisper
+    belt: ClothingBeltRevolver # Sirius Change: Wild Whisper + speed loaders moved to loadout
     pocket2: Handcuffs
   storage: # Forge-Change
     back:

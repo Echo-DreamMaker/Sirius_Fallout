@@ -2,6 +2,8 @@
   id: N14LoadoutOuter
   items:
     - type: loadout
+      id: N14LoadoutClothingOuterMarineArmor # Sirius Add
+    - type: loadout
       id: N14LoadoutOuterGhostSheet
     - type: loadout
       id: N14LoadoutOuterJacketLettermanRed

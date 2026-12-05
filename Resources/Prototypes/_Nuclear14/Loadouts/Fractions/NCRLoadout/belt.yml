@@ -1,3 +1,25 @@
+# Sirius Add: NCR belt for every member of the NCR factions.
+- type: loadout
+  id: LoadoutClothingBeltNCR
+  category: Belt
+  cost: 1
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutBelt
+    - !type:CharacterLogicOrRequirement
+      requirements:
+        - !type:CharacterDepartmentRequirement
+          departments:
+            - NCR
+            - Rangers
+            - MilitaryPolice
+            - OSI
+        - !type:CharacterJobRequirement
+          jobs:
+            - NCRMPinvestigator
+  items:
+    - ClothingBeltNCR
+
 - type: loadout
   id: LoadoutNCRBeltNCRHarness
   category: Belt

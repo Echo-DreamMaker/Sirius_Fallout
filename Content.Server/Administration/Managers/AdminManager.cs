@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.Players;
+using Content.Server._Sirius.Administration;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.Info;
@@ -512,6 +513,17 @@ namespace Content.Server.Administration.Managers
 
         public bool CanCommand(ICommonSession session, string cmdName)
         {
+            // #Sirius Add: server-side blocklist. A modified client cannot bypass permissions by
+            // sending dangerous console commands directly; client-side hiding is not a permission check.
+            if (!IsAdmin(session)
+                && (SiriusDangerousCommands.IsBlockedForNonAdmin(cmdName)
+                    || SiriusDangerousCommands.IsSpawnCommand(cmdName)))
+            {
+                SiriusDangerousCommands.ReportDangerousCommandAttempt(
+                    session.Name, session.UserId, cmdName, toolshed: false);
+                return false;
+            }
+
             if (_commandPermissions.AnyCommands.Contains(cmdName))
             {
                 // Anybody can use this command.
@@ -556,6 +568,18 @@ namespace Content.Server.Administration.Managers
             }
 
             var name = command.Cmd.Name;
+
+            // #Sirius Add: apply the same server-side dangerous-command blocklist to Toolshed.
+            if (!IsAdmin(user)
+                && (SiriusDangerousCommands.IsBlockedForNonAdmin(name)
+                    || SiriusDangerousCommands.IsSpawnCommand(name)))
+            {
+                SiriusDangerousCommands.ReportDangerousCommandAttempt(
+                    user.Name, user.UserId, name, toolshed: true);
+                error = new NoPermissionError(command);
+                return false;
+            }
+
             if (!TryGetCommandFlags(command, out var flags))
             {
                 // Command is missing permissions.

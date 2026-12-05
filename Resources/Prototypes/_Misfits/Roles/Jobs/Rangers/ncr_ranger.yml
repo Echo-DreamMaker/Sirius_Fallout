@@ -1,6 +1,7 @@
 - type: job
   id: NCRRanger
-  setPreference: false
+  setPreference: true # Sirius Change: WL role remains selectable for whitelisted players
+  whitelisted: true # Sirius Change
   overrideConsoleVisibility: false
   canBeAntag: false
   name: job-name-ncr-ranger

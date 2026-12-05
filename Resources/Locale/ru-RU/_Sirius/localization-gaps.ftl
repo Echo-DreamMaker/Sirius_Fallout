@@ -101,6 +101,17 @@ loadout-name-N14LoadoutWeaponPistol9mmSigSauerSirius = пистолет Sig Saue
 loadout-name-N14LoadoutWeaponPistol9mmSigSauerSiriusAgent = пистолет Sig Sauer (агент Sirius)
 loadout-name-N14LoadoutWeaponRifle556CarbineLegion = штурмовой карабин 5,56 (Легион)
 
+#Sirius Add: недостающие названия лоадаутов.
+loadout-name-MisfitsLoadoutSuperMutantOuterClothing = большое самодельное бронепальто
+loadout-name-MisfitsLoadoutSuperMutantArmoredLabcoat = бронированный лабораторный халат Суперпоследователя
+loadout-name-MisfitsLoadoutSuperMutantEnclavePowerArmor = силовая броня APA MK I
+loadout-name-LoadoutClothingBeltEnclave = армейский ремень США
+loadout-name-N14LoadoutClothingOuterMarineArmor = броня морпехов
+loadout-name-N14LoadoutClothingHeadHatEnclaveHelmet = армейский шлем США
+loadout-name-N14LoadoutClothingHeadHatEnclaveHelmetMarine = шлем морпеха армии США
+loadout-name-N14LoadoutClothingHeadHatEnclaveHelmetHood = армейский шлем США с капюшоном
+loadout-name-LoadoutClothingBeltNCR = пояс НКР
+
 # Sirius Add: недостающие ключи ролей, показываемых в лобби.
 job-name-lieutenant-colonel = подполковник НКР
 job-description-ltcol = Вы — подполковник Армии Новой Калифорнийской Республики. Координируйте офицеров, утверждайте оперативные решения и подчиняйтесь только высшему командованию.
