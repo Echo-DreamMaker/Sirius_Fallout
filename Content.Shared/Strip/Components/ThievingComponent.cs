@@ -31,4 +31,11 @@ public sealed partial class ThievingComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool IgnoreStripHidden;
+
+    /// <summary>
+    ///  Should stripping progress bars be hidden from other players when removing items from a character?
+    /// </summary>
+    // #Sirius Add: pickpocket perk hides strip progress bars.
+    [DataField, AutoNetworkedField]
+    public bool HideProgressBar;
 }

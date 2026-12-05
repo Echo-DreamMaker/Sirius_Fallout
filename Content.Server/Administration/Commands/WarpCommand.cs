@@ -131,8 +131,16 @@ namespace Content.Server.Administration.Commands
         {
             List<string> points = new(_entManager.Count<WarpPointComponent>());
             var query = _entManager.AllEntityQueryEnumerator<WarpPointComponent, MetaDataComponent>();
-            while (query.MoveNext(out _, out var warp, out var meta))
+            while (query.MoveNext(out var uid, out var warp, out var meta))
             {
+                // #Sirius Add: skip internal ladder endpoints that are not paired yet.
+                if (_entManager.TryGetComponent<WarperComponent>(uid, out var warper) &&
+                    (string.IsNullOrEmpty(warper.ID) ||
+                     (string.IsNullOrEmpty(warp.ID) && string.IsNullOrEmpty(warp.Location))))
+                {
+                    continue;
+                }
+
                 points.Add(warp.Location ?? meta.EntityName);
             }
 
@@ -146,6 +154,14 @@ namespace Content.Server.Administration.Commands
             var query = _entManager.AllEntityQueryEnumerator<WarpPointComponent, MetaDataComponent, TransformComponent>();
             while (query.MoveNext(out var uid, out var warp, out var meta, out var xform))
             {
+                // #Sirius Add: skip internal ladder endpoints that are not paired yet.
+                if (_entManager.TryGetComponent<WarperComponent>(uid, out var warper) &&
+                    (string.IsNullOrEmpty(warper.ID) ||
+                     (string.IsNullOrEmpty(warp.ID) && string.IsNullOrEmpty(warp.Location))))
+                {
+                    continue;
+                }
+
                 if (name == (warp.Location ?? meta.EntityName))
                     points.Add((xform.Coordinates, warp.Follow));
             }

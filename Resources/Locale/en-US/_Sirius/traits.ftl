@@ -32,9 +32,11 @@ trait-name-SiriusEatAndDrinkLover = Snack Lover
 trait-description-SiriusEatAndDrinkLover = Your body is accustomed to large portions and large amounts of liquid intake. You feel hungry and thirsty ~33% faster.
 
 trait-name-SiriusEconomerSuperMutant = Dietitian (For super-mutants)
-trait-description-SiriusEconomerMutant = You have trained your body well by refraining from food and water. You are fasting and experiencing thirst at a rate of ~33% slower.
+#Sirius Fix: description key was trait-description-SiriusEconomerMutant, but the trait is SiriusEconomerSuperMutant.
+trait-description-SiriusEconomerSuperMutant = You have trained your body well by refraining from food and water. You are fasting and experiencing thirst at a rate of ~33% slower.
 
 trait-name-SiriusEatAndDrinkLoverSuperMutant = Snack Lover (For super-mutants)
-trait-description-SiriusEatAndDrinkLoverMutant = Your body is accustomed to large portions and large amounts of liquid intake. You feel hungry and thirsty ~33% faster.
+#Sirius Fix: description key was trait-description-SiriusEatAndDrinkLoverMutant, but the trait is SiriusEatAndDrinkLoverSuperMutant.
+trait-description-SiriusEatAndDrinkLoverSuperMutant = Your body is accustomed to large portions and large amounts of liquid intake. You feel hungry and thirsty ~33% faster.
 
 # Connection end

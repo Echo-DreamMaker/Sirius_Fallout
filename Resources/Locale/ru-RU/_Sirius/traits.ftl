@@ -32,9 +32,11 @@ trait-name-SiriusEatAndDrinkLover = Любитель перекусить
 trait-description-SiriusEatAndDrinkLover = Ваше тело привыкло к большим порциям и большому количеству выпиваемой жидкости. Вы голодаете и испытываете жажду на ~33% быстрее
 
 trait-name-SiriusEconomerSuperMutant = Пищевой экономист (Для супер-мутантов)
-trait-description-SiriusEconomerMutant = Вы хорошо натренировали своё тело, сдерживаясь от еды и воды. Вы голодаете и испытываете жажду на ~33% медленнее
+#Sirius Fix: ключ описания назывался trait-description-SiriusEconomerMutant, а трейт — SiriusEconomerSuperMutant.
+trait-description-SiriusEconomerSuperMutant = Вы хорошо натренировали своё тело, сдерживаясь от еды и воды. Вы голодаете и испытываете жажду на ~33% медленнее
 
 trait-name-SiriusEatAndDrinkLoverSuperMutant = Любитель перекусить (Для супер-мутантов)
-trait-description-SiriusEatAndDrinkLoverMutant = Ваше тело привыкло к большим порциям и большому количеству выпиваемой жидкости. Вы голодаете и испытываете жажду на ~33% быстрее
+#Sirius Fix: ключ описания назывался trait-description-SiriusEatAndDrinkLoverMutant, а трейт — SiriusEatAndDrinkLoverSuperMutant.
+trait-description-SiriusEatAndDrinkLoverSuperMutant = Ваше тело привыкло к большим порциям и большому количеству выпиваемой жидкости. Вы голодаете и испытываете жажду на ~33% быстрее
 
 # Connection end

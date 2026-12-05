@@ -3,6 +3,7 @@
   setPreference: true
   hideWithoutJobWhitelist: true   # #Misfits Add - admin-only; hidden from job picker without whitelist
   hideIfPlaytimeRequirementsNotMet: false
+  whitelisted: true # Sirius Change
   jobWhitelistBypassesRoleTimers: true # #Misfits Add - admin bypass, no timer gate
   canBeAntag: false
   name: job-name-ncr-mp-investigator #Misfits Change

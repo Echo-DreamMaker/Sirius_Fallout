@@ -4,6 +4,10 @@
     - type: loadout
       id: N14LoadoutBeltUtility
     - type: loadout
+      id: LoadoutClothingBeltNCR # Sirius Add
+    - type: loadout
+      id: LoadoutClothingBeltEnclave # Sirius Add
+    - type: loadout
       id: LoadoutClothingBeltNCRBandolier
     - type: loadout
       id: LoadoutClothingBeltNCRPouches

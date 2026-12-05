@@ -3,7 +3,8 @@
   name: job-name-chief-justice
   description: job-description-chief-justice
   playTimeTracker: JobChiefJustice
-  setPreference: false
+  setPreference: true # Sirius Change: WL role remains selectable for whitelisted players
+  whitelisted: true # Sirius Change
   requirements:
     - !type:CharacterPlaytimeRequirement
       tracker: JobClerk

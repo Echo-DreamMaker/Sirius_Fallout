@@ -1,0 +1,72 @@
+# Sirius Add: every Town Guard armor/clothing kit for Town Sheriff and Town Deputy.
+- type: loadout
+  id: SiriusLoadoutTownGuardKits
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - TownGuardKits
+
+- type: loadout
+  id: SiriusLoadoutTownGuardCere
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - KitTownGuard_Cere
+
+- type: loadout
+  id: SiriusLoadoutTownGuardPatrol
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - KitTownGuard_Patr
+
+- type: loadout
+  id: SiriusLoadoutTownGuardLawbringer
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - KitTownGuard_Lawb
+
+- type: loadout
+  id: SiriusLoadoutTownGuardBreacher
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - KitTownGuard_Brea
+
+- type: loadout
+  id: SiriusLoadoutTownGuardRiot
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - KitTownGuard_Riot

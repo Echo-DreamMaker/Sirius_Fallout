@@ -97,7 +97,7 @@ public sealed class SuperMutantSystem : EntitySystem
     {
         // #Sirius Fix: GetDamage raises the event on the weapon AND on the user. The user has
         // innate MeleeWeaponComponent (fists), so without this guard the species coefficient
-        // was applied twice: 1.5 * 1.5 = 2.25 instead of 1.5.
+        // was applied twice: e.g. 1.25 * 1.25 = 1.5625 instead of 1.25.
         if (uid != args.Weapon)
             return;
 

@@ -37,6 +37,46 @@
   items:
     - N14ClothingHeadHatEnclaveIntel
 
+# Sirius Add: every helmet produced by the Enclave fabricator.
+- type: loadout
+  id: N14LoadoutClothingHeadHatEnclaveHelmet
+  category: Head
+  cost: 2
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutHead
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - Enclave
+  items:
+    - N14ClothingHeadHatEnclaveHelmet
+
+- type: loadout
+  id: N14LoadoutClothingHeadHatEnclaveHelmetHood
+  category: Head
+  cost: 2
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutHead
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - Enclave
+  items:
+    - N14ClothingHeadHatEnclaveHelmetHood
+
+- type: loadout
+  id: N14LoadoutClothingHeadHatEnclaveHelmetMarine
+  category: Head
+  cost: 2
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutHead
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - Enclave
+  items:
+    - N14ClothingHeadHatEnclaveHelmetMarine
+
 - type: loadout
   id: N14LoadoutClothingHeadHatEnclaveScientist
   category: Head

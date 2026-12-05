@@ -2,7 +2,7 @@
 
 - type: job
   id: NCRHeavyTrooperLead
-  setPreference: true
+  setPreference: false # Sirius Change: hide heavy sergeant
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true
   weight: 46 # immediately above NCR Heavy Trooper, below the Squad Leader

@@ -22,6 +22,11 @@
       - Structure
   - type: InteractionOutline
   - type: Warper
+  # #Sirius Add: every ladder is also a warp point. The ID stays empty until a
+  # top and bottom are placed together and paired automatically.
+  - type: WarpPoint
+  - type: SiriusLadderAutoLink
+    side: None
 
 # SS13 Sprites
 - type: entity
@@ -32,6 +37,9 @@
   components:
   - type: Sprite
     state: ladder_top
+  # #Sirius Add: pairs with the next placed ladder bottom.
+  - type: SiriusLadderAutoLink
+    side: Top
     
 - type: entity
   parent: BaseLadder
@@ -41,6 +49,9 @@
   components:
   - type: Sprite
     state: ladder_bottom
+  # #Sirius Add: pairs with the next placed ladder top.
+  - type: SiriusLadderAutoLink
+    side: Bottom
   - type: Fixtures
     fixtures:
       fix1:
@@ -118,6 +129,9 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
     state: ladder11
+  # #Sirius Add: a middle segment is not one half of a top/bottom pair.
+  - type: SiriusLadderAutoLink
+    side: Middle
     
 - type: entity
   parent: BaseLadder
@@ -129,6 +143,9 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
     state: rope
+  # #Sirius Add: pairs with the next placed rope bottom.
+  - type: SiriusLadderAutoLink
+    side: Top
     
 - type: entity
   parent: BaseLadder
@@ -140,6 +157,9 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
     state: rope_down
+  # #Sirius Add: pairs with the next placed rope top.
+  - type: SiriusLadderAutoLink
+    side: Bottom
     
 - type: entity
   parent: BaseStructure
@@ -179,6 +199,9 @@
   suffix: top, metal, painted
   description: The top of a ladder. Use it to go down.
   components:
+  # #Sirius Add: metal tops parent BaseLadder, so they need the top side explicitly.
+  - type: SiriusLadderAutoLink
+    side: Top
   - type: Sprite
     sprite: _Nuclear14/Structures/Misc/ladder.rsi
     layers:

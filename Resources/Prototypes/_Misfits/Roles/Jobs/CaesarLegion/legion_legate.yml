@@ -1,8 +1,8 @@
 - type: job
   id: CaesarLegionLegate
-  setPreference: false #Sirius Change: роль закрыта за WL
+  setPreference: true #Sirius Change: show WL-gated Legate in lobby; access still requires WL
   whitelisted: true #Sirius Change
-  hideWithoutJobWhitelist: true # #Misfits Change - Legate is whitelist-only; hidden from job picker without it
+  hideWithoutJobWhitelist: false #Sirius Change: WL-gated roles remain visible; lobby locks them without access
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 200

@@ -1,4 +1,5 @@
 ﻿using Content.Server.Administration.Logs;
+using Content.Server._Sirius.Administration;
 using Content.Shared.Database;
 using Robust.Shared.Map;
 using Robust.Shared.Placement;
@@ -33,14 +34,22 @@ public sealed class PlacementLoggerSystem : EntitySystem
             _ => LogType.Action
         };
 
+        // #Sirius Add: dangerous entity spawns are always Extreme, not just High.
+        string? prototype = null;
+        if (ev.EditedEntity.Valid)
+            prototype = MetaData(ev.EditedEntity).EntityPrototype?.ID;
+        var impact = SiriusDangerousCommands.IsDangerousSpawnPrototype(prototype)
+            ? LogImpact.Extreme
+            : LogImpact.High;
+
         if (actorEntity != null)
-            _adminLogger.Add(logType, LogImpact.High,
+            _adminLogger.Add(logType, impact,
                 $"{ToPrettyString(actorEntity.Value):actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
         else if (actor != null)
-            _adminLogger.Add(logType, LogImpact.High,
+            _adminLogger.Add(logType, impact,
                 $"{actor:actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
         else
-            _adminLogger.Add(logType, LogImpact.High,
+            _adminLogger.Add(logType, impact,
                 $"Placement system {ev.PlacementEventAction.ToString().ToLower()}ed {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
     }
 

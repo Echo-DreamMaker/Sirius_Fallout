@@ -78,7 +78,8 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCenturion
-    # #Misfits Change - head and outerClothing removed; armor kit (pocket2) now provides both helmet + armor so Centurion can choose their variant
+    # Sirius Change: centurion helmet included; armor kit can still override it with a variant.
+    head: N14ClothingHeadHatCenturionHelmet
     gloves: N14ClothingHandsGlovesCenturion
     belt: N14Gladius
     id: N14IDLegionaryMedalGold

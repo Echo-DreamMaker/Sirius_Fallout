@@ -568,11 +568,15 @@
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutSecondary
-    - !type:CharacterDepartmentRequirement
-      departments:
-        - Wastelander
-        - Townsfolk
-        - Tribe
+    - !type:CharacterLogicOrRequirement
+      requirements:
+        - !type:CharacterDepartmentRequirement
+          departments:
+            - Wastelander
+            - Tribe
+        - !type:CharacterJobRequirement
+          jobs:
+            - TownSheriff
     - !type:CharacterJobRequirement # Sirius Change: slaves/prisoners/serfs have no weapon loadouts
       inverted: true
       jobs:
@@ -631,7 +635,6 @@
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
-        - Townsfolk
         - Tribe
         - CaesarLegion
     - !type:CharacterJobRequirement # Sirius Change: slaves/prisoners/serfs have no weapon loadouts
@@ -661,7 +664,6 @@
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
-        - Townsfolk
         - Tribe
         - CaesarLegion
     - !type:CharacterJobRequirement # Sirius Change: slaves/prisoners/serfs have no weapon loadouts
@@ -693,7 +695,6 @@
     - !type:CharacterDepartmentRequirement
       departments:
         - Wastelander
-        - Townsfolk
     - !type:CharacterJobRequirement # Sirius Change: slaves/prisoners/serfs have no weapon loadouts
       inverted: true
       jobs:
@@ -918,6 +919,83 @@
   items:
     - N14WeaponSMG9mm
 
+# Sirius Add: Wild Whisper and speed loaders moved from Town Sheriff starting gear to loadout.
+- type: loadout
+  id: SiriusLoadoutTownSheriffWildWhisper
+  category: Secondary
+  cost: 0
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutSecondary
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+  items:
+    - N14WeaponRevolver45-70WildWhisper
+    - SpeedLoader45-70
+    - SpeedLoader45-70
+    - SpeedLoader45-70
+
+# Sirius Add: town guard SMG options with separate requested point costs.
+- type: loadout
+  id: SiriusLoadoutTownSMG45
+  category: Firearms
+  cost: 7
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutGuns
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14WeaponSMG45
+    - Magazine45SubMachineGun
+
+- type: loadout
+  id: SiriusLoadoutTownSMG10mm
+  category: Firearms
+  cost: 6
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutGuns
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14WeaponSMG10mm
+    - N14MagazineSMG10mm
+
+- type: loadout
+  id: SiriusLoadoutTownSMG9mm
+  category: Firearms
+  cost: 4
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutGuns
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14WeaponSMG9mm
+    - N14MagazineSMG9mm
+
+- type: loadout
+  id: SiriusLoadoutTownSheriffAmerican180
+  category: Firearms
+  cost: 7
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutGuns
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+  items:
+    - N14WeaponSMGAmerican180
+    - N14MagazineAmerican180Drum
+
 - type: loadout
   id: N14LoadoutWeaponSMG9mminfiltrator
   category: Firearms
@@ -980,10 +1058,15 @@
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutGuns
-    - !type:CharacterDepartmentRequirement
-      departments:
-        - NCR
-        - MilitaryPolice #Sirius Add: ВП НКР получает общефракционное оружие НКР
+    - !type:CharacterLogicOrRequirement
+      requirements:
+        - !type:CharacterDepartmentRequirement
+          departments:
+            - NCR
+            - MilitaryPolice #Sirius Add: ВП НКР получает общефракционное оружие НКР
+        - !type:CharacterJobRequirement
+          jobs:
+            - TownSheriff # Sirius Add
     - !type:CharacterJobRequirement # Sirius Change: slaves/prisoners/serfs have no weapon loadouts
       inverted: true
       jobs:

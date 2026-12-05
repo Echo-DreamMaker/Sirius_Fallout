@@ -4,7 +4,7 @@ job-description-ncr-heavy-trooper = Вы — ходячая артиллерия
 
 # #Misfits Add - NCR role rehaul: new role-based job locale strings.
 #Sirius Change: переименование роли НКР
-job-name-ncr-commander = Офицер-Командующий НКР
+job-name-ncr-commander = Командующий офицер # Sirius Change
 job-description-ncr-commander = Вы — офицер-командующий подразделением НКР. Устанавливайте оперативные приоритеты, отдавайте приказы своим офицерам и подчиняйтесь только высшему командованию.
 
 job-name-ncr-executive-officer = Исполнительный офицер НКР
@@ -14,7 +14,7 @@ job-name-ncr-platoon-leader = Полевой офицер НКР
 job-description-ncr-platoon-leader = Вы командуете взводом в полевых условиях, руководите сержантами и выполняете приказы исполнительного офицера и командира.
 
 #Sirius Change: переименование роли НКР
-job-name-ncr-nco = Первый сержант НКР
+job-name-ncr-nco = Сержант НКР # Sirius Change
 job-description-ncr-nco = Вы — первый сержант НКР. Возглавляете отряд солдат, отвечаете за огневую команду и за рядовых, находящихся под вашим началом. Со временем ваши шевроны увеличиваются от сержантских до старших ержантских и далее до младшего офицера.
 
 job-name-ncr-weapon-specialist = Оружейный специалист НКР

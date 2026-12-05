@@ -274,12 +274,15 @@
   cost: 4
   exclusive: true
   requirements:
-  - !type:CharacterJobRequirement
-    jobs:
-    - NCRMilitaryPoliceCaptain
-  - !type:CharacterPlaytimeRequirement
-    tracker: NCRMilitaryPoliceCaptain
-    min: 72000 # 20 hours veterancy unlock
+    # Sirius Change: every military-police employee may wear the MP cape.
+    - !type:CharacterLogicOrRequirement
+      requirements:
+        - !type:CharacterDepartmentRequirement
+          departments:
+            - MilitaryPolice
+        - !type:CharacterJobRequirement
+          jobs:
+            - NCRMPinvestigator
   items:
   - N14ClothingNeckNCRMPCoat
 
@@ -308,6 +311,12 @@
         - NCRPlatoonLeader
         - NCRCommander
         - NCRLTCol
+        # Sirius Change: every military-police employee may wear the armored NCR jacket.
+        - NCRProvost
+        - NCRMilitaryPoliceRecruit
+        - NCRMilitaryPoliceSergeant
+        - NCRMilitaryPoliceCaptain
+        - NCRMPinvestigator
   items:
     - N14ClothingOuterNCRArmoredFieldJacket
 

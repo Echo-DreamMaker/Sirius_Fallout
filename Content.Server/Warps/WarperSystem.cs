@@ -64,7 +64,10 @@ public sealed class WarperSystem : EntitySystem
 
     private bool TryWarpUser(EntityUid uid, WarperComponent component, EntityUid user, EntityUid target)
     {
-        if (component.ID is null)
+        // #Sirius Fix: ladders now always carry a Warper and a WarpPoint, and both keep an
+        // empty ID until the other end is placed. An empty ID must not match some unrelated
+        // warp point (FindWarpPoint("") returns the first empty-ID point on the map).
+        if (string.IsNullOrEmpty(component.ID))
         {
             Log.Debug("Warper has no destination");
             _popupSystem.PopupEntity(Loc.GetString("warper-goes-nowhere", ("warper", target)), user, Filter.Entities(user), true);

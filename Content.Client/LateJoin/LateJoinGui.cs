@@ -234,16 +234,7 @@ namespace Content.Client.LateJoin
                         var job = _prototypeManager.Index<JobPrototype>(jobId);
                         var jobWhitelisted = _jobRequirements.IsJobWhitelisted(job.ID);
 
-                        // Sirius Change: прячем ВЛ-роли, пока они не открыты CVar.
-                        var roleWhitelistFree = _configManager.GetCVar(CCVars.SiriusRoleWhitelistFree);
-
-                        // #Misfits Change - hide whitelist-gated jobs from non-whitelisted players
-                        if (!roleWhitelistFree && job.HideWithoutWhitelist && !_jobRequirements.IsWhitelisted() && !(job.Whitelisted && jobWhitelisted))
-                            continue;
-
-                        if (!roleWhitelistFree && job.HideWithoutJobWhitelist && !jobWhitelisted)
-                            continue;
-
+                        // #Sirius Change: keep WL-gated jobs visible; unavailable jobs are locked instead of hidden.
                         if (job.HideIfPlaytimeRequirementsNotMet && !_characterRequirements.CheckPlaytimeRequirementsVisible(
                                 job.Requirements ?? new(),
                                 job,

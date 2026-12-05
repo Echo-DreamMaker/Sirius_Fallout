@@ -80,7 +80,8 @@
   roles:
   # Command Officers (Captain/Major pins) — repurposed from NCRCaptain
   - NCRCommander         # NCR Commander           | _Misfits/Roles/Jobs/NCR/ncr_captain.yml
-  - NCRDoctor            # NCR Medical Doctor      | _Misfits/Roles/Jobs/NCR/ncr_doctor.yml
+  # Sirius Change: hidden sergeant medic | _Misfits/Roles/Jobs/NCR/ncr_doctor.yml
+  # - NCRDoctor            # NCR Medical Doctor
   - NCRLTCol             # NCR Lieutenant Colonel  | _Misfits/Roles/Jobs/NCR/ncr_lieutenant_colonel.yml
   # Junior Officers (2LT/1LT pins) — repurposed from NCRLT
   - NCRExecutiveOfficer  # NCR Executive Officer   | _Misfits/Roles/Jobs/NCR/ncr_lieutenant.yml
@@ -96,7 +97,8 @@
   - NCREngineer          # NCR Engineer            | _Misfits/Roles/Jobs/NCR/ncr_engineer.yml
   - NCRMedic             # NCR Medic               | _Misfits/Roles/Jobs/NCR/ncr_medic.yml
   - NCRWS                # NCR Weapon Specialist   | _Misfits/Roles/Jobs/NCR/ncr_specialist.yml
-  - NCRHeavyTrooperLead  # NCR Heavy Trooper Lead  | _Misfits/Roles/Jobs/NCR/ncr_heavy_trooper_lead.yml # #Misfits Add
+  # Sirius Change: hidden heavy sergeant | _Misfits/Roles/Jobs/NCR/ncr_heavy_trooper_lead.yml
+  # - NCRHeavyTrooperLead  # NCR Heavy Trooper Lead # #Misfits Add
   - NCRHeavyTrooper      # NCR Heavy Trooper       | _Misfits/Roles/Jobs/NCR/ncr_heavy_trooper.yml
   # Entry
   - NCRCadet             # NCR Recruit             | _Misfits/Roles/Jobs/NCR/ncr_recruit.yml
@@ -120,6 +122,7 @@
   roles:                                                                                                          # #Misfits Change - full Rangers ladder with NCR-prefixed IDs; NCRChiefRanger on top
   - NCRDagger        # DAGGER (whitelist-only Ranger / NCR High Command liaison) | _Misfits/Roles/Jobs/Rangers/dagger.yml
   - NCRChiefRanger   # Chief Ranger (admin-only) | _Misfits/Roles/Jobs/Rangers/chief_ranger.yml
+  - RangerChief      # Sirius Change: whitelist-only Ranger lead | _Misfits/Roles/Jobs/Rangers/ranger_chief.yml
   - NCRVeteranRanger # Veteran Ranger            | _Misfits/Roles/Jobs/Rangers/ranger_veteran.yml
   - NCRFieldRanger  # Field Ranger              | _Misfits/Roles/Jobs/Rangers/ranger.yml  #Sirius Change - restored to general available roles
 
@@ -127,7 +130,7 @@
   - NCRRangerMedic  # Ranger Medic              | _Misfits/Roles/Jobs/Rangers/ranger_medic.yml  # #Misfits Add - medical rung of the Ranger ladder
 #  - NCRPatrolRanger  # Patrol Ranger             | _Misfits/Roles/Jobs/Rangers/ranger_recruit.yml
   - NCRRangerRecruit # Ranger Recruit            | _Misfits/Roles/Jobs/Rangers/ncr_ranger_recruit.yml
-  #- NCRRanger       # NCR Desert Ranger (whitelist-only, outside the ladder) | _Misfits/Roles/Jobs/Rangers/ncr_ranger.yml  # #Misfits Removed - separate whitelist role, not part of station ladder
+  - NCRRanger        # NCR Desert Ranger (whitelist-only, outside the ladder) | _Misfits/Roles/Jobs/Rangers/ncr_ranger.yml # Sirius Change
 
 - type: department
   id: MilitaryPolice

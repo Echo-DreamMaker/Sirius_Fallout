@@ -134,7 +134,7 @@
 #   - type: RadiationReceiver #sirius-change
 #   - type: RadiationHealing #Radiation healing non canon and too imbalance
 #     healCap: 360
-  # Sirius Change - base fist damage 15; 1.5x species modifier applies on top of SPECIAL Strength.
+  # Sirius Change - base fist damage 15; 1.25x species modifier applies on top of SPECIAL Strength.
   - type: MeleeWeapon
     soundHit:
       collection: Punch
@@ -148,16 +148,16 @@
     heavyDamageBaseModifier: 1
     heavyStaminaCost: 0
     maxTargets: 1
-  # Sirius Change - +50% outgoing melee damage (unarmed + wielded weapons), not x2.
+  # Sirius Change - +25% outgoing melee damage (unarmed + wielded weapons), not x2. (was +50% / 1.5)
   # Strength and the wielded-weapon log curve multiply this further; see SuperMutantSystem.
   # Sirius Change - "Oni" ability renamed/reworked to "SuperMutant"; firearms handled separately.
   - type: SuperMutant
     modifiers:
       coefficients:
-        Blunt: 1.5
-        Slash: 1.5
-        Piercing: 1.5
-        Shock: 1.5
+        Blunt: 1.25
+        Slash: 1.25
+        Piercing: 1.25
+        Shock: 1.25
   - type: MeleeThrowOnHit
     speed: 7.5 # Sirius Change: halve super mutant melee knockback (was 15)
     lifetime: 0.025

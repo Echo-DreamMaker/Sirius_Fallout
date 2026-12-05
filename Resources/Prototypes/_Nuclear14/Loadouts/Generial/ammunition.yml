@@ -225,9 +225,14 @@
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutAmmo
-    - !type:CharacterDepartmentRequirement
-      departments:
-        - NCR
+    - !type:CharacterLogicOrRequirement
+      requirements:
+        - !type:CharacterDepartmentRequirement
+          departments:
+            - NCR
+        - !type:CharacterJobRequirement
+          jobs:
+            - TownSheriff # Sirius Add
   items:
     - N14MagazineSMG12mm
     - N14MagazineSMG12mm
@@ -439,19 +444,9 @@
   category: Battery
   cost: 4
   requirements:
+    # Sirius Change: every role with access to ammunition may take ordinary plasma cartridges.
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutAmmo
-    - !type:CharacterJobRequirement
-      jobs:
-        - BoSMidPaladinCommander
-        - BoSMidPaladin
-        - BoSMidKnight
-        - BoSHeadKnight
-        - BoSPaladin
-    - !type:CharacterDepartmentRequirement
-      departments:
-        - BrotherhoodOfSteel
-        - Enclave
   items:
     - N14PlasmaCartridge
     - N14PlasmaCartridge
@@ -754,16 +749,16 @@
 #     - Magazine762AmmoBelt
 
 ##MARK: смг магазины
-# - type: loadout
-#   id: N14LoadoutMagazineSMG10mm
-#   category: SmallCaliber
-#   cost: 2
-#   requirements:
-#     - !type:CharacterItemGroupRequirement
-#       group: N14LoadoutAmmo
-#   items:
-#     - N14MagazineSMG10mm
-#     - N14MagazineSMG10mm
+- type: loadout
+  id: N14LoadoutMagazineSMG10mm
+  category: SmallCaliber
+  cost: 2
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutAmmo
+  items:
+    - N14MagazineSMG10mm
+    - N14MagazineSMG10mm # Sirius Change: enabled (was commented out); referenced by N14LoadoutAmmo
 
 # - type: loadout
 #   id: N14LoadoutTopMagazineSMG12mm
@@ -788,3 +783,49 @@
 #     - N14MagazineShotgun20
 #     - N14MagazineShotgun20
 
+
+# Sirius Add: town .45 SMG magazines (existing LoadoutMagazine45SubMachineGun is Caesar Legion-only).
+- type: loadout
+  id: SiriusLoadoutTownMagazine45SubMachineGun
+  category: SmallCaliber
+  cost: 1
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutAmmo
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - Magazine45SubMachineGun
+    - Magazine45SubMachineGun
+
+# Sirius Add: town 9mm SMG magazines (existing N14LoadoutMagazineSMG9mm is NCR-only).
+- type: loadout
+  id: SiriusLoadoutTownMagazineSMG9mm
+  category: SmallCaliber
+  cost: 1
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutAmmo
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14MagazineSMG9mm
+    - N14MagazineSMG9mm
+
+# Sirius Add: sheriff American-180 drum magazines.
+- type: loadout
+  id: SiriusLoadoutTownSheriffMagazineAmerican180Drum
+  category: SmallCaliber
+  cost: 1
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutAmmo
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+  items:
+    - N14MagazineAmerican180Drum

@@ -1,5 +1,8 @@
 ﻿using Content.Server.Administration;
+using Content.Server.Administration.Logs;
+using Content.Server._Sirius.Administration;
 using Content.Shared.Administration;
+using Content.Shared.Database;
 using Content.Shared.EntityList;
 using Robust.Shared.Console;
 using Robust.Shared.Prototypes;
@@ -42,11 +45,20 @@ namespace Content.Server.EntityList
             }
 
             var entityManager = IoCManager.Resolve<IEntityManager>();
+            var adminLogger = IoCManager.Resolve<IAdminLogManager>();
             var i = 0;
 
             foreach (var entity in prototype.Entities(prototypeManager))
             {
-                entityManager.SpawnEntity(entity.ID, entityManager.GetComponent<TransformComponent>(attached).Coordinates);
+                var spawned = entityManager.SpawnEntity(entity.ID, entityManager.GetComponent<TransformComponent>(attached).Coordinates);
+
+                // #Sirius Add: dangerous prototypes inside an entity list are still Extreme.
+                if (SiriusDangerousCommands.IsDangerousSpawnPrototype(entity.ID))
+                {
+                    adminLogger.Add(LogType.EntitySpawn, LogImpact.Extreme,
+                        $"{entityManager.ToPrettyString(attached):actor} spawned dangerous prototype {entity.ID} via spawnentitylist as {entityManager.ToPrettyString(spawned):subject}");
+                }
+
                 i++;
             }
 

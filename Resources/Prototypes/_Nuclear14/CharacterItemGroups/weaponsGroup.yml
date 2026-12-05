@@ -3,6 +3,14 @@
 - type: characterItemGroup
   id: N14LoadoutGuns
   items:
+    - type: loadout
+      id: SiriusLoadoutTownSMG45 # Sirius Add
+    - type: loadout
+      id: SiriusLoadoutTownSMG10mm # Sirius Add
+    - type: loadout
+      id: SiriusLoadoutTownSMG9mm # Sirius Add
+    - type: loadout
+      id: SiriusLoadoutTownSheriffAmerican180 # Sirius Add
 
 ## MARK: Огнестрельное.
 
@@ -259,6 +267,8 @@
 - type: characterItemGroup
   id: N14LoadoutSecondary
   items:
+    - type: loadout
+      id: SiriusLoadoutTownSheriffWildWhisper # Sirius Add
     - type: loadout
       id: N14LoadoutWeaponDesertEagle44
     - type: loadout

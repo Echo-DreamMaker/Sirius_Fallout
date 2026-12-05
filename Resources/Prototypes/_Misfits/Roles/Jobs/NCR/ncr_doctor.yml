@@ -1,6 +1,6 @@
 - type: job
   id: NCRDoctor
-  setPreference: true
+  setPreference: false # Sirius Change: hide sergeant medic
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 49 # #Misfits Tweak - Medical Officer follows Squad Leader

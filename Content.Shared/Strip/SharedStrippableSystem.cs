@@ -24,13 +24,16 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         SubscribeLocalEvent<StrippableComponent, DragDropDraggedEvent>(OnDragDrop);
     }
 
-    public (TimeSpan Time, ThievingStealth Stealth) GetStripTimeModifiers(EntityUid user, EntityUid target, TimeSpan initialTime)
+    public (TimeSpan Time, ThievingStealth Stealth, bool HideProgressBar) GetStripTimeModifiers(EntityUid user, EntityUid target, TimeSpan initialTime)
     {
         var userEv = new BeforeStripEvent(initialTime);
         RaiseLocalEvent(user, ref userEv);
-        var ev = new BeforeGettingStrippedEvent(userEv.Time, userEv.Stealth);
+        var ev = new BeforeGettingStrippedEvent(userEv.Time, userEv.Stealth)
+        {
+            HideProgressBar = userEv.HideProgressBar, // #Sirius Add
+        };
         RaiseLocalEvent(target, ref ev);
-        return (ev.Time, ev.Stealth);
+        return (ev.Time, ev.Stealth, ev.HideProgressBar);
     }
 
     private void OnDragDrop(EntityUid uid, StrippableComponent component, ref DragDropDraggedEvent args)
