@@ -2098,7 +2098,7 @@
 # #Misfits Add - M240B GPMG for Tier 3 Legion crafting
 - type: latheRecipe
   id: N14BPLegionWeaponUSHMG
-  result: N14WeaponUSHMG
+  result: N14WeaponHMGcanadian # Sirius Change: removed duplicate N14WeaponUSHMG
   category: N14BlueprintLegionWeaponsT3
   completetime: 16
   requiresBlueprint: true
@@ -2351,7 +2351,7 @@
 # --- Legion Tier 5 Weapons (Scorched Earth) ---
 - type: latheRecipe
   id: N14BPLegionWeaponScorcher
-  result: N14WeaponLegionScorcher
+  result: N14WeaponFlamer # Sirius Change: removed duplicate N14WeaponLegionScorcher
   category: N14BlueprintLegionWeaponsT5
   completetime: 35
   requiresBlueprint: true

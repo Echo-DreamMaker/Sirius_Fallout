@@ -35,6 +35,12 @@ public sealed class PerceptionTraceSystem : EntitySystem
 
     private float _persistenceTime = 3f;
 
+    // #Sirius Perf: motion scan is throttled instead of running every tick over all living mobs,
+    // and scratch lists are reused so the hot path allocates nothing.
+    private const float ScanInterval = 0.05f; // seconds
+    private float _scanAccum;
+    private readonly HashSet<EntityUid> _seen = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -91,10 +97,18 @@ public sealed class PerceptionTraceSystem : EntitySystem
         foreach (var uid in _activeCache)
             _activeTimers.Remove(uid);
 
+        // #Sirius Perf: throttle the full-map motion scan; expired pruning above stays per-tick.
+        _scanAccum += frameTime;
+        if (_scanAccum < ScanInterval)
+            return;
+        _scanAccum = 0f;
+
         // Refresh motion timers from live positions of living mobs.
         var playerPos = _transform.GetMapCoordinates(player.Value);
-        var rangeSq = RevealRadius * RevealRadius;
         var mapId = playerPos.MapId;
+
+        // #Sirius Perf: track which mobs were seen so stale entries can be pruned (was a slow leak).
+        _seen.Clear();
 
         var query = EntityQueryEnumerator<BodyComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var xform))
@@ -110,6 +124,21 @@ public sealed class PerceptionTraceSystem : EntitySystem
             }
 
             _lastPositions[uid] = pos;
+            _seen.Add(uid);
+        }
+
+        // Prune tracked positions for mobs that left the map or were deleted.
+        if (_lastPositions.Count > _seen.Count)
+        {
+            _activeCache.Clear();
+            foreach (var uid in _lastPositions.Keys)
+            {
+                if (!_seen.Contains(uid))
+                    _activeCache.Add(uid);
+            }
+
+            foreach (var uid in _activeCache)
+                _lastPositions.Remove(uid);
         }
     }
 
@@ -157,6 +186,9 @@ public sealed class PerceptionTraceSystem : EntitySystem
     {
         CurrentAlpha = 0f;
         _activeTimers.Clear();
+        _lastPositions.Clear(); // #Sirius Perf
+        _seen.Clear();
+        _scanAccum = 0f;
         _overlayMan.RemoveOverlay(_overlay);
     }
 }

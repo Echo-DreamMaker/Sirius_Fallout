@@ -1433,11 +1433,23 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     /// <summary>#Sirius Add: a healthy super mutant or nightkin never catches these categories.</summary>
     public static bool IsImmuneToCategory(EntityUid uid, SiriusDiseaseCategory category, IEntityManager entities)
     {
+        // #Sirius Add: ghouls and glowing ghouls never catch diseases, viruses,
+        // wound infections or organ diseases.
+        if (IsGhoul(uid, entities))
+            return true;
+
         // #Sirius Change: viruses and wound infections still affect super mutants.
         if (category is not (SiriusDiseaseCategory.Disease or SiriusDiseaseCategory.OrganDisease))
             return false;
 
         return IsSuperMutant(uid, entities);
+    }
+
+    /// <summary>#Sirius Add: ghoul and glowing ghoul species IDs, checked like <see cref="IsSuperMutant"/>.</summary>
+    public static bool IsGhoul(EntityUid uid, IEntityManager entities)
+    {
+        return entities.TryGetComponent(uid, out HumanoidAppearanceComponent? appearance)
+               && (appearance.Species.Id == "Ghoul" || appearance.Species.Id == "GhoulGlowing");
     }
 
     /// <summary>#Sirius Add: both the marker component and the species IDs are checked, because

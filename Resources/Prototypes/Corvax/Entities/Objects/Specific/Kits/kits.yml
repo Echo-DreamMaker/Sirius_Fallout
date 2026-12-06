@@ -624,7 +624,7 @@
   - type: SpawnItemsOnUse
     items:
       - id: N14LegionnaireShield
-      - id: N14WeaponUSHMG # #Misfits Change by BILL CLINTON!: Alternative choice to M60, gives variety.
+      - id: N14WeaponHMGcanadian # #Misfits Change by BILL CLINTON!: Alternative choice to M60, gives variety. # Sirius Change: removed duplicate N14WeaponUSHMG
       - id: Magazine762AmmoBelt # #Misfits Change - replaced GarandEnbloc308
         amount: 1
       - id: ClothingBeltRope
@@ -2234,7 +2234,7 @@
     size: Huge
   - type: SpawnItemsOnUse
     items:
-    - id: N14WeaponUSHMG
+    - id: N14WeaponHMGcanadian # Sirius Change: removed duplicate N14WeaponUSHMG
     - id: Magazine762AmmoBelt
       amount: 2
     - id: SmokeGrenade

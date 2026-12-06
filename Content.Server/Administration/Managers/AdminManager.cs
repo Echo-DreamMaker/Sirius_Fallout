@@ -519,8 +519,11 @@ namespace Content.Server.Administration.Managers
                 && (SiriusDangerousCommands.IsBlockedForNonAdmin(cmdName)
                     || SiriusDangerousCommands.IsSpawnCommand(cmdName)))
             {
-                SiriusDangerousCommands.ReportDangerousCommandAttempt(
-                    session.Name, session.UserId, cmdName, toolshed: false);
+                // #Sirius Change: silently reject harmless permission probes. Only real spawn
+                // attempts are audited; normal players can loot/open/equip without admin-chat spam.
+                if (SiriusDangerousCommands.IsSpawnCommand(cmdName))
+                    SiriusDangerousCommands.ReportDangerousCommandAttempt(
+                        session.Name, session.UserId, cmdName, toolshed: false);
                 return false;
             }
 
@@ -574,8 +577,11 @@ namespace Content.Server.Administration.Managers
                 && (SiriusDangerousCommands.IsBlockedForNonAdmin(name)
                     || SiriusDangerousCommands.IsSpawnCommand(name)))
             {
-                SiriusDangerousCommands.ReportDangerousCommandAttempt(
-                    user.Name, user.UserId, name, toolshed: true);
+                // #Sirius Change: don't spam admin chat/logs for ordinary permission probes such
+                // as delete/setoutfit. Only actual spawn-command attempts are audited.
+                if (SiriusDangerousCommands.IsSpawnCommand(name))
+                    SiriusDangerousCommands.ReportDangerousCommandAttempt(
+                        user.Name, user.UserId, name, toolshed: true);
                 error = new NoPermissionError(command);
                 return false;
             }

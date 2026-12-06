@@ -9,6 +9,7 @@ using Content.Server._Sirius.Dirtiness;
 using Content.Shared._Misfits.Special;
 using Content.Shared._Shitmed.Body.Events;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared._Sirius.Disease;
 using Content.Shared._Sirius.Disease.Components;
 using Content.Shared._Sirius.Dirtiness;
 using Content.Shared.Alert;
@@ -285,6 +286,9 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     public bool InfectPart(EntityUid uid, EntityUid part)
     {
         if (!SiriusDiseaseCharacter.IsEligible(uid, EntityManager))
+            return false;
+        // #Sirius Add: ghouls and glowing ghouls never develop wound infections.
+        if (SiriusDiseaseSystem.IsImmuneToCategory(uid, SiriusDiseaseCategory.Infection, EntityManager))
             return false;
         if (!TryComp<BodyPartComponent>(part, out var partComp) || partComp.Body != uid)
             return false;

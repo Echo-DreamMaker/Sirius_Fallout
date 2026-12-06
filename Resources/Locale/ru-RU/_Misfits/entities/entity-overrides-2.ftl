@@ -526,10 +526,7 @@ ent-MisfitsWastelandMapCartridge = картридж тактической ка�
     .desc = Программа тактического картографирования для Пип-боев и полевых терминалов.
 ent-MisfitsWasterTraderFlatpack = флэтпак каравана Пустоши
     .desc = При развёртывании превращается в караван Пустоши. Внимание: после установки его нельзя переместить.
-ent-MisfitsWeaponRangerPowerArmorLMG = ручной пулемёт силовой брони рейнджера
-    .desc = Ручной пулемёт НКР, закрепляемый на силовой броне. Тяжёлая ствольная коробка и усиленная рукоять предназначены для использования в силовых перчатках.
-ent-MisfitsWeaponRangerPowerArmorPistol = пистолет силовой брони рейнджера
-    .desc = Надёжный пистолет 10 мм, модифицированный для перчаток силовой брони рейнджера НКР.
+# Sirius Change: removed duplicate MisfitsWeaponRangerPowerArmorLMG and MisfitsWeaponRangerPowerArmorPistol.
 ent-MisfitsWendoverMap = карта Уэндовера
     .desc = Выцветшая бумажная карта района Уэндовера. Полезна для навигации по пустоши.
 ent-MisfitsWendoverMapFolded = сложенная карта

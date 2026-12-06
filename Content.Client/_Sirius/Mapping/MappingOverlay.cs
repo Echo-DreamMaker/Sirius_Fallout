@@ -12,7 +12,13 @@ public sealed class MappingOverlay : Overlay
     [Dependency] private readonly IEntityManager _entities = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     private readonly SpriteSystem _sprite;
+    private readonly EntityLookupSystem _lookup;
+    private readonly SharedTransformSystem _transform;
     private readonly Dictionary<EntityUid, Color> _oldColors = new();
+
+    private static readonly Color SelectionFill = Color.FromHex("#3FA7FF33");
+    private static readonly Color SelectionBorder = Color.FromHex("#3FA7FFFF");
+    private static readonly Color SelectionEntityBorder = Color.FromHex("#7FE3FFFF");
 
     private readonly MappingState _state;
     private readonly ShaderInstance _shader;
@@ -24,6 +30,8 @@ public sealed class MappingOverlay : Overlay
         IoCManager.InjectDependencies(this);
 
         _sprite = _entities.System<SpriteSystem>();
+        _lookup = _entities.System<EntityLookupSystem>();
+        _transform = _entities.System<SharedTransformSystem>();
 
         _state = state;
         _shader = _prototypes.Index(UnshadedShader).Instance();
@@ -77,6 +85,29 @@ public sealed class MappingOverlay : Overlay
                     break;
                 }
         }
+
+        // Sirius edit start - multi-entity selection feedback
+        if (_state.TryGetSelectionDrag(out var dragMap, out var dragBox) && dragMap == args.MapId)
+        {
+            handle.DrawRect(dragBox, SelectionFill);
+            handle.DrawRect(dragBox, SelectionBorder, filled: false);
+        }
+
+        if (args.MapId != Robust.Shared.Map.MapId.Nullspace)
+        {
+            foreach (var uid in _state.GetSelectedEntities())
+            {
+                if (!_entities.TryGetComponent<TransformComponent>(uid, out var xform) ||
+                    xform.MapID != args.MapId)
+                {
+                    continue;
+                }
+
+                handle.DrawRect(_lookup.GetWorldAABB(uid, xform), SelectionEntityBorder, filled: false);
+            }
+        }
+        // Sirius edit end
+
         handle.UseShader(null);
     }
 }

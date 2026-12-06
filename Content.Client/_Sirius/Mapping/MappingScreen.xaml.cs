@@ -361,6 +361,7 @@ public sealed partial class MappingScreen : InGameScreen
         EraseEntityButton.Pressed = EraseEntityButton == except;
         EraseDecalButton.Pressed = EraseDecalButton == except;
         EraseTileButton.Pressed = EraseTileButton == except;
+        SelectionButton.Pressed = SelectionButton == except;
 
         EraseRoof.Visible = Roof.Pressed || EraseRoof.Pressed;
     }

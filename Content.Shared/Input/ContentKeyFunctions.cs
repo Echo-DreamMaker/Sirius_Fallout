@@ -141,6 +141,8 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction MappingRemoveDecal = "MappingRemoveDecal";
         public static readonly BoundKeyFunction MappingCancelEraseDecal = "MappingCancelEraseDecal";
         public static readonly BoundKeyFunction MappingOpenContextMenu = "MappingOpenContextMenu";
+        public static readonly BoundKeyFunction MappingCopy = "MappingCopy";
+        public static readonly BoundKeyFunction MappingPaste = "MappingPaste";
 
         // #Misfits Add - Gun keybinds: eject magazine (J) and toggle bolt (L).
         public static readonly BoundKeyFunction EjectMagazine = "EjectMagazine";
