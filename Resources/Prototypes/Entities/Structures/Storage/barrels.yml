@@ -67,6 +67,17 @@
         maxVol: 500
   - type: DrainableSolution
     solution: barrel
+  # Sirius add start — mirror N14 open-barrel setup so rain can fill these.
+  - type: RefillableSolution
+    solution: barrel
+  - type: Spillable
+    solution: barrel
+    spillDelay: 2
+  - type: SiriusRainCollector
+    reagent: Water
+    interval: 10
+    amountPerInterval: 5
+  # Sirius add end
   - type: ReagentTank
 
 # Closed

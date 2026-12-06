@@ -107,3 +107,7 @@ clipping-wild-white-horsenettle-display-name = дикая белая крапи�
 clipping-wild-xander-name = дикий Ксандер
 clipping-wild-xander-noun = вырезки
 clipping-wild-xander-display-name = дикий Ксандер
+
+clipping-wild-punica-name = гранат
+clipping-wild-punica-noun = вырезки
+clipping-wild-punica-display-name = дикий гранат
