@@ -76,8 +76,9 @@ public abstract class ClothingSystem : EntitySystem
             if (_invSystem.TryGetSlotEntity(userEnt, slotDef.Name, out _, userEnt))
                 continue;
 
+            // #Sirius Fix: leave after equipping into an empty slot; otherwise the second pass unequips it again.
             if (_invSystem.TryEquip(userEnt, toEquipEnt, slotDef.Name, true, inventory: userEnt, clothing: toEquipEnt, checkDoafter: true))
-                break;
+                return;
         }
 
         foreach (var slotDef in userEnt.Comp1.Slots)

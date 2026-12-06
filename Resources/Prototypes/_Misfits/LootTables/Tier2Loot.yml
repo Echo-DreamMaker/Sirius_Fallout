@@ -165,7 +165,7 @@
     - !type:EntSelector
       id: N14WeaponShotgunBloodyStick
     - !type:EntSelector
-      id: N14WeaponEnclaveDesertEagle44
+      id: N14WeaponDesertEagle44 # Sirius Change: removed duplicate N14WeaponEnclaveDesertEagle44
     - !type:EntSelector
       id: N14Glock
     - !type:EntSelector

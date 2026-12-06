@@ -3627,7 +3627,7 @@
 #     - !type:CharacterItemGroupRequirement
 #       group: N14LoadoutGuns
 #   items:
-#     - N14WeaponUSHMG
+#     - N14WeaponHMGcanadian # Sirius Change: removed duplicate N14WeaponUSHMG
 
 # - type: loadout
 #   id: N14LoadoutWeaponLMGBren

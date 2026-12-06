@@ -45,7 +45,20 @@ public sealed class CameraFollowSystem : EntitySystem
     /// <summary>Idle (not aiming) shake is this fraction of the full aim-mode shake.</summary>
     private const float IdleShakeScale = 0.5f;
 
+    // #Sirius Perf: aim-camera networked sync is throttled instead of fired every rendered frame.
+    // The rendered eye is already smoothed per-frame on the client, so flooding the server with a
+    // predictive ChangeCamOffsetEvent + Dirty every frame only adds CPU/network churn, PVS rebuilds
+    // and offset echo jitter. We sync at most this often, and only when the offset actually moved.
+    private const float CamSyncInterval = 1f / 15f;       // seconds between networked syncs
+    private const float CamSyncEpsilonSq = 1e-4f;         // squared world units; ignore tiny changes
+
     private readonly Dictionary<EntityUid, Vector2> _velocities = new();
+
+    /// <summary>Seconds accumulated since the last networked camera-offset sync.</summary>
+    private float _syncAccum;
+
+    /// <summary>Last offset pushed to the shared/networked <see cref="CameraFollowComponent.Offset"/>.</summary>
+    private Vector2 _lastSyncedOffset;
 
     /// <summary>
     /// Shake displacement currently sitting on the rendered eye. Both aim (absolute
@@ -96,6 +109,9 @@ public sealed class CameraFollowSystem : EntitySystem
             || !followComponent.Enabled)
         {
             _velocities.Remove(player.Value);
+            // #Sirius Perf: reset throttled sync so re-entering aim mode syncs immediately.
+            _syncAccum = CamSyncInterval;
+            _lastSyncedOffset = Vector2.Zero;
             ApplyIdleShake(player.Value, frameTime);
             return;
         }
@@ -152,8 +168,10 @@ public sealed class CameraFollowSystem : EntitySystem
             var arrivedEye = _manager.CurrentEye;
             if (arrivedEye != null)
                 arrivedEye.Offset = eyeComponent.Offset - followComponent.Offset + desired + shake;
+            // #Sirius Perf: only push a networked sync if we actually moved; force it so the
+            // server's PVS/eye offset lands exactly on the settled target.
             if (dist > 0f && (desired - followComponent.Offset).LengthSquared() > 1e-6f)
-                RaisePredictiveEvent(new ChangeCamOffsetEvent { Offset = desired });
+                SyncCamOffset(player.Value, desired, frameTime, force: true);
             return;
         }
 
@@ -192,10 +210,32 @@ public sealed class CameraFollowSystem : EntitySystem
         if ((offset - followComponent.Offset).LengthSquared() < 1e-6f)
             return;
 
-        RaisePredictiveEvent(new ChangeCamOffsetEvent
+        // #Sirius Perf: throttled + delta-gated networked sync (was a predictive event every frame).
+        SyncCamOffset(player.Value, offset, frameTime, force: false);
+    }
+
+    /// <summary>
+    /// #Sirius Perf: pushes the camera offset to the shared/networked
+    /// <see cref="CameraFollowComponent.Offset"/> at most every <see cref="CamSyncInterval"/>
+    /// seconds and only when it moved more than <see cref="CamSyncEpsilonSq"/>. Rendering is
+    /// already smoothed per-frame on the client, so this only keeps server PVS/eye offset
+    /// roughly in sync without flooding the network or re-dirtying every frame.
+    /// </summary>
+    private void SyncCamOffset(EntityUid player, Vector2 offset, float frameTime, bool force)
+    {
+        _syncAccum += frameTime;
+
+        if (!force)
         {
-            Offset = offset
-        });
+            if (_syncAccum < CamSyncInterval)
+                return;
+            if ((offset - _lastSyncedOffset).LengthSquared() < CamSyncEpsilonSq)
+                return;
+        }
+
+        _syncAccum = 0f;
+        _lastSyncedOffset = offset;
+        RaisePredictiveEvent(new ChangeCamOffsetEvent { Offset = offset });
     }
 
     /// <summary>

@@ -241,7 +241,7 @@ namespace Content.Server.Kitchen.EntitySystems
             var state = new ReagentGrinderInterfaceState(
                 isBusy,
                 outputContainer.HasValue,
-                this.IsPowered(uid, EntityManager),
+                IsPoweredOrUnpowered(uid), // #Sirius Fix: grinders without a power receiver count as powered.
                 canJuice,
                 canGrind,
                 grinderComp.AutoMode,
@@ -253,10 +253,19 @@ namespace Content.Server.Kitchen.EntitySystems
 
         private void OnStartMessage(Entity<ReagentGrinderComponent> entity, ref ReagentGrinderStartMessage message)
         {
-            if (!this.IsPowered(entity.Owner, EntityManager) || HasComp<ActiveReagentGrinderComponent>(entity))
+            // #Sirius Fix: manual mode must work on grinders without an ApcPowerReceiver (e.g. N14MortarpestleGrinder).
+            if (!IsPoweredOrUnpowered(entity.Owner) || HasComp<ActiveReagentGrinderComponent>(entity))
                 return;
 
             DoWork(entity.Owner, entity.Comp, message.Program);
+        }
+
+        /// <summary>
+        /// #Sirius Fix: grinders with no power requirement are always "powered"; powered machines need an active receiver.
+        /// </summary>
+        private bool IsPoweredOrUnpowered(EntityUid uid)
+        {
+            return !TryComp<ApcPowerReceiverComponent>(uid, out var receiver) || receiver.Powered;
         }
 
         private void OnEjectChamberAllMessage(Entity<ReagentGrinderComponent> entity, ref ReagentGrinderEjectChamberAllMessage message)

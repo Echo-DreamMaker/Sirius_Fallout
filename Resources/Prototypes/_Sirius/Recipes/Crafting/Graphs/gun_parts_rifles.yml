@@ -5088,13 +5088,7 @@
               name: standard 44 barrel
               icon: {sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi, state: barrel}
               doAfter: 2
-        - to: seat_grip_pistol_slide_light_44_advanced
-          steps:
-            - tag: N14PartBarrel44Advanced
-              store: craft_barrel
-              name: advanced 44 barrel
-              icon: {sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi, state: barrel}
-              doAfter: 2
+# Sirius Change: removed advanced 44 pistol seat used only by duplicate N14WeaponEnclaveDesertEagle44.
     - node: seat_grip_pistol_slide_light
       entity: IncompleteN14WeaponPartFramePistol
       edges:
@@ -5448,27 +5442,7 @@
                 - !type:EmptyContainer
                   container: craft_barrel
                   pickup: true
-    - node: seat_grip_pistol_slide_light_44_advanced
-      entity: IncompleteN14WeaponPartFramePistol
-      edges:
-        - to: done_N14WeaponEnclaveDesertEagle44
-          steps:
-            - tag: N14MagazinePistol44
-              store: craft_magazine
-              name: 44 magazine
-              doAfter: 2
-            - tool: Screwing
-              doAfter: 2
-              examine: misfits-weapon-step-stock-assemble
-        - to: sec_grip_pistol_slide_light
-          steps:
-            - tool: Prying
-              doAfter: 1.5
-              examine: misfits-weapon-step-barrel-pry
-              completed:
-                - !type:EmptyContainer
-                  container: craft_barrel
-                  pickup: true
+# Sirius Change: removed seat used only by duplicate N14WeaponEnclaveDesertEagle44.
     - node: done_N14WeaponPistol9mm
       entity: N14WeaponPistol9mm
       edges:
@@ -5901,33 +5875,7 @@
                 - !type:EmptyItemSlot
                   slot: gun_chamber
                   pickup: true
-    - node: done_N14WeaponEnclaveDesertEagle44
-      entity: N14WeaponEnclaveDesertEagle44
-      edges:
-        - to: seat_grip_pistol_slide_light_44_advanced
-          conditions:
-            - !type:ContainerEmpty
-              container: gun_magazine
-              examineText: misfits-weapon-need-empty-magazine
-            - !type:ContainerEmpty
-              container: gun_chamber
-              examineText: misfits-weapon-need-empty-chamber
-          steps:
-            - tool: Screwing
-              doAfter: 2
-              examine: misfits-weapon-step-stock-disassemble
-        - to: done_N14WeaponEnclaveDesertEagle44
-          steps:
-            - tool: Prying
-              doAfter: 2
-              examine: misfits-weapon-step-final-pry
-              completed:
-                - !type:EmptyItemSlot
-                  slot: gun_magazine
-                  pickup: true
-                - !type:EmptyItemSlot
-                  slot: gun_chamber
-                  pickup: true
+# Sirius Change: removed construction node for duplicate N14WeaponEnclaveDesertEagle44.
 #MARK: revolver frame
 - type: constructionGraph
   id: N14WeaponPartFrameRevolverGraph

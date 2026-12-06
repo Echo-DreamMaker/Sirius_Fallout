@@ -16,14 +16,20 @@ namespace Content.Client.Forensics
         {
             base.Update(frameTime);
 
+            // #Sirius Perf: resolve the scent tracker once, not once per entity; skip the scan entirely if inactive.
+            if (!TryComp<ScentTrackerComponent>(_playerManager.LocalEntity, out var scentcomp)
+                || scentcomp.Scent == string.Empty)
+                return;
+
+            var scent = scentcomp.Scent;
+            var now = _timing.CurTime;
+
             var query = AllEntityQuery<ForensicsComponent>();
             while (query.MoveNext(out var uid, out var comp))
-                if (TryComp<ScentTrackerComponent>(_playerManager.LocalEntity, out var scentcomp)
-                    && scentcomp.Scent != string.Empty
-                    && scentcomp.Scent == comp.Scent
-                    && _timing.CurTime > comp.TargetTime)
+                if (scent == comp.Scent
+                    && now > comp.TargetTime)
                 {
-                    comp.TargetTime = _timing.CurTime + TimeSpan.FromSeconds(1.0f);
+                    comp.TargetTime = now + TimeSpan.FromSeconds(1.0f);
                     Spawn("ScentTrackEffect", _transform.GetMapCoordinates(uid).Offset(_random.NextVector2(0.25f)));
                 }
         }

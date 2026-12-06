@@ -379272,7 +379272,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 30.5,84.5
-- proto: MisfitsWeaponRangerPowerArmorPistol
+- proto: N14WeaponPistol10mm
   entities:
   - uid: 365
     components:
