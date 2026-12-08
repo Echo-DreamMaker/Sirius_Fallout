@@ -11,9 +11,8 @@
         - BrotherhoodOfSteel
     - !type:CharacterJobRequirement
       jobs:
-        - BoSMidKnight
+        #Sirius Change: Рыцарь Братства и Рыцарь-сержант Братства больше не получают T-45 силовую броню
         - BoSHeadKnight
-        - BoSKnight
 
   items:
     - N14ClothingOuterPowerArmorT45

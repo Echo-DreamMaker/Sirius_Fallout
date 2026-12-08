@@ -74,11 +74,7 @@
     mask: N14ClothingMaskBrownMask
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingShoesKaligi
-    head: N14ClothingHeadHatLegionHood #Misfits Change /Tweak/: Uses the renamed vexillarius helmet (LegionHood ID)
-    outerClothing: N14ClothingOuterLegionnaireVexillariusArmor
     gloves: N14ClothingHandsGlovesTribal
-    belt: N14Gladius
-    suitstorage: N14PilumSpear
     id: N14IDLegionaryMedalVexillarius
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

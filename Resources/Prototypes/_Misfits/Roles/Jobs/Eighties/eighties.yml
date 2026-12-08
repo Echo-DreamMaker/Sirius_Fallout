@@ -50,11 +50,9 @@
     bandage: NCClothingBandageRaiders
     gloves: N14ClothingHandsGlovesBlackBiker
     jumpsuit: MisfitsClothingTheBlockPants
-    outerClothing: MisfitsClothingOuterTheBlockArmor
     mask: MisfitsClothingTheBlockMask
     shoes: ClothingShoesBootsJack
     neck: ClothingNeckBlackScarf
-    head: N14ClothingHeadHatBeanie
     ears: MisfitsClothingHeadsetEighties
     back: N14ClothingBackpackMilitary
     pocket2: VehicleKeyMotorbike
@@ -114,11 +112,9 @@
     bandage: NCClothingBandageRaiders
     gloves: N14ClothingHandsGlovesBlackBiker
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
-    outerClothing: MisfitsClothingOuterEightiesArmorHeavyElite
     ears: MisfitsClothingHeadsetEighties
     shoes: ClothingShoesBootsJack
     neck: ClothingNeckBlackScarf
-    head: N14ClothingHeadHatBeanie
     back: N14ClothingBackpackMilitary
     pocket2: VehicleKeyMotorbike
     belt: ClothingBeltMilitary
@@ -176,10 +172,8 @@
     bandage: NCClothingBandageRaiders
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
     gloves: N14ClothingHandsGlovesBlackBiker
-    outerClothing: MisfitsClothingOuterEightiesArmorHeavy
     shoes: ClothingShoesBootsJack
     neck: ClothingNeckBlackScarf
-    head: N14ClothingHeadHatBeanie
     ears: MisfitsClothingHeadsetEighties
     back: N14ClothingBackpackMilitary
     pocket2: VehicleKeyMotorbike
@@ -238,10 +232,8 @@
     bandage: NCClothingBandageRaiders
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
     gloves: N14ClothingHandsGlovesBlackBiker
-    outerClothing: MisfitsClothingOuterEightiesArmorHeavyBoss
     shoes: ClothingShoesBootsJack
     neck: ClothingNeckBlackScarf
-    head: N14ClothingHeadHatBeanie
     ears: MisfitsClothingHeadsetEighties
     back: N14ClothingBackpackMilitary
     pocket2: VehicleKeyMotorbike
@@ -297,10 +289,8 @@
     bandage: NCClothingBandageRaiders
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
     gloves: N14ClothingHandsGlovesBlackBiker
-    outerClothing: MisfitsClothingOuterEightiesArmor
     shoes: ClothingShoesBootsJack
     neck: ClothingNeckBlackScarf
-    head: N14ClothingHeadHatBeanie
     ears: MisfitsClothingHeadsetEighties
     back: N14ClothingBackpackMilitary
     belt: ClothingBeltMilitary

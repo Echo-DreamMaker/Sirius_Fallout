@@ -44,8 +44,9 @@
   - sprite: DeltaV/Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: vulp_wag-tip
 
-# 5. Virus: furry virus. Admin-panel punishment only; 2.5% spread within 3 tiles.
+# 5. Virus: furry virus. Admin-panel punishment only; halved spread within 3 tiles.
 # #Sirius Add: OwOAccent turns '!' into kaomoji and r/l into w; severe grows vulp ears and tail.
+# #Sirius Change: at lethal progression, 50% transform into Vulpkanin instead of killing.
 - type: siriusDisease
   id: SiriusFurryVirus
   name: sirius-disease-furry-name
@@ -76,7 +77,13 @@
   - !type:SiriusDiseaseFurryMarkingEffect
     markings: [SiriusFurryEar, SiriusFurryTail]
     stages: [2]
+  - !type:SiriusDiseaseSpeciesMutationEffect
+    species: Vulpkanin
+    probability: 0.5
+    insteadOfDeath: true
+    grantImmunity: true
   cures:
   - !type:SiriusReagentCure
     reagent: Theobromine
-    minAmount: 10
+    #Sirius Change: 3 units are enough to cure the furry virus.
+    minAmount: 3

@@ -78,11 +78,7 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatFilled
-    head: N14ClothingHeadHatDeanVeteranHelmet
     gloves: N14ClothingHandsGlovesTribal
-    outerClothing: MisfitsLegionVeteranDecanusArmor # #Misfits Tweak: T7 armor (0.60/0.55) — Veteran Decanus, top Legion enlisted
-    belt: N14Gladius
-    pocket2: N14WeaponPistol10mmPipe
     id: N14IDLegionaryMedalVeteranDecanus
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

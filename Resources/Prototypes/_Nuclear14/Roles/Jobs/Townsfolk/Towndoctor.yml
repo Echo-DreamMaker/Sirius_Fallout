@@ -47,7 +47,6 @@
     shoes: N14ClothingShoesBlack
     gloves: N14ClothingHandsGlovesNitrile
     id: N14IDDoctorTown
-    outerClothing: N14ClothingOuterCoatLab
     pocket2: N14HandheldHealthAnalyzer # #Misfits Add - town doctors should spawn with health analyzer
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
   satchel: N14ClothingBackpackSatchelWastelanderFilled

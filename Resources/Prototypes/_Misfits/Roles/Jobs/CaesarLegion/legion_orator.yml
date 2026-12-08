@@ -72,11 +72,7 @@
     neck: MisfitsOptioScarf
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingShoesKaligi
-    head: N14ClothingHeadHatLegionHood
-    outerClothing: N14ClothingOuterLegionnaireOratorArmor
     gloves: N14ClothingHandsGlovesTribal
-    belt: N14Gladius
-    suitstorage: N14PilumSpear
     id: N14IDLegionaryMedalOrator
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

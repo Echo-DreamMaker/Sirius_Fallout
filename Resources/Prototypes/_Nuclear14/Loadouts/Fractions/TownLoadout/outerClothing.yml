@@ -1,18 +1,8 @@
-# Sirius Add: every Town Guard armor/clothing kit for Town Sheriff and Town Deputy.
-- type: loadout
-  id: SiriusLoadoutTownGuardKits
-  category: Outer
-  cost: 2
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - TownSheriff
-        - TownDeputy
-  items:
-    - TownGuardKits
+# Sirius Change: наборы стражи заменены на отдельные вещи; броня (outerClothing) здесь,
+# остальные предметы наборов - в лодаутах Шерифа/Помощника по соответствующим категориям.
 
 - type: loadout
-  id: SiriusLoadoutTownGuardCere
+  id: SiriusLoadoutTownGuardCereArmor
   category: Outer
   cost: 2
   requirements:
@@ -21,10 +11,10 @@
         - TownSheriff
         - TownDeputy
   items:
-    - KitTownGuard_Cere
+    - N14ClothingOuterTownGuardCoat
 
 - type: loadout
-  id: SiriusLoadoutTownGuardPatrol
+  id: SiriusLoadoutTownGuardPatrolArmor
   category: Outer
   cost: 2
   requirements:
@@ -33,10 +23,12 @@
         - TownSheriff
         - TownDeputy
   items:
-    - KitTownGuard_Patr
+    - N14ClothingOuterTownGuardLight
+
+#Sirius Fix: removed duplicate Guard light armor loadout; SiriusLoadoutTownGuardPatrolArmor already provides it.
 
 - type: loadout
-  id: SiriusLoadoutTownGuardLawbringer
+  id: SiriusLoadoutTownGuardBreacherArmor
   category: Outer
   cost: 2
   requirements:
@@ -45,28 +37,6 @@
         - TownSheriff
         - TownDeputy
   items:
-    - KitTownGuard_Lawb
+    - N14ClothingOuterTownGuardRiot
 
-- type: loadout
-  id: SiriusLoadoutTownGuardBreacher
-  category: Outer
-  cost: 2
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - TownSheriff
-        - TownDeputy
-  items:
-    - KitTownGuard_Brea
-
-- type: loadout
-  id: SiriusLoadoutTownGuardRiot
-  category: Outer
-  cost: 2
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - TownSheriff
-        - TownDeputy
-  items:
-    - KitTownGuard_Riot
+#Sirius Fix: removed duplicate Guard riot armor loadout; SiriusLoadoutTownGuardBreacherArmor already provides it.

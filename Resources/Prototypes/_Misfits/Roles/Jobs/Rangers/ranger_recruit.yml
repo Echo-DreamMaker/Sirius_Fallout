@@ -37,7 +37,6 @@
   subGear: # Sirius Change - SuperMutant/Nightkin roundstart armor
   - SuperMutantNCRPatrolRangerGear
   equipment:
-    head: N14ClothingHeadHatNCRPatrolRangerCampaign # Misfits Tweak - patrol rangers are given a campaign hat.
     back: N14ClothingBackpackMilitary # Corvax-Change
     jumpsuit: N14ClothingUniformNCRPatrolRanger
     ears: MisfitsClothingHeadsetNCRRanger
@@ -46,7 +45,6 @@
     gloves: N14ClothingHandsGlovesBlackLeather
     pocket1: MagazineBox45-70
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: N14ClothingOuterNCRPatrolRangerArmorVariant # Misfits Change - patrol rangers will start with a unique sidegrade.
     id: N14IDBadgeNCRDesertRangerRecruit
   innerClothingSkirt: N14ClothingUniformNCRPatrolRanger #placeholder
   satchel: N14ClothingBackpackSatchelMilitaryFilled

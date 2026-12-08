@@ -54,7 +54,6 @@
     ears: N14ClothingHeadsetNCR
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingOfficerUniformNCRDesert
-    outerClothing: MisfitsNCRHeavyTrooperLeadPowerArmorT51
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.

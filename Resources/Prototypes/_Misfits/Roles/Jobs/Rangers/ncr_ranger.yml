@@ -49,8 +49,6 @@
     eyes: ClothingEyesGlassesSunglasses
     neck: N14ClothingNeckCloakRangerPoncho
     pocket1: MagazineBox45-70
-    outerClothing: N14ClothingOuterRangerArmor
-    head: N14ClothingHeadHatRanger
     id: N14IDBadgeNCRRanger
     back: N14ClothingBackpackMilitary # Corvax-Change
   innerClothingSkirt: N14ClothingUniformRangerV3 #placeholder

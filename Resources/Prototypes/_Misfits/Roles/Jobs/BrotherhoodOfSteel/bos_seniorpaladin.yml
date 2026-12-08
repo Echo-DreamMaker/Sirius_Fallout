@@ -46,7 +46,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSRed  #Misfits Change /Tweak/: New consolidated BoS gear
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatFilled
-    outerClothing: N14ClothingOuterPowerArmorT60BOS # #Misfits Change - Senior Paladin now wears BOS T60 with Brotherhood tactical HUD helmet
     hands: N14ClothingHandsGlovesCombat
     id: N14IDBrotherhoodOfSteelHolotagSeniorPaladin
     ears: N14ClothingHeadsetBrotherhoodOfSteel

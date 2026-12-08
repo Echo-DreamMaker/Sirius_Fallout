@@ -40,11 +40,9 @@
   id: NCRMilitaryPoliceRecruitGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRSidecap
     ears: N14ClothingHeadsetNCR
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingMPUniformNCRDesert
-    outerClothing: MisfitsNCRMPRecruitArmor
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses

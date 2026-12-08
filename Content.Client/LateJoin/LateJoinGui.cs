@@ -232,6 +232,11 @@ namespace Content.Client.LateJoin
                             continue;
 
                         var job = _prototypeManager.Index<JobPrototype>(jobId);
+
+                        // #Sirius Change: скрытые роли (setPreference: false) не показываются игрокам.
+                        if (!job.SetPreference)
+                            continue;
+
                         var jobWhitelisted = _jobRequirements.IsJobWhitelisted(job.ID);
 
                         // #Sirius Change: keep WL-gated jobs visible; unavailable jobs are locked instead of hidden.

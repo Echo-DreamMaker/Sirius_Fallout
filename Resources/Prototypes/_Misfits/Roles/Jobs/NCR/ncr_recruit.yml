@@ -34,7 +34,6 @@
   id: NCRCadetGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRSidecap
     ears: N14ClothingHeadsetNCR # #Misfits Add - NCR radio earpiece
     back: N14ClothingBackpackNCR # Corvax-Change
     jumpsuit: N14ClothingUniformNCRDesert # Corvax-Change

@@ -39,7 +39,6 @@
   - SuperMutantNCRFieldRangerGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatRangerB # Misfits Tweak - field rangers use the lighter ranger hat variant
     back: N14ClothingBackpackMilitary # Corvax-Chande
     jumpsuit: N14ClothingUniformRangerV2
     ears: MisfitsClothingHeadsetNCRRanger
@@ -49,7 +48,6 @@
     mask: ClothingMaskGasRangerDesert
     pocket1: MagazineBox45-70
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: N14ClothingOuterRangerFieldArmor # Misfits Tweak - reserve desert combat armor for veteran-tier rangers
     id: N14IDBadgeNCRDesertRanger
   innerClothingSkirt: N14ClothingUniformRangerV1 #placeholder
   satchel: N14ClothingBackpackSatchelMilitaryFilled

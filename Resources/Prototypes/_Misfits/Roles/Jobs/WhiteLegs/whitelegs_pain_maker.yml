@@ -36,14 +36,10 @@
     wallet: N14Wallet
     bandage: NCClothingBandageRaiders
     jumpsuit: M14ClothingUniformWhiteLegsUniform
-    outerClothing: MisfitsClothingOuterWhiteLegsArmor
     shoes: N14ClothingShoesRaider
     neck: ClothingNeckBlackScarf
-    head: N14ClothingHeadHatBeanie
     ears: MisfitsClothingHeadsetWastelandScrap
     back: N14ClothingBackpackMilitary
-    suitstorage: N14WeaponShotgunSawedOff
-    pocket1: N14TribalKnife
   storage:
     back:
     - N14BoxPlasticFilledWastelander

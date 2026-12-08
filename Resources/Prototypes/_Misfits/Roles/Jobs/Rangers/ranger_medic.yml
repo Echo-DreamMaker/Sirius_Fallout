@@ -47,7 +47,6 @@
   - SuperMutantNCRRangerMedicGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRBeretMedic
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformNCRMedicVariant
     ears: MisfitsClothingHeadsetNCRRanger
@@ -56,7 +55,6 @@
     gloves: N14ClothingHandsGlovesBlackLeather
     pocket1: N14Stimpak
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: N14ClothingOuterRangerFieldArmor
     id: N14IDBadgeNCRDesertRanger
   innerClothingSkirt: N14ClothingUniformNCRMedicVariant
   satchel: N14ClothingBackpackSatchelMilitaryFilled

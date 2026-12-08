@@ -1,7 +1,7 @@
 <Document>
 # Оружие
 
-[textlink="Открыть полную страницу вики" link="https://wiki.misfitsystems.net/index.php/Weapons"/]
+[textlink="Открыть полную страницу вики" link="https://siriusfallout.miraheze.org/wiki/Weapons"/]
 
 ## Оружие и боеприпасы
 
@@ -12,13 +12,13 @@
 <Table Columns="2">
   <Box>[bold]Категория[/bold]</Box>
   <Box>[bold]Описание[/bold]</Box>
-  <Box>[textlink="[bold]Дальнобойное оружие[/bold]" link="https://wiki.misfitsystems.net/index.php/Ranged_Weapons"/]</Box>
+  <Box>[textlink="[bold]Дальнобойное оружие[/bold]" link="https://siriusfallout.miraheze.org/wiki/Ranged_Weapons"/]</Box>
   <Box>Огнестрельное оружие, энергетические ружья и тяжёлое вооружение.</Box>
-  <Box>[textlink="[bold]Оружие ближнего боя[/bold]" link="https://wiki.misfitsystems.net/index.php/Melee_Weapons"/]</Box>
+  <Box>[textlink="[bold]Оружие ближнего боя[/bold]" link="https://siriusfallout.miraheze.org/wiki/Melee_Weapons"/]</Box>
   <Box>Ножи, дубинки, копья и прочее снаряжение для ближнего боя.</Box>
-  <Box>[textlink="[bold]Взрывчатка[/bold]" link="https://wiki.misfitsystems.net/index.php/Explosives"/]</Box>
+  <Box>[textlink="[bold]Взрывчатка[/bold]" link="https://siriusfallout.miraheze.org/wiki/Explosives"/]</Box>
   <Box>Гранаты, пусковые установки, мины и подрывные инструменты.</Box>
-  <Box>[textlink="[bold]Прочее оружие[/bold]" link="https://wiki.misfitsystems.net/index.php/Other_Weapons"/]</Box>
+  <Box>[textlink="[bold]Прочее оружие[/bold]" link="https://siriusfallout.miraheze.org/wiki/Other_Weapons"/]</Box>
   <Box>Разнообразное и специализированное оружие.</Box>
 </Table>
 

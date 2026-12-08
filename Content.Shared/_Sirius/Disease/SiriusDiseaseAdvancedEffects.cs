@@ -210,14 +210,22 @@ public sealed partial class SiriusDiseaseBloodMutationEffect : SiriusDiseaseEffe
 }
 
 /// <summary>
-/// #Sirius Add: severe-stage chance to replace the character's species with a super mutant.
-/// The virus is removed when this happens, so the mutation is an alternative to death.
+/// #Sirius Add: chance to replace the character's species. The virus is removed when this happens;
+/// <see cref="InsteadOfDeath"/> can make the mutation replace lethal progression instead of a severe-stage roll.
 /// </summary>
 [DataDefinition]
 public sealed partial class SiriusDiseaseSpeciesMutationEffect : SiriusDiseaseEffect
 {
     [DataField(required: true)]
     public string Species { get; private set; } = "SuperMutant";
+
+    /// <summary>#Sirius Add: at lethal progression, this chance replaces death with a species mutation.</summary>
+    [DataField]
+    public bool InsteadOfDeath { get; private set; }
+
+    /// <summary>#Sirius Add: successful mutation can grant permanent immunity to this disease.</summary>
+    [DataField]
+    public bool GrantImmunity { get; private set; }
 }
 
 /// <summary>

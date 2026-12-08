@@ -13,7 +13,6 @@ public sealed class MappingOverlay : Overlay
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     private readonly SpriteSystem _sprite;
     private readonly EntityLookupSystem _lookup;
-    private readonly SharedTransformSystem _transform;
     private readonly Dictionary<EntityUid, Color> _oldColors = new();
 
     private static readonly Color SelectionFill = Color.FromHex("#3FA7FF33");
@@ -31,7 +30,6 @@ public sealed class MappingOverlay : Overlay
 
         _sprite = _entities.System<SpriteSystem>();
         _lookup = _entities.System<EntityLookupSystem>();
-        _transform = _entities.System<SharedTransformSystem>();
 
         _state = state;
         _shader = _prototypes.Index(UnshadedShader).Instance();

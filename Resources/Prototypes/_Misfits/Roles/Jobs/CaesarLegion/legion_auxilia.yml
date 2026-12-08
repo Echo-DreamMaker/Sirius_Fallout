@@ -40,11 +40,8 @@
     mask: N14ClothingMaskBrownMask
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsLeather
-    head: N14ClothingHeadHatTribalOutcastHood
     gloves: N14ClothingHandsGlovesTribal
     belt: ClothingBeltMedical
-    outerClothing: N14ClothingOuterLegionnaireRecruitArmor
-    pocket1: N14WeaponPistol45Colt
     pocket2: N14Hydra
     id: N14IDLegionaryBadge
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther

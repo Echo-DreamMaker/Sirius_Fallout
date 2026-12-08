@@ -19,7 +19,6 @@
 - type: startingGear
   id: ChineseRiflemanGear
   equipment:
-    head: N14ClothingHeadHatChineseHelmet
     back: N14ClothingBackpackMilitaryFilled
     mask: N14ClothingMaskWhiteBalaclava
     eyes: N14ClothingEyesGlassesGoggles
@@ -27,8 +26,6 @@
     jumpsuit: N14ClothingUniformJumpsuitChinese
     shoes: N14ClothingBootsLeather
     gloves: N14ClothingHandsGlovesLeather
-    outerClothing: N14ClothingOuterVestChinese
-    pocket2: N14CombatKnife
 
 - type: playTimeTracker
   id: ChineseRifleman

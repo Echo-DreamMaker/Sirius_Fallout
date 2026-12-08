@@ -77,10 +77,7 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsLegate
-    head: N14ClothingHeadHatLegateHelmet
     gloves: N14ClothingHandsGlovesLegate
-    outerClothing: N14ClothingOuterLegateArmor
-    belt: N14Gladius
     id: N14IDLegionaryMedalLegate
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

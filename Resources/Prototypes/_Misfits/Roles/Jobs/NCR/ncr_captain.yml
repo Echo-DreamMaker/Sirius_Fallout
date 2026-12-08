@@ -53,11 +53,9 @@
   id: NCRCommanderGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRBeretOfficer
     ears: MisfitsClothingHeadsetNCRMaster
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingOfficerUniformNCRDesert
-    outerClothing: MisfitsClothingOuterNCRTrenchCoat
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses

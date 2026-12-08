@@ -50,8 +50,6 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsBlack
-    head: N14ClothingHeadHatBaseballHelmet # #Misfits Change /Tweak/: Veteran Legionary wears a baseball helmet
-    outerClothing: N14ClothingOuterLegionnaireVeteranArmor
     gloves: N14ClothingHandsGlovesTribal
     id: N14IDLegionaryMedalSilver2
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther

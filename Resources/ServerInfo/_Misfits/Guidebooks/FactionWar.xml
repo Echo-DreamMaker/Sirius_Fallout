@@ -1,7 +1,7 @@
 <Document>
 # Война фракций
 
-[textlink="Открыть полную страницу вики" link="https://wiki.misfitsystems.net/index.php/Faction%20War"/]
+[textlink="Открыть полную страницу вики" link="https://siriusfallout.miraheze.org/wiki/Faction%20War"/]
 
 <p>◈ Война фракций ◈ Система объявления и ведения боевых действий ◈</p>
 <p>Система [bold]войны фракций[/bold] позволяет подходящим фракциям официально объявлять войну друг другу во время раунда. Войны структурированы — у них есть подготовка, длительность и завершение. Это не смертельные схватки без правил. Это организованные конфликты с правилами, командами и последствиями.</p>
@@ -37,13 +37,13 @@
   <Box>[bold]Команда[/bold]</Box>
   <Box>[bold]Описание[/bold]</Box>
   <Box>[bold]Кто может использовать[/bold]</Box>
-  <Box>/war <faction> <reason></Box>
+  <Box>/war (faction) (reason)</Box>
   <Box>Объявить войну другой фракции. Причина ([italic]casus belli[/italic]) должна содержать не менее [bold]5 слов[/bold].</Box>
   <Box>Самый высокопоставленный участник фракции, находящийся в сети</Box>
   <Box>/warjoin</Box>
   <Box>Присоединиться к ожидающей войне в течение 5-минутного этапа подготовки.</Box>
   <Box>Любой член участвующей фракции</Box>
-  <Box>/ceasefire <faction></Box>
+  <Box>/ceasefire (faction)</Box>
   <Box>Досрочно завершить активную войну по взаимному согласию.</Box>
   <Box>Только самый высокопоставленный участник в сети</Box>
 </Table>
@@ -53,9 +53,9 @@
 <Table Columns="2">
   <Box>[bold]Команда[/bold]</Box>
   <Box>[bold]Описание[/bold]</Box>
-  <Box>/warend <aggressor> <target></Box>
+  <Box>/warend (aggressor) (target)</Box>
   <Box>Принудительно завершить войну между двумя фракциями.</Box>
-  <Box>/forcewar <aggressor> <target> [reason]</Box>
+  <Box>/forcewar (aggressor) (target) (reason)</Box>
   <Box>Принудительно начать войну, обходя перерывы и требования к рангу.</Box>
 </Table>
 

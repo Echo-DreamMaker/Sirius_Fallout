@@ -1,0 +1,3537 @@
+# Sirius Add: верхняя одежда, головные уборы и оружие из startingGear перенесены в лодаут ровно тем ролям, у которых они были.
+
+- type: loadout
+  id: SiriusRoleGearBoSArchivistN14ClothingScribeBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSArchivist
+  items:
+    - N14ClothingScribeBeret
+
+- type: loadout
+  id: SiriusRoleGearBoSWestElderCommanderMisfitsClothingOuterBrotherhoodElderBomber
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSWestElderCommander
+  items:
+    - MisfitsClothingOuterBrotherhoodElderBomber
+
+- type: loadout
+  id: SiriusRoleGearBoSHeadKnightN14ClothingHeadKnightBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSHeadKnight
+  items:
+    - N14ClothingHeadKnightBeret
+
+- type: loadout
+  id: SiriusRoleGearBoSHeadKnightMisfitsBoSHeadKnightArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSHeadKnight
+  items:
+    - MisfitsBoSHeadKnightArmor
+
+- type: loadout
+  id: SiriusRoleGearBoSMidPaladinCommanderN14ClothingPaladinBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidPaladinCommander
+  items:
+    - N14ClothingPaladinBeret
+
+- type: loadout
+  id: SiriusRoleGearBoSMidPaladinCommanderN14ClothingOuterPowerArmorWashT51Elite
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidPaladinCommander
+  items:
+    - N14ClothingOuterPowerArmorWashT51Elite
+
+- type: loadout
+  id: SiriusRoleGearBoSWestScribeN14ClothingScribeBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSWestScribe
+  items:
+    - N14ClothingScribeBeret
+
+- type: loadout
+  id: SiriusRoleGearBoSHonorGuardN14ClothingPaladinBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSHonorGuard
+  items:
+    - N14ClothingPaladinBeret
+
+- type: loadout
+  id: SiriusRoleGearBoSHonorGuardMisfitsClothingOuterPowerArmorBoS509HonorGuard
+  category: Outer
+  cost: 12
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSHonorGuard
+  items:
+    - MisfitsClothingOuterPowerArmorBoS509HonorGuard
+
+- type: loadout
+  id: SiriusRoleGearBoSInitiateN14ClothingOuterMBoSInitiateArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSInitiate
+  items:
+    - N14ClothingOuterMBoSInitiateArmor
+
+- type: loadout
+  id: SiriusRoleGearBoSKnightN14ClothingHeadHatCapkhighBoS
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSKnight
+  items:
+    - N14ClothingHeadHatCapkhighBoS
+
+- type: loadout
+  id: SiriusRoleGearBoSKnightMisfitsBoSKnightArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSKnight
+  items:
+    - MisfitsBoSKnightArmor
+
+- type: loadout
+  id: SiriusRoleGearBoSLancerCaptainN14ClothingHeadHatBrotherhoodBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSLancerCaptain
+  items:
+    - N14ClothingHeadHatBrotherhoodBeret
+
+- type: loadout
+  id: SiriusRoleGearBoSLancerCaptainN14ClothingOuterJacketBomber
+  category: Outer
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSLancerCaptain
+  items:
+    - N14ClothingOuterJacketBomber
+
+- type: loadout
+  id: SiriusRoleGearBoSLancerKnightN14ClothingHeadHatBrotherhoodBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSLancerKnight
+  items:
+    - N14ClothingHeadHatBrotherhoodBeret
+
+- type: loadout
+  id: SiriusRoleGearBoSLancerKnightMisfitsClothingOuterBrotherhoodLancer
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSLancerKnight
+  items:
+    - MisfitsClothingOuterBrotherhoodLancer
+
+- type: loadout
+  id: SiriusRoleGearBoSOffDutyN14ClothingHeadHatBrotherhoodFieldCap
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSOffDuty
+  items:
+    - N14ClothingHeadHatBrotherhoodFieldCap
+
+- type: loadout
+  id: SiriusRoleGearBoSPaladinMisfitsT45ClothingOuterPowerArmorBoS
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSPaladin
+  items:
+    - MisfitsT45ClothingOuterPowerArmorBoS
+
+- type: loadout
+  id: SiriusRoleGearBoSMidKnightN14ClothingHeadHatCapkhighBoS
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidKnight
+  items:
+    - N14ClothingHeadHatCapkhighBoS
+
+- type: loadout
+  id: SiriusRoleGearBoSMidPaladinN14ClothingOuterPowerArmorT60BOS
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidPaladin
+  items:
+    - N14ClothingOuterPowerArmorT60BOS
+
+- type: loadout
+  id: SiriusRoleGearBoSMidSquireN14ClothingHeadHatBanganeBoS
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidSquire
+  items:
+    - N14ClothingHeadHatBanganeBoS
+
+- type: loadout
+  id: SiriusRoleGearBoSMidSquireMisfitsBoSSquireArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidSquire
+  items:
+    - MisfitsBoSSquireArmor
+
+- type: loadout
+  id: SiriusRoleGearC27ClothingC27HelmetLightGeneric
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - C27
+  items:
+    - ClothingC27HelmetLightGeneric
+
+- type: loadout
+  id: SiriusRoleGearC27ZAXClothingC27HelmetLightGeneric
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - C27ZAX
+  items:
+    - ClothingC27HelmetLightGeneric
+
+- type: loadout
+  id: SiriusRoleGearC27ZAXClothingC27ArmorLightGeneric
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - C27ZAX
+  items:
+    - ClothingC27ArmorLightGeneric
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionAcolyteOfMarsN14ClothingOuterLegionnaireRecruitArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionAcolyteOfMars
+  items:
+    - N14ClothingOuterLegionnaireRecruitArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionAuxiliaN14ClothingHeadHatTribalOutcastHood
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionAuxilia
+  items:
+    - N14ClothingHeadHatTribalOutcastHood
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionAuxiliaN14ClothingOuterLegionnaireRecruitArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionAuxilia
+  items:
+    - N14ClothingOuterLegionnaireRecruitArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionAuxiliaN14WeaponPistol45Colt
+  category: Firearms
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionAuxilia
+  items:
+    - N14WeaponPistol45Colt
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionCenturionN14ClothingHeadHatCenturionHelmet
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - N14ClothingHeadHatCenturionHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionCenturionN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionCenturion
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionDeanN14ClothingHeadHatDeanRecruitHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionDean
+  items:
+    - N14ClothingHeadHatDeanRecruitHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionDeanN14ClothingOuterDeanLegionnairePrimeArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionDean
+  items:
+    - N14ClothingOuterDeanLegionnairePrimeArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionDeanN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionDean
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionDeanN14WeaponPistol10mmPipe
+  category: Firearms
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionDean
+  items:
+    - N14WeaponPistol10mmPipe
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionExplorerN14ClothingHeadHatTribalOutcastHood
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionExplorer
+  items:
+    - N14ClothingHeadHatTribalOutcastHood
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionExplorerN14ClothingOuterLegionnaireExplorerArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionExplorer
+  items:
+    - N14ClothingOuterLegionnaireExplorerArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionExplorerN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionExplorer
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionExplorerN14PilumSpear
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionExplorer
+  items:
+    - N14PilumSpear
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionForgemasterN14ClothingHeadHatDeanRecruitHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionForgemaster
+  items:
+    - N14ClothingHeadHatDeanRecruitHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionForgemasterN14ClothingOuterDeanLegionnairePrimeArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionForgemaster
+  items:
+    - N14ClothingOuterDeanLegionnairePrimeArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionForgemasterN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionForgemaster
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionFrumentariiN14ClothingLegionReconArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionFrumentarii
+  items:
+    - N14ClothingLegionReconArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionFrumentariiN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionFrumentarii
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionFrumentariiN14PilumSpear
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionFrumentarii
+  items:
+    - N14PilumSpear
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionHoundmasterN14ClothingLegionReconArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionHoundmaster
+  items:
+    - N14ClothingLegionReconArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionHoundmasterN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionHoundmaster
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegateN14ClothingHeadHatLegateHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegate
+  items:
+    - N14ClothingHeadHatLegateHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegateN14ClothingOuterLegateArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegate
+  items:
+    - N14ClothingOuterLegateArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegateN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegate
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegionnaireRecruitN14ClothingHeadHatTribalOutcastHood
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireRecruit
+  items:
+    - N14ClothingHeadHatTribalOutcastHood
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegionnaireRecruitN14ClothingOuterLegionnaireRecruitArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireRecruit
+  items:
+    - N14ClothingOuterLegionnaireRecruitArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegionnaireVeteranN14ClothingHeadHatBaseballHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireVeteran
+  items:
+    - N14ClothingHeadHatBaseballHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegionnaireVeteranN14ClothingOuterLegionnaireVeteranArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireVeteran
+  items:
+    - N14ClothingOuterLegionnaireVeteranArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegionnaireWarriorN14ClothingHeadHatLightBaseballHelmet
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireWarrior
+  items:
+    - N14ClothingHeadHatLightBaseballHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionLegionnaireWarriorMisfitsLegionWarriorArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireWarrior
+  items:
+    - MisfitsLegionWarriorArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionOratorN14ClothingHeadHatLegionHood
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionOrator
+  items:
+    - N14ClothingHeadHatLegionHood
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionOratorN14ClothingOuterLegionnaireOratorArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionOrator
+  items:
+    - N14ClothingOuterLegionnaireOratorArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionOratorN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionOrator
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionOratorN14PilumSpear
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionOrator
+  items:
+    - N14PilumSpear
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionPriestessOfMarsN14PriestessOfMarsGloves
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionPriestessOfMars
+  items:
+    - N14PriestessOfMarsGloves
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionPriestessOfMarsN14ClothingOuterLegionnaireReconnaissanceArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionPriestessOfMars
+  items:
+    - N14ClothingOuterLegionnaireReconnaissanceArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionPriestessOfMarsN14Whip
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionPriestessOfMars
+  items:
+    - N14Whip
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionPrimeDecanusN14ClothingHeadHatDeanPrimeHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionPrimeDecanus
+  items:
+    - N14ClothingHeadHatDeanPrimeHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionPrimeDecanusMisfitsLegionPrimeDecanusArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionPrimeDecanus
+  items:
+    - MisfitsLegionPrimeDecanusArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionPrimeDecanusN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionPrimeDecanus
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionPrimeDecanusN14WeaponPistol10mmPipe
+  category: Firearms
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionPrimeDecanus
+  items:
+    - N14WeaponPistol10mmPipe
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionTempleGuardN14ClothingHeadHatTribalOutcastHood
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionTempleGuard
+  items:
+    - N14ClothingHeadHatTribalOutcastHood
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionTempleGuardN14ClothingOuterLegionnaireBaseArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionTempleGuard
+  items:
+    - N14ClothingOuterLegionnaireBaseArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVeteranDecanusN14ClothingHeadHatDeanVeteranHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVeteranDecanus
+  items:
+    - N14ClothingHeadHatDeanVeteranHelmet
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVeteranDecanusMisfitsLegionVeteranDecanusArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVeteranDecanus
+  items:
+    - MisfitsLegionVeteranDecanusArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVeteranDecanusN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVeteranDecanus
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVeteranDecanusN14WeaponPistol10mmPipe
+  category: Firearms
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVeteranDecanus
+  items:
+    - N14WeaponPistol10mmPipe
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVexillariusN14ClothingHeadHatLegionHood
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVexillarius
+  items:
+    - N14ClothingHeadHatLegionHood
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVexillariusN14ClothingOuterLegionnaireVexillariusArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVexillarius
+  items:
+    - N14ClothingOuterLegionnaireVexillariusArmor
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVexillariusN14Gladius
+  category: Melee
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVexillarius
+  items:
+    - N14Gladius
+
+- type: loadout
+  id: SiriusRoleGearCaesarLegionVexillariusN14PilumSpear
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionVexillarius
+  items:
+    - N14PilumSpear
+
+- type: loadout
+  id: SiriusRoleGearEightiesTheBlockMisfitsClothingOuterTheBlockArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesTheBlock
+  items:
+    - MisfitsClothingOuterTheBlockArmor
+
+- type: loadout
+  id: SiriusRoleGearEightiesTheBlockN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesTheBlock
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearEightiesCylindersMisfitsClothingOuterEightiesArmorHeavyElite
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesCylinders
+  items:
+    - MisfitsClothingOuterEightiesArmorHeavyElite
+
+- type: loadout
+  id: SiriusRoleGearEightiesCylindersN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesCylinders
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearEightiesPistonsMisfitsClothingOuterEightiesArmorHeavy
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesPistons
+  items:
+    - MisfitsClothingOuterEightiesArmorHeavy
+
+- type: loadout
+  id: SiriusRoleGearEightiesPistonsN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesPistons
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearEightiesOilersMisfitsClothingOuterEightiesArmorHeavyBoss
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesOilers
+  items:
+    - MisfitsClothingOuterEightiesArmorHeavyBoss
+
+- type: loadout
+  id: SiriusRoleGearEightiesOilersN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesOilers
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearEightiesRoadRashMisfitsClothingOuterEightiesArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesRoadRash
+  items:
+    - MisfitsClothingOuterEightiesArmor
+
+- type: loadout
+  id: SiriusRoleGearEightiesRoadRashN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EightiesRoadRash
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearEnclaveCommanderN14ClothingHeadHatEnclaveOfficer
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveCommander
+  items:
+    - N14ClothingHeadHatEnclaveOfficer
+
+- type: loadout
+  id: SiriusRoleGearEnclaveCommanderN14ClothingOuterPowerArmorAdvanced2
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveCommander
+  items:
+    - N14ClothingOuterPowerArmorAdvanced2
+
+- type: loadout
+  id: SiriusRoleGearEnclaveCommunicationsOfficerN14ClothingHeadHatEnclaveIntel
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveCommunicationsOfficer
+  items:
+    - N14ClothingHeadHatEnclaveIntel
+
+- type: loadout
+  id: SiriusRoleGearEnclaveEnlistedN14ClothingHeadHatEnclavePeacekeeperCap
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveEnlisted
+  items:
+    - N14ClothingHeadHatEnclavePeacekeeperCap
+
+- type: loadout
+  id: SiriusRoleGearEnclaveEnlistedN14ClothingOuterPowerArmorAdvanced2
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveEnlisted
+  items:
+    - N14ClothingOuterPowerArmorAdvanced2
+
+- type: loadout
+  id: SiriusRoleGearEnclaveHeadScientistN14ClothingHeadHatEnclaveScientist
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveHeadScientist
+  items:
+    - N14ClothingHeadHatEnclaveScientist
+
+- type: loadout
+  id: SiriusRoleGearEnclaveHeadScientistClothingOuterCoatGreatcoat
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveHeadScientist
+  items:
+    - ClothingOuterCoatGreatcoat
+
+- type: loadout
+  id: SiriusRoleGearEnclaveJuniorOfficerN14ClothingHeadHatEnclaveOfficer
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveJuniorOfficer
+  items:
+    - N14ClothingHeadHatEnclaveOfficer
+
+- type: loadout
+  id: SiriusRoleGearEnclaveJuniorScientistN14ClothingOuterRadSuitEnclave
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveJuniorScientist
+  items:
+    - N14ClothingOuterRadSuitEnclave
+
+- type: loadout
+  id: SiriusRoleGearEnclaveNCON14ClothingHeadHatEnclavePeacekeeperCap
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveNCO
+  items:
+    - N14ClothingHeadHatEnclavePeacekeeperCap
+
+- type: loadout
+  id: SiriusRoleGearEnclaveNCON14ClothingOuterPowerArmorAdvanced2
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveNCO
+  items:
+    - N14ClothingOuterPowerArmorAdvanced2
+
+- type: loadout
+  id: SiriusRoleGearEnclaveReformerClothingOuterCoatGentle
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveReformer
+  items:
+    - ClothingOuterCoatGentle
+
+- type: loadout
+  id: SiriusRoleGearEnclaveScientistN14ClothingHeadHatEnclaveScientist
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveScientist
+  items:
+    - N14ClothingHeadHatEnclaveScientist
+
+- type: loadout
+  id: SiriusRoleGearEnclaveScientistN14ClothingOuterRadSuitEnclave
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveScientist
+  items:
+    - N14ClothingOuterRadSuitEnclave
+
+- type: loadout
+  id: SiriusRoleGearEnclaveSeniorOfficerN14ClothingHeadHatEnclaveOfficer
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveSeniorOfficer
+  items:
+    - N14ClothingHeadHatEnclaveOfficer
+
+- type: loadout
+  id: SiriusRoleGearEnclaveVertibirdPilotN14ClothingHeadHatEnclaveZuluCombatHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveVertibirdPilot
+  items:
+    - N14ClothingHeadHatEnclaveZuluCombatHelmet
+
+- type: loadout
+  id: SiriusRoleGearEnclaveVertibirdPilotN14ClothingOuterEnclaveZuluAdvancedCombatArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveVertibirdPilot
+  items:
+    - N14ClothingOuterEnclaveZuluAdvancedCombatArmor
+
+- type: loadout
+  id: SiriusRoleGearFollowerHeadN14ClothingOuterCoatFollowerLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerHead
+  items:
+    - N14ClothingOuterCoatFollowerLab
+
+- type: loadout
+  id: SiriusRoleGearFollowerHeadClothingHeadHatBeretMedic
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerHead
+  items:
+    - ClothingHeadHatBeretMedic
+
+- type: loadout
+  id: SiriusRoleGearFollowerDoctorN14ClothingOuterCoatFollowerLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerDoctor
+  items:
+    - N14ClothingOuterCoatFollowerLab
+
+- type: loadout
+  id: SiriusRoleGearFollowerGuardN14ClothingOuterCoatFollowersArmored
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerGuard
+  items:
+    - N14ClothingOuterCoatFollowersArmored
+
+- type: loadout
+  id: SiriusRoleGearFollowerDirectorN14ClothingOuterCoatFollowerLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerDirector
+  items:
+    - N14ClothingOuterCoatFollowerLab
+
+- type: loadout
+  id: SiriusRoleGearFollowerDirectorClothingHeadHatBeretMedic
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerDirector
+  items:
+    - ClothingHeadHatBeretMedic
+
+- type: loadout
+  id: SiriusRoleGearNCRMilitaryPoliceCaptainN14ClothingHeadHatNCRCommissarHat
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMilitaryPoliceCaptain
+  items:
+    - N14ClothingHeadHatNCRCommissarHat
+
+- type: loadout
+  id: SiriusRoleGearNCRMilitaryPoliceCaptainMisfitsClothingOuterNCRCommissarPlate
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMilitaryPoliceCaptain
+  items:
+    - MisfitsClothingOuterNCRCommissarPlate
+
+- type: loadout
+  id: SiriusRoleGearNCRMilitaryPoliceRecruitN14ClothingHeadHatNCRSidecap
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMilitaryPoliceRecruit
+  items:
+    - N14ClothingHeadHatNCRSidecap
+
+- type: loadout
+  id: SiriusRoleGearNCRMilitaryPoliceRecruitMisfitsNCRMPRecruitArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMilitaryPoliceRecruit
+  items:
+    - MisfitsNCRMPRecruitArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRMilitaryPoliceSergeantMisfitsNCRMPCombatArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMilitaryPoliceSergeant
+  items:
+    - MisfitsNCRMPCombatArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRCommanderN14ClothingHeadHatNCRBeretOfficer
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRCommander
+  items:
+    - N14ClothingHeadHatNCRBeretOfficer
+
+- type: loadout
+  id: SiriusRoleGearNCRCommanderMisfitsClothingOuterNCRTrenchCoat
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRCommander
+  items:
+    - MisfitsClothingOuterNCRTrenchCoat
+
+- type: loadout
+  id: SiriusRoleGearNCRDoctorN14ClothingOuterCoatFollowersArmored
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRDoctor
+  items:
+    - N14ClothingOuterCoatFollowersArmored
+
+- type: loadout
+  id: SiriusRoleGearNCREngineerN14ClothingHeadHatNCRHelmetNoCover
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCREngineer
+  items:
+    - N14ClothingHeadHatNCRHelmetNoCover
+
+- type: loadout
+  id: SiriusRoleGearNCREngineerN14ClothingOuterNCREngineerVest
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCREngineer
+  items:
+    - N14ClothingOuterNCREngineerVest
+
+- type: loadout
+  id: SiriusRoleGearNCRFirstSergeantMisfitsNCRCommandArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRFirstSergeant
+  items:
+    - MisfitsNCRCommandArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRHeavyTrooperMisfitsNCRHeavyTrooperSalvagedPowerArmorT45
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRHeavyTrooper
+  items:
+    - MisfitsNCRHeavyTrooperSalvagedPowerArmorT45
+
+- type: loadout
+  id: SiriusRoleGearNCRHeavyTrooperLeadMisfitsNCRHeavyTrooperLeadPowerArmorT51
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRHeavyTrooperLead
+  items:
+    - MisfitsNCRHeavyTrooperLeadPowerArmorT51
+
+- type: loadout
+  id: SiriusRoleGearNCRExecutiveOfficerN14ClothingHeadHatNCRBeretOfficer
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRExecutiveOfficer
+  items:
+    - N14ClothingHeadHatNCRBeretOfficer
+
+- type: loadout
+  id: SiriusRoleGearNCRExecutiveOfficerN14ClothingOuterNCRDressJacket
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRExecutiveOfficer
+  items:
+    - N14ClothingOuterNCRDressJacket
+
+- type: loadout
+  id: SiriusRoleGearNCRLTColN14ClothingHeadHatNCRBeretOfficer
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRLTCol
+  items:
+    - N14ClothingHeadHatNCRBeretOfficer
+
+- type: loadout
+  id: SiriusRoleGearNCRLTColMisfitsClothingOuterNCRTrenchCoat
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRLTCol
+  items:
+    - MisfitsClothingOuterNCRTrenchCoat
+
+- type: loadout
+  id: SiriusRoleGearNCRMajorN14ClothingHeadHatNCRBeretOfficer
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMajor
+  items:
+    - N14ClothingHeadHatNCRBeretOfficer
+
+- type: loadout
+  id: SiriusRoleGearNCRMajorN14ClothingOuterNCRDressJacketCO
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMajor
+  items:
+    - N14ClothingOuterNCRDressJacketCO
+
+- type: loadout
+  id: SiriusRoleGearNCRMedicMisfitsClothingOuterNCRMedicLabCoat
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMedic
+  items:
+    - MisfitsClothingOuterNCRMedicLabCoat
+
+- type: loadout
+  id: SiriusRoleGearNCRMedicN14ClothingHeadHatNCRBeretMedic
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMedic
+  items:
+    - N14ClothingHeadHatNCRBeretMedic
+
+- type: loadout
+  id: SiriusRoleGearNCRMPinvestigatorN14ClothingHeadHatNCRMPCap
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMPinvestigator
+  items:
+    - N14ClothingHeadHatNCRMPCap
+
+- type: loadout
+  id: SiriusRoleGearNCRMPinvestigatorMisfitsNCRMPCombatArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMPinvestigator
+  items:
+    - MisfitsNCRMPCombatArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRPlatoonLeaderN14ClothingHeadHatNCRBeretOfficer
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRPlatoonLeader
+  items:
+    - N14ClothingHeadHatNCRBeretOfficer
+
+- type: loadout
+  id: SiriusRoleGearNCRPlatoonLeaderN14ClothingOuterNCRDressJacket
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRPlatoonLeader
+  items:
+    - N14ClothingOuterNCRDressJacket
+
+- type: loadout
+  id: SiriusRoleGearNCRSoldierN14ClothingHeadHatNCRHelmetMetalDesert
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRSoldier
+  items:
+    - N14ClothingHeadHatNCRHelmetMetalDesert
+
+- type: loadout
+  id: SiriusRoleGearNCRSoldierN14ClothingOuterNCRVestDesert
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRSoldier
+  items:
+    - N14ClothingOuterNCRVestDesert
+
+- type: loadout
+  id: SiriusRoleGearNCRPrivateFirstClassN14ClothingHeadHatNCRHelmetMetalDesert
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRPrivateFirstClass
+  items:
+    - N14ClothingHeadHatNCRHelmetMetalDesert
+
+- type: loadout
+  id: SiriusRoleGearNCRPrivateFirstClassMisfitsNCREnhancedVest
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRPrivateFirstClass
+  items:
+    - MisfitsNCREnhancedVest
+
+- type: loadout
+  id: SiriusRoleGearNCRProvostN14ClothingHeadHatNCRSlouch
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRProvost
+  items:
+    - N14ClothingHeadHatNCRSlouch
+
+- type: loadout
+  id: SiriusRoleGearNCRProvostN14ClothingOuterNCRVestCoatBlackArmored
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRProvost
+  items:
+    - N14ClothingOuterNCRVestCoatBlackArmored
+
+- type: loadout
+  id: SiriusRoleGearNCRCadetN14ClothingHeadHatNCRSidecap
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRCadet
+  items:
+    - N14ClothingHeadHatNCRSidecap
+
+- type: loadout
+  id: SiriusRoleGearNCRNCOMisfitsNCRHeavyCombatArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRNCO
+  items:
+    - MisfitsNCRHeavyCombatArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRROMisfitsNCRHeavyCombatArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRO
+  items:
+    - MisfitsNCRHeavyCombatArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRWSN14ClothingHeadHatNCRHelmetMetalDesert
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRWS
+  items:
+    - N14ClothingHeadHatNCRHelmetMetalDesert
+
+- type: loadout
+  id: SiriusRoleGearNCRWSMisfitsNCRPouchedCombatArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRWS
+  items:
+    - MisfitsNCRPouchedCombatArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRStaffSergeantMisfitsNCREliteCombatArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRStaffSergeant
+  items:
+    - MisfitsNCREliteCombatArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRVertibirdPilotN14ClothingHeadHatNCRBeretOfficer
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRVertibirdPilot
+  items:
+    - N14ClothingHeadHatNCRBeretOfficer
+
+- type: loadout
+  id: SiriusRoleGearNCRVertibirdPilotMisfitsNCROfficerArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRVertibirdPilot
+  items:
+    - MisfitsNCROfficerArmor
+
+- type: loadout
+  id: SiriusRoleGearOSIChiefScientistN14ClothingHeadHatNCRBeretMedic
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - OSIChiefScientist
+  items:
+    - N14ClothingHeadHatNCRBeretMedic
+
+- type: loadout
+  id: SiriusRoleGearOSIChiefScientistN14ClothingOuterCoatFollowersArmored
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - OSIChiefScientist
+  items:
+    - N14ClothingOuterCoatFollowersArmored
+
+- type: loadout
+  id: SiriusRoleGearOSIScientistN14ClothingHeadHatNCRBeretMedic
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - OSIScientist
+  items:
+    - N14ClothingHeadHatNCRBeretMedic
+
+- type: loadout
+  id: SiriusRoleGearOSIScientistN14ClothingOuterCoatLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - OSIScientist
+  items:
+    - N14ClothingOuterCoatLab
+
+- type: loadout
+  id: SiriusRoleGearOSIAssistantN14ClothingHeadHatNCRBeretMedic
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - OSIAssistant
+  items:
+    - N14ClothingHeadHatNCRBeretMedic
+
+- type: loadout
+  id: SiriusRoleGearOSIAssistantN14ClothingOuterCoatLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - OSIAssistant
+  items:
+    - N14ClothingOuterCoatLab
+
+- type: loadout
+  id: SiriusRoleGearOSIAgentN14ClothingOuterNCRPouchedVestDesert
+  category: Outer
+  cost: 6
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - OSIAgent
+  items:
+    - N14ClothingOuterNCRPouchedVestDesert
+
+- type: loadout
+  id: SiriusRoleGearGreatKhanMisfitsClothingHeadKhanHelmet
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - GreatKhan
+  items:
+    - MisfitsClothingHeadKhanHelmet
+
+- type: loadout
+  id: SiriusRoleGearGreatKhanMisfitsClothingOuterKhansJacket
+  category: Outer
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - GreatKhan
+  items:
+    - MisfitsClothingOuterKhansJacket
+
+- type: loadout
+  id: SiriusRoleGearGreatKhanN14WeaponSMGGreaseGun
+  category: Firearms
+  cost: 9
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - GreatKhan
+  items:
+    - N14WeaponSMGGreaseGun
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsMisfitsClothingOuterWhiteLegsArmor
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegs
+  items:
+    - MisfitsClothingOuterWhiteLegsArmor
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegs
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsN14WeaponSMG45
+  category: Firearms
+  cost: 7
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegs
+  items:
+    - N14WeaponSMG45
+
+- type: loadout
+  id: SiriusRoleGearNCRChiefRangerN14ClothingHeadHatRangerHelmetFox
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRChiefRanger
+  items:
+    - N14ClothingHeadHatRangerHelmetFox
+
+- type: loadout
+  id: SiriusRoleGearNCRChiefRangerMisfitsClothingOuterPowerArmorRanger
+  category: Outer
+  cost: 8
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRChiefRanger
+  items:
+    - MisfitsClothingOuterPowerArmorRanger
+
+- type: loadout
+  id: SiriusRoleGearNCRDaggerN14ClothingHeadHatRangerHelmetEliteOld
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRDagger
+  items:
+    - N14ClothingHeadHatRangerHelmetEliteOld
+
+- type: loadout
+  id: SiriusRoleGearNCRDaggerN14ClothingOuterRangerEliteOld
+  category: Outer
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRDagger
+  items:
+    - N14ClothingOuterRangerEliteOld
+
+- type: loadout
+  id: SiriusRoleGearNCRDaggerN14WeaponRevolver4570RangerSequoia
+  category: Firearms
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRDagger
+  items:
+    - N14WeaponRevolver45-70RangerSequoia
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerN14ClothingOuterRangerArmor
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRanger
+  items:
+    - N14ClothingOuterRangerArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerN14ClothingHeadHatRanger
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRanger
+  items:
+    - N14ClothingHeadHatRanger
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerRecruitN14ClothingHeadHatRanger
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerRecruit
+  items:
+    - N14ClothingHeadHatRanger
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerRecruitN14ClothingOuterNCRFlakVestOpen
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerRecruit
+  items:
+    - N14ClothingOuterNCRFlakVestOpen
+
+- type: loadout
+  id: SiriusRoleGearNCRFieldRangerN14ClothingHeadHatRangerB
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRFieldRanger
+  items:
+    - N14ClothingHeadHatRangerB
+
+- type: loadout
+  id: SiriusRoleGearNCRFieldRangerN14ClothingOuterRangerFieldArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRFieldRanger
+  items:
+    - N14ClothingOuterRangerFieldArmor
+
+- type: loadout
+  id: SiriusRoleGearRangerChiefN14ClothingHeadHatRangerHelmetElite
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - RangerChief
+  items:
+    - N14ClothingHeadHatRangerHelmetElite
+
+- type: loadout
+  id: SiriusRoleGearRangerChiefN14ClothingOuterRangerElite
+  category: Outer
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - RangerChief
+  items:
+    - N14ClothingOuterRangerElite
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerMedicN14ClothingHeadHatNCRBeretMedic
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerMedic
+  items:
+    - N14ClothingHeadHatNCRBeretMedic
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerMedicN14ClothingOuterRangerFieldArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerMedic
+  items:
+    - N14ClothingOuterRangerFieldArmor
+
+- type: loadout
+  id: SiriusRoleGearNCRPatrolRangerN14ClothingHeadHatNCRPatrolRangerCampaign
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRPatrolRanger
+  items:
+    - N14ClothingHeadHatNCRPatrolRangerCampaign
+
+- type: loadout
+  id: SiriusRoleGearNCRPatrolRangerN14ClothingOuterNCRPatrolRangerArmorVariant
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRPatrolRanger
+  items:
+    - N14ClothingOuterNCRPatrolRangerArmorVariant
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerStandardN14ClothingHeadHatNCRPatrolRangerCampaign
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerStandard
+  items:
+    - N14ClothingHeadHatNCRPatrolRangerCampaign
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerStandardN14ClothingOuterNCRPatrolRangerArmorVariant
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerStandard
+  items:
+    - N14ClothingOuterNCRPatrolRangerArmorVariant
+
+- type: loadout
+  id: SiriusRoleGearNCRVeteranRangerN14ClothingHeadHatRangerHelmetDesert
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRVeteranRanger
+  items:
+    - N14ClothingHeadHatRangerHelmetDesert
+
+- type: loadout
+  id: SiriusRoleGearNCRVeteranRangerN14ClothingOuterVetRangerRiotArmor
+  category: Outer
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRVeteranRanger
+  items:
+    - N14ClothingOuterVetRangerRiotArmor
+
+- type: loadout
+  id: SiriusRoleGearAmbassadorClothingHeadHatTophat
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - Ambassador
+  items:
+    - ClothingHeadHatTophat
+
+- type: loadout
+  id: SiriusRoleGearSuperElderClothingHeadBandRed
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - SuperElder
+  items:
+    - ClothingHeadBandRed
+
+- type: loadout
+  id: SiriusRoleGearSuperElderN14ClothingOuterElderwintercoat
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - SuperElder
+  items:
+    - N14ClothingOuterElderwintercoat
+
+- type: loadout
+  id: SiriusRoleGearSuperElderN14MeleeHandsSpikedBrassKnuckleSpecial
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - SuperElder
+  items:
+    - N14MeleeHandsSpikedBrassKnuckleSpecial
+
+- type: loadout
+  id: SiriusRoleGearSuperElderN14TribalKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - SuperElder
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearVaultManagementN14ClothingOuterOverseerCoat
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultManagement
+  items:
+    - N14ClothingOuterOverseerCoat
+
+- type: loadout
+  id: SiriusRoleGearVaultManagementN14WeaponPistol10mm
+  category: Firearms
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultManagement
+  items:
+    - N14WeaponPistol10mm
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsBoneBreakerMisfitsClothingOuterWhiteLegsArmor
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsBoneBreaker
+  items:
+    - MisfitsClothingOuterWhiteLegsArmor
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsBoneBreakerN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsBoneBreaker
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsBoneBreakerN14TribalBigClub
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsBoneBreaker
+  items:
+    - N14TribalBigClub
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsBoneBreakerN14TribalMachete
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsBoneBreaker
+  items:
+    - N14TribalMachete
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsPainMakerMisfitsClothingOuterWhiteLegsArmor
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsPainMaker
+  items:
+    - MisfitsClothingOuterWhiteLegsArmor
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsPainMakerN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsPainMaker
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsPainMakerN14WeaponShotgunSawedOff
+  category: Firearms
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsPainMaker
+  items:
+    - N14WeaponShotgunSawedOff
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsPainMakerN14TribalKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsPainMaker
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsStormDrummerMisfitsClothingOuterWhiteLegsArmor
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsStormDrummer
+  items:
+    - MisfitsClothingOuterWhiteLegsArmor
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsStormDrummerN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsStormDrummer
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsStormDrummerN14WastelandTribalSpear
+  category: Melee
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsStormDrummer
+  items:
+    - N14WastelandTribalSpear
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsStormDrummerN14TribalKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsStormDrummer
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsWarChiefMisfitsClothingOuterWhiteLegsArmor
+  category: Outer
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsWarChief
+  items:
+    - MisfitsClothingOuterWhiteLegsArmor
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsWarChiefN14ClothingHeadHatBeanie
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsWarChief
+  items:
+    - N14ClothingHeadHatBeanie
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsWarChiefN14TribalBigClubDecorated
+  category: Melee
+  cost: 5
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsWarChief
+  items:
+    - N14TribalBigClubDecorated
+
+- type: loadout
+  id: SiriusRoleGearWhiteLegsWarChiefN14WeaponRevolver44TribalUpgraded
+  category: Firearms
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WhiteLegsWarChief
+  items:
+    - N14WeaponRevolver44TribalUpgraded
+
+- type: loadout
+  id: SiriusRoleGearSurvivorN14KitchenKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - Survivor
+  items:
+    - N14KitchenKnife
+
+- type: loadout
+  id: SiriusRoleGearZetanClothingOuterCoatLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - Zetan
+  items:
+    - ClothingOuterCoatLab
+
+- type: loadout
+  id: SiriusRoleGearChineseGunnerN14ClothingHeadHatChinese
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseGunner
+  items:
+    - N14ClothingHeadHatChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseGunnerN14ClothingOuterVestChinese
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseGunner
+  items:
+    - N14ClothingOuterVestChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseGunnerN14CombatKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseGunner
+  items:
+    - N14CombatKnife
+
+- type: loadout
+  id: SiriusRoleGearChineseOfficerN14ClothingHeadHatChinese
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseOfficer
+  items:
+    - N14ClothingHeadHatChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseOfficerN14ClothingOuterVestChinese
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseOfficer
+  items:
+    - N14ClothingOuterVestChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseOfficerN14WeaponPistol9mmChinese
+  category: Firearms
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseOfficer
+  items:
+    - N14WeaponPistol9mmChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseOfficerN14CombatKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseOfficer
+  items:
+    - N14CombatKnife
+
+- type: loadout
+  id: SiriusRoleGearChineseOfficerN14ChineseSword
+  category: Melee
+  cost: 5
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseOfficer
+  items:
+    - N14ChineseSword
+
+- type: loadout
+  id: SiriusRoleGearChinesePartisanN14ClothingHeadHatChinese
+  category: Head
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChinesePartisan
+  items:
+    - N14ClothingHeadHatChinese
+
+- type: loadout
+  id: SiriusRoleGearChinesePartisanN14ClothingOuterVestLeather
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChinesePartisan
+  items:
+    - N14ClothingOuterVestLeather
+
+- type: loadout
+  id: SiriusRoleGearChinesePartisanN14CombatKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChinesePartisan
+  items:
+    - N14CombatKnife
+
+- type: loadout
+  id: SiriusRoleGearChineseRiflemanN14ClothingHeadHatChineseHelmet
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseRifleman
+  items:
+    - N14ClothingHeadHatChineseHelmet
+
+- type: loadout
+  id: SiriusRoleGearChineseRiflemanN14ClothingOuterVestChinese
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseRifleman
+  items:
+    - N14ClothingOuterVestChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseRiflemanN14CombatKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseRifleman
+  items:
+    - N14CombatKnife
+
+- type: loadout
+  id: SiriusRoleGearChineseSpecOpsN14ClothingHeadHatChineseHelmetMk2
+  category: Head
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseSpecOps
+  items:
+    - N14ClothingHeadHatChineseHelmetMk2
+
+- type: loadout
+  id: SiriusRoleGearChineseSpecOpsN14ClothingOuterCombatArmorChinese
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseSpecOps
+  items:
+    - N14ClothingOuterCombatArmorChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseSpecOpsN14WeaponPistol9mmChinese
+  category: Firearms
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseSpecOps
+  items:
+    - N14WeaponPistol9mmChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseSpecOpsN14CombatKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseSpecOps
+  items:
+    - N14CombatKnife
+
+- type: loadout
+  id: SiriusRoleGearChineseMarksmanN14ClothingHeadHatChineseHelmetMk2
+  category: Head
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseMarksman
+  items:
+    - N14ClothingHeadHatChineseHelmetMk2
+
+- type: loadout
+  id: SiriusRoleGearChineseMarksmanN14ClothingOuterCombatArmorChinese
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseMarksman
+  items:
+    - N14ClothingOuterCombatArmorChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseMarksmanN14WeaponPistol9mmChinese
+  category: Firearms
+  cost: 3
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseMarksman
+  items:
+    - N14WeaponPistol9mmChinese
+
+- type: loadout
+  id: SiriusRoleGearChineseMarksmanN14CombatKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - ChineseMarksman
+  items:
+    - N14CombatKnife
+
+- type: loadout
+  id: SiriusRoleGearTownDoctorN14ClothingOuterCoatLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownDoctor
+  items:
+    - N14ClothingOuterCoatLab
+
+- type: loadout
+  id: SiriusRoleGearWastelandBartenderClothingHeadHatTophat
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WastelandBartender
+  items:
+    - ClothingHeadHatTophat
+
+- type: loadout
+  id: SiriusRoleGearWastelandBartenderN14ClothingOuterLeatherArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WastelandBartender
+  items:
+    - N14ClothingOuterLeatherArmor
+
+- type: loadout
+  id: SiriusRoleGearTribalN14ClothingOuterTribalArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - Tribal
+  items:
+    - N14ClothingOuterTribalArmor
+
+- type: loadout
+  id: SiriusRoleGearTribalN14TribalKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - Tribal
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalElderN14ClothingOuterTribalCoat
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalElder
+  items:
+    - N14ClothingOuterTribalCoat
+
+- type: loadout
+  id: SiriusRoleGearTribalElderN14TribalKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalElder
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalFarmerN14ClothingOuterTribalArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalFarmer
+  items:
+    - N14ClothingOuterTribalArmor
+
+- type: loadout
+  id: SiriusRoleGearTribalFarmerN14TribalKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalFarmer
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalShamanN14ClothingOuterTribalArmor
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalShaman
+  items:
+    - N14ClothingOuterTribalArmor
+
+- type: loadout
+  id: SiriusRoleGearTribalShamanN14TribalKnife
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalShaman
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalShamanN14WeaponRevolver44Tribal
+  category: Firearms
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalShaman
+  items:
+    - N14WeaponRevolver44Tribal
+
+- type: loadout
+  id: SiriusRoleGearOverseerN14WeaponPistol10mm
+  category: Firearms
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - Overseer
+  items:
+    - N14WeaponPistol10mm
+
+- type: loadout
+  id: SiriusRoleGearVaultCargoSpecialistClothingHeadHatBeretLogi
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultCargoSpecialist
+  items:
+    - ClothingHeadHatBeretLogi
+
+- type: loadout
+  id: SiriusRoleGearVaultCourierClothingHeadMailCarrier
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultCourier
+  items:
+    - ClothingHeadMailCarrier
+
+- type: loadout
+  id: SiriusRoleGearVaultDoctorN14ClothingOuterCoatLab
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultDoctor
+  items:
+    - N14ClothingOuterCoatLab
+
+- type: loadout
+  id: SiriusRoleGearVaultEngineerClothingHeadHatHardhatYellow
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultEngineer
+  items:
+    - ClothingHeadHatHardhatYellow
+
+- type: loadout
+  id: SiriusRoleGearVaultEngineerClothingOuterVestHazard
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultEngineer
+  items:
+    - ClothingOuterVestHazard
+
+- type: loadout
+  id: SiriusRoleGearVaultSalvageSpecialistClothingHeadHatHardhatYellow
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultSalvageSpecialist
+  items:
+    - ClothingHeadHatHardhatYellow
+
+- type: loadout
+  id: SiriusRoleGearVaultSecurityN14ClothingHeadHatVaultRiot
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultSecurity
+  items:
+    - N14ClothingHeadHatVaultRiot
+
+- type: loadout
+  id: SiriusRoleGearVaultSecurityN14ClothingOuterVaultSecVest
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultSecurity
+  items:
+    - N14ClothingOuterVaultSecVest
+
+- type: loadout
+  id: SiriusRoleGearVaultSecurityN14WeaponPistol10mm
+  category: Firearms
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - VaultSecurity
+  items:
+    - N14WeaponPistol10mm
+
+- type: loadout
+  id: SiriusRoleGearWastelandFarmerClothingOuterApronBotanist
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - WastelandFarmer
+  items:
+    - ClothingOuterApronBotanist
+
+- type: loadout
+  id: SiriusRoleGearN14LegionGladiatorClothingHeadHatGladiator
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - N14LegionGladiator
+  items:
+    - ClothingHeadHatGladiator
+
+- type: loadout
+  id: SiriusRoleGearN14LegionGladiatorClothingOuterArmorBone
+  category: Outer
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - N14LegionGladiator
+  items:
+    - ClothingOuterArmorBone
+
+- type: loadout
+  id: SiriusRoleGearN14LegionGladiatorN14WastelandTribalSpear
+  category: Melee
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - N14LegionGladiator
+  items:
+    - N14WastelandTribalSpear
+
+- type: loadout
+  id: SiriusRoleGearWastelandBartenderClothingSuperMutantZootHat
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - WastelandBartender
+  items:
+    - ClothingSuperMutantZootHat
+
+- type: loadout
+  id: SiriusRoleGearTownMayorClothingSuperMutantZootHat
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownMayor
+  items:
+    - ClothingSuperMutantZootHat
+
+- type: loadout
+  id: SiriusRoleGearBoSMidSquireClothingSuperMutantHead
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidSquire
+  items:
+    - ClothingSuperMutantHead
+
+- type: loadout
+  id: SiriusRoleGearBoSKnightClothingSuperMutantScavengedHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSKnight
+  items:
+    - ClothingSuperMutantScavengedHelmet
+
+- type: loadout
+  id: SiriusRoleGearNCRFieldRangerClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRFieldRanger
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerStandardClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerStandard
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerMedicClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerMedic
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearNCRPatrolRangerClothingSuperMutantRangerHat
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRPatrolRanger
+  items:
+    - ClothingSuperMutantRangerHat
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerRecruitClothingSuperMutantRangerHat
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerRecruit
+  items:
+    - ClothingSuperMutantRangerHat
+
+- type: loadout
+  id: SiriusRoleGearNCRVeteranRangerClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRVeteranRanger
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearNCRDaggerClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRDagger
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearNCRChiefRangerClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRChiefRanger
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearNCRRangerClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRanger
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearRangerChiefClothingSuperMutantRangerHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - RangerChief
+  items:
+    - ClothingSuperMutantRangerHelmet
+
+- type: loadout
+  id: SiriusRoleGearAmbassadorClothingSuperMutantZootHat
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - Ambassador
+  items:
+    - ClothingSuperMutantZootHat
+
+- type: loadout
+  id: SiriusRoleGearN14LegionGladiatorClothingSuperMutantGladiatorHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - N14LegionGladiator
+  items:
+    - ClothingSuperMutantGladiatorHelmet
+
+- type: loadout
+  id: SiriusRoleGearN14LegionGladiatorN14WastelandTribalSpear2
+  category: Melee
+  cost: 4
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - N14LegionGladiator
+  items:
+    - N14WastelandTribalSpear
+
+- type: loadout
+  id: SiriusRoleGearFollowerDoctorClothingSuperMutantDoctorBeret
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerDoctor
+  items:
+    - ClothingSuperMutantDoctorBeret
+
+- type: loadout
+  id: SiriusRoleGearNCRSoldierClothingSuperMutantTrooperHelmet
+  category: Head
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRSoldier
+  items:
+    - ClothingSuperMutantTrooperHelmet
+
+- type: loadout
+  id: SiriusRoleGearSuperElderClothingSuperMutantSkullHelmetTribal
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - SuperElder
+  items:
+    - ClothingSuperMutantSkullHelmetTribal
+
+- type: loadout
+  id: SiriusRoleGearTribalClothingSuperMutantSkullHelmetTribal
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - Tribal
+  items:
+    - ClothingSuperMutantSkullHelmetTribal
+
+- type: loadout
+  id: SiriusRoleGearTribalElderClothingSuperMutantSkullHelmetTribal
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalElder
+  items:
+    - ClothingSuperMutantSkullHelmetTribal
+
+- type: loadout
+  id: SiriusRoleGearTribalFarmerClothingSuperMutantSkullHelmetTribal
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalFarmer
+  items:
+    - ClothingSuperMutantSkullHelmetTribal
+
+- type: loadout
+  id: SiriusRoleGearTribalShamanClothingSuperMutantSkullHelmetTribal
+  category: Head
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalShaman
+  items:
+    - ClothingSuperMutantSkullHelmetTribal
+
+- type: loadout
+  id: SiriusRoleGearSuperElderN14TribalKnife2
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - SuperElder
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalN14TribalKnife2
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - Tribal
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalElderN14TribalKnife2
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalElder
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalFarmerN14TribalKnife2
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalFarmer
+  items:
+    - N14TribalKnife
+
+- type: loadout
+  id: SiriusRoleGearTribalShamanN14TribalKnife2
+  category: Melee
+  cost: 2
+  exclusive: true
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - SuperMutant
+      - Nightkin
+    - !type:CharacterJobRequirement
+      jobs:
+        - TribalShaman
+  items:
+    - N14TribalKnife

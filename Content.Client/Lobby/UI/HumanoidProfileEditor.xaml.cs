@@ -1222,6 +1222,7 @@ namespace Content.Client.Lobby.UI
                 var serverWhitelisted = _requirements.IsWhitelisted();
                 // #Sirius Change: WL roles stay visible; lobby locks, not hiding, communicate missing access.
                 var jobs = department.Roles.Select(jobId => _prototypeManager.Index<JobPrototype>(jobId))
+                    .Where(job => job.SetPreference) // #Sirius Change: скрытые роли (setPreference: false) не показываются
                     .Where(job => !job.HideIfPlaytimeRequirementsNotMet || _characterRequirementsSystem.CheckPlaytimeRequirementsVisible(
                         job.Requirements ?? new(),
                         job,
@@ -1496,6 +1497,7 @@ namespace Content.Client.Lobby.UI
                 var serverWhitelisted = _requirements.IsWhitelisted();
                 // #Sirius Change: WL roles stay visible; lobby locks, not hiding, communicate missing access.
                 var jobs = department.Roles.Select(jobId => _prototypeManager.Index(jobId))
+                    .Where(job => job.SetPreference) // #Sirius Change: скрытые роли (setPreference: false) не показываются
                     .Where(job => !job.HideIfPlaytimeRequirementsNotMet || _characterRequirementsSystem.CheckPlaytimeRequirementsVisible(
                         job.Requirements ?? new(),
                         job,

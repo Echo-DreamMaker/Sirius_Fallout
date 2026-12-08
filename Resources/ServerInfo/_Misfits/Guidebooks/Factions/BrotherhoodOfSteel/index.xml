@@ -1,7 +1,7 @@
 <Document>
 # Братство Стали (509-я часть)
 
-[textlink="Открыть полную страницу вики" link="https://wiki.misfitsystems.net/index.php/Brotherhood%20of%20Steel"/]
+[textlink="Открыть полную страницу вики" link="https://siriusfallout.miraheze.org/wiki/Brotherhood%20of%20Steel"/]
 
 <p>◈ Братство Стали - 509-я часть ◈ Досье фракции ◈ Секретно ◈</p>
 
@@ -16,7 +16,7 @@
   <Box>Солончаки Бонневилл, Юта
 Бывший аэродром Кирни</Box>
   <Box>[bold]Командир[/bold]</Box>
-  <Box>[Засекречено] Старейшина</Box>
+  <Box>(Засекречено) Старейшина</Box>
   <Box>[bold]Идеология[/bold]</Box>
   <Box>Техно-религиозный милитаризм
 Сохранение технологий</Box>
@@ -157,7 +157,7 @@
 <p>Эта церемония знаменует переход от «новобранца» к признанному члену командной структуры.</p>
 <ul>
 <li>[bold]Старейшина/старший:[/bold] [italic]«Послушник, ты выполнял свои обязанности без жалоб. Ты показал дисциплину, требуемую от Братства. Но путь к Стали долог.»[/italic]</li>
-<li>[bold]Старейшина/старший:[/bold] [italic]«Настоящим я прикрепляю тебя к [Имя рыцаря/паладина] в качестве его оруженосца. Ты будешь его тенью. Ты будешь содержать его снаряжение, ты будешь носить его боеприпасы и ты познаешь вес Кодекса через его поступки.»[/italic]</li>
+<li>[bold]Старейшина/старший:[/bold] [italic]«Настоящим я прикрепляю тебя к (Имя рыцаря/паладина) в качестве его оруженосца. Ты будешь его тенью. Ты будешь содержать его снаряжение, ты будешь носить его боеприпасы и ты познаешь вес Кодекса через его поступки.»[/italic]</li>
 <li>[bold]Оруженосец:[/bold] [italic]«Я принимаю это бремя. Сталь с вами.»[/italic]</li>
 </ul>
 
@@ -175,8 +175,8 @@
 
 <p>«Великий момент» — вручение силовой брони.</p>
 <ul>
-<li>[bold]Старейшина:[/bold] [italic]«Оруженосец [Имя], твоё наставничество завершено. Твой наставник ручается за твоё умение обращаться с гаечным ключом и винтовкой. Ты доказал, что понимаешь: технология — это бремя, а не игрушка.»[/italic]</li>
-<li>[bold]Старейшина:[/bold] [italic]«Властью Верховных старейшин я повышаю тебя до звания рыцаря. Мы вверяем тебе реликвии Старого мира. Храни их ценой своей жизни. Встань, рыцарь [Имя]. Сталь с вами.»[/italic]</li>
+<li>[bold]Старейшина:[/bold] [italic]«Оруженосец (Имя), твоё наставничество завершено. Твой наставник ручается за твоё умение обращаться с гаечным ключом и винтовкой. Ты доказал, что понимаешь: технология — это бремя, а не игрушка.»[/italic]</li>
+<li>[bold]Старейшина:[/bold] [italic]«Властью Верховных старейшин я повышаю тебя до звания рыцаря. Мы вверяем тебе реликвии Старого мира. Храни их ценой своей жизни. Встань, рыцарь (Имя). Сталь с вами.»[/italic]</li>
 <li>[bold]Рыцарь:[/bold] [italic]«Я встаю на службу части. Сталь защищает.»[/italic]</li>
 </ul>
 
@@ -262,31 +262,31 @@
   <Box>[bold]Фракция[/bold]</Box>
   <Box>[bold]Позиция[/bold]</Box>
   <Box>[bold]Дипломатия и полевое взаимодействие[/bold]</Box>
-  <Box>[textlink="НКР" link="https://wiki.misfitsystems.net/index.php/New_California_Republic"/]</Box>
+  <Box>[textlink="НКР" link="https://siriusfallout.miraheze.org/wiki/New_California_Republic"/]</Box>
   <Box>Холодная враждебность</Box>
   <Box>Соблюдается перемирие после «Солнечного удара». [italic]«НКР. Держитесь на расстоянии и не вынимайте оружие. Сегодня у нас с вами нет дел.»[/italic]</Box>
-  <Box>[textlink="Легион Цезаря" link="https://wiki.misfitsystems.net/index.php/Caesar%27s_Legion"/]</Box>
+  <Box>[textlink="Легион Цезаря" link="https://siriusfallout.miraheze.org/wiki/Caesar%27s_Legion"/]</Box>
   <Box>Напряжённый нейтралитет</Box>
   <Box>Считаются примитивными, но опасными. [italic]«Стой, легионер. Не вмешивайся в наши операции по изъятию, и мы не станем вмешиваться в твоё завоевание.»[/italic]</Box>
-  <Box>[textlink="Жители Пустоши" link="https://wiki.misfitsystems.net/index.php/Wastelanders"/]</Box>
+  <Box>[textlink="Жители Пустоши" link="https://siriusfallout.miraheze.org/wiki/Wastelanders"/]</Box>
   <Box>Наблюдение</Box>
   <Box>Неприсоединившиеся выжившие. Считаются «невежественными» и склонными к неправильному использованию технологий. [italic]«Проходи мимо, мусорщик. Эти руины под юрисдикцией Братства.»[/italic]</Box>
-  <Box>[textlink="Горожане" link="https://wiki.misfitsystems.net/index.php/Townsfolk"/]</Box>
+  <Box>[textlink="Горожане" link="https://siriusfallout.miraheze.org/wiki/Townsfolk"/]</Box>
   <Box>Надзираемые</Box>
   <Box>«Надзираемое население». Защищено от внешних угроз, но держится на расстоянии. [italic]«Братство проводит проверку на наличие опасных материалов. Оставайтесь в пределах города ради собственной безопасности.»[/italic]</Box>
-  <Box>[textlink="Жители Убежища" link="https://wiki.misfitsystems.net/index.php/Vault_Dwellers"/]</Box>
+  <Box>[textlink="Жители Убежища" link="https://siriusfallout.miraheze.org/wiki/Vault_Dwellers"/]</Box>
   <Box>Любопытство / подозрение</Box>
   <Box>Вызывают любопытство, но и подозрение из-за технологий их Убежища. [italic]«Комбинезон Vault-Tec. Скажи мне, житель, реактор твоего Убежища ещё работает? Возможно, нам потребуется провести проверку безопасности.»[/italic]</Box>
-  <Box>[textlink="Последователи Апокалипсиса" link="https://wiki.misfitsystems.net/index.php/Followers_of_the_Apocalypse"/]</Box>
+  <Box>[textlink="Последователи Апокалипсиса" link="https://siriusfallout.miraheze.org/wiki/Followers_of_the_Apocalypse"/]</Box>
   <Box>Враждебность</Box>
   <Box>Их обмен технологиями напрямую угрожает Миссии. [italic]«Твоя „благотворительность“ опасна, Последователь. Ты даёшь Пустоши инструменты, к которым она ещё не готова.»[/italic]</Box>
-  <Box>[textlink="Преступники" link="https://wiki.misfitsystems.net/index.php/Outlaws"/]</Box>
+  <Box>[textlink="Преступники" link="https://siriusfallout.miraheze.org/wiki/Outlaws"/]</Box>
   <Box>Враждебность</Box>
   <Box>Рейдеры и бандиты. Угрозы, которые следует сметать. [italic]«Освободи район, мусорщик, или тебя уберут.»[/italic]</Box>
-  <Box>[textlink="Супермутанты" link="https://wiki.misfitsystems.net/index.php/Super_Mutants"/]</Box>
+  <Box>[textlink="Супермутанты" link="https://siriusfallout.miraheze.org/wiki/Super_Mutants"/]</Box>
   <Box>[bold]Убивать на месте[/bold]</Box>
   <Box>Биологические мерзости. Без исключений. [italic]«Целься в мерзость. Тяжёлое вооружение разрешено.»[/italic]</Box>
-  <Box>[textlink="Автоматические блоки" link="https://wiki.misfitsystems.net/index.php/Synthetics"/]</Box>
+  <Box>[textlink="Автоматические блоки" link="https://siriusfallout.miraheze.org/wiki/Synthetics"/]</Box>
   <Box>Движимое имущество</Box>
   <Box>Используйте полевые проверки для контроля логики и основных директив. [italic]«Блок, назови своё обозначение и текущую основную директиву. Доложи об обнаруженных сигнатурах высокоуровневых технологий.»[/italic]</Box>
 </Table>
