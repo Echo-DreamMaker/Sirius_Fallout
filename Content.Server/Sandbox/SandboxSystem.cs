@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
+using Content.Server._Sirius.Administration;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -92,26 +93,21 @@ namespace Content.Server.Sandbox
             _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
         }
 
-        // #Sirius Add: admin ghost == AdminObserver prototype on an attached, valid entity.
-        private bool IsAdminGhost(ICommonSession player)
-        {
-            if (player.AttachedEntity is not { Valid: true } attached)
-                return false;
-
-            return _entities.TryGetComponent<MetaDataComponent>(attached, out var meta)
-                   && meta.EntityPrototype?.ID == GameTicker.AdminObserverPrototypeName.Id;
-        }
+        // #Sirius Change: admin ghost == AdminObserver prototype on an attached, valid entity.
+        private bool IsAdminGhost(ICommonSession player) => SiriusDangerousCommands.IsAdminGhost(player, _entities);
 
         private void LogBlockedPlacement(ICommonSession player, MsgPlacement placement, string reason)
         {
+            // #Sirius Change: dangerous prototypes are Extreme; ordinary rejected placement stays quiet in chat.
             var prototype = placement.IsTile ? null : placement.EntityTemplateName;
             var target = placement.IsTile
                 ? $"tile {placement.TileType}"
                 : $"prototype {prototype ?? "<unknown>"}";
+            var impact = SiriusDangerousCommands.IsDangerousSpawnPrototype(prototype)
+                ? LogImpact.Extreme
+                : LogImpact.Low;
 
-            // #Sirius Change: keep the admin audit record but don't broadcast blocked-placement alerts to admin chat
-            // (AdminLogManager sends admin alerts only for LogImpact.High and above).
-            _adminLogs.Add(LogType.AdminAudit, LogImpact.Low,
+            _adminLogs.Add(LogType.AdminAudit, impact,
                 $"{player.Name} ({player.UserId}) blocked placement {placement.PlaceType} {target}: {reason}");
         }
 

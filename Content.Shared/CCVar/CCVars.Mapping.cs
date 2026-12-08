@@ -26,7 +26,7 @@ public sealed partial class CCVars
     ///     Maximum number of entities (including children) that can be copied at once with the mapping copy tool.
     /// </summary>
     public static readonly CVarDef<int>
-        CopyMaxEntities = CVarDef.Create("mapping.copy_max_entities", 256, CVar.SERVERONLY);
+        CopyMaxEntities = CVarDef.Create("mapping.copy_max_entities", 1024, CVar.SERVERONLY); // #Sirius Change: larger mapping formations
 
     /// <summary>
     ///     Whether a copied mapping formation can be pasted more than once before the copy buffer is cleared.

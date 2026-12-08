@@ -143,6 +143,7 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction MappingOpenContextMenu = "MappingOpenContextMenu";
         public static readonly BoundKeyFunction MappingCopy = "MappingCopy";
         public static readonly BoundKeyFunction MappingPaste = "MappingPaste";
+        public static readonly BoundKeyFunction MappingSelection = "MappingSelection"; // #Sirius Add: admin-ghost multi-select
 
         // #Misfits Add - Gun keybinds: eject magazine (J) and toggle bolt (L).
         public static readonly BoundKeyFunction EjectMagazine = "EjectMagazine";

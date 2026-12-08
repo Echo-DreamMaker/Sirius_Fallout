@@ -79,9 +79,7 @@
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCenturion
     # Sirius Change: centurion helmet included; armor kit can still override it with a variant.
-    head: N14ClothingHeadHatCenturionHelmet
     gloves: N14ClothingHandsGlovesCenturion
-    belt: N14Gladius
     id: N14IDLegionaryMedalGold
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

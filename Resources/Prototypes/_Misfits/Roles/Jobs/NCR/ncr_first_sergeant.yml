@@ -51,7 +51,6 @@
     jumpsuit: N14ClothingOfficerUniformNCRDesert # Corvax-Change
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
-    outerClothing: MisfitsNCRCommandArmor # #Misfits Tweak: T7 armor (0.60/0.55) вЂ” First Sergeant tier, top enlisted
     pocket2: RadioHandheld
     id: N14IDNCRDogtagFirstSergeant
   innerClothingSkirt: N14ClothingOfficerUniformNCRDesert # Corvax-Change

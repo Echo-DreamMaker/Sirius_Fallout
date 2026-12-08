@@ -44,11 +44,9 @@
   id: NCRExecutiveOfficerGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRBeretOfficer
     ears: MisfitsClothingHeadsetNCRMaster
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingOfficerUniformNCRDesert
-    outerClothing: N14ClothingOuterNCRDressJacket
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses

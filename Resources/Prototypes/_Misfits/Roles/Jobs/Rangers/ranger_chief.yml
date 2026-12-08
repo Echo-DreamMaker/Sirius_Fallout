@@ -40,7 +40,6 @@
   - SuperMutantNCRRangerChiefGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatRangerHelmetElite
     back: N14ClothingBackpackMilitary # Corvax-Change
     jumpsuit: N14ClothingUniformRangerVeteran
     ears: MisfitsClothingHeadsetNCRRanger
@@ -51,7 +50,6 @@
     pocket1: MagazineBox45-70
     pocket2: FlashlightSeclite
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: N14ClothingOuterRangerElite
     id: N14IDBadgeNCRDesertRangerChief
   innerClothingSkirt: N14ClothingUniformRangerVeteran #placeholder
   satchel: N14ClothingBackpackSatchelMilitaryFilled

@@ -67,12 +67,10 @@
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitTribal
     #Sirius Change: «Очиститель зарослей» перенесён в лоадаут за 5 очков
-    outerClothing: N14ClothingOuterTribalCoat
     belt: N14ClothingBeltLeatherPouches
     shoes: N14ClothingShoesTribal
     gloves: N14ClothingHandsGlovesTribal
     back: N14ClothingBackpackTrekker # Corvax-Change
-    pocket1: N14TribalKnife
     id: N14IDTribeBossPendant
   innerClothingSkirt: N14ClothingUniformJumpskirtTribal
   satchel: N14ClothingBackpackSatchelTribalFilled

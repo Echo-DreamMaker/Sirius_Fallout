@@ -135,13 +135,17 @@ public sealed class SpecialEnduranceSystem : EntitySystem
         // endpoint values match the intended +/-4 END and +/-1 STR per point.
         var endurance = _special.GetEffectDelta(ent.Owner, SpecialStat.Endurance, ent.Comp);
         var strength = _special.GetEffectDelta(ent.Owner, SpecialStat.Strength, ent.Comp);
+        var endurancePerPoint = tuning.EnduranceHealthModifierPerPoint;
         var strengthPerPoint = tuning.StrengthHealthModifierPerPoint;
 
-        // #Sirius Add: supermutants get double the per-point Strength health swing.
+        // #Sirius Add: supermutants get double the per-point Endurance and Strength health swing.
         if (HasComp<SuperMutantComponent>(ent.Owner))
+        {
+            endurancePerPoint *= 2f;
             strengthPerPoint *= 2f;
+        }
 
-        return endurance * tuning.EnduranceHealthModifierPerPoint
+        return endurance * endurancePerPoint
                + strength * strengthPerPoint;
     }
 

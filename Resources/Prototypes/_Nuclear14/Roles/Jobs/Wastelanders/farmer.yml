@@ -33,7 +33,6 @@
     ears: MisfitsClothingHeadsetTown #Misfits-Change
     back: N14ClothingBackpackExplorer # Corvax-Change
     shoes: N14ClothingBootsLeather
-    outerClothing: ClothingOuterApronBotanist
     belt: ClothingBeltFarmerFilled
     id: N14IDPassportWasteFarmer
   innerClothingSkirt: N14ClothingUniformJumpsuitBrahminFarmer #placeholder

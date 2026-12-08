@@ -92,7 +92,6 @@
     id: N14IDBrotherhoodOfSteelHolotagInitiate
     ears: N14ClothingHeadsetBrotherhoodOfSteel
     belt: ClothingBeltMilitary
-    outerClothing: N14ClothingOuterMBoSInitiateArmor
   storage:
     back:
     - N14BoxPlasticFilledMilitary

@@ -40,10 +40,8 @@
 - type: startingGear
   id: NCRProvostGear
   equipment:
-    head: N14ClothingHeadHatNCRSlouch
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingUniformNCRCFUniform
-    outerClothing: N14ClothingOuterNCRVestCoatBlackArmored
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses

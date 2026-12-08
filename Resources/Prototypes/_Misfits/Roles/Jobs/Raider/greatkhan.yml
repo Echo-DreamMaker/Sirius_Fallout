@@ -28,13 +28,10 @@
   equipment:
     wallet: N14Wallet
     id: MisfitsKhansIDCard
-    head: MisfitsClothingHeadKhanHelmet
     eyes: MisfitsEyesGlassesSunglassesBig
-    outerClothing: MisfitsClothingOuterKhansJacket
     jumpsuit: M14ClothingUniformKhansUniform
     shoes: MisfitsMilitarySteelTippedBoots
     ears: MisfitsClothingHeadsetWastelandScrap
-    suitstorage: N14WeaponSMGGreaseGun
     back: M14OldSatchel
     belt: ClothingBeltMilitary
   storage:

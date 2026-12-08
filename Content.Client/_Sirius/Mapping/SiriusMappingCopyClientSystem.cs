@@ -17,6 +17,7 @@ public sealed class SiriusMappingCopyClientSystem : EntitySystem
 
     public bool HasCopyBuffer { get; private set; }
     public string PreviewPrototype { get; private set; } = string.Empty;
+    public readonly List<Box2> PastePreviewBoxes = new(); // #Sirius Add: magenta paste formation preview
 
     public event Action? SelectionChanged;
     public event Action<SiriusMappingCopyResultEvent>? CopyCompleted;
@@ -43,9 +44,9 @@ public sealed class SiriusMappingCopyClientSystem : EntitySystem
         _network.SendSystemNetworkMessage(new SiriusMappingCopyRequestEvent());
     }
 
-    public void RequestPaste(NetCoordinates target, Direction direction)
+    public void RequestPaste(NetCoordinates target, Direction direction, bool multiPaste = false)
     {
-        _network.SendSystemNetworkMessage(new SiriusMappingPasteRequestEvent(target, direction));
+        _network.SendSystemNetworkMessage(new SiriusMappingPasteRequestEvent(target, direction, multiPaste));
     }
 
     public void ClearSelection()
@@ -61,6 +62,7 @@ public sealed class SiriusMappingCopyClientSystem : EntitySystem
     {
         HasCopyBuffer = false;
         PreviewPrototype = string.Empty;
+        PastePreviewBoxes.Clear();
     }
 
     private void OnSelectResult(SiriusMappingSelectResultEvent ev)
@@ -86,6 +88,8 @@ public sealed class SiriusMappingCopyClientSystem : EntitySystem
 
         HasCopyBuffer = true;
         PreviewPrototype = ev.PreviewPrototype;
+        PastePreviewBoxes.Clear();
+        PastePreviewBoxes.AddRange(ev.PastePreviewBoxes);
         CopyCompleted?.Invoke(ev);
     }
 

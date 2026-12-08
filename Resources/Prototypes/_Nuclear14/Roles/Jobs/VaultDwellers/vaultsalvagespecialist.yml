@@ -35,7 +35,6 @@
   id: VaultSalvageSpecialistGear
   equipment:
     wallet: N14Wallet
-    head: ClothingHeadHatHardhatYellow
     jumpsuit: ClothingUniformMNKBlackOveralls
     back: ClothingBackpackSatchelSalvage
     shoes: N14ClothingBootsBlack

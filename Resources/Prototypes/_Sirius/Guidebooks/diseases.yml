@@ -1,0 +1,7 @@
+# #Sirius Add: guidebook page on diseases, viruses, infections and organ diseases.
+
+- type: guideEntry
+  id: SiriusDiseases
+  name: guide-entry-sirius-diseases
+  text: "/ServerInfo/_Sirius/Guidebooks/Diseases.xml"
+  priority: 50

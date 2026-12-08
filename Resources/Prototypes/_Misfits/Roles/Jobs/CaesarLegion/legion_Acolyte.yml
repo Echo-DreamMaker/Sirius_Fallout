@@ -71,7 +71,6 @@
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsLeather
     gloves: N14ClothingHandsGlovesTribal
-    outerClothing: N14ClothingOuterLegionnaireRecruitArmor
     id: N14IDLegionaryBadge
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

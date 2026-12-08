@@ -107,7 +107,6 @@ public sealed class MappingState : GameplayStateBase
     private List<Entity<MapGridComponent>> _hoveredGrids = new();
 
     private SiriusMappingCopyClientSystem _copyClient = default!;
-    private bool _selectionMode;
     private MapCoordinates? _selectionStart;
     private MapCoordinates? _selectionCurrent;
 
@@ -343,6 +342,8 @@ public sealed class MappingState : GameplayStateBase
 
         if (_input.TryGetKeyBinding(ContentKeyFunctions.MappingEnableDelete, out var enableDeleteBinding))
             Screen.EraseEntityButton.ToolTip = Loc.GetString("mapping-erase-entity-tooltip", ("key", enableDeleteBinding.GetKeyString()));
+
+        Screen.SelectionButton.ToolTip = Loc.GetString("mapping-selection-tooltip", ("key", GetSelectionKeyString()));
 
         if (_input.TryGetKeyBinding(ContentKeyFunctions.MappingCopy, out var copyBinding))
             Screen.CopyButton.ToolTip = Loc.GetString("mapping-copy-tooltip", ("key", copyBinding.GetKeyString()));
@@ -1041,17 +1042,24 @@ public sealed class MappingState : GameplayStateBase
         _placement.Clear();
         _decal.SetActive(false);
 
-        _selectionMode = true;
+        _selectionStart = null;
+        _selectionCurrent = null;
         Meta.State = CursorState.None;
         Screen.UnPressActionsExcept(Screen.SelectionButton);
         _input.Contexts.SetActiveContext("editor");
 
-        SetStatus(Loc.GetString("mapping-selection-mode"));
+        SetStatus(Loc.GetString("mapping-selection-mode", ("key", GetSelectionKeyString())));
+    }
+
+    private string GetSelectionKeyString()
+    {
+        return _input.TryGetKeyBinding(EngineKeyFunctions.EditorGridPlace, out var binding)
+            ? binding.GetKeyString()
+            : "Ctrl+LMB";
     }
 
     private void DisableSelectionMode(bool unpressButton = true)
     {
-        _selectionMode = false;
         _selectionStart = null;
         _selectionCurrent = null;
 
@@ -1656,7 +1664,7 @@ public sealed class MappingState : GameplayStateBase
         if (Screen.Roof.Pressed || Screen.EraseRoof.Pressed)
             return HandleRoofPlace(args, RoofDragMode.Box);
 
-        if (_selectionMode)
+        if (Screen.SelectionButton.Pressed)
             return HandleSelectionPlace(args);
         // Sirius edit end
 
@@ -1720,7 +1728,8 @@ public sealed class MappingState : GameplayStateBase
     /// </summary>
     public bool TryGetSelectionDrag(out MapId mapId, out Box2 box)
     {
-        if (_selectionStart is not { } start ||
+        if (!Screen.SelectionButton.Pressed ||
+            _selectionStart is not { } start ||
             _selectionCurrent is not { } current ||
             start.MapId == MapId.Nullspace ||
             start.MapId != current.MapId)
@@ -2103,7 +2112,7 @@ public sealed class MappingState : GameplayStateBase
             }
         }
 
-        if (_selectionMode && _selectionStart is { } selectionStart && _selectionCurrent != null)
+        if (Screen.SelectionButton.Pressed && _selectionStart is { } selectionStart && _selectionCurrent != null)
         {
             if (_input.IsKeyDown(Robust.Client.Input.Keyboard.Key.MouseLeft))
             {

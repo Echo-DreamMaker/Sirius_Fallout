@@ -43,14 +43,12 @@
   # Entry-level gear: standard ranger hat, NCR uniform, basic boots, revolver belt, recruit badge
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatRanger
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformRangerV1
     ears: MisfitsClothingHeadsetNCRRanger
     shoes: N14ClothingBootsLeather
     belt: ClothingBeltRevolverdesertfilled
     pocket1: MagazineBox45-70
-    outerClothing: N14ClothingOuterNCRFlakVestOpen # Misfits Change - recruit starts with a combat armor side grade flak vest.
     id: N14IDBadgeNCRDesertRangerRecruit
   innerClothingSkirt: N14ClothingUniformRangerV1
   satchel: N14ClothingBackpackSatchelMilitaryFilled

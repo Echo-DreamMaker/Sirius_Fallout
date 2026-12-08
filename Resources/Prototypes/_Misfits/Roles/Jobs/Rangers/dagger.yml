@@ -46,16 +46,13 @@
   - SuperMutantNCRDaggerGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatRangerHelmetEliteOld
     mask: ClothingMaskGasRangerModif
-    outerClothing: N14ClothingOuterRangerEliteOld
     neck: N14ClothingNeckCloakGhillie
     jumpsuit: ClothingUniformJumpsuitFlannelKhakis
     shoes: N14ClothingBootsCombatMK2
     back: N14ClothingBackpackRadioNCR
     gloves: N14ClothingHandsGlovesCombat
     ears: MisfitsClothingHeadsetNCRRanger
-    pocket1: N14WeaponRevolver45-70RangerSequoia
     id: N14IDBadgeNCRRanger
   innerClothingSkirt: ClothingUniformJumpsuitFlannelKhakis
   storage:

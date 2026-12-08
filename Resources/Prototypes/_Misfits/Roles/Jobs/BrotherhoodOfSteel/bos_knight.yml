@@ -96,8 +96,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSGreen
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatFilled
-    head: N14ClothingHeadHatCapkhighBoS
-    outerClothing: MisfitsBoSKnightArmor # #Misfits Tweak: T4 armor (0.75/0.70) вЂ” Knight tier, equal to NCR Specialist / Legion Veteran Legionnaire
     hands: N14ClothingHandsGlovesCombat
     id: N14IDBrotherhoodOfSteelHolotagKnight
     ears: N14ClothingHeadsetBrotherhoodOfSteel

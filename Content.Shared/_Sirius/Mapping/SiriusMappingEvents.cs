@@ -56,13 +56,20 @@ public sealed class SiriusMappingCopyResultEvent : EntityEventArgs
     public int RootCount { get; }
     public int EntityCount { get; }
     public string PreviewPrototype { get; }
+    public List<Box2> PastePreviewBoxes { get; }
 
-    public SiriusMappingCopyResultEvent(SiriusMappingError error, int rootCount, int entityCount, string previewPrototype)
+    public SiriusMappingCopyResultEvent(
+        SiriusMappingError error,
+        int rootCount,
+        int entityCount,
+        string previewPrototype,
+        List<Box2>? pastePreviewBoxes = null)
     {
         Error = error;
         RootCount = rootCount;
         EntityCount = entityCount;
         PreviewPrototype = previewPrototype;
+        PastePreviewBoxes = pastePreviewBoxes ?? new List<Box2>();
     }
 }
 
@@ -71,11 +78,13 @@ public sealed class SiriusMappingPasteRequestEvent : EntityEventArgs
 {
     public NetCoordinates Target { get; }
     public Direction Direction { get; }
+    public bool MultiPaste { get; }
 
-    public SiriusMappingPasteRequestEvent(NetCoordinates target, Direction direction)
+    public SiriusMappingPasteRequestEvent(NetCoordinates target, Direction direction, bool multiPaste = false)
     {
         Target = target;
         Direction = direction;
+        MultiPaste = multiPaste;
     }
 }
 

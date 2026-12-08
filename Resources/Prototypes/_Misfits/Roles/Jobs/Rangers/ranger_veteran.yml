@@ -42,7 +42,6 @@
   subGear: # Sirius Change - SuperMutant/Nightkin roundstart armor
   - SuperMutantNCRVeteranRangerGear
   equipment:
-    head: N14ClothingHeadHatRangerHelmetDesert
     back: N14ClothingBackpackMilitary # Corvax-Change
     jumpsuit: N14ClothingUniformRangerVeteran
     ears: MisfitsClothingHeadsetNCRRanger
@@ -52,7 +51,6 @@
     mask: ClothingMaskGasRiot
     pocket1: MagazineBox45-70
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: N14ClothingOuterVetRangerRiotArmor
     id: N14NCRVeteranRangerPipboy
     neck: N14ClothingNeckRangerDuster
   innerClothingSkirt: N14ClothingUniformRangerV3 #placeholder

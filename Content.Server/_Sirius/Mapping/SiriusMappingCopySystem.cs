@@ -162,8 +162,10 @@ public sealed class SiriusMappingCopySystem : EntitySystem
         }
 
         var preview = GetAnchorPrototype(roots);
+        var pastePreviewBoxes = BuildPastePreviewBoxes(roots);
 
         state.Buffer = data;
+        state.BufferAnchor = GetFormationAnchor(roots);
         state.BufferRoots = roots.Count;
         state.BufferEntities = count;
         state.PreviewPrototype = preview;
@@ -172,7 +174,8 @@ public sealed class SiriusMappingCopySystem : EntitySystem
             SiriusMappingError.None,
             roots.Count,
             count,
-            preview), session);
+            preview,
+            pastePreviewBoxes), session);
     }
 
     private void OnPasteRequest(SiriusMappingPasteRequestEvent ev, EntitySessionEventArgs args)
@@ -212,10 +215,14 @@ public sealed class SiriusMappingCopySystem : EntitySystem
             },
         };
 
+        // Sirius Fix: the deserializer mutates the YAML tree (it strips component fields), so every paste
+        // must load its own copy or a reusable buffer would only work once.
+        var buffer = state.Buffer.Copy();
+
         LoadResult? result;
         try
         {
-            if (!_mapLoader.TryLoadGeneric(state.Buffer, "mapping clipboard", out result, loadOptions) || result == null)
+            if (!_mapLoader.TryLoadGeneric(buffer, "mapping clipboard", out result, loadOptions) || result == null)
             {
                 RaiseNetworkEvent(new SiriusMappingPasteResultEvent(SiriusMappingError.LoadFailed, 0, true), session);
                 return;
@@ -236,7 +243,9 @@ public sealed class SiriusMappingCopySystem : EntitySystem
             return;
         }
 
-        var anchor = GetFormationAnchor(roots);
+        // Use the anchor recorded at copy time. The anchor can be a descendant of another copied root,
+        // in which case it is not part of result.RootNodes and recomputing here would pick a different one.
+        var anchor = state.BufferAnchor;
         var angle = ev.Direction.ToAngle();
 
         try
@@ -268,11 +277,12 @@ public sealed class SiriusMappingCopySystem : EntitySystem
             RemComp<YamlUidComponent>(uid);
 
         var pasted = result.Entities.Count;
-        var multiPaste = _cfg.GetCVar(CCVars.CopyMultiPaste);
+        var multiPaste = ev.MultiPaste || _cfg.GetCVar(CCVars.CopyMultiPaste);
 
         if (!multiPaste)
         {
             state.Buffer = null;
+            state.BufferAnchor = Vector2.Zero;
             state.BufferRoots = 0;
             state.BufferEntities = 0;
             state.PreviewPrototype = string.Empty;
@@ -299,6 +309,39 @@ public sealed class SiriusMappingCopySystem : EntitySystem
         RaiseNetworkEvent(new SiriusMappingCopyResultEvent(error, 0, 0, string.Empty), session);
     }
 
+    /// <summary>
+    /// Bounding boxes for every copied entity, relative to the copy anchor in world space, used by the paste preview.
+    /// </summary>
+    private List<Box2> BuildPastePreviewBoxes(HashSet<EntityUid> roots)
+    {
+        var result = new List<Box2>();
+        if (GetFormationAnchorRoot(roots) is not { } anchorRoot)
+            return result;
+
+        var anchorWorld = _transform.GetWorldPosition(anchorRoot);
+        var counted = new HashSet<EntityUid>();
+        var stack = new Stack<EntityUid>(roots);
+
+        while (stack.TryPop(out var uid))
+        {
+            if (!counted.Add(uid))
+                continue;
+
+            if (!TryComp<TransformComponent>(uid, out var xform))
+                continue;
+
+            var aabb = _lookup.GetWorldAABB(uid, xform);
+            if (aabb.IsValid())
+                result.Add(aabb.Translated(-anchorWorld));
+
+            var children = xform.ChildEnumerator;
+            while (children.MoveNext(out var child))
+                stack.Push(child);
+        }
+
+        return result;
+    }
+
     private int CountEntities(HashSet<EntityUid> roots)
     {
         var counted = new HashSet<EntityUid>();
@@ -322,6 +365,21 @@ public sealed class SiriusMappingCopySystem : EntitySystem
 
     private string GetAnchorPrototype(HashSet<EntityUid> roots)
     {
+        if (GetFormationAnchorRoot(roots) is { } anchor &&
+            TryComp<MetaDataComponent>(anchor, out var meta) &&
+            meta.EntityPrototype != null)
+        {
+            return meta.EntityPrototype.ID;
+        }
+
+        return string.Empty;
+    }
+
+    /// <summary>
+    /// Picks the top-left-most root (min X, then max Y). The same root is used as the paste anchor.
+    /// </summary>
+    private EntityUid? GetFormationAnchorRoot(IReadOnlyCollection<EntityUid> roots)
+    {
         EntityUid? best = null;
         var bestPos = new Vector2(float.PositiveInfinity, float.NegativeInfinity);
 
@@ -335,29 +393,14 @@ public sealed class SiriusMappingCopySystem : EntitySystem
             }
         }
 
-        if (best is { } anchor &&
-            TryComp<MetaDataComponent>(anchor, out var meta) &&
-            meta.EntityPrototype != null)
-        {
-            return meta.EntityPrototype.ID;
-        }
-
-        return string.Empty;
+        return best;
     }
 
-    private Vector2 GetFormationAnchor(IReadOnlyList<EntityUid> roots)
+    private Vector2 GetFormationAnchor(IReadOnlyCollection<EntityUid> roots)
     {
-        var minX = float.PositiveInfinity;
-        var maxY = float.NegativeInfinity;
-
-        foreach (var uid in roots)
-        {
-            var pos = Transform(uid).LocalPosition;
-            minX = MathF.Min(minX, pos.X);
-            maxY = MathF.Max(maxY, pos.Y);
-        }
-
-        return new Vector2(minX, maxY);
+        return GetFormationAnchorRoot(roots) is { } anchor
+            ? Transform(anchor).LocalPosition
+            : Vector2.Zero;
     }
 
     private void DeleteLoaded(LoadResult result)
@@ -378,6 +421,7 @@ public sealed class SiriusMappingCopySystem : EntitySystem
     {
         public readonly List<EntityUid> Selection = new();
         public MappingDataNode? Buffer;
+        public Vector2 BufferAnchor;
         public int BufferRoots;
         public int BufferEntities;
         public string PreviewPrototype = string.Empty;

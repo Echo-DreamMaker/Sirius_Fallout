@@ -43,8 +43,6 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingShoesKaligi
-    head: N14ClothingHeadHatTribalOutcastHood
-    outerClothing: N14ClothingOuterLegionnaireRecruitArmor
     gloves: N14ClothingHandsGlovesTribal
     id: N14IDLegionaryMedalLegionnaireRecruit
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther

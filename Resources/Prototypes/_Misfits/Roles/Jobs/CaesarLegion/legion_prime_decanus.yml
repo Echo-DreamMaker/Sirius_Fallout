@@ -76,11 +76,7 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatFilled
-    head: N14ClothingHeadHatDeanPrimeHelmet
     gloves: N14ClothingHandsGlovesTribal
-    outerClothing: MisfitsLegionPrimeDecanusArmor # #Misfits Tweak: T6 armor (0.65/0.60) вЂ” Prime Decanus tier
-    belt: N14Gladius
-    pocket2: N14WeaponPistol10mmPipe
     id: N14IDLegionaryMedalPrimeDecanus
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

@@ -40,7 +40,6 @@
 - type: startingGear
   id: EnclaveCommunicationsOfficerGear
   equipment:
-    head: N14ClothingHeadHatEnclaveIntel
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformJumpsuitEnclave
     shoes: N14ClothingBootsCombatFilled

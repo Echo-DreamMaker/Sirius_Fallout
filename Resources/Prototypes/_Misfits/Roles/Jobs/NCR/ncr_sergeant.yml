@@ -46,7 +46,6 @@
     jumpsuit: N14ClothingOfficerUniformNCRDesert
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
-    outerClothing: MisfitsNCRHeavyCombatArmor # T5 armor (0.70/0.65)
     pocket2: RadioHandheld
     id: N14IDNCRDogtagNCO
   innerClothingSkirt: N14ClothingOfficerUniformNCRDesert

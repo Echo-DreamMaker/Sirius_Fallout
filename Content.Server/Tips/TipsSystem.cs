@@ -125,19 +125,29 @@ public sealed class TipsSystem : EntitySystem
             }
         }
 
-        if (args.Length > 3)
-            ev.SpeakTime = float.Parse(args[3]);
+        // #Sirius Fix: don't throw on bad numeric input, which would silently drop
+        // the whole event. Accept both invariant and current-culture decimal separators.
+        if (args.Length > 3 && TryParseSeconds(args[3], out var speakTime))
+            ev.SpeakTime = speakTime;
 
-        if (args.Length > 4)
-            ev.SlideTime = float.Parse(args[4]);
+        if (args.Length > 4 && TryParseSeconds(args[4], out var slideTime))
+            ev.SlideTime = slideTime;
 
-        if (args.Length > 5)
-            ev.WaddleInterval = float.Parse(args[5]);
+        if (args.Length > 5 && TryParseSeconds(args[5], out var waddleInterval))
+            ev.WaddleInterval = waddleInterval;
 
         if (actor != null)
             RaiseNetworkEvent(ev, actor.PlayerSession);
         else
             RaiseNetworkEvent(ev);
+    }
+
+    private static bool TryParseSeconds(string value, out float result)
+    {
+        if (float.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out result))
+            return true;
+
+        return float.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out result);
     }
 
 

@@ -65,11 +65,11 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     /// <summary>#Sirius Add: bed rest speeds up immunity buildup and its rollback by 2x.</summary>
     public const float BedRestMultiplier = 2f;
 
-    /// <summary>#Sirius Add: a mattress gives 1.5x immunity speed.</summary>
-    public const float MattressRestMultiplier = 1.5f;
+    /// <summary>#Sirius Change: any bed/mattress gives 2x immunity speed.</summary>
+    public const float MattressRestMultiplier = BedRestMultiplier;
 
-    /// <summary>#Sirius Add: a daybed/roll gives 1.25x immunity speed.</summary>
-    public const float DaybedRestMultiplier = 1.25f;
+    /// <summary>#Sirius Change: any daybed/roll gives 2x immunity speed.</summary>
+    public const float DaybedRestMultiplier = BedRestMultiplier;
 
     /// <summary>#Sirius Add: symptoms are rolled/reapplied once per second.</summary>
     private const float SymptomInterval = 1f;
@@ -83,7 +83,6 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private readonly SharedSpecialSystem _special = default!;
@@ -706,37 +705,18 @@ public sealed class SiriusWoundInfectionSystem : EntitySystem
     }
 
     /// <summary>
-    /// #Sirius Add: the surface a carrier lies on controls how fast immunity builds and rolls back.
-    /// Bed gives 2x, mattress 1.5x, daybed/roll 1.25x; anything else gives no bonus.
+    /// #Sirius Change: any bed gives 2x recovery while a living patient is lying down.
     /// </summary>
     public float GetRestImmunityMultiplier(EntityUid uid)
     {
+        if (_mobState.IsDead(uid) || !_standing.IsDown(uid))
+            return 1f;
         if (!TryComp<BuckleComponent>(uid, out var buckle) || buckle.BuckledTo is not { } strap)
             return 1f;
         if (!TryComp<StrapComponent>(strap, out var strapComp) || strapComp.Position != StrapPosition.Down)
             return 1f;
-        if (!_standing.IsDown(uid))
-            return 1f;
 
-        var prototype = MetaData(strap).EntityPrototype;
-        if (prototype is null)
-            return 1f;
-
-        var id = prototype.ID;
-        if (id.Equals("Mattress", StringComparison.OrdinalIgnoreCase)
-            || id.StartsWith("N14BedMattress", StringComparison.OrdinalIgnoreCase))
-            return MattressRestMultiplier;
-
-        foreach (var parent in _proto.EnumerateParents(prototype, includeSelf: true))
-        {
-            var parentId = parent.ID;
-            if (parentId is "RollerBed" or "N14Bedroll")
-                return DaybedRestMultiplier;
-            if (parentId == "Bed" || HasComp<StasisBedComponent>(strap))
-                return BedRestMultiplier;
-        }
-
-        return 1f;
+        return BedRestMultiplier;
     }
 
     private bool HasAntiseptic(EntityUid uid)

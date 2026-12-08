@@ -4,7 +4,7 @@
 
 - type: job
   id: EnclaveRecruit
-  setPreference: false
+  setPreference: false #Sirius Change: скрытая роль, не показывается игрокам
   hideWithoutJobWhitelist: false
   canBeAntag: false
   name: job-name-enclave-recruit

@@ -1,6 +1,9 @@
 namespace Content.Server._Sirius.Administration;
 
+using Content.Server.GameTicking;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 
 /// <summary>
 /// #Sirius Add: server-side guard lists for modified clients. Client UI hiding is not a permission check.
@@ -19,14 +22,23 @@ public static class SiriusDangerousCommands
         "spawnentitylist",
         "addcomp",
         "removecomp",
+        "removeextracomponents",
         "deletecomponent",
         "deletecomp",
         "setoutfit",
         "setmind",
         "control",
+        "controlmob",
+        "aitakeover",
+        "swapminds",
+        "spawncharacter",
         "possess",
         "remove",
         "removeentity",
+        "removehand",
+        "addhand",
+        "rmbodypart",
+        "destroymechanism",
         "del",
         "delete",
         "rm",
@@ -37,6 +49,9 @@ public static class SiriusDangerousCommands
         "deadmin",
         "openpermissions",
         "permissions",
+        "addpolymorphaction",
+        "makeghostrole",
+        "makeghostroleraffled",
         "sudo",
         "csi",
         "scsi",
@@ -73,6 +88,19 @@ public static class SiriusDangerousCommands
     public static bool IsBlockedForNonAdmin(string commandName) => NonAdminBlocked.Contains(commandName);
 
     public static bool IsSpawnCommand(string commandName) => SpawnCommands.Contains(commandName);
+
+    /// <summary>#Sirius Add: admin ghost == AdminObserver prototype on an attached, valid entity.</summary>
+    public static bool IsAdminGhost(ICommonSession player, IEntityManager entities)
+        => player.AttachedEntity is { Valid: true } attached && IsAdminGhost(attached, entities);
+
+    public static bool IsAdminGhost(EntityUid uid, IEntityManager entities)
+    {
+        if (!uid.Valid)
+            return false;
+
+        return entities.TryGetComponent<MetaDataComponent>(uid, out var meta)
+               && meta.EntityPrototype?.ID == GameTicker.AdminObserverPrototypeName.Id;
+    }
 
     /// <summary>#Sirius Add: raised by AdminManager for blocked dangerous commands; AdminLogSystem persists it.</summary>
     public static event Action<SiriusDangerousCommandAttempt>? DangerousCommandAttempt;

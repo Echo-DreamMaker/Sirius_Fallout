@@ -75,4 +75,5 @@
       departments:
         - Enclave
   items:
-    - N14ClothingOuterPowerArmorAdvanced1
+    #Sirius Change: улучшенная силовая броня X-01 заменена на X-02
+    - N14ClothingOuterPowerArmorAdvanced2

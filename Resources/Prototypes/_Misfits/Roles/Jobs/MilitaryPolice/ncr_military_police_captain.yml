@@ -40,12 +40,10 @@
   id: NCRMilitaryPoliceCaptainGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRCommissarHat # Sirius Change
     neck: MisfitsClothingNeckNCRCommissarJacket # Sirius Change: commissar cape
     ears: N14ClothingHeadsetNCR
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingMPUniformNCRDesert
-    outerClothing: MisfitsClothingOuterNCRCommissarPlate # Sirius Change
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses

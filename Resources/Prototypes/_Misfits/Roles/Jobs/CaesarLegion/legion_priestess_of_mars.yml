@@ -81,14 +81,11 @@
     jumpsuit: N14PriestessOfMarsRobes
     neck: N14PriestessOfMarsCloak
     mask: N14PriestessOfMarsVeil
-    gloves: N14PriestessOfMarsGloves
     shoes: N14PriestessOfMarsBoots
     belt: N14PriestessOfMarsSatchel
     ears: N14ClothingHeadsetLegion
     back: N14ClothingBackpackMilitary
     id: N14IDLegionaryBadgePriestessOfMars
-    outerClothing: N14ClothingOuterLegionnaireReconnaissanceArmor
-    pocket2: N14Whip
   storage:
     back:
       - N14BoxPlasticFilledMilitaryLegion

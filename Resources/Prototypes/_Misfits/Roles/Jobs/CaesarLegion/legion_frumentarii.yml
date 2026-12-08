@@ -46,10 +46,7 @@
     mask: N14ClothingMaskBrownMask
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingShoesKaligi
-    outerClothing: N14ClothingLegionReconArmor
     gloves: N14ClothingHandsGlovesTribal
-    belt: N14Gladius
-    suitstorage: N14PilumSpear
     id: N14IDLegionaryMedalFrumentarii
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
