@@ -6,7 +6,6 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Light.Components;
 using Content.Shared.Weather;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._Sirius.Weather;
 
@@ -16,7 +15,16 @@ public sealed class SiriusRainCollectorSystem : EntitySystem
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
     [Dependency] private readonly SharedWeatherSystem _weather = default!;
 
-    private static readonly ProtoId<WeatherPrototype> RainProto = "Rain";
+    private static readonly ProtoId<WeatherPrototype>[] FillingWeathers =
+    {
+        "Rain",
+        "Storm",
+        "Hail",
+        "SnowfallLight",
+        "SnowfallMedium",
+        "SnowfallHeavy",
+        "SnowfallHeavyExtreme",
+    };
 
     public override void Update(float frameTime)
     {
@@ -48,12 +56,26 @@ public sealed class SiriusRainCollectorSystem : EntitySystem
     private bool IsRainingOn(TransformComponent xform)
     {
         if (xform.MapUid == null || xform.GridUid == null ||
-            !TryComp<WeatherComponent>(xform.MapUid.Value, out var weather) ||
-            !weather.Weather.TryGetValue(RainProto, out var rain) ||
-            (rain.State != WeatherState.Starting && rain.State != WeatherState.Running))
+            !TryComp<WeatherComponent>(xform.MapUid.Value, out var weather))
         {
             return false;
         }
+
+        var filling = false;
+        foreach (var proto in FillingWeathers)
+        {
+            if (!weather.Weather.TryGetValue(proto, out var data))
+                continue;
+
+            if (data.State is WeatherState.Starting or WeatherState.Running)
+            {
+                filling = true;
+                break;
+            }
+        }
+
+        if (!filling)
+            return false;
 
         if (!TryComp<MapGridComponent>(xform.GridUid.Value, out var grid))
             return false;

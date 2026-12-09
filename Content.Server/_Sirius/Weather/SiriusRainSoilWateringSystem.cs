@@ -6,7 +6,6 @@ using Content.Server.Botany.Systems;
 using Content.Shared.Light.Components;
 using Content.Shared.Weather;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._Sirius.Weather;
 
@@ -16,9 +15,17 @@ public sealed class SiriusRainSoilWateringSystem : EntitySystem
     [Dependency] private readonly SharedWeatherSystem _weather = default!;
     [Dependency] private readonly PlantHolderSystem _plantHolder = default!;
 
-    private static readonly ProtoId<WeatherPrototype> RainProto = "Rain";
+    private static readonly ProtoId<WeatherPrototype>[] WateringWeathers =
+    {
+        "Rain",
+        "Storm",
+        "Hail",
+        "SnowfallLight",
+        "SnowfallMedium",
+        "SnowfallHeavy",
+        "SnowfallHeavyExtreme",
+    };
 
-    // Global accumulator (one interval for all soil tiles).
     private const float Interval = 7f;
     private const float AmountPerInterval = 1f;
     private float _accumulator;
@@ -46,12 +53,26 @@ public sealed class SiriusRainSoilWateringSystem : EntitySystem
     private bool IsRainingOn(TransformComponent xform)
     {
         if (xform.MapUid == null || xform.GridUid == null ||
-            !TryComp<WeatherComponent>(xform.MapUid.Value, out var weather) ||
-            !weather.Weather.TryGetValue(RainProto, out var rain) ||
-            (rain.State != WeatherState.Starting && rain.State != WeatherState.Running))
+            !TryComp<WeatherComponent>(xform.MapUid.Value, out var weather))
         {
             return false;
         }
+
+        var raining = false;
+        foreach (var proto in WateringWeathers)
+        {
+            if (!weather.Weather.TryGetValue(proto, out var data))
+                continue;
+
+            if (data.State is WeatherState.Starting or WeatherState.Running)
+            {
+                raining = true;
+                break;
+            }
+        }
+
+        if (!raining)
+            return false;
 
         if (!TryComp<MapGridComponent>(xform.GridUid.Value, out var grid))
             return false;
