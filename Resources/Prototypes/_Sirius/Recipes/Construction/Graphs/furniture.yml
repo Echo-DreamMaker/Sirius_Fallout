@@ -1,0 +1,25 @@
+- type: constructionGraph
+  id: N14CrateWooden
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: n14cratewooden
+          steps:
+            - material: WoodPlank
+              amount: 5
+              doAfter: 1
+
+    - node: n14cratewooden
+      entity: N14CrateWooden
+      edges:
+        - to: start
+          steps:
+            - tool: Screwing
+              doAfter: 1
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 5
+            - !type:EmptyAllContainers
+            - !type:DeleteEntity

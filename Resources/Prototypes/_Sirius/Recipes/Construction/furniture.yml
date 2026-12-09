@@ -1,0 +1,17 @@
+- type: construction
+  name: wooden crate
+  id: N14CrateWooden
+  graph: N14CrateWooden
+  startNode: start
+  targetNode: n14cratewooden
+  category: construction-category-furniture
+  description: A sturdy wooden crate for storing things.
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+  icon:
+    sprite: _Nuclear14/Structures/Storage/Crates/cratewooden.rsi
+    state: icon
