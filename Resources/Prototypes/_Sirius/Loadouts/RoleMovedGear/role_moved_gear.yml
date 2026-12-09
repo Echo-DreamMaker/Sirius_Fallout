@@ -70,7 +70,7 @@
       jobs:
         - BoSMidPaladinCommander
   items:
-    - N14ClothingOuterPowerArmorWashT51Elite
+    - SiriusBoSPowerArmorT51 # Sirius Change: Brotherhood T-51 replacement sprites.
 
 - type: loadout
   id: SiriusRoleGearBoSWestScribeN14ClothingScribeBeret
@@ -214,7 +214,7 @@
       jobs:
         - BoSPaladin
   items:
-    - MisfitsT45ClothingOuterPowerArmorBoS
+    - SiriusBoSPowerArmorT45 # Sirius Change: Brotherhood T-45 replacement sprites.
 
 - type: loadout
   id: SiriusRoleGearBoSMidKnightN14ClothingHeadHatCapkhighBoS
@@ -238,7 +238,7 @@
       jobs:
         - BoSMidPaladin
   items:
-    - N14ClothingOuterPowerArmorT60BOS
+    - SiriusBoSPowerArmorT60 # Sirius Change: Brotherhood T-60 replacement sprites.
 
 - type: loadout
   id: SiriusRoleGearBoSMidSquireN14ClothingHeadHatBanganeBoS

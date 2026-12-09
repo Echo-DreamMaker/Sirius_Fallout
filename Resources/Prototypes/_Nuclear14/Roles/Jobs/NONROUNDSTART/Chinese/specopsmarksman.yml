@@ -4,8 +4,8 @@
   setPreference: false
   overrideConsoleVisibility: false
   canBeAntag: false
-  name: chinese spec ops marksman
-  description: follow orders from your superior, fight for the communism. #need work
+  name: chinese-spec-ops-marksman #Sirius Change
+  description: chinese-spec-ops-marksman-description #Sirius Change
   playTimeTracker: ChineseMarksman
   startingGear: ChineseMarksmanGear
   icon: "JobIconSecurityCadet"

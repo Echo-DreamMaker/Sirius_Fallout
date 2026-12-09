@@ -1,0 +1,27 @@
+# Sirius Add: Brotherhood-only powered armor helmets with replacement sprites; lighting/in-hand/equipped states cloned from originals.
+- type: entity
+  parent: N14ClothingHeadHelmetPowerArmorT45BOS
+  id: SiriusBoSPowerArmorT45Helmet
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Head/PowerArmorHelmets/bos_t45_power_armor_helmet.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Head/PowerArmorHelmets/bos_t45_power_armor_helmet.rsi
+
+- type: entity
+  parent: N14ClothingHeadHelmetPowerArmorT51
+  id: SiriusBoSPowerArmorT51Helmet
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Head/PowerArmorHelmets/bos_t51_power_armor_helmet.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Head/PowerArmorHelmets/bos_t51_power_armor_helmet.rsi
+
+- type: entity
+  parent: N14ClothingHeadHelmetPowerArmorT60BOS
+  id: SiriusBoSPowerArmorT60Helmet
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/Head/PowerArmorHelmets/bos_t60_power_armor_helmet.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/Head/PowerArmorHelmets/bos_t60_power_armor_helmet.rsi

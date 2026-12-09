@@ -4,8 +4,8 @@
   setPreference: false
   overrideConsoleVisibility: false
   canBeAntag: false
-  name: chinese partisan
-  description: follow orders from your superior, fight for the communism. #need work
+  name: chinese-partisan #Sirius Change
+  description: chinese-partisan-description #Sirius Change
   playTimeTracker: ChinesePartisan
   startingGear: ChinesePartisanGear
   icon: "JobIconSecurityCadet"

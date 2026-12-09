@@ -15,6 +15,9 @@
       species:
         - Human
         - Ghoul
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
   startingGear: NCRProvostGear
   icon: "JobIconNcrLeader"
   supervisors: job-supervisors-ncr-provost

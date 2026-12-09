@@ -15,6 +15,9 @@
   #- !type:CharacterDepartmentTimeRequirement # TEMP REMOVED
   #  department: Vault
   #  min: 36000 # 10 hours
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 7200 # 2 hours
   setPreference: true
   overrideConsoleVisibility: true
   canBeAntag: false

@@ -16,6 +16,9 @@
     - !type:CharacterSpeciesRequirement
       species:
         - Human
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
   startingGear: VaultManagementGear
   alwaysUseSpawner: true
   icon: "JobIconVaultOverseer" # Reuse overseer icon for now

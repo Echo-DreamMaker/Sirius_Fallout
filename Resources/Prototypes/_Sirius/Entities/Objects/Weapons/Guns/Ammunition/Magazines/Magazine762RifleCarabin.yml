@@ -1,0 +1,13 @@
+# Sirius Add: Новый вариант Magazine762Rifle, отличается только спрайтом.
+- type: entity
+  id: Magazine762RifleCarabin
+  parent: Magazine762Rifle
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Sirius/Objects/Weapons/Guns/Ammunition/Magazines/7.62/mag_carabin.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]

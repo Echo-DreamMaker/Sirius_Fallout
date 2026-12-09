@@ -29,6 +29,9 @@
       - Ghoul
       - SuperMutant
       - Nightkin
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 20 hours
   special:
   - !type:AddComponentSpecial
     components:

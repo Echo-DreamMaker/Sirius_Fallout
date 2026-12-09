@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "license": "All Rights Reserved",
+  "copyright": "взято с ArtStation",
+  "author": "взято с ArtStation",
+  "attribution": "взято с ArtStation",
+  "source": "ArtStation",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "dark-grass"
+    },
+    {
+      "name": "dark-ice"
+    },
+    {
+      "name": "dark-snow"
+    },
+    {
+      "name": "bright-snow"
+    }
+  ],
+  "sirius_add": "Новые тайлы Dark Grass, Dark Ice, Dark Snow, Bright Snow"
+}

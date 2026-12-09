@@ -10,9 +10,9 @@
   description: job-description-caesar-legion-legate
   playTimeTracker: CaesarLegionLegate
   requirements:
-  - !type:CharacterDepartmentTimeRequirement
-    department: CaesarLegion
-    min: 252000 # 70 hours
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 72000 # 20 hours
   - !type:CharacterSpeciesRequirement
     species:
     - Human

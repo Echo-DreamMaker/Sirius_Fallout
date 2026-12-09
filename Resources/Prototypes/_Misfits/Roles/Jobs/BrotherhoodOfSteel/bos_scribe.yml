@@ -64,12 +64,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T3 faction timelock (8h BoS)
-      department: BrotherhoodOfSteel
-      min: 28800 # 8 hours
-    #- !type:CharacterPlaytimeRequirement # TEMP REMOVED
-    #  tracker: BoSMidSquire
-    #  min: 18000 # 5 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 7200 # 2 hours
   startingGear: BoSScribeGear
   alwaysUseSpawner: true
   icon: "JobIconBosMScriptor"

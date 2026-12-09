@@ -10,8 +10,7 @@
   description: job-description-caesar-legion-Acolyte-of-mars
   playTimeTracker: CaesarLegionAcolyteOfMars
   requirements:
-    - !type:CharacterDepartmentTimeRequirement # Legion total timelock
-      department: CaesarLegion
+    #Sirius Change: removed time restriction
     - !type:CharacterSpeciesRequirement
       species:
         - Human

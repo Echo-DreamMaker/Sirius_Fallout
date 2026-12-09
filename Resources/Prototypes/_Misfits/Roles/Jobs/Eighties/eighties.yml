@@ -24,9 +24,9 @@
     - Human
     - Ghoul
     - GhoulGlowing
-  - !type:CharacterDepartmentTimeRequirement
-    department: Eighties
-    min: 144000 # 40 hours
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   startingGear: EightiesTheBlockGear
   alwaysUseSpawner: true
   icon: "JobIconEighties"
@@ -86,9 +86,9 @@
     - Human
     - Ghoul
     - GhoulGlowing
-  - !type:CharacterDepartmentTimeRequirement
-    department: Eighties
-    min: 54000 # 15 hours
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 10800 # 3 hours
   startingGear: EightiesCylindersGear
   alwaysUseSpawner: true
   icon: "JobIconEighties"
@@ -146,9 +146,9 @@
     - Human
     - Ghoul
     - GhoulGlowing
-  - !type:CharacterDepartmentTimeRequirement
-    department: Eighties
-    min: 21600 # 6 hours
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 7200 # 2 hours
   startingGear: EightiesPistonsGear
   alwaysUseSpawner: true
   icon: "JobIconEighties"
@@ -206,9 +206,9 @@
     - Human
     - Ghoul
     - GhoulGlowing
-  - !type:CharacterDepartmentTimeRequirement
-    department: Eighties
-    min: 7200 # 2 hours
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 3600 # 1 hour
   startingGear: EightiesOilersGear
   alwaysUseSpawner: true
   icon: "JobIconEighties"
@@ -266,9 +266,7 @@
     - Human
     - Ghoul
     - GhoulGlowing
-  - !type:CharacterPlaytimeRequirement
-    tracker: Wastelander
-    min: 28800 # 8 hours
+  #Sirius Change: removed time restriction
   startingGear: EightiesRoadRashGear
   alwaysUseSpawner: true
   icon: "JobIconEighties"
