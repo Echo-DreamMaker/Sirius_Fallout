@@ -35,9 +35,18 @@
     canInteract: true
   - type: GhostHearing
   - type: Hands
-  # Sirius edit start
+  # Sirius-Edit-Start
   - type: AdminObserverHands
-  # Sirius edit end
+  - type: Special
+    baseStrength: 10
+    basePerception: 10
+    baseEndurance: 10
+    baseCharisma: 10
+    baseIntelligence: 10
+    baseAgility: 10
+    baseLuck: 10
+  - type: SpecialGhostOverride
+  # Sirius-Edit-End
   - type: ComplexInteraction
   - type: Puller
     needsHands: true # I want to drag using my hands, thank you very much
