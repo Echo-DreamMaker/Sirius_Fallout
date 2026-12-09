@@ -28,14 +28,14 @@ undecided-loadout-category-bestiary-name = Комплект «Центурион
 undecided-loadout-category-bestiary-description =
     Ящик со всем необходимым для командования центурией.
     Содержит: 1 верёвочный пояс, 1 термическое копьё, 1 церемониальный меч,
-    2 болы, 3 грязных стимпака, 1 суперстимпак,
+    2 болы, 3 грязных стимулятора, 1 суперстимулятор,
     2 K-рациона, 1 бутылка воды, 1 горчица.
 
 undecided-loadout-category-sagitaria-name = Комплект Центурион-Венатор
 undecided-loadout-category-sagitaria-description =
     Ящик со всем необходимым для командования центурией.
     Содержит: 1 верёвочный пояс, 1 китайский пулемёт,
-    2 ленты для пулемёта (7.62), 2 грязных стимпака,
+    2 ленты для пулемёта (7.62), 2 грязных стимулятора,
     1 чай из брока, 2 K-рациона, 1 бутылка воды, 1 горчица.
 
 undecided-loadout-category-ventor-sagitaria-name = Комплект Венатор-Стрелец
@@ -203,20 +203,20 @@ undecided-loadout-category-NCRMPMilitaryPolice-description =
     Ящик с оборудованием для подавления беспорядков для военной полиции НКР.
     Содержит: 1 полицейский дробовик, 2 барабанных магазина,
     1 коробка патронов 20 калибра, 1 полицейская дубинка, 2 наручника,
-    2 стимпака, 1 коробка K-рациона, и 1 рулон марли.
+    2 стимулятора, 1 коробка K-рациона, и 1 рулон марли.
 
 undecided-loadout-category-NCRMPinvestigator-name = Комплект следователя
 undecided-loadout-category-NCRMPinvestigator-description =
     Ящик с полевым снаряжением для следователя военной полиции НКР.
     Содержит: 1 боевая винтовка, 2 обоймы, 1 коробка патронов .308,
-    1 полицейская дубинка, 2 наручника, 2 стимпака,
+    1 полицейская дубинка, 2 наручника, 2 стимулятора,
     1 коробка K-рациона, и 1 рулон марли.
 
 undecided-loadout-category-NCRMPinvestigatorBailif-name = Комплект судебного пристава
 undecided-loadout-category-NCRMPinvestigatorBailif-description =
     Ящик с охранным снаряжением для пристава военной полиции НКР.
     Содержит: 1 ПП 9 мм, 2 магазина для ПП, 1 коробка патронов 9 мм,
-    1 полицейская дубинка, 2 наручника, 2 стимпака,
+    1 полицейская дубинка, 2 наручника, 2 стимулятора,
     1 коробка K-рациона, и 1 рулон марли.
 
 # Migrated Corvax Midwest BoS squire keys
@@ -224,13 +224,13 @@ undecided-loadout-category-bos-squiredefault-name = Стандартный ко�
 undecided-loadout-category-bos-squiredefault-description =
     Ящик со стандартным полевым комплектом сквайра Братства.
     Содержит: 1 ПП 9 мм, 3 магазины для ПП, 1 пистолет 10 мм,
-    2 магазина для пистолета, 1 стимпак, и 1 коробка K-рациона.
+    2 магазина для пистолета, 1 стимулятор, и 1 коробка K-рациона.
 
 undecided-loadout-category-bos-squiresniper-name = Снайперский комплект BoS Squire
 undecided-loadout-category-bos-squiresniper-description =
     Ящик со снайперским комплектом для сквайра Братства.
     Содержит: 1 снайперский карабин с рычажным взводом, 1 коробка патронов .44,
-    1 пистолет 10 мм, 1 магазин для пистолета, 1 стимпак,
+    1 пистолет 10 мм, 1 магазин для пистолета, 1 стимулятор,
     и 1 коробка K-рациона.
 
 # Corvax sets converted from raw prototype strings
@@ -557,7 +557,7 @@ undecided-loadout-category-corvax-auxiliary-healer-description =
 undecided-loadout-category-corvax-ranger-smg-name = Комплект Рейнджера с 9-мм пистолетом-пулеметом
 undecided-loadout-category-corvax-ranger-smg-description =
     Комплект рейнджера, содержащий пистолет-пулемёт, 4 магазина,
-    1 коробка патронов 9 мм, стимпак,
+    1 коробка патронов 9 мм, стимулятор,
     сухой паёк и нож.
 
 # Misfits Enclave sets
@@ -565,68 +565,68 @@ undecided-loadout-category-misfits-enclave-command-laser-name = Командны
 undecided-loadout-category-misfits-enclave-command-laser-description =
     Включает офицерское пальто Анклава, военный пояс,
     лазерная винтовка Wattz 2000, лазерный пистолет, портативная рация,
-    2 дымовые гранаты, 1 осколочная граната, 1 стимпак,
-    1 суперстимпак, 2 упаковки марли, и 1 сигнальная ракета.
+    2 дымовые гранаты, 1 осколочная граната, 1 стимулятор,
+    1 суперстимулятор, 2 упаковки марли, и 1 сигнальная ракета.
 
 undecided-loadout-category-misfits-enclave-command-shock-name = Командный ударный комплект
 undecided-loadout-category-misfits-enclave-command-shock-description =
     Включает броню Анклава, военный пояс,
     автоматическая лазерная винтовка, перезаряжаемый лазерный пистолет,
     портативная рация, 1 дымовая граната, 1 осколочная граната,
-    1 стимпак, 1 суперстимпак, 1 пакет РадаВей,
+    1 стимулятор, 1 суперстимулятор, 1 пакет РадаВей,
     1 упаковка марли, и 1 сигнальная ракета.
 
 undecided-loadout-category-misfits-enclave-command-plasma-name = Командный плазменный комплект
 undecided-loadout-category-misfits-enclave-command-plasma-description =
     Включает офицерское пальто Анклава, военный пояс,
     плазменный защитник, 3 плазменных картриджа, портативная рация,
-    2 дымовые гранаты, 1 стимпак, 1 суперстимпак,
+    2 дымовые гранаты, 1 стимулятор, 1 суперстимулятор,
     1 пакет РадаВей, 1 упаковка марли, и 1 сигнальная ракета.
 
 undecided-loadout-category-misfits-enclave-rifleman-name = Комплект солдата-стрелка
 undecided-loadout-category-misfits-enclave-rifleman-description =
     Включает броня «Миротворец», военный пояс,
     перезаряжаемая лазерная винтовка, лазерный пистолет, портативная рация,
-    1 дымовая граната, 1 стимпак, 1 упаковка марли, и 1 сигнальная ракета.
+    1 дымовая граната, 1 стимулятор, 1 упаковка марли, и 1 сигнальная ракета.
 
 undecided-loadout-category-misfits-enclave-shocktrooper-name = Шоковый комплект солдата
 undecided-loadout-category-misfits-enclave-shocktrooper-description =
     Включает броню Анклава, военный пояс,
     автоматическая плазменная винтовка, плазменный пистолет,
-    4 плазменных картриджа, 1 дымовая граната, 1 стимпак,
-    1 суперстимпак, 1 упаковка марли, и 1 сигнальная ракета.
+    4 плазменных картриджа, 1 дымовая граната, 1 стимулятор,
+    1 суперстимулятор, 1 упаковка марли, и 1 сигнальная ракета.
 
 undecided-loadout-category-misfits-enclave-suppressor-name = Комплект глушителя солдата
 undecided-loadout-category-misfits-enclave-suppressor-description =
     Включает броня «Миротворец», военный пояс,
     автоматическая лазерная винтовка, лазерный пистолет,
-    2 дымовые гранаты, 1 осколочная граната, 1 стимпак,
+    2 дымовые гранаты, 1 осколочная граната, 1 стимулятор,
     1 пакет РадаВей, 1 упаковка марли, и 1 сигнальная ракета.
 
 undecided-loadout-category-misfits-enclave-field-research-name = Комплект для полевых исследований
 undecided-loadout-category-misfits-enclave-field-research-description =
     Включает перезаряжаемый лазерный пистолет, портативная рация,
-    заполненный радиационный медкомплект, 1 стимпак,
+    заполненный радиационный медкомплект, 1 стимулятор,
     1 пакет РадаВей, 1 упаковка марли, и 1 сигнальная ракета.
 
 undecided-loadout-category-misfits-enclave-medical-science-name = Медицинский научный комплект
 undecided-loadout-category-misfits-enclave-medical-science-description =
     Включает плазменный пистолет, 2 плазменных картриджа,
-    заполненный боевой медкомплект, 1 суперстимпак,
+    заполненный боевой медкомплект, 1 суперстимулятор,
     1 пакет РадаВей, 2 упаковки марли, и портативная рация.
 
 undecided-loadout-category-misfits-enclave-engineering-science-name = Комплект инженерных наук
 undecided-loadout-category-misfits-enclave-engineering-science-description =
     Включает лазерный пистолет, заполненный механический ящик с инструментами,
     заполненный электрический ящик с инструментами, портативная рация,
-    1 стимпак, 1 упаковка марли, и 1 сигнальная ракета.
+    1 стимулятор, 1 упаковка марли, и 1 сигнальная ракета.
 
 # Misfits NCR rank sets
 undecided-loadout-category-misfits-ncra-pfc-fireteam-name = Рядовой комплект боевой группы первого класса
 undecided-loadout-category-misfits-ncra-pfc-fireteam-description =
     Включает подсумки НКР, служебная винтовка с прицелом с 4 магазина 5.56,
     пистолет 9 мм с 2 магазинами, портативная рация,
-    дымовая граната, паёк C-рацион, стимпак,
+    дымовая граната, паёк C-рацион, стимулятор,
     таблетка Рад-X, упаковка марли, и сигнальная ракета.
 
 undecided-loadout-category-misfits-ncra-corporal-patrol-name = Комплект руководителя специального патруля
@@ -634,7 +634,7 @@ undecided-loadout-category-misfits-ncra-corporal-patrol-description =
     Включает металлический шлем, пояс НКР,
     служебная винтовка с прицелом с 4 магазинами,
     пистолет 9 мм с 2 магазинами, портативная рация,
-    2 дымовые гранаты, паёк C-рацион, стимпак,
+    2 дымовые гранаты, паёк C-рацион, стимулятор,
     пакет крови РадаВей, упаковка марли, и сигнальная ракета.
 
 undecided-loadout-category-misfits-ncra-staff-sergeant-line-name = Комплект штабного сержанта Linebreak
@@ -642,8 +642,8 @@ undecided-loadout-category-misfits-ncra-staff-sergeant-line-description =
     Включает боевая броня НКР, пояс НКР,
     знак сержанта первого класса, боевая винтовка с 6 обоймами,
     пистолет 9 мм с 2 магазинами, портативная рация,
-    дымовая граната, паёк C-рацион, стимпак,
-    суперстимпак, пакет крови РадаВей,
+    дымовая граната, паёк C-рацион, стимулятор,
+    суперстимулятор, пакет крови РадаВей,
     упаковка марли, и сигнальная ракета.
 
 undecided-loadout-category-misfits-ncra-first-sergeant-veteran-name = Комплект ветерана первого класса сержанта
@@ -651,7 +651,7 @@ undecided-loadout-category-misfits-ncra-first-sergeant-veteran-description =
     Включает траншейное пальто НКР, пояс с заряженными револьверами,
     знак старшего сержанта, карабин 5.56 с 3 магазинами,
     портативная рация, 2 дымовые гранаты, палка динамита,
-    паёк C-рацион, стимпак, суперстимпак,
+    паёк C-рацион, стимулятор, суперстимулятор,
     пакет крови РадаВей, 2 упаковки марли, и сигнальная ракета.
 
 undecided-loadout-category-misfits-ncra-captain-command-name = Капитанский командный комплект
@@ -659,7 +659,7 @@ undecided-loadout-category-misfits-ncra-captain-command-description =
     Включает боевая броня НКР, пояс капитана с заряженными револьверами,
     знак капитана, боевая винтовка с 6 обоймами,
     портативная рация, 2 дымовые гранаты, палка динамита,
-    паёк C-рацион, стимпак, 2 суперстимпака,
+    паёк C-рацион, стимулятор, 2 суперстимулятора,
     пакет крови РадаВей, 2 упаковки марли, и сигнальная ракета.
 
 undecided-loadout-category-misfits-ncra-captain-marksman-name = Комплект стрелка Капитана Фронтира
@@ -667,7 +667,7 @@ undecided-loadout-category-misfits-ncra-captain-marksman-description =
     Включает траншейное пальто НКР, пояс капитана с заряженными револьверами,
     знак капитана, «Гордость Республики» с 4 обоймами,
     портативная рация, дымовая граната, паёк C-рацион,
-    стимпак, суперстимпак, пакет крови РадаВей,
+    стимулятор, суперстимулятор, пакет крови РадаВей,
     2 упаковки марли, и сигнальная ракета.
 
 undecided-loadout-category-misfits-ncra-captain-service-rifle-name = Комплект капитана полевого офицера
@@ -676,7 +676,7 @@ undecided-loadout-category-misfits-ncra-captain-service-rifle-description =
     знак капитана, служебная винтовка с прицелом с 6 магазинами,
     пистолет 9 мм с 3 магазинами, портативная рация,
     2 дымовые гранаты, палка динамита, паёк C-рацион,
-    стимпак, 2 суперстимпака, пакет крови РадаВей,
+    стимулятор, 2 суперстимулятора, пакет крови РадаВей,
 
 # C-27 Humanoid Robot armor selection kit sets. #Misfits Add
 # Names and descriptions for the UndecidedLoadoutBackpackSet prototypes in c27_loadout_kits.yml.
@@ -740,13 +740,13 @@ c27-armor-set-bos-heavy-description =
     Включает тяжёлую внешнюю броню Братства и совместимый сенсорный блок шлема.
 
 undecided-loadout-category-misfits-priestess-healing-name = Жрица восстановления
-undecided-loadout-category-misfits-priestess-healing-desc = 
+undecided-loadout-category-misfits-priestess-healing-desc =
     Поддерживайте Легион здоровым, пока не налажено медицинское производство.
     4 нюхательные соли, 2 горьких напитка, 2 припарки, 2 порошка.
     2 гидры, 3 бинта и медицинский пояс.
 
 undecided-loadout-category-misfits-priestess-order-name = Жрица порядка
-undecided-loadout-category-misfits-priestess-order-desc = 
+undecided-loadout-category-misfits-priestess-order-desc =
     Управляйте лагерем железной рукой.
     Обрез с коробкой патронов с картечью.
     2 болы, коробка наручников и намордник.
@@ -851,7 +851,7 @@ undecided-loadout-category-misfits-eighties-block-boss-brawler-name = Компл
 
 undecided-loadout-category-misfits-eighties-block-lead-foot-description =
     Включает ПП 10 мм с 4 магазинами, боевой нож,
-    радио, дымовую гранату, психо, стимпак, марлю и сигнальную ракету.
+    радио, дымовую гранату, психо, стимулятор, марлю и сигнальную ракету.
 
 undecided-loadout-category-misfits-eighties-block-lead-foot-name = Комплект Свинцовой ноги
 
@@ -864,7 +864,7 @@ undecided-loadout-category-misfits-eighties-block-road-captain-name = Компл
 
 undecided-loadout-category-misfits-eighties-cylinders-road-marshal-description =
     Включает ПП 10 мм с 3 магазинами, топорик,
-    дымовую гранату, стимпак, марлю и сигнальную ракету.
+    дымовую гранату, стимулятор, марлю и сигнальную ракету.
 
 undecided-loadout-category-misfits-eighties-cylinders-road-marshal-name = Комплект дорожного маршала
 
@@ -904,7 +904,7 @@ undecided-loadout-category-misfits-eighties-oilers-patch-name = Комплект
 
 undecided-loadout-category-misfits-eighties-pistons-blade-description =
     Включает мачете, пистолет 9 мм с 3 магазинами,
-    психо, стимпак, марлю и сигнальную ракету.
+    психо, стимулятор, марлю и сигнальную ракету.
 
 undecided-loadout-category-misfits-eighties-pistons-blade-name = Комплект Поршня-клинка
 
@@ -925,13 +925,13 @@ undecided-loadout-category-misfits-eighties-pistons-skirmisher-name = Компл
 undecided-loadout-category-misfits-eighties-road-rash-lookout-description =
     Награбленный схрон простого человека. Тянет едва ли на пару крышек.
     Включает пистолет 9 мм, коробку патронов 9 мм, племенной нож,
-    дымовую гранату, 2 сигнальные ракеты, стимпак и марлю. Годится для мародёрства.
+    дымовую гранату, 2 сигнальные ракеты, стимулятор и марлю. Годится для мародёрства.
 
 undecided-loadout-category-misfits-eighties-road-rash-lookout-name = Комплект дозорного
 
 undecided-loadout-category-misfits-eighties-road-rash-runner-description =
     Включает пистолет 9 мм с 2 магазинами, боевой нож,
-    стимпак, марлю и сигнальную ракету.
+    стимулятор, марлю и сигнальную ракету.
 
 undecided-loadout-category-misfits-eighties-road-rash-runner-name = Комплект гонщика
 
@@ -969,24 +969,24 @@ undecided-loadout-category-misfits-ncra-sgt-msl-description =
     Включает мантию MSL, траншейный дробовик с 4 барабанами,
     пистолет 9 мм с 2 магазинами,
     полевую рацию, дымовую гранату, паёк MRE,
-    стимпак, дозу психо, марлю и сигнальную ракету.
+    стимулятор, дозу психо, марлю и сигнальную ракету.
 
 undecided-loadout-category-misfits-ncra-sgt-msl-name = Комплект командира морального отряда
 
 undecided-loadout-category-misfits-osi-field-description =
     Включает радиационный костюм, счётчик Гейгера, заполненный радиационный медкомплект,
-    пистолет 9 мм, стимпак, марлю, сигнальную ракету и полевую рацию.
+    пистолет 9 мм, стимулятор, марлю, сигнальную ракету и полевую рацию.
 
 undecided-loadout-category-misfits-osi-field-name = Комплект полевого отдела
 
 undecided-loadout-category-misfits-osi-mechanical-description =
     Включает заполненный механический ящик с инструментами, заполненный электрический ящик с инструментами,
-    полевую рацию, стимпак, марлю и сигнальную ракету.
+    полевую рацию, стимулятор, марлю и сигнальную ракету.
 
 undecided-loadout-category-misfits-osi-mechanical-name = Комплект механического отдела
 
 undecided-loadout-category-misfits-osi-medical-description =
-    Включает заполненный боевой медкомплект, суперстимпак,
+    Включает заполненный боевой медкомплект, суперстимулятор,
     пакет РадаВей, 2 упаковки марли и полевую рацию.
 
 undecided-loadout-category-misfits-osi-medical-name = Комплект медицинского отдела
