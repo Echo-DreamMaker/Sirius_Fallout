@@ -124,6 +124,9 @@
       FertilizerOre1: 5
       N14GoldOre1: 5
       N14SilverOre1: 5
+      # Sirius-Edit-Start
+      SpaceQuartz1: 10
+      # Sirius-Edit-End
   - type: FuelGenerator
     on: false
     targetPower: 1000
