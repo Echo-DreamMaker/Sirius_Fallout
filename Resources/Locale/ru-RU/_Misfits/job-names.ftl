@@ -191,7 +191,7 @@ undecided-loadout-category-misfits-sqr-basic-name = Базовый компле�
 undecided-loadout-category-misfits-sqr-basic-description =
     Тайник с вещами члена отделения Братства.
     Включает 1 AEP-7, 2 энергоячейки, 1 боевой нож, 1 рулон марли,
-    1 стимпак и 1 сухой паёк K-рацион.
+    1 стимулятор и 1 сухой паёк K-рацион.
 
 # #Misfits Tweak: Paladin-tier kit reverted from Wattz 2000 back to Bozar.
 # #Misfits Tweak: Removed rank prefix so the kit name is role-neutral.
@@ -199,7 +199,7 @@ undecided-loadout-category-misfits-pal-wattz-name = Бозар Кит
 undecided-loadout-category-misfits-pal-wattz-description =
     Тайник с вещами члена отделения Братства.
     Включает 1 Bozar, 3 магазина для винтовки, 1 пистолет 12.7 мм,
-    2 магазина для пистолета 12.7 мм, 1 рулон марли, 1 стимпак
+    2 магазина для пистолета 12.7 мм, 1 рулон марли, 1 стимулятор
     и 1 сухой паёк K-рацион.
 
 # Tribal Robot
