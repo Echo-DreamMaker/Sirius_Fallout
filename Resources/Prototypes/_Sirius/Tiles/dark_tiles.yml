@@ -1,0 +1,81 @@
+# Sirius Add: Тёмная трава, тёмный лёд, тёмный снег и светлый снег.
+- type: tile
+  id: FloorDarkGrass
+  name: tiles-dark-grass
+  sprite: /Textures/_Sirius/Tiles/DarkTiles/dark-grass.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  friction: 0.30
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  footstepSounds:
+    collection: FootstepGrass
+  edgeSpritePriority: 1
+  edgeSprites:
+    South: /Textures/_Sirius/Tiles/DarkTiles/dark-grass_edge_south.png
+    East: /Textures/_Sirius/Tiles/DarkTiles/dark-grass_edge_east.png
+    North: /Textures/_Sirius/Tiles/DarkTiles/dark-grass_edge_north.png
+    West: /Textures/_Sirius/Tiles/DarkTiles/dark-grass_edge_west.png
+
+- type: tile
+  id: FloorDarkIce
+  name: tiles-dark-ice
+  sprite: /Textures/_Sirius/Tiles/DarkTiles/dark-ice.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  friction: 0.05
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  footstepSounds:
+    collection: FootstepSnow
+  mobFriction: 0.5
+  mobFrictionNoInput: 0.05
+  mobAcceleration: 2
+
+- type: tile
+  id: FloorDarkSnow
+  name: tiles-dark-snow
+  sprite: /Textures/_Sirius/Tiles/DarkTiles/dark-snow.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  friction: 0.30
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  footstepSounds:
+    collection: FootstepSnow
+  edgeSpritePriority: 2
+  edgeSprites:
+    South: /Textures/_Sirius/Tiles/DarkTiles/dark-snow_edge_south.png
+    East: /Textures/_Sirius/Tiles/DarkTiles/dark-snow_edge_east.png
+    North: /Textures/_Sirius/Tiles/DarkTiles/dark-snow_edge_north.png
+    West: /Textures/_Sirius/Tiles/DarkTiles/dark-snow_edge_west.png
+
+- type: tile
+  id: FloorBrightSnow
+  name: tiles-bright-snow
+  sprite: /Textures/_Sirius/Tiles/DarkTiles/bright-snow.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  friction: 0.30
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  footstepSounds:
+    collection: FootstepSnow
+  edgeSpritePriority: 1
+  edgeSprites:
+    South: /Textures/_Sirius/Tiles/DarkTiles/bright-snow_edge_south.png
+    East: /Textures/_Sirius/Tiles/DarkTiles/bright-snow_edge_east.png
+    North: /Textures/_Sirius/Tiles/DarkTiles/bright-snow_edge_north.png
+    West: /Textures/_Sirius/Tiles/DarkTiles/bright-snow_edge_west.png

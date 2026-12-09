@@ -15,9 +15,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement
-      department: MilitaryPolice
-      min: 108000 # 30 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 18000 # 5 hours
   weight: 3
   startingGear: NCRMilitaryPoliceCaptainGear
   icon: "JobIconNcrLeader"

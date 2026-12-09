@@ -68,12 +68,9 @@
       - Ghoul
       - SuperMutant
       - Nightkin
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T3 faction timelock (8h BoS)
-      department: BrotherhoodOfSteel
-      min: 28800 # 8 hours
-    #- !type:CharacterPlaytimeRequirement # TEMP REMOVED
-    #  tracker: BoSMidSquire
-    #  min: 36000 # 10 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 10800 # 3 hours
   startingGear: BoSKnightGear
   alwaysUseSpawner: true
   icon: "JobIconBosMKnight"

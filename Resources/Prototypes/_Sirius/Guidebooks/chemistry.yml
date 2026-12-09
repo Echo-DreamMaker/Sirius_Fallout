@@ -1,0 +1,8 @@
+# #Sirius Add: guidebook section with verified soap, lye and component recipes.
+
+- type: guideEntry
+  id: SiriusChemistry
+  name: guide-entry-sirius-chemistry
+  text: "/ServerInfo/_Sirius/Guidebooks/Chemistry.xml"
+  priority: 50
+  filterEnabled: true

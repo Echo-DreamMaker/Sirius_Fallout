@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "license": "All Rights Reserved",
+  "copyright": "Rozy_Cosmic",
+  "author": "Rozy_Cosmic",
+  "attribution": "Rozy_Cosmic",
+  "originalCopyright": "Made by ladyayla for Nuclear 14; cloned rendering states preserved.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    { "name": "icon" },
+    { "name": "empty" },
+    { "name": "fill1" },
+    { "name": "fill2" },
+    { "name": "fill3" },
+    { "name": "fill4" },
+    { "name": "fill5" },
+    { "name": "fill6" },
+    { "name": "jar_of_jam_base" },
+    { "name": "jar_of_jam_open" },
+    { "name": "jar_of_jam_closed" },
+    { "name": "jar_of_jam_closed_icon" },
+    { "name": "jar_of_jam_light_overlay" }
+  ],
+  "sirius_change": "Обновлённая банка с джемом; исправлены имена, сопоставлены icon/fill1…fill6."
+}

@@ -17,9 +17,9 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T2 faction timelock (4h Enclave)
-      department: Enclave
-      min: 14400 # 4 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 3600 # 1 hour
   startingGear: EnclaveJuniorScientistGear
   icon: "JobIconSiriusEnclaveWorker"
   supervisors: job-supervisors-enclave-junior-scientist

@@ -23,6 +23,9 @@
       species:
       - Human
       - Ghoul
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 54000 # 15 hours
   startingGear: BoSHonorGuardGear
   alwaysUseSpawner: true
   requireAdminNotify: true

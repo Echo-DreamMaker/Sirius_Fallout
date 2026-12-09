@@ -17,9 +17,9 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T5 faction timelock (16h Enclave)
-      department: Enclave
-      min: 216000 # 60 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
   startingGear: EnclaveNCOGear
   icon: "JobIconEnclaveNCO"
   supervisors: job-supervisors-enclave-nco

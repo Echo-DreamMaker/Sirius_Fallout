@@ -14,8 +14,7 @@
   - !type:CharacterSpeciesRequirement
     species:
     - Human
-  - !type:CharacterOverallTimeRequirement
-    min: 0
+  #Sirius Change: removed time restriction
   startingGear: CaesarLegionSlaveGear
   alwaysUseSpawner: true
   icon: "JobIconLegionSlave"

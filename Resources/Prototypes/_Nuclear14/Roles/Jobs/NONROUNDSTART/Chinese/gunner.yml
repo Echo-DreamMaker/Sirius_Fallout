@@ -4,8 +4,8 @@
   setPreference: false
   overrideConsoleVisibility: false
   canBeAntag: false
-  name: chinese gunner
-  description: follow orders from your superior, fight for the communism with extra fire power. #need work
+  name: chinese-gunner #Sirius Change
+  description: chinese-gunner-description #Sirius Change
   playTimeTracker: ChineseGunner
   startingGear: ChineseGunnerGear
   icon: "JobIconSecurityCadet"

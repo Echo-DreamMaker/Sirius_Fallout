@@ -2620,17 +2620,51 @@ public sealed class SiriusDiseaseTests
         var server = pair.Server;
         var testMap = await pair.CreateTestMap();
         var entities = server.ResolveDependency<IEntityManager>();
+        var diseases = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<SiriusDiseaseSystem>();
+
+        string ExpectedValue(float value) => FormattedMessage.FromMarkupOrThrow(
+            Loc.GetString("sirius-armor-examine-disease", ("value", value))).ToString();
+
+        void AssertProtection(string prototype, SlotFlags slot, float value)
+        {
+            var item = entities.SpawnEntity(prototype, testMap.MapCoords);
+            var ev = new ArmorExamineEvent(new FormattedMessage());
+            entities.EventBus.RaiseLocalEvent(item, ref ev);
+
+            var expected = ExpectedValue(value);
+            Assert.Multiple(() =>
+            {
+                Assert.That(diseases.GetItemDiseaseProtection(item, slot), Is.EqualTo(value / 100f).Within(0.0001f));
+                Assert.That(ev.Msg.ToString(), Does.Contain(expected),
+                    $"{prototype} must show its actual disease protection in the armor examine");
+            });
+        }
 
         await server.WaitAssertion(() =>
         {
-            var expected = FormattedMessage.FromMarkupOrThrow(
-                Loc.GetString("sirius-armor-examine-disease", ("value", 90f))).ToString();
+            var expected = ExpectedValue(90f);
 
             var bioSuit = entities.SpawnEntity("ClothingOuterBioGeneral", testMap.MapCoords);
             var ev = new ArmorExamineEvent(new FormattedMessage());
             entities.EventBus.RaiseLocalEvent(bioSuit, ref ev);
             Assert.That(ev.Msg.ToString(), Does.Contain(expected),
                 "The bio suit must show its disease protection in the armor examine");
+
+            AssertProtection("ClothingMaskGasSecurity", SlotFlags.MASK, 50f);
+            AssertProtection("ClothingOuterCoatLab", SlotFlags.OUTERCLOTHING, 75f);
+            AssertProtection("ClothingUniformJumpsuitColorGrey", SlotFlags.INNERCLOTHING, 10f);
+            AssertProtection("ClothingHandsGlovesNitrile", SlotFlags.GLOVES, 70f);
+
+            var combatGloves = entities.SpawnEntity("ClothingHandsGlovesCombat", testMap.MapCoords);
+            var combatEv = new ArmorExamineEvent(new FormattedMessage());
+            entities.EventBus.RaiseLocalEvent(combatGloves, ref combatEv);
+            Assert.Multiple(() =>
+            {
+                Assert.That(diseases.GetItemDiseaseProtection(combatGloves, SlotFlags.GLOVES), Is.Zero);
+                Assert.That(combatEv.Msg.ToString(), Does.Not.Contain("sirius-armor-examine-disease"));
+                Assert.That(combatEv.Msg.ToString(), Does.Not.Contain(ExpectedValue(0f)));
+                Assert.That(combatEv.Msg.ToString(), Does.Not.Contain(ExpectedValue(20f)));
+            });
 
             var plainHelmet = entities.SpawnEntity("N14ClothingHeadHatHelmetFirefighterHelmet", testMap.MapCoords);
             var noProtection = new ArmorExamineEvent(new FormattedMessage());

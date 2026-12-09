@@ -4,8 +4,8 @@
   setPreference: false
   overrideConsoleVisibility: false
   canBeAntag: false
-  name: chinese spec ops
-  description: follow orders from your superior, fight for the communism. #need work
+  name: chinese-spec-ops #Sirius Change
+  description: chinese-spec-ops-description #Sirius Change
   playTimeTracker: ChineseSpecOps
   startingGear: ChineseSpecOpsGear
   icon: "JobIconSecurityCadet"

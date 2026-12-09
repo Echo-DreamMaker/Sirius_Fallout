@@ -17,12 +17,9 @@
       - Nightkin #Sirius Add: роль доступна для супермутантов
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T2 faction timelock (4h NCR)
-      department: NCR
-      min: 14400 # 4 hours
-    #- !type:CharacterPlaytimeRequirement # TEMP REMOVED
-    #  tracker: NCRCadet
-    #  min: 18000 # 5 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 3600 # 1 hour
   startingGear: NCRSoldierGear
   icon: "JobIconNcrSoldier" # Corvax-Change
   supervisors: job-supervisors-ncr

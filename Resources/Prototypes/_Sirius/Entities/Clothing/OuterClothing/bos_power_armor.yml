@@ -1,0 +1,36 @@
+# Sirius Add: Brotherhood-only T-45/T-51/T-60 variants with replacement sprites; rendering states cloned from originals.
+- type: entity
+  parent: MisfitsT45ClothingOuterPowerArmorBoS
+  id: SiriusBoSPowerArmorT45
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/OuterClothing/PowerArmor/bos_t45_power_armor.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/OuterClothing/PowerArmor/bos_t45_power_armor.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: SiriusBoSPowerArmorT45Helmet
+
+- type: entity
+  parent: N14ClothingOuterPowerArmorT51
+  id: SiriusBoSPowerArmorT51
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/OuterClothing/PowerArmor/bos_t51_power_armor.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/OuterClothing/PowerArmor/bos_t51_power_armor.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: SiriusBoSPowerArmorT51Helmet
+
+- type: entity
+  parent: N14ClothingOuterPowerArmorT60BOS
+  id: SiriusBoSPowerArmorT60
+  components:
+  - type: Sprite
+    sprite: _Sirius/Clothing/OuterClothing/PowerArmor/bos_t60_power_armor.rsi
+  - type: Clothing
+    sprite: _Sirius/Clothing/OuterClothing/PowerArmor/bos_t60_power_armor.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: SiriusBoSPowerArmorT60Helmet

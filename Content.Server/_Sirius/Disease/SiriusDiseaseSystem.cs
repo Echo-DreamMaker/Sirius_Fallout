@@ -1572,13 +1572,36 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     private bool IsImmuneToCategory(EntityUid uid, SiriusDiseaseCategory category) =>
         IsImmuneToCategory(uid, category, EntityManager);
 
+    /// <summary>
+    /// #Sirius Add: protection this item contributes when worn in <paramref name="slot"/>.
+    /// Uses the same fallbacks and maxima as infection checks, for armor inspection and shared callers.
+    /// </summary>
+    public float GetItemDiseaseProtection(EntityUid item, SlotFlags slot)
+    {
+        return slot switch
+        {
+            SlotFlags.MASK => GetProtectionValue(item, FaceCoverProtection, isMask: true),
+            SlotFlags.HEAD => GetProtectionValue(item, 0f),
+            SlotFlags.OUTERCLOTHING => GetProtectionValue(
+                item,
+                OuterClothingProtection,
+                isMedicalCoat: IsMedicalCoat(item)),
+            SlotFlags.INNERCLOTHING => Math.Clamp(
+                MathF.Max(InnerClothingProtection, GetProtectionValue(item, InnerClothingProtection)),
+                0f,
+                1f),
+            SlotFlags.GLOVES => GetHandsItemProtection(item),
+            _ => 0f,
+        };
+    }
+
     private float GetMaskProtection(EntityUid uid)
     {
         if (!_inventory.TryGetSlotEntity(uid, MaskSlot, out var mask))
             return 0f;
 
         // #Sirius Add: components sit on the item itself, so a mask in a pocket never counts.
-        return GetProtectionValue(mask.Value, FaceCoverProtection, isMask: true);
+        return GetItemDiseaseProtection(mask.Value, SlotFlags.MASK);
     }
 
     private float GetHeadProtection(EntityUid uid)
@@ -1586,9 +1609,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         if (!_inventory.TryGetSlotEntity(uid, HeadSlot, out var head))
             return 0f;
 
-        // #Sirius Add: helmets and hoods carry their own authored value; anything without the
-        // component gives nothing, so ordinary hats do not become disease protection.
-        return GetProtectionValue(head.Value, 0f);
+        return GetItemDiseaseProtection(head.Value, SlotFlags.HEAD);
     }
 
     private float GetOuterProtection(EntityUid uid)
@@ -1597,7 +1618,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
             return 0f;
 
         // #Sirius Add: any worn outer layer gives 20%; medical/lab coats give 75%.
-        return GetProtectionValue(worn.Value, OuterClothingProtection, isMedicalCoat: IsMedicalCoat(worn.Value));
+        return GetItemDiseaseProtection(worn.Value, SlotFlags.OUTERCLOTHING);
     }
 
     private float GetWornProtection(EntityUid uid, string slot, float fallback)
@@ -1614,8 +1635,7 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
         if (!_inventory.TryGetSlotEntity(uid, InnerClothingSlot, out var worn))
             return 0f;
 
-        var protection = GetProtectionValue(worn.Value, InnerClothingProtection);
-        return Math.Clamp(MathF.Max(InnerClothingProtection, protection), 0f, 1f);
+        return GetItemDiseaseProtection(worn.Value, SlotFlags.INNERCLOTHING);
     }
 
     /// <summary>
@@ -1626,10 +1646,15 @@ public sealed partial class SiriusDiseaseSystem : EntitySystem
     {
         if (!_inventory.TryGetSlotEntity(uid, HandsSlot, out var worn))
             return 0f;
-        if (IsCombatHands(worn.Value))
+
+        return GetItemDiseaseProtection(worn.Value, SlotFlags.GLOVES);
+    }
+
+    private float GetHandsItemProtection(EntityUid item)
+    {
+        if (IsCombatHands(item))
             return 0f;
 
-        var item = worn.Value;
         var prototypeId = MetaData(item).EntityPrototype?.ID ?? string.Empty;
         var protection = NormalHandsProtection;
 

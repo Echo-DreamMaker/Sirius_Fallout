@@ -301,8 +301,11 @@
         - CaesarLegion
   items:
     - Magazine762Rifle
+    - Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
     - Magazine762Rifle
+    - Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
     - Magazine762Rifle
+    - Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
 
 ##MARK: Пулемётные магазины
 - type: loadout

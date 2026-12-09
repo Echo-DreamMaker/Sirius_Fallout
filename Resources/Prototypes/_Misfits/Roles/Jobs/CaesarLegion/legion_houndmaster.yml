@@ -9,9 +9,9 @@
   description: job-description-caesar-legion-houndmaster
   playTimeTracker: CaesarLegionHoundmaster
   requirements:
-    - !type:CharacterDepartmentTimeRequirement # Legion total timelock
-      department: CaesarLegion
-      min: 72000 # 20 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
     - !type:CharacterSpeciesRequirement # remove vex time req, why would you need playtime as a standard bearer to be the guy who trains dogs?
       species:
       - Human

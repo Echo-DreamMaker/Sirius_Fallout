@@ -34,6 +34,9 @@
       - SuperMutant
       - Nightkin
 
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 20 hours
 - type: startingGear
   id: RangerChiefGear
   subGear: # Sirius Change - SuperMutant/Nightkin roundstart armor

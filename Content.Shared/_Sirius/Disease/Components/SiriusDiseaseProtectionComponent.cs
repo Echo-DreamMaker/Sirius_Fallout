@@ -9,7 +9,8 @@ namespace Content.Shared._Sirius.Disease.Components;
 /// worn slot. The value is a fraction: 0.25 means the chance is multiplied by 0.75.
 ///
 /// Stored on the clothing prototype itself so the value lives next to the sprite instead of a
-/// hardcoded prototype-ID list. Clothing that has no component falls back to nothing.
+/// hardcoded prototype-ID list. Clothing without an authored value can still have slot or
+/// prototype-based protection, such as any inner layer or a gas mask.
 /// </summary>
 [RegisterComponent]
 public sealed partial class SiriusDiseaseProtectionComponent : Component

@@ -1,0 +1,126 @@
+<Document>
+
+# Химия
+
+Ниже собраны [bold]все найденные внутриигровые рецепты мыла и компонентов мыла[/bold]. Значения взяты из `Resources/Prototypes/Recipes/Reactions/fun.yml`, `Resources/Prototypes/Recipes/Reactions/chemicals.yml`, `Resources/Prototypes/_Sirius/Dirtiness/reactions.yml`, `Resources/Prototypes/_Nuclear14/Recipes/Reactions/chems.yml`, `Content.Server/_Sirius/Soap` и `Content.Server/_Sirius/Dirtiness`. Это не реальные рецепты мыловарения, а химические реакции игры.
+
+## Рецепты мыла
+
+<Table Columns="4">
+  <Box>[bold]Рецепт[/bold]</Box>
+  <Box>[bold]Источники[/bold]</Box>
+  <Box>[bold]Условия[/bold]</Box>
+  <Box>[bold]Результат[/bold]</Box>
+
+  <Box>[bold]CreateSoap[/bold]</Box>
+  <Box>[bold]Fat[/bold] жир — 15; [bold]TableSalt[/bold] столовая соль — 10; [bold]Water[/bold] вода — 10</Box>
+  <Box>[bold]quantized[/bold]: да; [bold]impact[/bold]: Low; без [bold]minTemp[/bold]</Box>
+  <Box>[bold]CreateEntityReactionEffect[/bold]: [bold]Soap[/bold] — мыло</Box>
+
+  <Box>[bold]CreateSoapHomemade[/bold]</Box>
+  <Box>[bold]Fat[/bold] жир — 15; [bold]TableSalt[/bold] столовая соль — 10; [bold]Blood[/bold] кровь — 10</Box>
+  <Box>[bold]quantized[/bold]: да; [bold]impact[/bold]: Low; без [bold]minTemp[/bold]</Box>
+  <Box>[bold]CreateEntityReactionEffect[/bold]: [bold]SoapHomemade[/bold] — домашнее мыло; вкус [bold]clean[/bold] + [bold]meaty[/bold]</Box>
+
+  <Box>[bold]SiriusSoapPlain[/bold]</Box>
+  <Box>[bold]Lye[/bold] щёлок — 1; [bold]Water[/bold] вода — 1</Box>
+  <Box>[bold]minTemp[/bold]: 370 K; без [bold]quantized[/bold]</Box>
+  <Box>[bold]products[/bold]: [bold]SoapReagent[/bold] 2 + [bold]SiriusSolidifySoap[/bold] → [bold]N14SoapSirius[/bold]; [bold]PlainSoap[/bold]</Box>
+
+  <Box>[bold]SiriusSoapTarberry[/bold]</Box>
+  <Box>[bold]Lye[/bold] щёлок — 1; [bold]Water[/bold] вода — 1; [bold]ExtractTarberries[/bold] сок смолы — 1, [bold]catalyst[/bold]</Box>
+  <Box>[bold]minTemp[/bold]: 370 K</Box>
+  <Box>[bold]SoapReagent[/bold] 2 + [bold]SiriusSolidifySoap[/bold] → [bold]N14SoapSiriusWildberrySirius[/bold]; вариант [bold]wildberryssoap[/bold] / [bold]Wildberry[/bold]; катализатор удаляется</Box>
+
+  <Box>[bold]SiriusSoapStarlight[/bold]</Box>
+  <Box>[bold]Lye[/bold] щёлок — 1; [bold]Water[/bold] вода — 1; [bold]ExtractStarlightBerries[/bold] звездный ягодный сок — 1, [bold]catalyst[/bold]</Box>
+  <Box>[bold]minTemp[/bold]: 370 K</Box>
+  <Box>[bold]SoapReagent[/bold] 2 + [bold]SiriusSolidifySoap[/bold] → [bold]N14SoapSiriusBluelagoonSirius[/bold]; [bold]bluelagoonsoap[/bold]</Box>
+
+  <Box>[bold]SiriusSoapGlowpepper[/bold]</Box>
+  <Box>[bold]Lye[/bold] щёлок — 1; [bold]Water[/bold] вода — 1; [bold]ExtractGlowpepper[/bold] сок светящегося перца — 1, [bold]catalyst[/bold]</Box>
+  <Box>[bold]minTemp[/bold]: 370 K</Box>
+  <Box>[bold]SoapReagent[/bold] 2 + [bold]SiriusSolidifySoap[/bold] → [bold]N14SoapSiriusIsotopSirius[/bold]; [bold]sweatIsotopsoap[/bold], «isotop»</Box>
+
+  <Box>[bold]SiriusSoapAgave[/bold]</Box>
+  <Box>[bold]Lye[/bold] щёлок — 1; [bold]Water[/bold] вода — 1; [bold]ExtractAgaveNectar[/bold] экстракт нектара агавы — 1, [bold]catalyst[/bold]</Box>
+  <Box>[bold]minTemp[/bold]: 370 K</Box>
+  <Box>[bold]SoapReagent[/bold] 2 + [bold]SiriusSolidifySoap[/bold] → [bold]N14SoapSiriusLavandaSirius[/bold]; [bold]lavandasoap[/bold]</Box>
+</Table>
+
+## Компоненты: щёлок и прочее
+
+<Table Columns="4">
+  <Box>[bold]Рецепт[/bold]</Box>
+  <Box>[bold]Источники[/bold]</Box>
+  <Box>[bold]Условия[/bold]</Box>
+  <Box>[bold]Результат[/bold]</Box>
+
+  <Box>[bold]SiriusLye[/bold]</Box>
+  <Box>[bold]Charcoal[/bold] уголь — 1; [bold]Water[/bold] вода — 1</Box>
+  <Box>[bold]minTemp[/bold]: 370 K</Box>
+  <Box>[bold]Lye[/bold] щёлок — 2; «Щелочной раствор, из которого варят мыло»</Box>
+
+  <Box>[bold]SiriusSodiumHydroxide[/bold]</Box>
+  <Box>[bold]Lye[/bold] щёлок — 1; [bold]Abraxocleaner[/bold] Очиститель «Абраксо» — 1</Box>
+  <Box>Без [bold]minTemp[/bold]; без [bold]quantized[/bold]</Box>
+  <Box>[bold]SodiumHydroxide[/bold] гидроксид натрия — 2; отдельная щёлочь, сами рецепты мыла выше используют [bold]Lye[/bold]</Box>
+
+  <Box>[bold]SodiumHydroxide[/bold]</Box>
+  <Box>[bold]Hydroxide[/bold] гидроксид — 1; [bold]Sodium[/bold] натрий — 1</Box>
+  <Box>Без [bold]minTemp[/bold]</Box>
+  <Box>[bold]SodiumHydroxide[/bold] гидроксид натрия — 2</Box>
+
+  <Box>[bold]TableSalt[/bold]</Box>
+  <Box>[bold]Chlorine[/bold] хлор — 1; [bold]Sodium[/bold] натрий — 1</Box>
+  <Box>[bold]minTemp[/bold]: 370 K</Box>
+  <Box>[bold]TableSalt[/bold] столовая соль — 2; [bold]TableSalt[/bold] входит в [bold]CreateSoap[/bold] / [bold]CreateSoapHomemade[/bold]</Box>
+
+  <Box>[bold]TableSaltBreakdown[/bold]</Box>
+  <Box>[bold]TableSalt[/bold] столовая соль — 2</Box>
+  <Box>[bold]source[/bold]: да; [bold]requiredMixerCategories[/bold]: [bold]Electrolysis[/bold]</Box>
+  <Box>[bold]Chlorine[/bold] 1 + [bold]Sodium[/bold] 1; обратное разложение, не рецепт мыла</Box>
+
+  <Box>[bold]Charcoal[/bold]</Box>
+  <Box>[bold]Carbon[/bold] углерод — 1; [bold]Ash[/bold] пепел — 1</Box>
+  <Box>Без [bold]minTemp[/bold]</Box>
+  <Box>[bold]Charcoal[/bold] уголь — 1; нужен для [bold]SiriusLye[/bold]</Box>
+
+  <Box>[bold]Abraxocleaner[/bold]</Box>
+  <Box>[bold]SodiumCarbonate[/bold] карбонат натрия — 1; [bold]SodiumHydroxide[/bold] гидроксид натрия — 1; [bold]Silicon[/bold] кремний — 1</Box>
+  <Box>Без [bold]minTemp[/bold]</Box>
+  <Box>[bold]Abraxocleaner[/bold] Очиститель «Абраксо» — 2; нужен для [bold]SiriusSodiumHydroxide[/bold], не для мыла напрямую</Box>
+
+  <Box>[bold]SodiumCarbonate[/bold]</Box>
+  <Box>[bold]Ammonia[/bold] аммиак — 1; [bold]TableSalt[/bold] столовая соль — 1; [bold]Carbon[/bold] углерод — 1; [bold]Oxygen[/bold] кислород — 1</Box>
+  <Box>[bold]impact[/bold]: Medium; без [bold]minTemp[/bold]</Box>
+  <Box>[bold]SodiumCarbonate[/bold] карбонат натрия — 4; нужен для [bold]Abraxocleaner[/bold]</Box>
+
+  <Box>[bold]SiriusSoapWater[/bold]</Box>
+  <Box>[bold]Water[/bold] вода — 3; [bold]SoapReagent[/bold] мыло — 1</Box>
+  <Box>Без [bold]minTemp[/bold]; без [bold]quantized[/bold]</Box>
+  <Box>[bold]SoapWater[/bold] мыльная вода — 4; не рецепт мыла, а мыльная вода для мытья</Box>
+</Table>
+
+## Реагент мыла и сырьё
+
+<ul>
+<li>[bold]SoapReagent[/bold] — реагент [bold]мыло[/bold]. Он есть внутри [bold]Soap[/bold], [bold]SoapNT[/bold], [bold]SoapDeluxe[/bold], [bold]SoapSyndie[/bold], [bold]SoapOmega[/bold], [bold]SoapHomemade[/bold], [bold]N14SoapSirius*[/bold], [bold]SoapletSyndie[/bold]; производится [bold]SiriusSoapPlain[/bold]; scented-варианты: [bold]SiriusSoapTarberry[/bold], [bold]SiriusSoapStarlight[/bold], [bold]SiriusSoapGlowpepper[/bold], [bold]SiriusSoapAgave[/bold].</li>
+<li>[bold]Soap[/bold]: [bold]soap[/bold] maxVol 50; 50 [bold]SoapReagent[/bold]; [bold]DeleteOnSolutionEmpty[/bold]; [bold]DrainableSolution[/bold]; [bold]Slippery[/bold]; [bold]CleansForensics[/bold]; [bold]SurgeryCleansDirt[/bold].</li>
+<li>[bold]SoapHomemade[/bold]: наследует [bold]Soap[/bold]; спрайт [bold]gibs-*[/bold]; [bold]StepTrigger[/bold]; вкус [bold]meaty[/bold]; [bold]residueColor[/bold].</li>
+<li>[bold]Fat[/bold], [bold]Water[/bold], [bold]Blood[/bold], [bold]Sodium[/bold], [bold]Chlorine[/bold], [bold]Carbon[/bold], [bold]Ash[/bold], [bold]Silicon[/bold], [bold]Ammonia[/bold], [bold]Oxygen[/bold], [bold]Hydroxide[/bold], экстракты и другое сырьё сами по себе в soap-рецептах не создаются; они добываются из предметов / еды / растений / реагентов или идут через отдельные реакции.</li>
+<li>[bold]ExtractTarberries[/bold] сок смолы; [bold]ExtractStarlightBerries[/bold] звездный ягодный сок; [bold]ExtractGlowpepper[/bold] сок светящегося перца; [bold]ExtractAgaveNectar[/bold] экстракт нектара агавы.</li>
+<li>Другие предметы мыла [bold]без рецепта химии / крафта[/bold]: [bold]SoapNT[/bold], [bold]SoapDeluxe[/bold], [bold]SoapSyndie[/bold], [bold]SoapOmega[/bold], [bold]SoapletSyndie[/bold], [bold]SlipocalypseClusterSoap[/bold]. Они идут из спавнеров / почты / лута / раздатчиков.</li>
+</ul>
+
+## Что происходит после `SiriusSolidifySoap`
+
+<ul>
+<li>[bold]SiriusSolidifySoap[/bold] добавляет [bold]SiriusSoapSolidifyingComponent[/bold].</li>
+<li>[bold]SiriusSoapSystem.Update[/bold] охлаждает раствор к 293.15 K; [bold]CoolingPerSecond[/bold] = 15; [bold]SolidifyTemperature[/bold] = 320 K; [bold]MaxCoolingTime[/bold] = 10; [bold]BarVolume[/bold] = 50.</li>
+<li>[bold]Solidify[/bold] удаляет [bold]SoapReagent[/bold] и спавнит предмет; без экстракта выходит [bold]N14SoapSirius[/bold].</li>
+<li>Маппинг scented-вариантов: [bold]ExtractTarberries → N14SoapSiriusWildberrySirius[/bold]; [bold]ExtractStarlightBerries → N14SoapSiriusBluelagoonSirius[/bold]; [bold]ExtractGlowpepper → N14SoapSiriusIsotopSirius[/bold]; [bold]ExtractAgaveNectar → N14SoapSiriusLavandaSirius[/bold].</li>
+<li>Комментарий в прототипах называет это «five bars»: [bold]SiriusSoapPlain[/bold] + 4 scented-рецепта. Других рецептов мыла в [bold]Recipes[/bold], [bold]_Sirius[/bold], [bold]_Nuclear14[/bold] не найдено.</li>
+</ul>
+
+</Document>

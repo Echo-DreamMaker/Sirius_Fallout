@@ -198,10 +198,10 @@
     price: 70
 
 - type: entity
-  name: chinese officer sword
+  name: chinese-officer-sword #Sirius Change
   parent: N14Machete
   id: N14ChineseSword
-  description: "An impressive double-edged sword used by pre-war chinese officers, this weapon's size and sharpness make you think it could cleave a man in two."
+  description: chinese-officer-sword-description #Sirius Change
   components:
   - type: Clothing
     sprite: _Nuclear14/Objects/Weapons/Melee/chinesesword.rsi

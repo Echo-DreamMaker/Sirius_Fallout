@@ -4,8 +4,8 @@
   setPreference: false
   overrideConsoleVisibility: false
   canBeAntag: false
-  name: chinese rifleman
-  description: follow orders from your superior, fight for the communism. #need work
+  name: chinese-rifleman #Sirius Change
+  description: chinese-rifleman-description #Sirius Change
   playTimeTracker: ChineseRifleman
   startingGear: ChineseRiflemanGear
   icon: "JobIconSecurityCadet"

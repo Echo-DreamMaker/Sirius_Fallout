@@ -22,12 +22,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T6 faction timelock (20h NCR)
-      department: NCR
-      min: 72000 # 20 hours
-    - !type:CharacterPlaytimeRequirement
-      tracker: OSIScientist
-      min: 28800 # 8 hours as OSI Scientist
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 18000 # 5 hours
   startingGear: OSIChiefScientistGear
   icon: "JobIconScientist"
   supervisors: job-supervisors-osi-chief-scientist
@@ -90,9 +87,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T4 faction timelock (12h NCR)
-      department: NCR
-      min: 43200 # 12 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 3600 # 1 hour
   startingGear: OSIScientistGear
   icon: "JobIconScientist"
   supervisors: job-supervisors-osi-scientist
@@ -152,9 +149,7 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T2 faction timelock (4h NCR)
-      department: NCR
-      min: 14400 # 4 hours
+    #Sirius Change: removed time restriction
   startingGear: OSIAssistantGear
   icon: "JobIconScientist"
   supervisors: job-supervisors-osi-assistant
@@ -215,6 +210,9 @@
       species:
       - Human
       - Ghoul
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 10800 # 3 hours
   startingGear: OSIAgentGear
   icon: "JobIconNcrSpec"
   supervisors: job-supervisors-osi-agent

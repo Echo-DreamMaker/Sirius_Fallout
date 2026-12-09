@@ -74,9 +74,7 @@
       - GhoulGlowing
       - SuperMutant
       - Nightkin #Sirius Change
-    - !type:CharacterPlaytimeRequirement
-      tracker: Wastelander
-      min: 28800 # 8 hours
+    #Sirius Change: removed time restriction
   accessGroups:
   - WasterTrader
   special:
