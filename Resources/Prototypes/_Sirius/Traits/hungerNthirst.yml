@@ -1,0 +1,41 @@
+# #Sirius Add: metabolism-related perks.
+
+- type: trait
+  id: SiriusEconomer
+  category: Physical
+  points: -3
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - SiriusEatAndDrinkLover
+    #- !type:CharacterSpeciesRequirement
+    #  species:
+    #    - Human
+    #    - Ghoul
+    #    - GhoulGlowing
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: HungerAndThirstModifier
+          hungerAndThirstModifier: 0.7
+
+- type: trait
+  id: SiriusEatAndDrinkLover
+  category: Physical
+  points: 4
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - SiriusEconomer
+    #- !type:CharacterSpeciesRequirement
+    #  species:
+    #    - Human
+    #    - Ghoul
+    #    - GhoulGlowing
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: HungerAndThirstModifier
+          hungerAndThirstModifier: 1.3

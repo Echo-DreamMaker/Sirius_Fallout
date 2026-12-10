@@ -25,16 +25,29 @@ trait-description-SiriusPerkStinky = Вы всегда неопрятны и к 
 
 # Connection add (Hunger/Thirst)
 
-trait-name-SiriusEconomer = Пищевой экономист
-trait-description-SiriusEconomer = Вы хорошо натренировали своё тело, сдерживаясь от еды и воды. Вы голодаете и испытываете жажду на ~33% медленнее
+trait-name-SiriusEconomer = Хорошее усвоение веществ
+trait-description-SiriusEconomer =
+    Ваше тело потребляет меньшее количество веществ, позволяя вам оставаться сытыми и напитыми дольше остальных.
+    Вы голодаете и испытываете жажду на 30% медленнее
 
-trait-name-SiriusEatAndDrinkLover = Любитель перекусить
-trait-description-SiriusEatAndDrinkLover = Ваше тело привыкло к большим порциям и большому количеству выпиваемой жидкости. Вы голодаете и испытываете жажду на ~33% быстрее
+trait-name-SiriusEatAndDrinkLover = Плохое усвоение веществ
+trait-description-SiriusEatAndDrinkLover =
+    Ваше тело потребляет большее количество веществ, из-за чего вам приходится испытать голод и жажду быстрее остальных.
+    Вы голодаете и испытываете жажду на 30% быстрее
 
-trait-name-SiriusEconomerSuperMutant = Пищевой экономист (Для супер-мутантов)
-trait-description-SiriusEconomerMutant = Вы хорошо натренировали своё тело, сдерживаясь от еды и воды. Вы голодаете и испытываете жажду на ~33% медленнее
+trait-name-N14UnEmergencyPatient = Пациент отложной помощи
+trait-description-N14UnEmergencyPatient =
+    Кажется вы привыкли к многочасовым очередям в медицинских учереждениях.
+    Вы способны выдержать дополнительные 100 урона находясь в критическом состоянии
 
-trait-name-SiriusEatAndDrinkLoverSuperMutant = Любитель перекусить (Для супер-мутантов)
-trait-description-SiriusEatAndDrinkLoverMutant = Ваше тело привыкло к большим порциям и большому количеству выпиваемой жидкости. Вы голодаете и испытываете жажду на ~33% быстрее
+trait-name-N14Lazy = Ленивый
+trait-description-N14Lazy =
+    Вы любитель полежать дома.
+    Стамина уменьшена на 50
+
+trait-name-N14Atlet = Атлет
+trait-description-N14Atlet =
+    Вы любитель побегать.
+    Стамина увеличена на 50
 
 # Connection end
