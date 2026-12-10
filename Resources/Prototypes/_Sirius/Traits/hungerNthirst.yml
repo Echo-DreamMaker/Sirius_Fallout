@@ -9,11 +9,6 @@
       inverted: true
       traits:
         - SiriusEatAndDrinkLover
-    #- !type:CharacterSpeciesRequirement
-    #  species:
-    #    - Human
-    #    - Ghoul
-    #    - GhoulGlowing
   functions:
     - !type:TraitReplaceComponent
       components:
@@ -29,11 +24,6 @@
       inverted: true
       traits:
         - SiriusEconomer
-    #- !type:CharacterSpeciesRequirement
-    #  species:
-    #    - Human
-    #    - Ghoul
-    #    - GhoulGlowing
   functions:
     - !type:TraitReplaceComponent
       components:
