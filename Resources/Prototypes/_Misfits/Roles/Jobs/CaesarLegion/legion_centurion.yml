@@ -9,12 +9,9 @@
   description: job-description-caesar-legion-centurion
   playTimeTracker: CaesarLegionCenturion
   requirements:
-    - !type:CharacterDepartmentTimeRequirement # Legion total timelock
-      department: CaesarLegion
-      min: 180000 # 50 hours
-    - !type:CharacterPlaytimeRequirement
-      tracker: CaesarLegionOrator
-      min: 28800 # 8 hrs
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
     - !type:CharacterSpeciesRequirement
       species:
       - Human
@@ -78,9 +75,8 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCenturion
-    # #Misfits Change - head and outerClothing removed; armor kit (pocket2) now provides both helmet + armor so Centurion can choose their variant
+    # Sirius Change: centurion helmet included; armor kit can still override it with a variant.
     gloves: N14ClothingHandsGlovesCenturion
-    belt: N14Gladius
     id: N14IDLegionaryMedalGold
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

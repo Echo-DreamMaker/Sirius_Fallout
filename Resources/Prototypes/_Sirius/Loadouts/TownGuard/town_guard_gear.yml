@@ -1,0 +1,278 @@
+# Sirius Add: содержимое наборов стражи (кроме верхней брони, она в Outer) -
+# отдельными лодаутами для Шерифа (TownSheriff) и Помощника (TownDeputy), по соответствующим категориям.
+# Источники: KitTownGuard_Cere / KitTownGuard_Patr / KitTownGuard_Lawb / KitTownGuard_Brea / KitTownGuard_Riot.
+
+# ---------------- Церемониальный ----------------
+- type: loadout
+  id: SiriusTownGuardCereHead
+  category: Head
+  cost: 1
+  requirements: &town-guard
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14ClothingHeadHatTownGuard
+
+- type: loadout
+  id: SiriusTownGuardCereWeaponMain
+  category: Firearms
+  cost: 4
+  requirements: *town-guard
+  items:
+    - N14WeaponSniper45-70BrushGun
+
+- type: loadout
+  id: SiriusTownGuardCereMagazine45-70
+  category: LargeCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - MagazineBox45-70
+    - MagazineBox45-70
+    - MagazineBox45-70
+
+- type: loadout
+  id: SiriusTownGuardCereWeaponSidearm
+  category: Secondary
+  cost: 3
+  requirements: *town-guard
+  items:
+    - N14WeaponRevolver44Magnum
+
+- type: loadout
+  id: SiriusTownGuardCereSpeedLoader44
+  category: LargeCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - SpeedLoader44
+    - SpeedLoader44
+
+- type: loadout
+  id: SiriusTownGuardCereFiller
+  category: Items
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14CleanGauze10
+    - N14JunkCeramicFlask
+    - N14FoodTinC1
+    - N14FoodTinC2
+
+# ---------------- Патрульный ----------------
+- type: loadout
+  id: SiriusTownGuardPatrolHead
+  category: Head
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14ClothingHeadTownGuardBrodie
+
+- type: loadout
+  id: SiriusTownGuardPatrolWeaponMain
+  category: Firearms
+  cost: 3
+  requirements: *town-guard
+  items:
+    - N14WeaponSMG9mmCanadian
+
+- type: loadout
+  id: SiriusTownGuardPatrolMagazineSMG
+  category: SmallCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14MagazineSMG9mm
+    - N14MagazineSMG9mm
+    - N14MagazineSMG9mm
+    - N14MagazineSMG9mm
+
+- type: loadout
+  id: SiriusTownGuardPatrolWeaponSidearm
+  category: Secondary
+  cost: 3
+  requirements: *town-guard
+  items:
+    - N14WeaponPistolWebley
+
+- type: loadout
+  id: SiriusTownGuardPatrolMagazinePistol
+  category: SmallCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14MagazinePistol9mm
+    - N14MagazinePistol9mm
+
+- type: loadout
+  id: SiriusTownGuardPatrolNeck
+  category: Neck
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14ClothingNeckTownGuardMantle
+
+- type: loadout
+  id: SiriusTownGuardPatrolFiller
+  category: Items
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14CleanGauze10
+    - N14JunkCeramicFlask
+    - N14FoodTinC1
+    - N14FoodTinC2
+
+# ---------------- Правосудие ----------------
+- type: loadout
+  id: SiriusTownGuardLawbringerHead
+  category: Head
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14ClothingHeadTownGuardBrodie
+
+- type: loadout
+  id: SiriusTownGuardLawbringerWeapon
+  category: Firearms
+  cost: 5
+  requirements: *town-guard
+  items:
+    - N14WeaponHMGcanadian
+
+- type: loadout
+  id: SiriusTownGuardLawbringerAmmo
+  category: MediumCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - Magazine762AmmoBelt
+
+- type: loadout
+  id: SiriusTownGuardLawbringerFiller
+  category: Items
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14CleanGauze10
+    - N14JunkCeramicFlask
+    - N14FoodTinC1
+    - N14FoodTinC2
+
+# ---------------- Штурмовой ----------------
+- type: loadout
+  id: SiriusTownGuardBreacherHead
+  category: Head
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14ClothingHeadTownGuardBrodieCover
+
+- type: loadout
+  id: SiriusTownGuardBreacherWeaponMain
+  category: Firearms
+  cost: 3
+  requirements: *town-guard
+  items:
+    - N14WeaponShotgunBlowback
+
+- type: loadout
+  id: SiriusTownGuardBreacherShells
+  category: SmallCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - MagazineBox12gauge
+
+- type: loadout
+  id: SiriusTownGuardBreacherWeaponSidearm
+  category: Secondary
+  cost: 3
+  requirements: *town-guard
+  items:
+    - N14WeaponPistolWebley
+
+- type: loadout
+  id: SiriusTownGuardBreacherMagazinePistol
+  category: SmallCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14MagazinePistol9mm
+    - N14MagazinePistol9mm
+
+- type: loadout
+  id: SiriusTownGuardBreacherFiller
+  category: Items
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14CleanGauze10
+    - N14JunkCeramicFlask
+    - N14FoodTinC1
+    - N14FoodTinC2
+
+# ---------------- Подавитель беспорядков ----------------
+- type: loadout
+  id: SiriusTownGuardRiotHead
+  category: Head
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14ClothingHeadTownGuardBrodieVisor
+
+- type: loadout
+  id: SiriusTownGuardRiotWeaponMain
+  category: Firearms
+  cost: 4
+  requirements: *town-guard
+  items:
+    - N14WeaponRifle762Fal
+
+- type: loadout
+  id: SiriusTownGuardRiotMagazine
+  category: MediumCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - Magazine762AmmoShort
+    - Magazine762AmmoShort
+    - Magazine762AmmoShort
+
+- type: loadout
+  id: SiriusTownGuardRiotWeaponSidearm
+  category: Secondary
+  cost: 3
+  requirements: *town-guard
+  items:
+    - N14WeaponRevolver45-70Hunter
+
+- type: loadout
+  id: SiriusTownGuardRiotSpeedLoader45-70
+  category: LargeCaliber
+  cost: 1
+  requirements: *town-guard
+  items:
+    - SpeedLoader45-70
+    - SpeedLoader45-70
+
+- type: loadout
+  id: SiriusTownGuardRiotNeck
+  category: Neck
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14ClothingNeckTownGuardCloak
+
+- type: loadout
+  id: SiriusTownGuardRiotFiller
+  category: Items
+  cost: 1
+  requirements: *town-guard
+  items:
+    - N14CleanGauze10
+    - N14JunkCeramicFlask
+    - N14FoodTinC1
+    - N14FoodTinC2

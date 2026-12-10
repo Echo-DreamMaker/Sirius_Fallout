@@ -15,6 +15,9 @@
   #- !type:CharacterDepartmentTimeRequirement # TEMP REMOVED
   #  department: Vault
   #  min: 36000 # 10 hours
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 7200 # 2 hours
   setPreference: true
   overrideConsoleVisibility: true
   canBeAntag: false
@@ -42,10 +45,7 @@
     back: M14VaultSecuritySatchel #Misfits Add
     shoes: N14ClothingBootsBlack
     eyes: N14ClothingEyesSunGlasses
-    head: N14ClothingHeadHatVaultRiot
-    outerClothing: N14ClothingOuterVaultSecVest
     id: N14VaultSecurityPDA
-    pocket1: N14WeaponPistol10mm
     pocket2: Handcuffs
     ears: N14ClothingHeadsetVaultDweller
     belt: M14ClothingBeltVaultSecurity #Misfits Add

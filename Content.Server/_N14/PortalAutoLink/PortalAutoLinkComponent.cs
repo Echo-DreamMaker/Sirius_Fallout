@@ -13,4 +13,11 @@ public sealed partial class PortalAutoLinkComponent : Component
     /// </summary>
     [DataField]
     public string? LinkKey { get; set; } = "IgnoreMe";
+
+    /// <summary>
+    /// #Sirius Add: how long a portal loaded with a map waits for its pair before it is
+    /// dropped from the auto-link queue. Runtime-placed portals wait indefinitely.
+    /// </summary>
+    [DataField]
+    public float MapLoadPairingTimeoutSeconds { get; set; } = 300f;
 }

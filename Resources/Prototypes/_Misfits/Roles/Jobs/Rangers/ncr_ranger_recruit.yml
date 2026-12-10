@@ -26,9 +26,9 @@
         factions:
           - Rangers
   requirements:
-    - !type:CharacterDepartmentTimeRequirement # Misfit Change - 12 hours of total NCR playtime is required to know the basics of the faction.
-      department: NCR
-      min: 43200 # 12 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 7200 # 2 hours
     - !type:CharacterSpeciesRequirement # #Misfits Change - robots and glowing ghouls cannot be Rangers #Sirius Change - allow SuperMutant/Nightkin with WL access
       species:
       - Human
@@ -43,14 +43,12 @@
   # Entry-level gear: standard ranger hat, NCR uniform, basic boots, revolver belt, recruit badge
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatRanger
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformRangerV1
     ears: MisfitsClothingHeadsetNCRRanger
     shoes: N14ClothingBootsLeather
     belt: ClothingBeltRevolverdesertfilled
     pocket1: MagazineBox45-70
-    outerClothing: N14ClothingOuterNCRFlakVestOpen # Misfits Change - recruit starts with a combat armor side grade flak vest.
     id: N14IDBadgeNCRDesertRangerRecruit
   innerClothingSkirt: N14ClothingUniformRangerV1
   satchel: N14ClothingBackpackSatchelMilitaryFilled

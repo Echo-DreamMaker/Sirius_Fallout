@@ -14,9 +14,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement
-      department: BrotherhoodOfSteel
-      min: 252000 # 70 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 20 hours
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
@@ -79,7 +79,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSBlack  #Misfits Change /Tweak/: New consolidated BoS gear
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatMK2Filled
-    outerClothing: MisfitsClothingOuterBrotherhoodElderBomber
     hands: N14ClothingHandsGlovesCombat
     id: N14IDBrotherhoodOfSteelHolotagElder
     ears: N14ClothingHeadsetBrotherhoodOfSteel

@@ -16,15 +16,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T6 faction timelock (20h BoS)
-      department: BrotherhoodOfSteel
-      min: 72000 # 20 hours
-    - !type:CharacterPlaytimeRequirement # #Misfits Tweak - Require 8h as Paladin before Senior Paladin (matches Knight/Scribe pattern)
-      tracker: BoSPaladin
-      min: 28800 # 8 hours as Paladin
-    - !type:CharacterPlaytimeRequirement
-      tracker: BoSMidSquire
-      min: 36000 # 10 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 54000 # 15 hours
   startingGear: BoSMidPaladinGear
   alwaysUseSpawner: true
   icon: "JobIconBosMSeniorPaladin"
@@ -46,7 +40,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSRed  #Misfits Change /Tweak/: New consolidated BoS gear
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatFilled
-    outerClothing: N14ClothingOuterPowerArmorT60BOS # #Misfits Change - Senior Paladin now wears BOS T60 with Brotherhood tactical HUD helmet
     hands: N14ClothingHandsGlovesCombat
     id: N14IDBrotherhoodOfSteelHolotagSeniorPaladin
     ears: N14ClothingHeadsetBrotherhoodOfSteel

@@ -9,9 +9,9 @@
   - !type:CharacterSpeciesRequirement
     species:
     - Human
-  - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - reduced from 70h to 40h, inline with other faction leadership locks
-    department: Vault
-    min: 144000 # 40 hours
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   playTimeTracker: Overseer
   weight: 100
   startingGear: OverseerGear
@@ -44,7 +44,6 @@
     eyes: ClothingEyesGlassesSunglasses
     id: N14VaultOverseerPDA
     ears: N14ClothingHeadsetVaultDweller
-    pocket1: N14WeaponPistol10mm
   innerClothingSkirt: N14ClothingUniformJumpsuitVault14
   storage: # Forge-Change
     back:

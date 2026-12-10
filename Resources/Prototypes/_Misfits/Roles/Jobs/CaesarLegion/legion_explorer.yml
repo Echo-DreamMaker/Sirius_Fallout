@@ -8,9 +8,9 @@
   description: job-description-caesar-legion-explorer
   playTimeTracker: CaesarLegionExplorer
   requirements:
-    - !type:CharacterDepartmentTimeRequirement
-      department: CaesarLegion
-      min: 14400 # 4 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 7200 # 2 hours
     - !type:CharacterSpeciesRequirement
       species:
       - Human
@@ -47,11 +47,7 @@
     mask: N14ClothingMaskBrownMask
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingShoesKaligi
-    head: N14ClothingHeadHatTribalOutcastHood #Misfits Change /Tweak/: Explorer wears a tribal outcast hood for scouting
-    outerClothing: N14ClothingOuterLegionnaireExplorerArmor
     gloves: N14ClothingHandsGlovesTribal
-    belt: N14Gladius
-    suitstorage: N14PilumSpear
     id: N14IDLegionaryMedalExplorer
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

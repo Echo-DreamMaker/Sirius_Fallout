@@ -151,3 +151,9 @@
     #MARK: Гранаты.
     - type: loadout
       id: Loadout40mmGrenadeFrag
+    - type: loadout
+      id: SiriusLoadoutTownMagazine45SubMachineGun # Sirius Add
+    - type: loadout
+      id: SiriusLoadoutTownMagazineSMG9mm # Sirius Add
+    - type: loadout
+      id: SiriusLoadoutTownSheriffMagazineAmerican180Drum # Sirius Add

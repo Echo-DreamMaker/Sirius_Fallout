@@ -552,7 +552,7 @@
 
 - type: seed
   id: N14Punica
-  name: punica
+  name: clipping-wild-punica-name
   noun: clipping-wild-punica-noun
   displayName: clipping-wild-punica-display-name
   plantRsi: _Nuclear14/Objects/Specific/Hydroponics/punica.rsi

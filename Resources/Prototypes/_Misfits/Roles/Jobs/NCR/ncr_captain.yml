@@ -15,20 +15,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # T7 faction timelock (40h NCR)
-      department: NCR
-      min: 144000 # 40 hours
-    - !type:CharacterLogicOrRequirement
-      requirements:
-        - !type:CharacterPlaytimeRequirement
-          tracker: NCRExecutiveOfficer
-          min: 28800 # 8 hours as Executive Officer
-        - !type:CharacterPlaytimeRequirement
-          tracker: NCRPlatoonLeader
-          min: 28800 # 8 hours as Platoon Leader
-        - !type:CharacterPlaytimeRequirement
-          tracker: NCRRO
-          min: 28800 # 8 hours as Requisition Officer
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 43200 # 12 hours
   weight: 120
   startingGear: NCRCommanderGear
   icon: "JobIconNcrLeader"
@@ -53,11 +42,9 @@
   id: NCRCommanderGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRBeretOfficer
     ears: MisfitsClothingHeadsetNCRMaster
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingOfficerUniformNCRDesert
-    outerClothing: MisfitsClothingOuterNCRTrenchCoat
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses

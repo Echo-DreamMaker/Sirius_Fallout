@@ -1,5 +1,7 @@
 using System.Linq;
+using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
+using Content.Server._Sirius.Administration;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -8,11 +10,15 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.PDA;
+using Content.Shared.Database;
 using Content.Shared.Sandbox;
 using Robust.Server.Console;
 using Robust.Server.Placement;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Network.Messages;
+using Robust.Shared.Placement;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -29,6 +35,8 @@ namespace Content.Server.Sandbox
         [Dependency] private readonly ItemSlotsSystem _slots = default!;
         [Dependency] private readonly GameTicker _ticker = default!;
         [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
+        [Dependency] private readonly IAdminLogManager _adminLogs = default!;
+        [Dependency] private readonly IEntityManager _entities = default!;
 
         private bool _isSandboxEnabled;
 
@@ -55,22 +63,26 @@ namespace Content.Server.Sandbox
 
             _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
+            // #Sirius Change: strict server-side placement. Sandbox no longer lets every player
+            // spawn; placement must come from an admin with SPAWN and from the AdminObserver ghost.
             _placementManager.AllowPlacementFunc = placement =>
             {
-                if (IsSandboxEnabled)
-                {
-                    return true;
-                }
-
                 var channel = placement.MsgChannel;
                 var player = _playerManager.GetSessionByChannel(channel);
 
-                if (_conGroupController.CanAdminPlace(player))
+                if (!_conGroupController.CanAdminPlace(player))
                 {
-                    return true;
+                    LogBlockedPlacement(player, placement, "missing ADMIN+SPAWN");
+                    return false;
                 }
 
-                return false;
+                if (!IsAdminGhost(player))
+                {
+                    LogBlockedPlacement(player, placement, "not in AdminObserver");
+                    return false;
+                }
+
+                return true;
             };
         }
 
@@ -79,6 +91,24 @@ namespace Content.Server.Sandbox
             base.Shutdown();
             _placementManager.AllowPlacementFunc = null;
             _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
+        }
+
+        // #Sirius Change: admin ghost == AdminObserver prototype on an attached, valid entity.
+        private bool IsAdminGhost(ICommonSession player) => SiriusDangerousCommands.IsAdminGhost(player, _entities);
+
+        private void LogBlockedPlacement(ICommonSession player, MsgPlacement placement, string reason)
+        {
+            // #Sirius Change: dangerous prototypes are Extreme; ordinary rejected placement stays quiet in chat.
+            var prototype = placement.IsTile ? null : placement.EntityTemplateName;
+            var target = placement.IsTile
+                ? $"tile {placement.TileType}"
+                : $"prototype {prototype ?? "<unknown>"}";
+            var impact = SiriusDangerousCommands.IsDangerousSpawnPrototype(prototype)
+                ? LogImpact.Extreme
+                : LogImpact.Low;
+
+            _adminLogs.Add(LogType.AdminAudit, impact,
+                $"{player.Name} ({player.UserId}) blocked placement {placement.PlaceType} {target}: {reason}");
         }
 
         private void GameTickerOnOnRunLevelChanged(GameRunLevelChangedEvent obj)

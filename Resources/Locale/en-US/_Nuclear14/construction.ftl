@@ -26,3 +26,5 @@ lathe-category-identification = Identification
 lathe-category-blueprints = Blueprints
 
 n14-armor-penetration-examine = Armor penetration: {$value}%.
+construction-presenter-intell-section = ─── Intelligence ───
+construction-presenter-intell-required = Requires INT { $minInt }

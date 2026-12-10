@@ -62,7 +62,8 @@
     - Spread
   - type: VolatileFuelContainer
     solutionId: chamber
-    igniteChance: 0.9
+    # Sirius Fix: flamethrowers must not explode from fire/flame.
+    igniteChance: 0
     shotChance: 0.35
   - type: ItemSlots
     slots:

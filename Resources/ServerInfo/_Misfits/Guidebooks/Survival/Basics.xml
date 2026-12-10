@@ -1,7 +1,7 @@
 <Document>
 # Основы выживания
 
-[textlink="Смотреть полную страницу вики" link="https://wiki.misfitsystems.net/index.php/Survival%20Basics"/]
+[textlink="Смотреть полную страницу вики" link="https://siriusfallout.miraheze.org/wiki/Survival%20Basics"/]
 
 ## Основы выживания
 
@@ -23,7 +23,7 @@
   <Box>Радиационное облучение. Избегайте, если вода не очищена.</Box>
 </Table>
 
-<p>Очищайте воду фильтрами, химией или кипячением, когда это возможно. Смотрите [textlink="Материалы" link="https://wiki.misfitsystems.net/index.php/Materials"/] для рецептов очистки воды.</p>
+<p>Очищайте воду фильтрами, химией или кипячением, когда это возможно. Смотрите [textlink="Материалы" link="https://siriusfallout.miraheze.org/wiki/Materials"/] для рецептов очистки воды.</p>
 
 <h3 Text="Еда"/>
 
@@ -31,7 +31,7 @@
 <ul>
 <li>Готовьте сырое мясо перед едой — сырое мясо несёт риск заболевания.</li>
 <li>Не считайте, что любое растение или найденная еда безопасны.</li>
-<li>Смотрите [textlink="Кулинария" link="https://wiki.misfitsystems.net/index.php/Cooking"/] для рецептов блюд и [textlink="Ботаника" link="https://wiki.misfitsystems.net/index.php/Botany"/] для выращивания собственного запаса еды.</li>
+<li>Смотрите [textlink="Кулинария" link="https://siriusfallout.miraheze.org/wiki/Cooking"/] для рецептов блюд и [textlink="Ботаника" link="https://siriusfallout.miraheze.org/wiki/Botany"/] для выращивания собственного запаса еды.</li>
 </ul>
 <p>[bold]Быстрые варианты еды:[/bold]</p>
 <ul>
@@ -50,7 +50,7 @@
   <Box>[bold]Счётчик Гейгера[/bold]</Box>
   <Box>Измеряет текущий уровень радиации в вашем окружении.</Box>
   <Box>[bold]Ингалятор РадАуэй[/bold]</Box>
-  <Box>Выводит накопленную радиацию из организма. Смотрите [textlink="Изготовление лекарств" link="https://wiki.misfitsystems.net/index.php/Medicine_Crafting"/], чтобы изготовить его самостоятельно.</Box>
+  <Box>Выводит накопленную радиацию из организма. Смотрите [textlink="Изготовление лекарств" link="https://siriusfallout.miraheze.org/wiki/Medicine_Crafting"/], чтобы изготовить его самостоятельно.</Box>
   <Box>[bold]Рад-Х[/bold]</Box>
   <Box>Снижает скорость поглощения радиации, пока действует. Находится в медицинских схронах или покупается у врачей.</Box>
 </Table>

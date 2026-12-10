@@ -4,7 +4,7 @@ job-description-ncr-heavy-trooper = Вы — ходячая артиллерия
 
 # #Misfits Add - NCR role rehaul: new role-based job locale strings.
 #Sirius Change: переименование роли НКР
-job-name-ncr-commander = Офицер-Командующий НКР
+job-name-ncr-commander = Командующий офицер # Sirius Change
 job-description-ncr-commander = Вы — офицер-командующий подразделением НКР. Устанавливайте оперативные приоритеты, отдавайте приказы своим офицерам и подчиняйтесь только высшему командованию.
 
 job-name-ncr-executive-officer = Исполнительный офицер НКР
@@ -14,7 +14,7 @@ job-name-ncr-platoon-leader = Полевой офицер НКР
 job-description-ncr-platoon-leader = Вы командуете взводом в полевых условиях, руководите сержантами и выполняете приказы исполнительного офицера и командира.
 
 #Sirius Change: переименование роли НКР
-job-name-ncr-nco = Первый сержант НКР
+job-name-ncr-nco = Сержант НКР # Sirius Change
 job-description-ncr-nco = Вы — первый сержант НКР. Возглавляете отряд солдат, отвечаете за огневую команду и за рядовых, находящихся под вашим началом. Со временем ваши шевроны увеличиваются от сержантских до старших ержантских и далее до младшего офицера.
 
 job-name-ncr-weapon-specialist = Оружейный специалист НКР
@@ -45,7 +45,7 @@ job-name-enclave-senior-officer = Старший офицер Анклава
 job-description-enclave-senior-officer = Служите правой рукой командующего, руководя полевыми операциями и управляя подчиненными офицерами.
 job-name-enclave-junior-officer = Младший офицер Анклава
 job-description-enclave-junior-officer = Возглавьте отряды на местах, выполняйте задачи миссий и устраняйте разрыв между сержантами и старшим командованием.
-job-name-enclave-nco = Командир отряда Анклава
+job-name-enclave-nco = Сержант Анклава #Sirius Change: переименование роли
 job-description-enclave-nco = Ваша задача - поддерживать дисциплину, обучать личный состав, обеспечивать тактическую готовность на местах. Вы также командуете своим отрядом в полевых условиях.
 job-name-enclave-enlisted = Солдат Анклава
 job-description-enclave-enlisted = Станьте передовым солдатом Анклава, выполняйте приказы и миссии.
@@ -191,7 +191,7 @@ undecided-loadout-category-misfits-sqr-basic-name = Базовый компле�
 undecided-loadout-category-misfits-sqr-basic-description =
     Тайник с вещами члена отделения Братства.
     Включает 1 AEP-7, 2 энергоячейки, 1 боевой нож, 1 рулон марли,
-    1 стимпак и 1 сухой паёк K-рацион.
+    1 стимулятор и 1 сухой паёк K-рацион.
 
 # #Misfits Tweak: Paladin-tier kit reverted from Wattz 2000 back to Bozar.
 # #Misfits Tweak: Removed rank prefix so the kit name is role-neutral.
@@ -199,7 +199,7 @@ undecided-loadout-category-misfits-pal-wattz-name = Бозар Кит
 undecided-loadout-category-misfits-pal-wattz-description =
     Тайник с вещами члена отделения Братства.
     Включает 1 Bozar, 3 магазина для винтовки, 1 пистолет 12.7 мм,
-    2 магазина для пистолета 12.7 мм, 1 рулон марли, 1 стимпак
+    2 магазина для пистолета 12.7 мм, 1 рулон марли, 1 стимулятор
     и 1 сухой паёк K-рацион.
 
 # Tribal Robot

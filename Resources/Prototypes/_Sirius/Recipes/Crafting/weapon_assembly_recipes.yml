@@ -832,16 +832,7 @@
     - N14WeaponPartGripPistol
     - null
   magazine: N14MagazinePistol44
-- type: weaponAssemblyRecipe
-  id: N14WeaponEnclaveDesertEagle44
-  result: N14WeaponEnclaveDesertEagle44
-  frame: N14WeaponPartFramePistol
-  parts:
-    - N14WeaponPartBarrel44Advanced
-    - N14WeaponPartBoltPistolSlideLight
-    - N14WeaponPartGripPistol
-    - null
-  magazine: N14MagazinePistol44
+# Sirius Change: removed duplicate N14WeaponEnclaveDesertEagle44 recipe.
 #MARK: revolver frame
 - type: weaponAssemblyRecipe
   id: N14WeaponRevolver9mm

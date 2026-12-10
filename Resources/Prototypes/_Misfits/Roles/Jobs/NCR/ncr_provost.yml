@@ -15,6 +15,9 @@
       species:
         - Human
         - Ghoul
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
   startingGear: NCRProvostGear
   icon: "JobIconNcrLeader"
   supervisors: job-supervisors-ncr-provost
@@ -40,10 +43,8 @@
 - type: startingGear
   id: NCRProvostGear
   equipment:
-    head: N14ClothingHeadHatNCRSlouch
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingUniformNCRCFUniform
-    outerClothing: N14ClothingOuterNCRVestCoatBlackArmored
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses

@@ -1,0 +1,42 @@
+# Sirius Change: наборы стражи заменены на отдельные вещи; броня (outerClothing) здесь,
+# остальные предметы наборов - в лодаутах Шерифа/Помощника по соответствующим категориям.
+
+- type: loadout
+  id: SiriusLoadoutTownGuardCereArmor
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14ClothingOuterTownGuardCoat
+
+- type: loadout
+  id: SiriusLoadoutTownGuardPatrolArmor
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14ClothingOuterTownGuardLight
+
+#Sirius Fix: removed duplicate Guard light armor loadout; SiriusLoadoutTownGuardPatrolArmor already provides it.
+
+- type: loadout
+  id: SiriusLoadoutTownGuardBreacherArmor
+  category: Outer
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - TownSheriff
+        - TownDeputy
+  items:
+    - N14ClothingOuterTownGuardRiot
+
+#Sirius Fix: removed duplicate Guard riot armor loadout; SiriusLoadoutTownGuardBreacherArmor already provides it.

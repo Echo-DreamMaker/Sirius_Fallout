@@ -214,11 +214,13 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         return DamageSpecifier.ApplyModifierSets(ev.Damage, ev.Modifiers);
     }
 
-    // Sirius: unarmed/fist-weapon perks (range) apply to castets/knuckles.
+    // Sirius: melee perks (range) apply to any weapon, not only fist weapons.
+    // #Sirius Change: works with knuckles/castets and other hands-slot melee weapons.
     private float GetEffectiveRange(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent component)
     {
         var range = component.Range;
-        if (HasComp<_Sirius.Weapons.Melee.SiriusFistWeaponComponent>(weaponUid)
+        // Unarmed (self) range is already modified on the user's own MeleeWeaponComponent.
+        if (weaponUid != user
             && TryComp<_Sirius.Weapons.Melee.SiriusUnarmedBonusComponent>(user, out var bonus))
             range *= bonus.RangeMultiplier;
         return range;

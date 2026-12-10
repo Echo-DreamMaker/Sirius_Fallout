@@ -1,7 +1,7 @@
 <Document>
 # Оружие ближнего боя
 
-[textlink="Открыть полную страницу Wiki" link="https://wiki.misfitsystems.net/index.php/Melee%20Weapons"/]
+[textlink="Открыть полную страницу Wiki" link="https://siriusfallout.miraheze.org/wiki/Melee%20Weapons"/]
 
 ## Оружие ближнего боя
 
@@ -12,9 +12,9 @@
 <Table Columns="2">
   <Box>[bold]Категория[/bold]</Box>
   <Box>[bold]Описание[/bold]</Box>
-  <Box>[textlink="[bold]Одноручное[/bold]" link="https://wiki.misfitsystems.net/index.php/One-Handed_Melee"/]</Box>
+  <Box>[textlink="[bold]Одноручное[/bold]" link="https://siriusfallout.miraheze.org/wiki/One-Handed_Melee"/]</Box>
   <Box>Ножи, топорики, дубинки и короткие клинки. Быстрые замахи и удобство в ношении вместе с огнестрельным оружием.</Box>
-  <Box>[textlink="[bold]Двуручное[/bold]" link="https://wiki.misfitsystems.net/index.php/Two-Handed_Melee"/]</Box>
+  <Box>[textlink="[bold]Двуручное[/bold]" link="https://siriusfallout.miraheze.org/wiki/Two-Handed_Melee"/]</Box>
   <Box>Копья, кувалды, двуручные мечи и длинные клинки. Медленнее, но бьют сильнее.</Box>
 </Table>
 

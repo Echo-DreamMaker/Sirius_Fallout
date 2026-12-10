@@ -37,12 +37,9 @@
   - FotADoctor
   - FotA
   requirements:
-  - !type:CharacterPlaytimeRequirement
-    tracker: FollowerDoctor
-    min: 36000 # 10 hours as Follower Doctor
-  - !type:CharacterDepartmentTimeRequirement
-    department: FollowersOfTheApocalypse
-    min: 54000 # 15 hours in faction
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   - !type:CharacterSpeciesRequirement
     species:
     - Human
@@ -68,11 +65,9 @@
     neck: ClothingNeckStethoscope
     id: N14IDFollowerHead
     ears: N14ClothingHeadsetFollowers
-    outerClothing: N14ClothingOuterCoatFollowerLab
     belt: N14ClothingBeltMedicalFilled
     pocket1: SurgicalSterilanSpray
     pocket2: N14HandheldHealthAnalyzer
-    head: ClothingHeadHatBeretMedic
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
   satchel: N14ClothingBackpackSatchelWastelanderFilled
   duffelbag: N14ClothingBackpackDuffelFilled
@@ -101,12 +96,9 @@
   - FotADoctor
   - FotA
   requirements:
-  - !type:CharacterPlaytimeRequirement
-    tracker: FollowerVolunteer
-    min: 18000 # 5 hours as Follower Volunteer
-  - !type:CharacterDepartmentTimeRequirement
-    department: FollowersOfTheApocalypse
-    min: 10800 # 3 hours in faction
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 3600 # 1 hour
   - !type:CharacterSpeciesRequirement
     species:
     - SuperMutant #Sirius Add: роль доступна для супермутантов
@@ -136,7 +128,6 @@
     neck: ClothingNeckStethoscope
     id: N14IDFollowerDoctor
     ears: N14ClothingHeadsetFollowers
-    outerClothing: N14ClothingOuterCoatFollowerLab
     belt: N14ClothingBeltMedicalFilled
     pocket1: SurgicalSterilanSpray
     pocket2: N14HandheldHealthAnalyzer
@@ -167,12 +158,9 @@
   - FollowersApocalypse
   - FotA
   requirements:
-  - !type:CharacterPlaytimeRequirement
-    tracker: FollowerVolunteer
-    min: 7200 # 2 hours as Follower Volunteer
-  - !type:CharacterDepartmentTimeRequirement
-    department: FollowersOfTheApocalypse
-    min: 10800 # 3 hours in faction
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 3600 # 1 hour
   - !type:CharacterSpeciesRequirement
     species:
     - Human
@@ -197,7 +185,6 @@
     shoes: N14ClothingBootsLeatherFilled
     id: N14IDFollowerGuard
     ears: N14ClothingHeadsetFollowers
-    outerClothing: N14ClothingOuterCoatFollowersArmored
     belt: ClothingBelt10mmfilled
     pocket1: Handcuffs
     pocket2: N14HandheldHealthAnalyzer
@@ -234,9 +221,7 @@
   - FollowersApocalypse
   - FotA
   requirements:
-  - !type:CharacterPlaytimeRequirement
-    tracker: Wastelander
-    min: 18000 # 5 hours as a Wastelander
+  #Sirius Change: removed time restriction
   - !type:CharacterSpeciesRequirement
     species:
     - Human
@@ -293,12 +278,9 @@
   - FotADoctor
   - FotA
   requirements:
-  - !type:CharacterPlaytimeRequirement
-    tracker: FollowerDoctor
-    min: 36000 # 10 hours as Follower Doctor
-  - !type:CharacterDepartmentTimeRequirement
-    department: FollowersOfTheApocalypse
-    min: 54000 # 15 hours in faction
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   - !type:CharacterSpeciesRequirement
     species:
     - Human
@@ -325,11 +307,9 @@
     neck: ClothingNeckStethoscope
     id: N14IDFollowerHead
     ears: N14ClothingHeadsetFollowers
-    outerClothing: N14ClothingOuterCoatFollowerLab
     belt: N14ClothingBeltMedicalFilled
     pocket1: SurgicalSterilanSpray
     pocket2: N14HandheldHealthAnalyzer
-    head: ClothingHeadHatBeretMedic
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
   satchel: N14ClothingBackpackSatchelWastelanderFilled
   duffelbag: N14ClothingBackpackDuffelFilled

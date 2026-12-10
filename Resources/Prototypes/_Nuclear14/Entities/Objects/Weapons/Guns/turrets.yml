@@ -62,6 +62,10 @@
             - MachineMask
           layer:
             - MachineLayer
+    # #Sirius Add: turrets are too heavy to drag without above-average Strength.
+    - type: SiriusHeavyPull
+      pullWeight: 250
+      minStrength: 3
     - type: ContainerContainer
       containers:
         ballistic-ammo: !type:Container
@@ -282,6 +286,10 @@
             - MachineMask
           layer:
             - MachineLayer
+    # #Sirius Add: turrets are too heavy to drag without above-average Strength.
+    - type: SiriusHeavyPull
+      pullWeight: 250
+      minStrength: 3
     - type: ContainerContainer
       containers:
         ballistic-ammo: !type:Container

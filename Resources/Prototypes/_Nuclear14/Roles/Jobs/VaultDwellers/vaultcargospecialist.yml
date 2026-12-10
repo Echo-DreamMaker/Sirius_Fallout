@@ -35,7 +35,6 @@
   id: VaultCargoSpecialistGear
   equipment:
     wallet: N14Wallet
-    head: ClothingHeadHatBeretLogi
     jumpsuit: ClothingUniformJumpsuitQMTurtleneck
     back: N14ClothingBackpackVaultBlue # Forge-Change
     shoes: N14ClothingBootsBlack

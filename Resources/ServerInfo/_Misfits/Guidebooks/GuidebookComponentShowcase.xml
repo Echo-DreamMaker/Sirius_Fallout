@@ -39,7 +39,7 @@
 <li>Используйте [bold]жирный[/bold] для меток и команд-глаголов.</li>
 <li>Используйте [italic]курсив[/italic] для тона, оговорок или второстепенного акцента.</li>
 <li>Используйте [color=#caa468]акцентный цвет[/color] умеренно для выделений внутри основного текста.</li>
-<li>Используйте [textlink="ссылки на гайды" link="MisfitsGuidebookTemplate"] или [textlink="внешние ссылки" link="https://wiki.misfitsystems.net/index.php/Main_Page"] внутри абзацев, а не как элементы вёрстки.</li>
+<li>Используйте [textlink="ссылки на гайды" link="MisfitsGuidebookTemplate"] или [textlink="внешние ссылки" link="https://siriusfallout.miraheze.org/wiki/Заглавная_страница"] внутри абзацев, а не как элементы вёрстки.</li>
 </ul>
 </GuideSection>
 </GuidePage>

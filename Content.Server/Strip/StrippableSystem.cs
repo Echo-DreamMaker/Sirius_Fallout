@@ -268,7 +268,7 @@ namespace Content.Server.Strip
                 return;
             }
 
-            var (time, stealth) = GetStripTimeModifiers(user, target, slotDef.StripTime);
+            var (time, stealth, _) = GetStripTimeModifiers(user, target, slotDef.StripTime);
 
             bool hidden = stealth == ThievingStealth.Hidden;
 
@@ -361,7 +361,7 @@ namespace Content.Server.Strip
                 return;
             }
 
-            var (time, stealth) = GetStripTimeModifiers(user, target, slotDef.StripTime);
+            var (time, stealth, hideProgressBar) = GetStripTimeModifiers(user, target, slotDef.StripTime);
 
             bool hidden = stealth == ThievingStealth.Hidden;
 
@@ -378,7 +378,7 @@ namespace Content.Server.Strip
 
             var doAfterArgs = new DoAfterArgs(EntityManager, user, time, new StrippableDoAfterEvent(false, true, slot), user, target, item)
             {
-                Hidden = hidden,
+                Hidden = hidden || hideProgressBar, // #Sirius Change: hide strip progress bar when removing items
                 AttemptFrequency = AttemptFrequency.EveryTick,
                 BreakOnDamage = true,
                 BreakOnMove = true,
@@ -471,7 +471,7 @@ namespace Content.Server.Strip
             if (!CanStripInsertHand(user, target, held, handName))
                 return;
 
-            var (time, stealth) = GetStripTimeModifiers(user, target, targetStrippable.HandStripDelay);
+            var (time, stealth, _) = GetStripTimeModifiers(user, target, targetStrippable.HandStripDelay);
 
             bool hidden = stealth == ThievingStealth.Hidden;
 
@@ -569,7 +569,7 @@ namespace Content.Server.Strip
             if (!CanStripRemoveHand(user, target, item, handName))
                 return;
 
-            var (time, stealth) = GetStripTimeModifiers(user, target, targetStrippable.HandStripDelay);
+            var (time, stealth, hideProgressBar) = GetStripTimeModifiers(user, target, targetStrippable.HandStripDelay);
 
             bool hidden = stealth == ThievingStealth.Hidden;
 
@@ -581,7 +581,7 @@ namespace Content.Server.Strip
 
             var doAfterArgs = new DoAfterArgs(EntityManager, user, time, new StrippableDoAfterEvent(false, false, handName), user, target, item)
             {
-                Hidden = hidden,
+                Hidden = hidden || hideProgressBar, // #Sirius Change: hide strip progress bar when removing items
                 AttemptFrequency = AttemptFrequency.EveryTick,
                 BreakOnDamage = true,
                 BreakOnMove = true,

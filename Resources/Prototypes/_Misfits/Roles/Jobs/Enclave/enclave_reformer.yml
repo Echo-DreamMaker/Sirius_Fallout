@@ -57,7 +57,6 @@
   equipment:
     back: ClothingBackpackSatchelLeather
     jumpsuit: SiriusClothingUniformJumpsuitGovernor
-    outerClothing: ClothingOuterCoatGentle
     shoes: ClothingShoesBootsLaceup
     neck: ClothingNeckPinEnclaveGovernor
     belt: ClothingBeltEnclave

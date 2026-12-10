@@ -20,6 +20,9 @@
     #- !type:CharacterPlaytimeRequirement # TEMP REMOVED
     #  tracker: TownShopkeeperHelper
     #  min: 18000 # 5 hours
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 14400 # 4 hours
   startingGear: TownShopkeeperGear
   icon: "JobIconTownShopKeeper" # Corvax-Change
   supervisors: job-supervisors-townsfolk

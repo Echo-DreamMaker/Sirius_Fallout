@@ -1,8 +1,8 @@
 - type: job
   id: CaesarLegionLegate
-  setPreference: false #Sirius Change: роль закрыта за WL
+  setPreference: true #Sirius Change: show WL-gated Legate in lobby; access still requires WL
   whitelisted: true #Sirius Change
-  hideWithoutJobWhitelist: true # #Misfits Change - Legate is whitelist-only; hidden from job picker without it
+  hideWithoutJobWhitelist: false #Sirius Change: WL-gated roles remain visible; lobby locks them without access
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 200
@@ -10,9 +10,9 @@
   description: job-description-caesar-legion-legate
   playTimeTracker: CaesarLegionLegate
   requirements:
-  - !type:CharacterDepartmentTimeRequirement
-    department: CaesarLegion
-    min: 252000 # 70 hours
+  #Sirius Change: replaced/set time restrictions with overall playtime
+  - !type:CharacterOverallTimeRequirement
+    min: 72000 # 20 hours
   - !type:CharacterSpeciesRequirement
     species:
     - Human
@@ -77,10 +77,7 @@
     eyes: N14ClothingEyesGlassesWelding
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsLegate
-    head: N14ClothingHeadHatLegateHelmet
     gloves: N14ClothingHandsGlovesLegate
-    outerClothing: N14ClothingOuterLegateArmor
-    belt: N14Gladius
     id: N14IDLegionaryMedalLegate
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

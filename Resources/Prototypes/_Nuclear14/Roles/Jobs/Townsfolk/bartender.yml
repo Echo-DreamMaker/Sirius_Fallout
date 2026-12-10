@@ -44,10 +44,8 @@
   - SuperMutantBartenderGear
   equipment:
     wallet: N14Wallet
-    head: ClothingHeadHatTophat
     jumpsuit: N14ClothingUniformJumpsuitBartenderAlt
     ears: MisfitsClothingHeadsetTown
-    outerClothing: N14ClothingOuterLeatherArmor
     back: N14ClothingBackpackExplorer # Corvax-Change
     shoes: N14ClothingBootsLeather
     id: N14IDBartenderTown

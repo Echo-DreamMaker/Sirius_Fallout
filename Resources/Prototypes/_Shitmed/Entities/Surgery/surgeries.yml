@@ -28,6 +28,7 @@
     - SurgeryStepMendRibcage
     - SurgeryStepCloseIncision
   - type: SurgeryPartPresentCondition
+  - type: SurgeryCloseIncisionCondition # Sirius-Start
 
 - type: entity
   parent: SurgeryBase

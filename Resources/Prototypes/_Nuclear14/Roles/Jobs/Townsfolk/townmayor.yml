@@ -18,9 +18,9 @@
       - GhoulGlowing
       - SuperMutant
       - Nightkin #Sirius Change
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - re-enable timelock, 15h Townsfolk requirement
-      department: Townsfolk
-      min: 54000 # 15 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 18000 # 5 hours
   startingGear: TownMayorGear
   icon: "JobIconTownMayor" # Corvax-Change
   supervisors: job-supervisors-townsfolk

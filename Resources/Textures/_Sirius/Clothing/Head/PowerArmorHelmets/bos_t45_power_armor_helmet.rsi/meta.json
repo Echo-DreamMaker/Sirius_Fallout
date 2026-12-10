@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Made by baohe (discord)\nVariant sprites: HanzVonFrantz for Rocket 69",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "icon-flash"
+    },
+    {
+      "name": "icon-unshaded"
+    },
+    {
+      "name": "light-overlay"
+    },
+    {
+      "name": "off-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "off-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "off-inhand-left-unshaded",
+      "directions": 4
+    },
+    {
+      "name": "off-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "off-inhand-right-unshaded",
+      "directions": 4
+    },
+    {
+      "name": "on-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "on-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "on-inhand-left-unshaded",
+      "directions": 4
+    },
+    {
+      "name": "on-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "on-inhand-right-unshaded",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-unshaded",
+      "directions": 4
+    }
+  ],
+  "originalCopyright": "Made by baohe (discord)",
+  "author": "HanzVonFrantz for Rocket 69",
+  "attribution": "HanzVonFrantz for Rocket 69",
+  "sirius_add": "SiriusBoSPowerArmorT45Helmet: Brotherhood-only variant; cloned rendering states; variant sprites by HanzVonFrantz for Rocket 69"
+}

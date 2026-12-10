@@ -101,7 +101,7 @@
 - type: trait
   id: AddictionNicotine
   category: Mental
-  points: 1
+  points: 2 # #Sirius Change: smoking addiction now grants +2 points (was 1); vanilla file, flagged to Raven
   functions:
     - !type:TraitAddMoodlets
       moodEffects:

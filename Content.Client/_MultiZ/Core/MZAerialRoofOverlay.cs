@@ -1,4 +1,5 @@
 // #Misfits Add - readable rooftop presentation for empty MultiZ sky layers.
+using System.Linq;
 using System.Numerics;
 using Content.Shared._MultiZ;
 using Content.Shared._MultiZ.Core.Components;
@@ -104,13 +105,10 @@ public sealed class MZAerialRoofOverlay : Overlay
 
     private bool HasRenderableGrids(EntityUid mapUid)
     {
-        var query = _entMan.EntityQueryEnumerator<TransformComponent, MapGridComponent>();
-        while (query.MoveNext(out _, out var xform, out _))
-        {
-            if (xform.MapUid == mapUid)
-                return true;
-        }
+        // #Sirius Perf: use the map's grid set instead of scanning every entity with a Transform.
+        if (!_entMan.TryGetComponent<MapComponent>(mapUid, out var mapComponent))
+            return false;
 
-        return false;
+        return _map.GetAllGrids(mapComponent.MapId).Any();
     }
 }

@@ -103,14 +103,14 @@
     - !type:EntSelector
       id: N14MeleeHandsGoldenKnuckleSpecial
     - !type:EntSelector
-      id: MisfitsWeaponRangerPowerArmorLMG
+      id: N14WeaponLMG
     # #Misfits Remove - N14WeaponSniper50AntiMateriel prototype disabled.
     # - !type:EntSelector
     #   id: N14WeaponSniper50AntiMateriel
     - !type:EntSelector
       id: N14WeaponZAXPulseRifle
     - !type:EntSelector
-      id: N14WeaponUSHMG
+      id: N14WeaponHMGcanadian # Sirius Change: removed duplicate N14WeaponUSHMG
     - !type:EntSelector
       id: N14WeaponPistolMaria
     - !type:EntSelector

@@ -425,6 +425,15 @@ binds:
   key: A
   mod1: Control
   allowSubCombs: true
+#Sirius Change: mapping copy takes priority when a formation is selected; otherwise text copy can proceed.
+- function: MappingCopy
+  type: State
+  key: C
+  mod1: Control
+- function: MappingPaste
+  type: State
+  key: V
+  mod1: Control
 - function: TextCopy
   type: State
   key: C
@@ -636,6 +645,11 @@ binds:
   type: State
   key: MouseRight
   canFocus: true
+- function: MappingSelection #Sirius Add
+  type: State
+  key: MouseLeft
+  canFocus: true
+  mod1: Control
 # Misfits Add Start - RMC holster keybinds
 - function: CMHolsterPrimary
   type: State

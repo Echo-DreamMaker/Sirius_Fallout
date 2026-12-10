@@ -18,12 +18,9 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T7 faction timelock (40h Enclave)
-      department: Enclave
-      min: 144000 # 40 hours
-    - !type:CharacterPlaytimeRequirement
-      tracker: EnclaveSeniorOfficer
-      min: 43200 # 12 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
@@ -50,11 +47,9 @@
   id: EnclaveCommanderGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatEnclaveOfficer
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformJumpsuitEnclave
     # #Misfits Change - Commander downgraded from Hellfire to APA MK II; Hellfire is Reformer-only. APA MK II restricted to Junior Officer+.
-    outerClothing: N14ClothingOuterPowerArmorAdvanced2
     shoes: N14ClothingBootsCombatFilled
     gloves: N14ClothingHandsGlovesCombat
     belt: ClothingBeltMilitary

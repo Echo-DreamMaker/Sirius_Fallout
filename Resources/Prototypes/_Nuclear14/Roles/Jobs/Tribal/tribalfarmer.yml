@@ -57,12 +57,10 @@
   equipment:
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitTribal
-    outerClothing: N14ClothingOuterTribalArmor
     shoes: N14ClothingShoesTribal
     gloves: N14ClothingHandsGlovesTribal
     back: N14ClothingBackpackTrekker # Corvax-Change
     belt: ClothingBeltFarmerFilled # Forge-Change
-    pocket1: N14TribalKnife
     id: N14IDTribeEnforcerPendant
   innerClothingSkirt: N14ClothingUniformJumpskirtTribal
   satchel: N14ClothingBackpackSatchelTribalFilled

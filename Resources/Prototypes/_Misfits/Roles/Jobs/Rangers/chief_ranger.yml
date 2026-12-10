@@ -23,9 +23,9 @@
   accessGroups:
   - NCRRanger # same access as Veteran Ranger
   requirements:
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Add - admin-only timelock (70h Rangers)
-      department: Rangers
-      min: 252000 # 70 hours — admin role
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 54000 # 15 hours
     - !type:CharacterSpeciesRequirement # #Misfits Change - robots and glowing ghouls cannot be Rangers #Sirius Change - allow SuperMutant/Nightkin with WL access
       species:
       - Human
@@ -48,7 +48,6 @@
   # The admin-only Chief Ranger is the sole round-start Ranger issued the PA suit.
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatRangerHelmetFox      # fox ranger helmet
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformRangerV3
     ears: MisfitsClothingHeadsetNCRRanger
@@ -58,7 +57,6 @@
     mask: ClothingMaskGasRangerElite
     pocket1: MagazineBox45-70
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: MisfitsClothingOuterPowerArmorRanger
     id: N14IDBadgeNCRDesertRangerElite
   innerClothingSkirt: N14ClothingUniformRangerV3
   satchel: N14ClothingBackpackSatchelMilitaryFilled

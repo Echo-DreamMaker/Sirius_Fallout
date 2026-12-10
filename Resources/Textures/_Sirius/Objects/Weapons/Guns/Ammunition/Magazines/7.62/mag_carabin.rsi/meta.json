@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Made by PatoGrone for N14",
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "icon-empty"
+    },
+    {
+      "name": "mag-0"
+    },
+    {
+      "name": "mag-1"
+    }
+  ],
+  "sirius_add": "Magazine762RifleCarabin: новый вариант Magazine762Rifle, отличается только спрайт; пустой/полный кадры собраны из входных PNG, остальные состояния сохранены."
+}

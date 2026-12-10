@@ -29,6 +29,10 @@ public sealed class MZClientSystem : MZSharedSystem
     private MZAerialRoofOverlay _aerialRoofOverlay = default!;
     private MZSkyPlayerOverlay _skyPlayerOverlay = default!;
 
+    // #Sirius Perf: stair-preview scan is throttled instead of re-scanning a 7x7 tile block every rendered frame.
+    private const float StairScanInterval = 0.1f; // seconds
+    private float _stairScanAccum;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -62,6 +66,12 @@ public sealed class MZClientSystem : MZSharedSystem
     /// </summary>
     private void UpdateStairPreviews(float frameTime)
     {
+        // #Sirius Perf: re-scan only every StairScanInterval; stair previews don't change every frame.
+        _stairScanAccum += frameTime;
+        if (_stairScanAccum < StairScanInterval)
+            return;
+        _stairScanAccum = 0f;
+
         var player = _player.LocalSession?.AttachedEntity;
         if (player == null)
             return;

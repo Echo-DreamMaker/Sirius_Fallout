@@ -169,7 +169,7 @@ public abstract partial class SharedGunSystem
         // TODO: rework
         if (!Timing.IsFirstTimePredicted)
         {
-            int slots = CanInstantFill(args.User) ? recieverComp.Capacity - recieverComp.AmmoCount : 1;
+            int slots = CanInstantFill(args.Used) ? recieverComp.Capacity - recieverComp.AmmoCount : 1; // #Sirius Fix: спидлоадер заряжает полностью
             TryAmmoInsert(slots, args.Used, recieverComp, recieverUid, args.User);
             return;
         }
@@ -183,7 +183,8 @@ public abstract partial class SharedGunSystem
         }
 
         // ent has whitelist but doesnt pass method to instantly insert more than 1 ammo
-        if (!CanInstantFill(args.User)) emptySlots = 1;
+        // #Sirius Fix: проверяем спидлоадер (args.Used), а не игрока (args.User)
+        if (!CanInstantFill(args.Used)) emptySlots = 1;
 
         if (!TryAmmoInsert(emptySlots, args.Used, recieverComp, recieverUid, args.User))
         {

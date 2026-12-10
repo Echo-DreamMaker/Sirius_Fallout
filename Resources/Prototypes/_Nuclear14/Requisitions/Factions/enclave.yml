@@ -236,7 +236,7 @@
     reward: 50
   - type: StorageFill
     contents:
-    - id: N14WeaponEnclaveDesertEagle44
+    - id: N14WeaponDesertEagle44 # Sirius Change: removed duplicate N14WeaponEnclaveDesertEagle44
       amount: 2
     - id: N14MagazinePistol44
       amount: 4

@@ -19,9 +19,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # T5 faction timelock (16h Enclave)
-      department: Enclave
-      min: 57600 # 16 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 28800 # 8 hours
   startingGear: EnclaveVertibirdPilotGear
   icon: "JobIconEnclaveJuniorOfficer"
   supervisors: job-supervisors-enclave-vertibird-pilot
@@ -43,11 +43,9 @@
 - type: startingGear
   id: EnclaveVertibirdPilotGear
   equipment:
-    head: N14ClothingHeadHatEnclaveZuluCombatHelmet
     mask: N14ClothingMaskBreather
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformJumpsuitEnclave
-    outerClothing: N14ClothingOuterEnclaveZuluAdvancedCombatArmor
     shoes: N14ClothingBootsCombatFilled
     gloves: N14ClothingHandsGlovesCombat
     eyes: N14ClothingEyesGlassesPilot

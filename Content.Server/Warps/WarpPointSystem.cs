@@ -27,6 +27,14 @@ public sealed class WarpPointSystem : EntitySystem
         if (!HasComp<GhostComponent>(args.Examiner))
             return;
 
+        // #Sirius Add: unpaired ladder endpoints are internal and should not advertise a location.
+        if (TryComp<WarperComponent>(uid, out var warper) &&
+            (string.IsNullOrEmpty(warper.ID) ||
+             (string.IsNullOrEmpty(component.ID) && string.IsNullOrEmpty(component.Location))))
+        {
+            return;
+        }
+
         var loc = component.Location == null ? "<null>" : $"'{component.Location}'";
         args.PushText(Loc.GetString("warp-point-component-on-examine-success", ("location", loc)));
     }

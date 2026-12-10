@@ -140,6 +140,7 @@
   - type: Construction
     graph: SiriusWorkbenchLegionForge
     node: WorkbenchLegionForge
+    defaultTarget: WorkbenchLegionForge
   #Sirius Add: storage for whole-item costs (combat armor), same layout as the armor workbench.
   - type: ContainerContainer
     containers:
@@ -193,3 +194,22 @@
     - SiriusLegionForgePaladinSlayerCenturionHelmet
     - SiriusLegionForgeRangerHunterCenturionHelmet
     - SiriusLegionForgeLegionHood
+
+- type: entity
+  parent: N14WorkbenchForgeFrame
+  id: SiriusWorkbenchLegionForgeFrame
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Construction
+    graph: SiriusWorkbenchLegionForge
+    node: WorkbenchLegionForgeFrame
+    defaultTarget: WorkbenchLegionForge
+  - type: GenericVisualizer
+    visuals:
+      enum.ConstructionVisuals.Key:
+        enum.ConstructionVisuals.Layer:
+          WorkbenchLegionForgeFrame: { state: forgeframe0 }
+          WorkbenchLegionForgeUnwelded: { state: forgeframe1 }
+          WorkbenchLegionForgeCircuitry: { state: forgeframe2 }
+          WorkbenchLegionForgeUnscrewed: { state: forgeframe3 }
+          WorkbenchLegionForgeIron: { state: forgeframe4 }

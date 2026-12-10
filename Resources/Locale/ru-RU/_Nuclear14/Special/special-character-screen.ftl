@@ -24,6 +24,7 @@ special-effect-strength-unarmed-damage = урон без оружия {$value}
 special-effect-strength-carry-speed = скорость переноски/буксировки {$value}
 special-effect-strength-throw-speed = скорость броска {$value}
 special-effect-strength-disarm-protection = защита от разоружения {$value}
+special-effect-strength-health = пороги здоровья {$value}
 special-effect-strength-duffel-slowdown = нет замедления от вещмешка
 
 special-effect-perception-gun-spread = разброс/отдача оружия {$value}

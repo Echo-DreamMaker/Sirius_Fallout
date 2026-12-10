@@ -850,6 +850,8 @@
       - id: N14WeaponRifle762Marksman
       - id: Magazine762Rifle
         amount: 4
+      - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
+        amount: 4
       - id: MagazineBox762
       - id: N14Stimpak
       - id: N14BoxCardboardMREBoxKFilled
@@ -1043,6 +1045,8 @@
       - id: ClothingBeltNCR
       - id: N14WeaponRifle762Marksman
       - id: Magazine762Rifle
+        amount: 4
+      - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
         amount: 4
       - id: MagazineBox762
       - id: N14Stimpak
@@ -2089,6 +2093,8 @@
       - id: ClothingBeltNCR
       - id: N14WeaponRifle762Marksman
       - id: Magazine762Rifle
+        amount: 4
+      - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
         amount: 4
       - id: N14AmmoBox762
       - id: N14HandheldHealthAnalyzer

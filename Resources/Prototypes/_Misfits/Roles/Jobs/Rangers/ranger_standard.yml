@@ -28,9 +28,9 @@
   - !type:AddTraitSpecial # #Misfits Add - Rangers spawn with the riding perk
     traits: [ N14RidingPerk ]
   requirements:
-    - !type:CharacterDepartmentTimeRequirement
-      department: Rangers
-      min: 28800 # #Misfits Change - 8 hours as a Ranger
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 18000 # 5 hours
     - !type:CharacterSpeciesRequirement # #Misfits Change - robots and glowing ghouls cannot be Rangers #Sirius Change - allow SuperMutant/Nightkin with WL access
       species:
       - Human
@@ -44,7 +44,6 @@
   - SuperMutantNCRRangerStandardGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRPatrolRangerCampaign
     back: N14ClothingBackpackMilitary # Corvax-Change
     jumpsuit: N14ClothingUniformNCRPatrolRanger
     ears: MisfitsClothingHeadsetNCRRanger
@@ -53,7 +52,6 @@
     gloves: N14ClothingHandsGlovesBlackLeather
     pocket1: MagazineBox45-70
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: N14ClothingOuterNCRPatrolRangerArmorVariant
     id: N14IDBadgeNCRDesertRanger
   innerClothingSkirt: N14ClothingUniformNCRPatrolRanger #placeholder
   satchel: N14ClothingBackpackSatchelMilitaryFilled

@@ -4,6 +4,8 @@ ent-SiriusWorkbenchSewing = sewing machine
 
 ent-SiriusWorkbenchLegionForge = legion forge
     .desc = A forge dedicated to the armor of Caesar's Legion.
+ent-SiriusWorkbenchLegionForgeFrame = { ent-N14WorkbenchForge }
+    .desc = { ent-N14WorkbenchForge.desc }
 
 ent-SiriusUniformPrinter = uniform printer
     .desc = Prints vault uniforms, jumpsuits and backpacks.

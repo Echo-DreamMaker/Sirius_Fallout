@@ -58,8 +58,11 @@ namespace Content.Server.Verbs
                     Log.Error($"Unknown verb type received: {key}");
             }
 
-            var response =
-                new VerbsResponseEvent(args.EntityUid, GetLocalVerbs(GetEntity(args.EntityUid), attached, verbTypes, force));
+            var verbs = GetLocalVerbs(GetEntity(args.EntityUid), attached, verbTypes, force);
+            if (!CanUseAdminOnlyVerb(attached))
+                verbs.RemoveWhere(RequiresAdmin);
+
+            var response = new VerbsResponseEvent(args.EntityUid, verbs);
             RaiseNetworkEvent(response, player.Channel);
         }
 
@@ -71,6 +74,15 @@ namespace Content.Server.Verbs
         /// </remarks>
         public override void ExecuteVerb(Verb verb, EntityUid user, EntityUid target, bool forced = false)
         {
+            // #Sirius Add: server-side check at execution time, not only verb-menu hiding.
+            // Admin/smite/punish contextual verbs require an active admin; any attached entity works.
+            if (RequiresAdmin(verb) && !CanUseAdminOnlyVerb(user))
+            {
+                _adminLogger.Add(LogType.AdminAudit, LogImpact.Extreme,
+                    $"{ToPrettyString(user):user} tried to execute admin verb [{verb.Category?.Text} {verb.Text}] targeting {ToPrettyString(target):target} without admin permissions");
+                return;
+            }
+
             // is this verb actually valid?
             if (verb.Disabled)
             {
@@ -85,6 +97,23 @@ namespace Content.Server.Verbs
             LogVerb(verb, user, target, forced);
 
             base.ExecuteVerb(verb, user, target, forced);
+        }
+
+        private bool CanUseAdminOnlyVerb(EntityUid user)
+        {
+            if (!TryComp(user, out ActorComponent? actor))
+                return false;
+
+            return _adminMgr.IsAdmin(actor.PlayerSession);
+        }
+
+        private static bool RequiresAdmin(Verb verb)
+        {
+            return verb.Category == VerbCategory.Admin
+                   || verb.Category == VerbCategory.Debug
+                   || verb.Category == VerbCategory.Smite
+                   || verb.Category == VerbCategory.Tricks
+                   || verb.Category == VerbCategory.Antag;
         }
 
         public void LogVerb(Verb verb, EntityUid user, EntityUid target, bool forced)

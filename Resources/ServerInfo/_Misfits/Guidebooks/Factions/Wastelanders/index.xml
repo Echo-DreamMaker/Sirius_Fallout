@@ -1,7 +1,7 @@
 <Document>
 # Жители Пустоши
 
-[textlink="Открыть полную страницу вики" link="https://wiki.misfitsystems.net/index.php/Wastelanders"/]
+[textlink="Открыть полную страницу вики" link="https://siriusfallout.miraheze.org/wiki/Wastelanders"/]
 
 <p>◈ Жители Пустоши ◈ Досье фракции ◈ Независимые ◈</p>
 
@@ -64,26 +64,26 @@
   <Box>[bold]Фракция[/bold]</Box>
   <Box>[bold]Отношение[/bold]</Box>
   <Box>[bold]Примечания[/bold]</Box>
-  <Box>[textlink="Горожане" link="https://wiki.misfitsystems.net/index.php/Townsfolk"/]</Box>
+  <Box>[textlink="Горожане" link="https://siriusfallout.miraheze.org/wiki/Townsfolk"/]</Box>
   <Box>Переменное</Box>
   <Box>В городах жители Пустоши торгуют, пополняют запасы и находят работу. Эти отношения чисто деловые.</Box>
-  <Box>[textlink="НКР" link="https://wiki.misfitsystems.net/index.php/New_California_Republic"/]</Box>
+  <Box>[textlink="НКР" link="https://siriusfallout.miraheze.org/wiki/New_California_Republic"/]</Box>
   <Box>Переменное</Box>
   <Box>НКР предлагает стабильность. Некоторые жители Пустоши это ценят. Другие видят в этом поводок.</Box>
-  <Box>[textlink="Братство Стали" link="https://wiki.misfitsystems.net/index.php/Brotherhood_of_Steel"/]</Box>
+  <Box>[textlink="Братство Стали" link="https://siriusfallout.miraheze.org/wiki/Brotherhood_of_Steel"/]</Box>
   <Box>Настороженное</Box>
   <Box>Братство считает жителей Пустоши «невеждами» — досадной помехой, с которой нужно управляться, а не врагом, которого нужно уничтожить.</Box>
-  <Box>[textlink="Легион Цезаря" link="https://wiki.misfitsystems.net/index.php/Caesar%27s_Legion"/]</Box>
+  <Box>[textlink="Легион Цезаря" link="https://siriusfallout.miraheze.org/wiki/Caesar%27s_Legion"/]</Box>
   <Box>Опасное</Box>
   <Box>Неприсоединившихся путников на территории Легиона обращают в рабство или убивают.</Box>
-  <Box>[textlink="Последователи Апокалипсиса" link="https://wiki.misfitsystems.net/index.php/Followers_of_the_Apocalypse"/]</Box>
+  <Box>[textlink="Последователи Апокалипсиса" link="https://siriusfallout.miraheze.org/wiki/Followers_of_the_Apocalypse"/]</Box>
   <Box>Дружелюбное</Box>
   <Box>Последователи оказывают бесплатную медицинскую помощь. Жители Пустоши — частые пациенты.</Box>
-  <Box>[textlink="Преступники" link="https://wiki.misfitsystems.net/index.php/Outlaws"/]</Box>
+  <Box>[textlink="Преступники" link="https://siriusfallout.miraheze.org/wiki/Outlaws"/]</Box>
   <Box>Переменное</Box>
   <Box>Некоторые жители Пустоши когда-то были рейдерами. Некоторые до сих пор имеют с ними дело. Грань размыта.</Box>
 </Table>
 
-<p>[bold]Примечание:[/bold] Жители Пустоши [bold]исключены[/bold] из общефракционного [textlink="военного призыва" link="https://wiki.misfitsystems.net/index.php/Faction_War"/]. Они могут присоединиться к стороне индивидуально через [bold]/warjoin[/bold], но их никогда не призывают автоматически.</p>
+<p>[bold]Примечание:[/bold] Жители Пустоши [bold]исключены[/bold] из общефракционного [textlink="военного призыва" link="https://siriusfallout.miraheze.org/wiki/Faction_War"/]. Они могут присоединиться к стороне индивидуально через [bold]/warjoin[/bold], но их никогда не призывают автоматически.</p>
 
 </Document>

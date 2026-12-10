@@ -1,6 +1,7 @@
 - type: job
   id: RangerChief #admin lead
-  setPreference: false
+  setPreference: true # Sirius Change: WL role remains selectable for whitelisted players
+  whitelisted: true # Sirius Change
   alwaysUseSpawner: true
   name: job-name-ranger-chief
   overwatchCategory: OverwatchNcrRangers
@@ -33,13 +34,15 @@
       - SuperMutant
       - Nightkin
 
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 20 hours
 - type: startingGear
   id: RangerChiefGear
   subGear: # Sirius Change - SuperMutant/Nightkin roundstart armor
   - SuperMutantNCRRangerChiefGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatRangerHelmetElite
     back: N14ClothingBackpackMilitary # Corvax-Change
     jumpsuit: N14ClothingUniformRangerVeteran
     ears: MisfitsClothingHeadsetNCRRanger
@@ -50,7 +53,6 @@
     pocket1: MagazineBox45-70
     pocket2: FlashlightSeclite
     eyes: ClothingEyesGlassesSunglasses
-    outerClothing: N14ClothingOuterRangerElite
     id: N14IDBadgeNCRDesertRangerChief
   innerClothingSkirt: N14ClothingUniformRangerVeteran #placeholder
   satchel: N14ClothingBackpackSatchelMilitaryFilled

@@ -57,7 +57,8 @@
   effects:
   - !type:SiriusDiseaseNutritionEffect
     kind: Thirst
-    amount: -5
+    #Sirius Change: thirst loss per tick reduced from 5 to 1.
+    amount: -1
   cures:
   - !type:SiriusTimeCure
     maxDuration: 2700
@@ -451,7 +452,8 @@
   effects:
   - !type:SiriusDiseaseNutritionEffect
     kind: Hunger
-    amount: -5
+    #Sirius Change: hunger loss per tick reduced from 5 to 1.
+    amount: -1
   cures:
   - !type:SiriusTimeCure
     maxDuration: 900

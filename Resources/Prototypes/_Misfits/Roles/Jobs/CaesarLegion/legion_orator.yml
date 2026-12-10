@@ -9,12 +9,9 @@
   description: job-description-caesar-legion-orator
   playTimeTracker: CaesarLegionOrator
   requirements:
-    - !type:CharacterDepartmentTimeRequirement # Legion total timelock
-      department: CaesarLegion
-      min: 43200 # 12 hours
-    #- !type:CharacterPlaytimeRequirement # TEMP REMOVED
-    #  tracker: CaesarLegionRecruit
-    #  min: 18000 # 5 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
     - !type:CharacterSpeciesRequirement
       species:
       - Human
@@ -72,11 +69,7 @@
     neck: MisfitsOptioScarf
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingShoesKaligi
-    head: N14ClothingHeadHatLegionHood
-    outerClothing: N14ClothingOuterLegionnaireOratorArmor
     gloves: N14ClothingHandsGlovesTribal
-    belt: N14Gladius
-    suitstorage: N14PilumSpear
     id: N14IDLegionaryMedalOrator
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:

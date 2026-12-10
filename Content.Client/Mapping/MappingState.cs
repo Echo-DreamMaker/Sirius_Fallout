@@ -15,6 +15,7 @@ using Content.Shared.Input;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mapping;
 using Content.Shared.Maps;
+using Content.Shared._Sirius.Mapping;
 using Robust.Client.Console;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -105,6 +106,10 @@ public sealed class MappingState : GameplayStateBase
     private bool _brushValue;
     private List<Entity<MapGridComponent>> _hoveredGrids = new();
 
+    private SiriusMappingCopyClientSystem _copyClient = default!;
+    private MapCoordinates? _selectionStart;
+    private MapCoordinates? _selectionCurrent;
+
     private enum RoofDragMode : byte
     {
         None,
@@ -148,6 +153,8 @@ public sealed class MappingState : GameplayStateBase
         context.AddFunction(ContentKeyFunctions.MappingCancelEraseDecal);
         context.AddFunction(ContentKeyFunctions.MappingOpenContextMenu);
         context.AddFunction(ContentKeyFunctions.MouseMiddle);
+        context.AddFunction(ContentKeyFunctions.MappingCopy);
+        context.AddFunction(ContentKeyFunctions.MappingPaste);
         // Sirius edit end
 
         Screen.DecalSystem = _decal;
@@ -169,6 +176,14 @@ public sealed class MappingState : GameplayStateBase
         Screen.EraseEntityButton.OnToggled += OnEraseEntityPressed;
         Screen.EraseTileButton.OnToggled += OnEraseTilePressed;
         Screen.EraseDecalButton.OnToggled += OnEraseDecalPressed;
+        Screen.SelectionButton.OnToggled += OnSelectionPressed;
+        Screen.CopyButton.OnPressed += OnCopyPressed;
+        Screen.PasteButton.OnPressed += OnPastePressed;
+        _copyClient.SelectionChanged += OnClientSelectionChanged;
+        _copyClient.CopyCompleted += OnClientCopyCompleted;
+        _copyClient.CopyFailed += OnClientCopyFailed;
+        _copyClient.PasteCompleted += OnClientPasteCompleted;
+        _copyClient.PasteFailed += OnClientPasteFailed;
         // Sirius edit end
         Screen.FixGridAtmos.OnPressed += OnFixGridAtmosPressed;
         Screen.RemoveGrid.OnPressed += OnRemoveGridPressed;
@@ -194,6 +209,8 @@ public sealed class MappingState : GameplayStateBase
             .Bind(ContentKeyFunctions.MappingCancelEraseDecal, new PointerInputCmdHandler(HandleCancelEraseDecal, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingOpenContextMenu, new PointerInputCmdHandler(HandleOpenContextMenu, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MouseMiddle, new PointerInputCmdHandler(HandleMouseMiddle, outsidePrediction: true))
+            .Bind(ContentKeyFunctions.MappingCopy, new PointerInputCmdHandler(HandleMappingCopy, outsidePrediction: true))
+            .Bind(ContentKeyFunctions.MappingPaste, new PointerInputCmdHandler(HandleMappingPaste, outsidePrediction: true))
             // Sirius edit start
             .BindBefore(EngineKeyFunctions.EditorLinePlace, new PointerInputCmdHandler(HandleRoofLinePlace, ignoreUp: false, outsidePrediction: true), typeof(PlacementManager))
             .BindBefore(EngineKeyFunctions.EditorGridPlace, new PointerInputCmdHandler(HandleRoofGridPlace, ignoreUp: false, outsidePrediction: true), typeof(PlacementManager))
@@ -238,6 +255,14 @@ public sealed class MappingState : GameplayStateBase
         Screen.EraseEntityButton.OnToggled -= OnEraseEntityPressed;
         Screen.EraseTileButton.OnToggled -= OnEraseTilePressed;
         Screen.EraseDecalButton.OnToggled -= OnEraseDecalPressed;
+        Screen.SelectionButton.OnToggled -= OnSelectionPressed;
+        Screen.CopyButton.OnPressed -= OnCopyPressed;
+        Screen.PasteButton.OnPressed -= OnPastePressed;
+        _copyClient.SelectionChanged -= OnClientSelectionChanged;
+        _copyClient.CopyCompleted -= OnClientCopyCompleted;
+        _copyClient.CopyFailed -= OnClientCopyFailed;
+        _copyClient.PasteCompleted -= OnClientPasteCompleted;
+        _copyClient.PasteFailed -= OnClientPasteFailed;
         // Sirius edit end
         Screen.FixGridAtmos.OnPressed -= OnFixGridAtmosPressed;
         Screen.RemoveGrid.OnPressed -= OnRemoveGridPressed;
@@ -272,6 +297,8 @@ public sealed class MappingState : GameplayStateBase
         context.RemoveFunction(ContentKeyFunctions.MappingRemoveDecal);
         context.RemoveFunction(ContentKeyFunctions.MappingCancelEraseDecal);
         context.RemoveFunction(ContentKeyFunctions.MappingOpenContextMenu);
+        context.RemoveFunction(ContentKeyFunctions.MappingCopy);
+        context.RemoveFunction(ContentKeyFunctions.MappingPaste);
         // Sirius edit end
 
         _overlays.RemoveOverlay<MappingOverlay>();
@@ -301,6 +328,7 @@ public sealed class MappingState : GameplayStateBase
         // Sirius edit start
         _sharedRoofSystem = _entityManager.System<SharedRoofSystem>();
         _inputSystem = _entityManager.System<InputSystem>();
+        _copyClient = _entitySystemManager.GetEntitySystem<SiriusMappingCopyClientSystem>();
         // Sirius edit end
     }
 
@@ -314,6 +342,14 @@ public sealed class MappingState : GameplayStateBase
 
         if (_input.TryGetKeyBinding(ContentKeyFunctions.MappingEnableDelete, out var enableDeleteBinding))
             Screen.EraseEntityButton.ToolTip = Loc.GetString("mapping-erase-entity-tooltip", ("key", enableDeleteBinding.GetKeyString()));
+
+        Screen.SelectionButton.ToolTip = Loc.GetString("mapping-selection-tooltip", ("key", GetSelectionKeyString()));
+
+        if (_input.TryGetKeyBinding(ContentKeyFunctions.MappingCopy, out var copyBinding))
+            Screen.CopyButton.ToolTip = Loc.GetString("mapping-copy-tooltip", ("key", copyBinding.GetKeyString()));
+
+        if (_input.TryGetKeyBinding(ContentKeyFunctions.MappingPaste, out var pasteBinding))
+            Screen.PasteButton.ToolTip = Loc.GetString("mapping-paste-tooltip", ("key", pasteBinding.GetKeyString()));
     }
 
     // Sirius edit start
@@ -989,6 +1025,192 @@ public sealed class MappingState : GameplayStateBase
             Meta.State = CursorState.None;
         }
     }
+
+    private void OnSelectionPressed(ButtonToggledEventArgs args)
+    {
+        if (args.Pressed)
+            EnableSelectionMode();
+        else
+            DisableSelectionMode(unpressButton: false);
+    }
+
+    private void EnableSelectionMode()
+    {
+        CancelRoofDrag();
+        DisableRoofPlacement();
+        Deselect();
+        _placement.Clear();
+        _decal.SetActive(false);
+
+        _selectionStart = null;
+        _selectionCurrent = null;
+        Meta.State = CursorState.None;
+        Screen.UnPressActionsExcept(Screen.SelectionButton);
+        _input.Contexts.SetActiveContext("editor");
+
+        SetStatus(Loc.GetString("mapping-selection-mode", ("key", GetSelectionKeyString())));
+    }
+
+    private string GetSelectionKeyString()
+    {
+        return _input.TryGetKeyBinding(EngineKeyFunctions.EditorGridPlace, out var binding)
+            ? binding.GetKeyString()
+            : "Ctrl+LMB";
+    }
+
+    private void DisableSelectionMode(bool unpressButton = true)
+    {
+        _selectionStart = null;
+        _selectionCurrent = null;
+
+        if (unpressButton && Screen.SelectionButton.Pressed)
+            Screen.SelectionButton.Pressed = false;
+
+        if (!_placement.IsActive &&
+            _decal.GetActiveDecal().Decal == null &&
+            !Screen.Roof.Pressed &&
+            !Screen.EraseRoof.Pressed)
+        {
+            _inputSystem.SetEntityContextActive();
+        }
+    }
+
+    private void OnCopyPressed(ButtonEventArgs args)
+    {
+        CopySelection();
+    }
+
+    private void OnPastePressed(ButtonEventArgs args)
+    {
+        StartPaste();
+    }
+
+    private void CopySelection()
+    {
+        if (_copyClient.SelectedEntities.Count == 0)
+        {
+            SetStatus(Loc.GetString("mapping-error-no-selection"));
+            return;
+        }
+
+        _copyClient.RequestCopy();
+        SetStatus(Loc.GetString("mapping-copy-requested"));
+    }
+
+    private void StartPaste()
+    {
+        if (!_copyClient.HasCopyBuffer)
+        {
+            SetStatus(Loc.GetString("mapping-error-empty-buffer"));
+            return;
+        }
+
+        if (!_prototypeManager.TryIndex<EntityPrototype>(_copyClient.PreviewPrototype, out var prototype))
+        {
+            SetStatus(Loc.GetString("mapping-error-bad-preview"));
+            return;
+        }
+
+        DisableRoofPlacement();
+        DisableSelectionMode();
+        Deselect();
+        _decal.SetActive(false);
+
+        var placementId = Screen.EntityPlacementMode.SelectedId;
+        var placement = new PlacementInformation
+        {
+            PlacementOption = placementId > 0 ? EntitySpawnWindow.InitOpts[placementId] : prototype.PlacementMode,
+            EntityType = prototype.ID,
+            IsTile = false,
+        };
+
+        Screen.UnPressActionsExcept(new Control());
+        Meta.State = CursorState.None;
+        _placement.BeginPlacing(placement, new SiriusPasteHijack(this));
+
+        SetStatus(Loc.GetString("mapping-paste-placement"));
+    }
+
+    private void OnClientSelectionChanged()
+    {
+        var count = _copyClient.SelectedEntities.Count;
+
+        SetStatus(count == 0
+            ? Loc.GetString("mapping-selection-empty")
+            : Loc.GetString("mapping-selection-count", ("count", count)));
+    }
+
+    private void OnClientCopyCompleted(SiriusMappingCopyResultEvent ev)
+    {
+        SetStatus(Loc.GetString("mapping-copy-success",
+            ("count", ev.EntityCount),
+            ("roots", ev.RootCount)));
+    }
+
+    private void OnClientCopyFailed(SiriusMappingError error)
+    {
+        SetStatus(GetMappingErrorText(error));
+    }
+
+    private void OnClientPasteCompleted(SiriusMappingPasteResultEvent ev)
+    {
+        SetStatus(Loc.GetString("mapping-paste-success", ("count", ev.EntityCount)));
+
+        if (ev.BufferAvailable)
+            return;
+
+        _copyClient.ClearCopyBuffer();
+        _placement.Clear();
+    }
+
+    private void OnClientPasteFailed(SiriusMappingError error)
+    {
+        SetStatus(GetMappingErrorText(error));
+
+        if (error != SiriusMappingError.EmptyBuffer)
+            return;
+
+        _copyClient.ClearCopyBuffer();
+        _placement.Clear();
+    }
+
+    private void SetStatus(string text)
+    {
+        Screen.SelectionStatus.Text = text;
+    }
+
+    private static string GetMappingErrorText(SiriusMappingError error)
+    {
+        var key = error switch
+        {
+            SiriusMappingError.NoSelection => "mapping-error-no-selection",
+            SiriusMappingError.TooManyEntities => "mapping-error-too-many",
+            SiriusMappingError.SerializationFailed => "mapping-error-serialization",
+            SiriusMappingError.EmptyBuffer => "mapping-error-empty-buffer",
+            SiriusMappingError.InvalidCoordinates => "mapping-error-invalid-coordinates",
+            SiriusMappingError.LoadFailed => "mapping-error-load",
+            _ => "mapping-error-unknown",
+        };
+
+        return Loc.GetString(key);
+    }
+
+    private sealed class SiriusPasteHijack : PlacementHijack
+    {
+        private readonly MappingState _state;
+
+        public SiriusPasteHijack(MappingState state)
+        {
+            _state = state;
+        }
+
+        public override bool HijackPlacementRequest(EntityCoordinates coordinates)
+        {
+            var netCoordinates = _state._entityManager.GetNetCoordinates(coordinates);
+            _state._copyClient.RequestPaste(netCoordinates, Manager.Direction);
+            return true;
+        }
+    }
     #endregion
 
     #region Mapping Actions
@@ -1438,8 +1660,115 @@ public sealed class MappingState : GameplayStateBase
 
     private bool HandleRoofGridPlace(in PointerInputCmdArgs args)
     {
-        return HandleRoofPlace(args, RoofDragMode.Box);
+        // Sirius edit start
+        if (Screen.Roof.Pressed || Screen.EraseRoof.Pressed)
+            return HandleRoofPlace(args, RoofDragMode.Box);
+
+        if (Screen.SelectionButton.Pressed)
+            return HandleSelectionPlace(args);
+        // Sirius edit end
+
+        return false;
     }
+
+    // Sirius edit start
+    /// <summary>
+    /// Handles the Ctrl+LMB drag rectangle used by the multi-entity selection tool.
+    /// </summary>
+    private bool HandleSelectionPlace(in PointerInputCmdArgs args)
+    {
+        if (args.State == BoundKeyState.Down)
+        {
+            if (!args.Coordinates.IsValid(_entityManager))
+                return true;
+
+            var start = _transform.ToMapCoordinates(args.Coordinates);
+            if (start.MapId == MapId.Nullspace)
+                return true;
+
+            _selectionStart = start;
+            _selectionCurrent = start;
+            SetStatus(Loc.GetString("mapping-selection-dragging"));
+            return true;
+        }
+
+        if (args.State == BoundKeyState.Up)
+        {
+            if (_selectionStart is not { } start)
+                return true;
+
+            var end = start;
+            if (args.Coordinates.IsValid(_entityManager))
+            {
+                var up = _transform.ToMapCoordinates(args.Coordinates);
+                if (up.MapId == start.MapId)
+                    end = up;
+            }
+            else if (_selectionCurrent is { } current && current.MapId == start.MapId)
+            {
+                end = current;
+            }
+
+            _selectionStart = null;
+            _selectionCurrent = null;
+
+            _copyClient.RequestSelection(
+                _entityManager.GetNetCoordinates(_transform.ToCoordinates(start)),
+                _entityManager.GetNetCoordinates(_transform.ToCoordinates(end)));
+
+            SetStatus(Loc.GetString("mapping-selection-requested"));
+            return true;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Returns the map coordinates of the active selection drag rectangle, if any.
+    /// </summary>
+    public bool TryGetSelectionDrag(out MapId mapId, out Box2 box)
+    {
+        if (!Screen.SelectionButton.Pressed ||
+            _selectionStart is not { } start ||
+            _selectionCurrent is not { } current ||
+            start.MapId == MapId.Nullspace ||
+            start.MapId != current.MapId)
+        {
+            mapId = default;
+            box = default;
+            return false;
+        }
+
+        mapId = start.MapId;
+        box = new Box2(
+            Vector2.Min(start.Position, current.Position),
+            Vector2.Max(start.Position, current.Position));
+        return true;
+    }
+
+    /// <summary>
+    /// The entities currently highlighted as selected by the mapping copy tool.
+    /// </summary>
+    public IReadOnlyList<EntityUid> GetSelectedEntities() => _copyClient.SelectedEntities;
+
+    private bool HandleMappingCopy(in PointerInputCmdArgs args)
+    {
+        if (_copyClient.SelectedEntities.Count == 0)
+            return false;
+
+        CopySelection();
+        return true;
+    }
+
+    private bool HandleMappingPaste(in PointerInputCmdArgs args)
+    {
+        if (!_copyClient.HasCopyBuffer)
+            return false;
+
+        StartPaste();
+        return true;
+    }
+    // Sirius edit end
 
     private bool HandleRoofPlaceObject(in PointerInputCmdArgs args)
     {
@@ -1779,6 +2108,20 @@ public sealed class MappingState : GameplayStateBase
                     {
                         _boxDragCurrent = _map.CoordinatesToTile(dragGrid.Owner, dragGrid.Comp, mapPos);
                     }
+                }
+            }
+        }
+
+        if (Screen.SelectionButton.Pressed && _selectionStart is { } selectionStart && _selectionCurrent != null)
+        {
+            if (_input.IsKeyDown(Robust.Client.Input.Keyboard.Key.MouseLeft))
+            {
+                var viewport = UserInterfaceManager.CurrentlyHovered as IViewportControl ?? Viewport.Viewport;
+                if (viewport != null && _input.MouseScreenPosition is { IsValid: true } coords)
+                {
+                    var mapPos = viewport.PixelToMap(coords.Position);
+                    if (mapPos.MapId == selectionStart.MapId)
+                        _selectionCurrent = mapPos;
                 }
             }
         }

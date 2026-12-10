@@ -33,6 +33,9 @@
   - !type:CharacterSpeciesRequirement
     species:
     - RobotMrHandy
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 3600 # 1 hour
   special: # #Misfits Add - register with PlayerRobot faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:
@@ -68,6 +71,9 @@
     # selects it via the whitelist-gated species, then needs this job to accept that species.
     - RobotProtectronBuilder
     - RobotProtectronFire # #Misfits Add: model variant shares Protectron whitelist/job.
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   special: # #Misfits Add - register with PlayerRobot faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:
@@ -99,6 +105,9 @@
   - !type:CharacterSpeciesRequirement
     species:
     - RobotMrGutsy
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   special: # #Misfits Add - register with PlayerRobot faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:
@@ -128,6 +137,9 @@
     species:
     - RobotAssaultron
     - RobotAssaultronTesla
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   special: # #Misfits Add - register with PlayerRobot faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:
@@ -168,6 +180,9 @@
     species:
     - RobotSentryBot
     - RobotSentryBotLaser # model variant shares SentryBot whitelist/job.
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 36000 # 10 hours
   special: # #Misfits Add - register with PlayerRobot faction so Loremaster tab can detect this job;
          # PlayerSentryBot faction allies with all HostileRobot NPCs (bidirectional friendly)
   - !type:AddComponentSpecial
@@ -200,6 +215,9 @@
     species:
     - RobotRobobrain
     - RobotRobobrainLaser # model variant shares Robobrain whitelist/job.
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 3600 # 1 hour
   special: # #Misfits Add - register with PlayerRobot faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:
@@ -236,6 +254,9 @@
   - !type:CharacterSpeciesRequirement
     species:
     - RobotProtectronTribal
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 3600 # 1 hour
   special: # register with PlayerRobot faction so Loremaster tab can detect this job
   - !type:AddComponentSpecial
     components:

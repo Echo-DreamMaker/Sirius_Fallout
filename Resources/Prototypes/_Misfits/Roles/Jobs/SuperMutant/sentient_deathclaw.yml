@@ -20,6 +20,9 @@
   - !type:CharacterSpeciesRequirement
     species:
     - BwonsamdiDeathclaw
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 36000 # 10 hours
   special: # #Cythisiax - register with the FEV-mutant player faction (also set on the body entity)
   - !type:AddComponentSpecial
     components:
@@ -53,6 +56,9 @@
     - Deathclaw
     - DeathclawAdolescent
     - DeathclawHatchling
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 36000 # 10 hours
   special:
   - !type:AddComponentSpecial
     components:

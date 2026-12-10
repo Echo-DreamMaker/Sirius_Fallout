@@ -16,6 +16,7 @@
 // client needs in order to predict consistently (spread and melee damage) is
 // derived from damaged parts and pushed out as networked multipliers.
 using System.Linq;
+using System.Numerics;
 using Content.Shared.Containers;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
@@ -29,6 +30,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Network;
 using Robust.Shared.Random;
@@ -123,18 +125,24 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
     /// </summary>
     private void OnWeaponStartup(EntityUid uid, WeaponDurabilityComponent comp, ComponentStartup args)
     {
-        if (!comp.Modular || !TryComp(uid, out ContainerFillComponent? fill))
+        if (!comp.Modular)
             return;
 
-        foreach (var containerId in fill.Containers.Keys)
+        // #Sirius Fix: map data can replace ContainerContainer wholesale. Do not
+        // require ContainerFill to recreate construction slots: saved/mapInit
+        // weapons may have no ContainerFill callback at all.
+        if (TryComp(uid, out ContainerFillComponent? fill))
         {
-            if (!containerId.StartsWith("craft_", StringComparison.Ordinal))
-                continue;
+            foreach (var containerId in fill.Containers.Keys)
+            {
+                if (!containerId.StartsWith("craft_", StringComparison.Ordinal))
+                    continue;
 
-            if (_container.TryGetContainer(uid, containerId, out _))
-                continue;
+                if (_container.TryGetContainer(uid, containerId, out _))
+                    continue;
 
-            _container.MakeContainer<Container>(uid, containerId);
+                _container.MakeContainer<Container>(uid, containerId);
+            }
         }
 
         // #Sirius Fix - a detachable magazine needs its construction slot even
@@ -150,10 +158,54 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
 
     private void OnWeaponMapInit(EntityUid uid, WeaponDurabilityComponent comp, MapInitEvent args)
     {
+        // ContainerFillSystem normally runs immediately before us, but map-saved
+        // mapInit entities can skip its callback. Never leave a modular gun
+        // without its vital parts: a server-side missing-part cancellation after
+        // local ammo prediction creates a phantom round with no damage.
+        // #Sirius Fix: restore factory parts after construction slots exist.
+        if (_net.IsServer && comp.Modular)
+            EnsureFactoryParts(uid);
+
         Recompute(uid, comp);
 
         if (_net.IsServer)
             UpdateModifiers(uid, comp);
+    }
+
+    /// <summary>
+    /// Recreates missing factory parts for modular weapons whose map data or
+    /// saved mapInit state suppressed ContainerFillSystem. Existing parts are
+    /// never duplicated, and player-fitted/custom parts are left untouched.
+    /// </summary>
+    private void EnsureFactoryParts(EntityUid uid)
+    {
+        if (!TryComp(uid, out ContainerFillComponent? fill))
+            return;
+
+        var coords = new EntityCoordinates(uid, Vector2.Zero);
+        foreach (var (containerId, prototypes) in fill.Containers)
+        {
+            if (!containerId.StartsWith("craft_", StringComparison.Ordinal) || prototypes.Count == 0)
+                continue;
+
+            var container = _container.TryGetContainer(uid, containerId, out var existing)
+                ? existing
+                : _container.MakeContainer<Container>(uid, containerId);
+
+            // A map may already contain fitted parts, or ContainerFillSystem may
+            // already have run. Only fill empty construction slots.
+            if (container.ContainedEntities.Count > 0)
+                continue;
+
+            foreach (var proto in prototypes)
+            {
+                var part = Spawn(proto.Id, coords);
+                if (_container.Insert(part, container))
+                    continue;
+
+                QueueDel(part);
+            }
+        }
     }
 
     #region Damage intake
@@ -194,6 +246,17 @@ public sealed partial class SharedWeaponDurabilitySystem : EntitySystem
 
         if (!_net.IsServer)
             return;
+
+        // Map-loaded weapons can reach shot validation with restored containers
+        // but no factory parts. Materialize them before checking vital roles.
+        // #Sirius Fix: do not cancel a locally predicted shot just because
+        // ContainerFill was skipped for a saved mapInit entity.
+        if (comp.Modular)
+        {
+            EnsureFactoryParts(uid);
+            Recompute(uid, comp);
+            UpdateModifiers(uid, comp);
+        }
 
         GetParts(uid, _parts);
 

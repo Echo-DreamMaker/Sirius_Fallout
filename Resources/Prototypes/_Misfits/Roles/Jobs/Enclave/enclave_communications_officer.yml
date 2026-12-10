@@ -17,11 +17,8 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-    - !type:CharacterDepartmentTimeRequirement
-      department: Enclave
-      min: 57600 # 16 hours
-    - !type:CharacterPlaytimeRequirement
-      tracker: EnclaveNCO
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
       min: 36000 # 10 hours
   startingGear: EnclaveCommunicationsOfficerGear
   icon: "JobIconSiriusEnclaveCommunicationsOfficer"
@@ -40,7 +37,6 @@
 - type: startingGear
   id: EnclaveCommunicationsOfficerGear
   equipment:
-    head: N14ClothingHeadHatEnclaveIntel
     back: N14ClothingBackpackMilitary
     jumpsuit: N14ClothingUniformJumpsuitEnclave
     shoes: N14ClothingBootsCombatFilled

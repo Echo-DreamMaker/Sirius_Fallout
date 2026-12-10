@@ -341,6 +341,10 @@
         - MachineMask
         layer:
         - MachineLayer
+  # #Sirius Add: a reactor needs very high Strength to drag once unanchored.
+  - type: SiriusHeavyPull
+    pullWeight: 700
+    minStrength: 7
   - type: AmbientSound
     range: 5
     sound:

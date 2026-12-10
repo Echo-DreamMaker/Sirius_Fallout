@@ -18,11 +18,8 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T6 faction timelock (20h Enclave)
-      department: Enclave
-      min: 144000 # 40 hours
-    - !type:CharacterPlaytimeRequirement
-      tracker: EnclaveScientist
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
       min: 36000 # 10 hours
     - !type:CharacterTraitRequirement
       inverted: true
@@ -55,10 +52,8 @@
   id: EnclaveHeadScientistGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatEnclaveScientist
     back: N14ClothingBackpackSatchelMilitary
     jumpsuit: N14ClothingUniformJumpsuitEnclave
-    outerClothing: ClothingOuterCoatGreatcoat
     shoes: N14ClothingBootsLeatherFilled
     neck: ClothingNeckPinEnclaveHeadScientist
     belt: ClothingBeltMilitary
