@@ -38,6 +38,7 @@ namespace Content.Shared.Strip.Components
         public float Multiplier = 1f;
         public TimeSpan Additive = TimeSpan.Zero;
         public ThievingStealth Stealth = stealth;
+        public bool HideProgressBar; // #Sirius Add
 
         public TimeSpan Time => TimeSpan.FromSeconds(MathF.Max(InitialTime.Seconds * Multiplier + Additive.Seconds, 0f));
 

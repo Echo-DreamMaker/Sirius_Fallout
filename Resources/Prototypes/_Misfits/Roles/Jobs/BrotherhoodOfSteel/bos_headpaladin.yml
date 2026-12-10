@@ -17,15 +17,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T7 faction timelock (40h BoS)
-      department: BrotherhoodOfSteel
-      min: 144000 # 40 hours
-    - !type:CharacterPlaytimeRequirement # #Misfits Tweak - Require 8h as Senior Paladin before Head Paladin
-      tracker: BoSMidPaladin
-      min: 28800 # 8 hours as Senior Paladin
-    - !type:CharacterPlaytimeRequirement
-      tracker: BoSMidSquire
-      min: 36000 # 10 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 20 hours
   startingGear: BoSMidPaladinCommanderGear
   alwaysUseSpawner: true
   icon: "JobIconBosMCommander" # Corvax-Change
@@ -53,8 +47,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSRed  #Misfits Change /Tweak/: New consolidated BoS gear
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatFilled
-    head: N14ClothingPaladinBeret
-    outerClothing: N14ClothingOuterPowerArmorWashT51Elite #Misfits Tweak: Head Paladin wears T-51b (was T-51BC commander)
     hands: N14ClothingHandsGlovesCombat
     id: N14HeadPaladin_PipBoy
     ears: N14ClothingHeadsetBrotherhoodOfSteel

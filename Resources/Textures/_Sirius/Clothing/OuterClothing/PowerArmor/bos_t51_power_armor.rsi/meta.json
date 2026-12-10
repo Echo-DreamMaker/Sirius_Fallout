@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Made by baohe (discord)\nVariant sprites: HanzVonFrantz for Rocket 69",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-OUTERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ],
+  "originalCopyright": "Made by baohe (discord)",
+  "author": "HanzVonFrantz for Rocket 69",
+  "attribution": "HanzVonFrantz for Rocket 69",
+  "sirius_add": "SiriusBoSPowerArmorT51: Brotherhood-only variant; cloned rendering states; variant sprites by HanzVonFrantz for Rocket 69"
+}

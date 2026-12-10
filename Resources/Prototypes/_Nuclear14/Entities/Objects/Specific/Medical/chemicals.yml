@@ -1013,13 +1013,24 @@
   parent: N14HealingPowder
   id: N14Traumapack #TODO: N14Traumapack needs new sound
   name: traumapack
-  description: A backpack filled with a blend of healing chemicals that inject automatically upon the wearer being hurt. The mechanism seems to be broken, however.
+  description: A backpack filled with a blend of healing chemicals. It can be worn in place of a backpack; while worn, activate it to slowly inject its contents into you.
   components:
   - type: Sprite
     sprite: _Nuclear14/Objects/Specific/Medical/drugs.rsi
     state: traumapack
   - type: Item
     size: Normal
+  #Sirius Add: wearable in the back slot instead of a backpack
+  - type: Clothing
+    slots:
+    - back
+  #Sirius Add: activation while worn injects contents into the wearer gradually (~1u/s)
+  - type: ItemToggle
+    onUse: false
+    predictable: false
+  - type: TraumaPack
+    solutionName: food
+    injectRate: 1
   - type: SolutionContainerManager
     solutions:
       food:

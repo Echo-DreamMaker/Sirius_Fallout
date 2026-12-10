@@ -1,11 +1,8 @@
 // #Sirius Add: components of the Sirius disease diagnosis/vaccination chain.
-using Robust.Shared.GameObjects;
-using Robust.Shared.Serialization.Manager.Attributes;
-
 namespace Content.Shared._Sirius.Disease.Components;
 
 /// <summary>#Sirius Add: a single-use blood sample taken from an infected character.</summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SiriusBloodSampleComponent : Component
 {
     [DataField]
@@ -14,49 +11,49 @@ public sealed partial class SiriusBloodSampleComponent : Component
     [DataField]
     public float AnalysisDelay { get; private set; } = 3f;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool Used { get; set; }
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool Analyzed { get; set; }
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public string? Disease { get; set; }
 }
 
 /// <summary>#Sirius Add: a vaccine that immunizes against one virus.</summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SiriusVaccineComponent : Component
 {
     [DataField]
     public float InjectDelay { get; private set; } = 3f;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool Used { get; set; }
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public string? Disease { get; set; }
 }
 
 /// <summary>#Sirius Add: a prophylactic vaccination that needs time to take effect.</summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SiriusVaccinationComponent : Component
 {
     [DataField]
     public float InjectDelay { get; private set; } = 3f;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool Used { get; set; }
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public string? Disease { get; set; }
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public string? StatusKey { get; set; }
 }
 
 /// <summary>#Sirius Add: vaccinator that turns analyzed blood into five vaccine doses.</summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SiriusVaccinatorComponent : Component
 {
     [DataField]
@@ -65,12 +62,12 @@ public sealed partial class SiriusVaccinatorComponent : Component
     [DataField]
     public int DoseCount { get; private set; } = 5;
 
-    [ViewVariables]
+    [ViewVariables, AutoNetworkedField]
     public bool Processing;
 
-    [ViewVariables]
+    [ViewVariables, AutoNetworkedField]
     public float Accumulator;
 
-    [ViewVariables]
+    [ViewVariables, AutoNetworkedField]
     public string? QueuedDisease;
 }

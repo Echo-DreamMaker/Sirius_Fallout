@@ -1220,13 +1220,9 @@ namespace Content.Client.Lobby.UI
                 var profile = Profile ?? HumanoidCharacterProfile.DefaultWithSpecies();
                 var playTimes = _requirements.GetRawPlayTimeTrackers();
                 var serverWhitelisted = _requirements.IsWhitelisted();
-                // Sirius Add: ВЛ-роли временно свободны — не прячем их в редакторе.
-                var roleWhitelistFree = _cfgManager.GetCVar(CCVars.SiriusRoleWhitelistFree);
-
+                // #Sirius Change: WL roles stay visible; lobby locks, not hiding, communicate missing access.
                 var jobs = department.Roles.Select(jobId => _prototypeManager.Index<JobPrototype>(jobId))
-                    .Where(job => job.SetPreference)
-                    .Where(job => roleWhitelistFree || !job.HideWithoutWhitelist || _requirements.IsWhitelisted() || (job.Whitelisted && _requirements.IsJobWhitelisted(job.ID))) // #Misfits Change
-                    .Where(job => roleWhitelistFree || !job.HideWithoutJobWhitelist || _requirements.IsJobWhitelisted(job.ID)) // #Misfits Change
+                    .Where(job => job.SetPreference) // #Sirius Change: скрытые роли (setPreference: false) не показываются
                     .Where(job => !job.HideIfPlaytimeRequirementsNotMet || _characterRequirementsSystem.CheckPlaytimeRequirementsVisible(
                         job.Requirements ?? new(),
                         job,
@@ -1335,6 +1331,8 @@ namespace Content.Client.Lobby.UI
                                 ("species", Loc.GetString(currentSpecies.Name)))));
                     else if (!_requirements.CheckJobWhitelist(job, out var reason))
                         selector.LockRequirements(reason);
+                    else if (!job.SetPreference)
+                        selector.LockRequirements(FormattedMessage.FromUnformatted(Loc.GetString("job-not-selectable")));
                     else if (!_characterRequirementsSystem.CheckRequirementsValid(
                          job.Requirements ?? new(),
                          job,
@@ -1497,13 +1495,9 @@ namespace Content.Client.Lobby.UI
                 var profile = Profile ?? HumanoidCharacterProfile.DefaultWithSpecies();
                 var playTimes = _requirements.GetRawPlayTimeTrackers();
                 var serverWhitelisted = _requirements.IsWhitelisted();
-                // Sirius Add: ВЛ-роли временно свободны — не прячем их в редакторе.
-                var roleWhitelistFree = _cfgManager.GetCVar(CCVars.SiriusRoleWhitelistFree);
-
+                // #Sirius Change: WL roles stay visible; lobby locks, not hiding, communicate missing access.
                 var jobs = department.Roles.Select(jobId => _prototypeManager.Index(jobId))
-                    .Where(job => job.SetPreference)
-                    .Where(job => roleWhitelistFree || !job.HideWithoutWhitelist || _requirements.IsWhitelisted() || (job.Whitelisted && _requirements.IsJobWhitelisted(job.ID))) // #Misfits Change
-                    .Where(job => roleWhitelistFree || !job.HideWithoutJobWhitelist || _requirements.IsJobWhitelisted(job.ID)) // #Misfits Change
+                    .Where(job => job.SetPreference) // #Sirius Change: скрытые роли (setPreference: false) не показываются
                     .Where(job => !job.HideIfPlaytimeRequirementsNotMet || _characterRequirementsSystem.CheckPlaytimeRequirementsVisible(
                         job.Requirements ?? new(),
                         job,
@@ -1620,6 +1614,8 @@ namespace Content.Client.Lobby.UI
                                 ("species", Loc.GetString(currentSpecies.Name)))));
                     else if (!_requirements.CheckJobWhitelist(job, out var reason))
                         selector.LockRequirements(reason);
+                    else if (!job.SetPreference)
+                        selector.LockRequirements(FormattedMessage.FromUnformatted(Loc.GetString("job-not-selectable")));
                     else if (!_characterRequirementsSystem.CheckRequirementsValid(
                         job.Requirements ?? new(),
                         job,
@@ -3052,6 +3048,11 @@ namespace Content.Client.Lobby.UI
             // #Sirius Change: melee/unarmed damage uses the linear ST curve; other
             // Strength effects keep the original curved scaling.
             var delta = SharedSpecialSystem.GetCurvedEffectDelta(value);
+            var healthDelta = SharedSpecialSystem.GetLinearEffectDelta(value);
+            var healthPerPoint = tuning.StrengthHealthModifierPerPoint;
+            if (isSuperMutant)
+                healthPerPoint *= 2f;
+            var health = healthDelta * healthPerPoint;
             var meleeDelta = SharedSpecialSystem.GetStrengthMeleeDamageMultiplier(value, tuning, isSuperMutant) - 1f;
             var melee = meleeDelta;
             var unarmed = meleeDelta;
@@ -3070,6 +3071,7 @@ namespace Content.Client.Lobby.UI
                 Loc.GetString("special-effect-strength-carry-speed", ("value", FormatSignedPercent(carry))),
                 Loc.GetString("special-effect-strength-throw-speed", ("value", FormatSignedPercent(throwSpeed))),
                 Loc.GetString("special-effect-strength-disarm-protection", ("value", FormatSignedPercent(disarm))),
+                Loc.GetString("special-effect-strength-health", ("value", FormatSignedNumber(health))),
             };
 
             if (value >= 7)
@@ -3122,9 +3124,8 @@ namespace Content.Client.Lobby.UI
         private static List<string> GetEnduranceEffectDetails(int value, SpecialTuningPrototype tuning)
         {
             var delta = SharedSpecialSystem.GetCurvedEffectDelta(value);
-            var health = SharedSpecialSystem.GetCurvedEffectModifier(
-                delta,
-                tuning.EnduranceHealthModifierPerPoint);
+            // #Sirius Change: health thresholds use the linear stat delta, not the curved one.
+            var health = SharedSpecialSystem.GetLinearEffectDelta(value) * tuning.EnduranceHealthModifierPerPoint;
             var needs = SharedSpecialSystem.GetCurvedEffectModifier(
                 delta,
                 -tuning.EnduranceNeedDecayMultiplierPerPoint);

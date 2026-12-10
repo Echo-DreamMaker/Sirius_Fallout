@@ -64,11 +64,11 @@ public sealed class TippyUIController : UIController
 
         if (_secondsUntilNextState <= 0)
             NextState(tippy);
-        else
-        {
-            var pos = UpdatePosition(tippy, screen.Size, args); ;
-            LayoutContainer.SetPosition(tippy, pos);
-        }
+
+        // #Sirius Fix: always update the widget position, not only while no state transition
+        // happens this frame. Otherwise slide-in/out and waddle can be skipped entirely.
+        var pos = UpdatePosition(tippy, screen.Size, args);
+        LayoutContainer.SetPosition(tippy, pos);
     }
 
     private Vector2 UpdatePosition(TippyUI tippy, Vector2 screenSize, FrameEventArgs args)
@@ -117,7 +117,24 @@ public sealed class TippyUIController : UIController
             }
         }
 
+        // #Sirius Fix: if the waddle interval covers the whole slide, there are no
+        // intermediate hops. Keep sliding smoothly instead of jumping only at start/end.
+        if (numSteps <= 1)
+            return new Vector2(screenSize.X - offset * (tippy.DesiredSize.X + Padding), (screenSize.Y - tippy.DesiredSize.Y) / 2);
+
         return new Vector2(screenSize.X - stepSize * curStep, (screenSize.Y - tippy.DesiredSize.Y) / 2);
+    }
+
+    private static void SetLayerVisible(SpriteComponent sprite, string key, bool visible)
+    {
+        if (sprite.LayerExists(key))
+            sprite.LayerSetVisible(key, visible);
+    }
+
+    private static void SetLayerAnimationTime(SpriteComponent sprite, string key, float time)
+    {
+        if (sprite.LayerExists(key))
+            sprite.LayerSetAnimationTime(key, time);
     }
 
     private void NextState(TippyUI tippy)
@@ -167,13 +184,12 @@ public sealed class TippyUIController : UIController
                 _secondsUntilNextState = next.SlideTime;
                 tippy.State = TippyState.Revealing;
                 _previousStep = 0;
-                if (tippy.ModifyLayers)
-                {
-                    sprite.LayerSetAnimationTime("revealing", 0);
-                    sprite.LayerSetVisible("revealing", true);
-                    sprite.LayerSetVisible("speaking", false);
-                    sprite.LayerSetVisible("hiding", false);
-                }
+                // Custom Tippy prototypes (including Proto="Tippy") may provide
+                // revealing/speaking/hiding layers. Toggle them when present.
+                SetLayerAnimationTime(sprite, "revealing", 0);
+                SetLayerVisible(sprite, "revealing", true);
+                SetLayerVisible(sprite, "speaking", false);
+                SetLayerVisible(sprite, "hiding", false);
                 sprite.Rotation = 0;
                 tippy.Label.SetMarkupPermissive(_currentMessage.Msg);
                 tippy.Label.Visible = false;
@@ -188,13 +204,10 @@ public sealed class TippyUIController : UIController
                     return;
                 sprite.Rotation = 0;
                 _previousStep = 0;
-                if (tippy.ModifyLayers)
-                {
-                    sprite.LayerSetAnimationTime("speaking", 0);
-                    sprite.LayerSetVisible("revealing", false);
-                    sprite.LayerSetVisible("speaking", true);
-                    sprite.LayerSetVisible("hiding", false);
-                }
+                SetLayerAnimationTime(sprite, "speaking", 0);
+                SetLayerVisible(sprite, "revealing", false);
+                SetLayerVisible(sprite, "speaking", true);
+                SetLayerVisible(sprite, "hiding", false);
                 tippy.Label.Visible = true;
                 tippy.LabelPanel.Visible = true;
                 tippy.InvalidateArrange();
@@ -208,13 +221,10 @@ public sealed class TippyUIController : UIController
                 tippy.State = TippyState.Hiding;
                 if (!EntityManager.TryGetComponent(_entity, out sprite))
                     return;
-                if (tippy.ModifyLayers)
-                {
-                    sprite.LayerSetAnimationTime("hiding", 0);
-                    sprite.LayerSetVisible("revealing", false);
-                    sprite.LayerSetVisible("speaking", false);
-                    sprite.LayerSetVisible("hiding", true);
-                }
+                SetLayerAnimationTime(sprite, "hiding", 0);
+                SetLayerVisible(sprite, "revealing", false);
+                SetLayerVisible(sprite, "speaking", false);
+                SetLayerVisible(sprite, "hiding", true);
                 tippy.LabelPanel.Visible = false;
                 if (_currentMessage != null)
                     _secondsUntilNextState = _currentMessage.SlideTime;

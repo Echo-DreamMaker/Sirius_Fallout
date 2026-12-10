@@ -31,6 +31,7 @@
           stealth: Subtle
           stripTimeReduction: 0
           stripTimeMultiplier: 0.667
+          hideProgressBar: true # #Sirius Change: hide strip progress bar when removing items from characters
 
 - type: trait
   id: N14Pacifist
@@ -114,7 +115,7 @@
 - type: trait
   id: N14CPRTraining
   category: Mental
-  points: -6 # #Misfits Tweak - raised from -4; CPR is a strong revival tool, cost should reflect that
+  points: -4 # #Sirius Change: cost lowered back to 4 points (was -6 via #Misfits Tweak)
   requirements:
     - !type:CharacterJobRequirement
       inverted: true

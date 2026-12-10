@@ -102,8 +102,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSRed
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCombatFilled
-    head: N14ClothingHeadKnightBeret
-    outerClothing: MisfitsBoSHeadKnightArmor # #Misfits Tweak: T6 armor (0.65/0.60) вЂ” Head Knight tier, equal to NCR Staff Sergeant / Legion Prime Decanus
     hands: N14ClothingHandsGlovesCombat
     id: N14HeadKnight_PipBoy
     ears: N14ClothingHeadsetBrotherhoodOfSteel

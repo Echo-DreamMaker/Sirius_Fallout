@@ -41,7 +41,8 @@
     charges: 6
   - !type:ModifyEnvirohelmSpecial
     powerCell: PowerCellHigh
-  setPreference: false
+  setPreference: true # Sirius Change: WL role remains selectable for whitelisted players
+  whitelisted: true # Sirius Change
 
 - type: startingGear
   id: WardenGear

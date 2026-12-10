@@ -136,14 +136,12 @@
             SyntheticSentryBot: [ 1, 0 ] # #Misfits Add: sentry bot late join slots
             SyntheticRobobrain: [ 1, 1 ] # #Misfits Add: robobrain late join slots
             # #Misfits Add - Enclave faction activation: whitelist-only roles. Spawns at Vault bunker (~-92.5, 50.5).
-            EnclaveReformer: [ 0, 0 ] #Sirius Fix: закрытая роль
-            EnclaveCommander: [ 1, 1 ]
-            EnclaveSeniorOfficer: [ 0, 0 ] #Sirius Fix: закрытая роль
-            EnclaveCommunicationsOfficer: [ 1, 1 ]
-            EnclaveJuniorOfficer: [ 0, 0 ] #Sirius Fix: закрытая роль
-            EnclaveVertibirdPilot: [ 1, 1 ] #Sirius Fix: актуальная роль Анклава
-            EnclaveNCO: [ 4, 4 ]
-            EnclaveEnlisted: [ 9, 9 ]
+            # #Sirius Change - Анклав: сокращены слоты ролей; скрытые роли убраны.
+            EnclaveEnlisted: [ 2, 2 ]
+            EnclaveNCO: [ 1, 1 ] #Sirius Change: Командир отряда Анклава переименован в Сержант Анклава
+            EnclaveJuniorScientist: [ 1, 3 ]
+            EnclaveScientist: [ 2, 3 ]
             EnclaveHeadScientist: [ 1, 1 ]
-            EnclaveScientist: [ 2, 2 ]
-            EnclaveJuniorScientist: [ 3, 3 ]
+            EnclaveCommander: [ 1, 1 ]
+            EnclaveCommunicationsOfficer: [ 1, 1 ]
+            EnclaveVertibirdPilot: [ 1, 1 ]

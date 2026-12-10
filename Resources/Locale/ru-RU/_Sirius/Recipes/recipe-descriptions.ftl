@@ -30,7 +30,6 @@ recipe-MaterialCardboard-desc = { ent-MaterialCardboard.desc }
 recipe-MeatSpikeConstruction-desc = { ent-MeatSpikeConstruction.desc }
 recipe-MisfitsAdvancedRepairPatch-desc = { ent-MisfitsAdvancedRepairPatch.desc }
 recipe-MisfitsBloodShield-desc = { ent-MisfitsBloodShield.desc }
-recipe-MisfitsBodyBag-desc = { ent-MisfitsBodyBag.desc }
 recipe-MisfitsConstructAltar-desc = Алтарь Нового Ханаана. Его свечи не гаснут, пока верующие поддерживают огонь.
 recipe-MisfitsDaturaHide-desc = { ent-MisfitsDaturaHide.desc }
 recipe-MisfitsFieryPurgative-desc = { ent-MisfitsFieryPurgative.desc }

@@ -1,7 +1,7 @@
 <Document>
 # Создание предметов
 
-[textlink="Открыть полную страницу Wiki" link="https://wiki.misfitsystems.net/index.php/Crafting"/]
+[textlink="Открыть полную страницу Wiki" link="https://siriusfallout.miraheze.org/wiki/Crafting"/]
 
 ## Создание предметов
 
@@ -12,18 +12,18 @@
 <Table Columns="2">
   <Box>[bold]Категория[/bold]</Box>
   <Box>[bold]Описание[/bold]</Box>
-  <Box>[textlink="[bold]Барменское дело[/bold]" link="https://wiki.misfitsystems.net/index.php/Bartending"/]</Box>
+  <Box>[textlink="[bold]Барменское дело[/bold]" link="https://siriusfallout.miraheze.org/wiki/Bartending"/]</Box>
   <Box>Все реагенты для напитков: вода, чаи, Нюка-Кола, алкоголь и другие употребляемые жидкости.</Box>
-  <Box>[textlink="[bold]Ботаника[/bold]" link="https://wiki.misfitsystems.net/index.php/Botany"/]</Box>
+  <Box>[textlink="[bold]Ботаника[/bold]" link="https://siriusfallout.miraheze.org/wiki/Botany"/]</Box>
   <Box>Выращивание растений в почвенных грядках и гидропонных установках. Свойства семян и жизненный цикл посевов.</Box>
-  <Box>[textlink="[bold]Кулинария[/bold]" link="https://wiki.misfitsystems.net/index.php/Cooking"/]</Box>
+  <Box>[textlink="[bold]Кулинария[/bold]" link="https://siriusfallout.miraheze.org/wiki/Cooking"/]</Box>
   <Box>Приготовление готовых блюд, супов, выпечки и довоенных находок из сырых ингредиентов.</Box>
-  <Box>[textlink="[bold]Чертежи[/bold]" link="https://wiki.misfitsystems.net/index.php/Crafting_System"/]</Box>
+  <Box>[textlink="[bold]Чертежи[/bold]" link="https://siriusfallout.miraheze.org/wiki/Crafting_System"/]</Box>
   <Box>Создание предметов по чертежам на верстаке: оружие, броня и фракционное снаряжение.</Box>
-  <Box>[textlink="[bold]Материалы[/bold]" link="https://wiki.misfitsystems.net/index.php/Materials"/]</Box>
+  <Box>[textlink="[bold]Материалы[/bold]" link="https://siriusfallout.miraheze.org/wiki/Materials"/]</Box>
   <Box>Сырьё: руды, металлы, шкуры, древесина, пластик и другие компоненты для создания предметов.</Box>
-  <Box>[textlink="[bold]Медицина[/bold]" link="https://wiki.misfitsystems.net/index.php/Medicine_Crafting"/]</Box>
-  <Box>Медицинские припасы, химикаты, стимпаки и лечебные составы.</Box>
+  <Box>[textlink="[bold]Медицина[/bold]" link="https://siriusfallout.miraheze.org/wiki/Medicine_Crafting"/]</Box>
+  <Box>Медицинские припасы, химикаты, стимуляторы и лечебные составы.</Box>
 </Table>
 
 </Document>

@@ -105,7 +105,7 @@ loadout-description-LoadoutSprayPaintPurple = Баллончик с фиолет
 loadout-description-LoadoutSprayPaintRed = Баллончик с красной краской.
 loadout-description-LoadoutSprayPaintWhite = Баллончик с белой краской.
 loadout-description-LoadoutStimpak = В наборе: стимулятор.
-loadout-description-LoadoutStimpakDirty = В наборе: грязный стимпак.
+loadout-description-LoadoutStimpakDirty = В наборе: грязный стимулятор.
 loadout-description-LoadoutTurbo = В наборе: Турбо.
 loadout-description-MisfitsClothingBackpackSatchelMarching = В наборе: маршевая сумка.
 loadout-description-MisfitsClothingBackpackSatchelOld = В наборе: старая сумка.
@@ -660,7 +660,7 @@ loadout-description-N14LoadoutWeaponRevolver45-70Handcannon = В наборе: 4
 loadout-description-N14LoadoutWeaponRevolverWebley = В наборе: револьвер Уэбли.
 loadout-description-N14LoadoutWeaponRevolver45-70HandcannonUpgraded = В наборе: 6-ти зарядный тяжёлый племенной револьвер.
 loadout-description-N14LoadoutWeaponShotgunCaravan = В наборе: дробовик каравана.
-loadout-description-N14LoadoutWeaponShotgunBoomstick = В наборе: дубина-гром.
+loadout-description-N14LoadoutWeaponShotgunBoomstick = В наборе: громовая палка. # Sirius Change
 loadout-description-N14LoadoutWeaponShotgunBloodyStick = В наборе: окровавленная палка.
 loadout-description-N14LoadoutWeaponShotgunDoubleBarrel = В наборе: двуствольный дробовик.
 loadout-description-N14LoadoutWeaponShotgunLever = В наборе: рычажной дробовик.
@@ -865,3 +865,14 @@ loadout-description-SiriusLoadoutBoSLancerArmor = В наборе: броня л
 loadout-description-SiriusLoadoutBoSHonorGuardArmor = В наборе: силовая броня T-51bc почётного караула 509-го Братства Стали.
 #Sirius Add: оружие вождя племени.
 loadout-description-SiriusLoadoutTribalElderBrushGun = В наборе: «Очиститель зарослей».
+
+# Sirius Add
+loadout-description-SiriusLoadoutTownSheriffWildWhisper = В наборе: револьвер «Дикий Шопот» и 3 спидлоадера.
+loadout-description-SiriusLoadoutTownSMG45 = В наборе: ПП .45 и магазин.
+loadout-description-SiriusLoadoutTownSMG10mm = В наборе: ПП 10 мм и магазин.
+loadout-description-SiriusLoadoutTownSMG9mm = В наборе: ПП 9 мм и магазин.
+loadout-description-SiriusLoadoutTownSheriffAmerican180 = В наборе: Америкен 180 и барабанный магазин.
+loadout-description-N14LoadoutMagazineSMG10mm = В наборе: 2 магазина для ПП 10 мм.
+loadout-description-SiriusLoadoutTownMagazine45SubMachineGun = В наборе: 2 магазина .45 для ПП.
+loadout-description-SiriusLoadoutTownMagazineSMG9mm = В наборе: 2 магазина 9 мм для ПП.
+loadout-description-SiriusLoadoutTownSheriffMagazineAmerican180Drum = В наборе: барабанный магазин для Америкен 180.

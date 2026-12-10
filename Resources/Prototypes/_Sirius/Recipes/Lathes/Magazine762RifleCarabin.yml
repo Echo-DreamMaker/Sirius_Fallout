@@ -1,0 +1,10 @@
+# Sirius Add: Крафт нового варианта Magazine762Rifle с другим спрайтом.
+- type: latheRecipe
+  id: Magazine762RifleCarabin
+  result: Magazine762RifleCarabin
+  category: N14AmmoStandard
+  completetime: 5
+  materials:
+    Lead: 60
+    Steel: 190
+    N14Gunpowder: 60

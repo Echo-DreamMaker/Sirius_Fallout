@@ -35,7 +35,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSGreen
     back: N14ClothingBackpackSatchelMilitary
     shoes: N14ClothingBootsLeatherFilled
-    head: N14ClothingHeadHatBrotherhoodFieldCap
     ears: MisfitsClothingHeadsetWastelandScrap # Turned in your headset to avoid easy loss of comms.
     belt: ClothingBeltMilitary
     id: MisfitsIDBOSOffDuty

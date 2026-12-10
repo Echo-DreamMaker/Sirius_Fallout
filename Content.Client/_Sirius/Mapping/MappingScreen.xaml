@@ -23,6 +23,26 @@
             </PanelContainer>
             <controls:HLine Color="#404040" Thickness="2"/>
             <BoxContainer Orientation="Horizontal">
+                <Button Name="SelectionButton" Access="Public" ToggleMode="True"
+                        SetHeight="40"
+                        StyleClasses="ButtonSquare" Text="{Loc 'mapping-selection'}"
+                        TooltipDelay="0" ToolTip="{Loc 'mapping-selection-tooltip'}"
+                        HorizontalExpand="True" />
+                <Button Name="CopyButton" Access="Public"
+                        SetHeight="40"
+                        StyleClasses="ButtonSquare" Text="{Loc 'mapping-copy'}"
+                        TooltipDelay="0" ToolTip="{Loc 'mapping-copy-tooltip'}"
+                        HorizontalExpand="True" />
+                <Button Name="PasteButton" Access="Public"
+                        SetHeight="40"
+                        StyleClasses="ButtonSquare" Text="{Loc 'mapping-paste'}"
+                        TooltipDelay="0" ToolTip="{Loc 'mapping-paste-tooltip'}"
+                        HorizontalExpand="True" />
+            </BoxContainer>
+            <Label Name="SelectionStatus" Access="Public" Text=""
+                   HorizontalExpand="True" Margin="4 2" />
+            <controls:HLine Color="#404040" Thickness="2"/>
+            <BoxContainer Orientation="Horizontal">
                 <Button Name="EntityReplaceButton" Access="Public" ToggleMode="True"
                         SetHeight="48"
                         StyleClasses="ButtonSquare" Text="{Loc 'mapping-replace'}" HorizontalExpand="True" />

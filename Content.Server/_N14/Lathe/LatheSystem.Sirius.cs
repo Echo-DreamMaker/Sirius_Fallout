@@ -5,6 +5,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Lathe;
 using Content.Shared.Research.Prototypes;
+using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -32,7 +33,7 @@ public sealed partial class LatheSystem
                 VisitHeldOrStored(entity, visited, contained =>
                 {
                     if (IsPrototype(contained, prototype))
-                        count++;
+                        count += GetStackCount(contained);
                 });
             }
         }
@@ -81,7 +82,7 @@ public sealed partial class LatheSystem
 
             var item = (EntProtoId) id;
             if (wanted.Contains(item))
-                result[item]++;
+                result[item] += GetStackCount(entity);
         }
 
         if (TryComp<StorageComponent>(uid, out var storage))
@@ -204,13 +205,19 @@ public sealed partial class LatheSystem
     private bool IsPrototype(EntityUid entity, EntProtoId prototype)
         => MetaData(entity).EntityPrototype?.ID == prototype.Id;
 
+    /// <summary>
+    /// #Sirius Fix: whole-item costs count individual units in a stack, not just one per entity.
+    /// </summary>
+    private int GetStackCount(EntityUid entity)
+        => TryComp<StackComponent>(entity, out var stack) ? stack.Count : 1;
+
     private int CountInUser(EntityUid user, EntProtoId prototype)
     {
         var count = 0;
         CountUser(user, entity =>
         {
             if (IsPrototype(entity, prototype))
-                count++;
+                count += GetStackCount(entity);
         });
         return count;
     }
@@ -259,6 +266,13 @@ public sealed partial class LatheSystem
             TryFindStored(uid, prototype, new HashSet<EntityUid>(), out var stored, out var benchParent) &&
             stored is not null && benchParent is not null)
         {
+            // #Sirius Fix: consume a single unit; keep the rest of a stack instead of dropping/deleting it all.
+            if (TryComp<StackComponent>(stored.Value, out var storedStack) && storedStack.Count > 1)
+            {
+                _stack.SetCount(stored.Value, storedStack.Count - 1, storedStack);
+                return true;
+            }
+
             _container.Remove(stored.Value, benchParent, force: true);
             QueueDel(stored.Value);
             return true;
@@ -269,16 +283,31 @@ public sealed partial class LatheSystem
 
         foreach (var held in _siriusHands.EnumerateHeld(user).ToArray())
         {
-            if (IsPrototype(held, prototype) &&
-                _siriusHands.TryDrop(user, held, checkActionBlocker: false, doDropInteraction: false))
+            if (IsPrototype(held, prototype))
             {
-                QueueDel(held);
-                return true;
+                // #Sirius Fix: consume a single unit from a held stack; don't drop the whole stack.
+                if (TryComp<StackComponent>(held, out var heldStack) && heldStack.Count > 1)
+                {
+                    _stack.SetCount(held, heldStack.Count - 1, heldStack);
+                    return true;
+                }
+
+                if (_siriusHands.TryDrop(user, held, checkActionBlocker: false, doDropInteraction: false))
+                {
+                    QueueDel(held);
+                    return true;
+                }
             }
 
             if (TryFindStored(held, prototype, new HashSet<EntityUid>(), out var heldNested, out var heldParent) &&
                 heldNested is not null && heldParent is not null)
             {
+                if (TryComp<StackComponent>(heldNested.Value, out var nestedStack) && nestedStack.Count > 1)
+                {
+                    _stack.SetCount(heldNested.Value, nestedStack.Count - 1, nestedStack);
+                    return true;
+                }
+
                 _container.Remove(heldNested.Value, heldParent, force: true);
                 QueueDel(heldNested.Value);
                 return true;
@@ -293,16 +322,31 @@ public sealed partial class LatheSystem
                 if (!_siriusInventory.TryGetSlotEntity(user, slot.Name, out var item, inventory))
                     continue;
 
-                if (IsPrototype(item.Value, prototype) &&
-                    _siriusInventory.TryUnequip(user, slot.Name, silent: true, force: true, inventory: inventory))
+                if (IsPrototype(item.Value, prototype))
                 {
-                    QueueDel(item.Value);
-                    return true;
+                    // #Sirius Fix: consume a single unit from an equipped stack; don't drop/delete the whole thing.
+                    if (TryComp<StackComponent>(item.Value, out var itemStack) && itemStack.Count > 1)
+                    {
+                        _stack.SetCount(item.Value, itemStack.Count - 1, itemStack);
+                        return true;
+                    }
+
+                    if (_siriusInventory.TryUnequip(user, slot.Name, silent: true, force: true, inventory: inventory))
+                    {
+                        QueueDel(item.Value);
+                        return true;
+                    }
                 }
 
                 if (TryFindStored(item.Value, prototype, new HashSet<EntityUid>(), out var slotNested, out var slotParent) &&
                     slotNested is not null && slotParent is not null)
                 {
+                    if (TryComp<StackComponent>(slotNested.Value, out var slotStack) && slotStack.Count > 1)
+                    {
+                        _stack.SetCount(slotNested.Value, slotStack.Count - 1, slotStack);
+                        return true;
+                    }
+
                     _container.Remove(slotNested.Value, slotParent, force: true);
                     QueueDel(slotNested.Value);
                     return true;

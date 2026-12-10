@@ -15,9 +15,9 @@
       - Nightkin #Sirius Add: роль доступна для супермутантов
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement
-      department: Tribe
-      min: 144000 # 40 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 3600 # 1 hour
   startingGear: TribalElderGear
   alwaysUseSpawner: true
   icon: "JobIconTribalLeader" # Corvax-Change
@@ -67,12 +67,10 @@
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitTribal
     #Sirius Change: «Очиститель зарослей» перенесён в лоадаут за 5 очков
-    outerClothing: N14ClothingOuterTribalCoat
     belt: N14ClothingBeltLeatherPouches
     shoes: N14ClothingShoesTribal
     gloves: N14ClothingHandsGlovesTribal
     back: N14ClothingBackpackTrekker # Corvax-Change
-    pocket1: N14TribalKnife
     id: N14IDTribeBossPendant
   innerClothingSkirt: N14ClothingUniformJumpskirtTribal
   satchel: N14ClothingBackpackSatchelTribalFilled

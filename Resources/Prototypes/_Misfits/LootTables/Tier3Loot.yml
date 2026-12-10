@@ -105,7 +105,7 @@
     - !type:EntSelector
       id: N14ClothingHandsPowerFistGoliath
     - !type:EntSelector
-      id: N14WeaponLegionScorcher
+      id: N14WeaponFlamer # Sirius Change: removed duplicate N14WeaponLegionScorcher
     # #Misfits Remove - N14WeaponGaussPistol prototype disabled.
     # - !type:EntSelector
     #   id: N14WeaponGaussPistol
@@ -136,4 +136,4 @@
     - !type:EntSelector
       id: N14MeleeHandsSpikedBrassKnuckle
     - !type:EntSelector
-      id: MisfitsWeaponRangerPowerArmorPistol
+      id: N14WeaponPistol10mm

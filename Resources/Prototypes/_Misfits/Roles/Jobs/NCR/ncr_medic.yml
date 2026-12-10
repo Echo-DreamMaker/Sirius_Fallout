@@ -16,12 +16,9 @@
       species:
       - Human
       - Ghoul
-    - !type:CharacterDepartmentTimeRequirement # T4 faction timelock (12h NCR)
-      department: NCR
-      min: 43200 # 12 hours
-    - !type:CharacterPlaytimeRequirement
-      tracker: NCRTrooper
-      min: 14400 # 4 hours as NCR Trooper
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 3600 # 1 hour
   startingGear: NCRMedicGear
   icon: "JobIconNcrMedic"
   supervisors: job-supervisors-ncr-nco
@@ -42,11 +39,9 @@
   id: NCRMedicGear
   equipment:
     jumpsuit: N14ClothingUniformNCRMedicVariant # Corvax-Change
-    outerClothing: MisfitsClothingOuterNCRMedicLabCoat # #Misfits Change - NCR medic lab coat replaces Followers armored coat
     back: N14ClothingBackpackNCR # Corvax-Change
     shoes: N14ClothingBootsLeatherFilled
     ears: N14ClothingHeadsetNCR # #Misfits Add - NCR radio earpiece
-    head: N14ClothingHeadHatNCRBeretMedic #Misfits Add - Medics can spawn with a beret, since helmets are given in loadouts.
     belt: ClothingBeltNCR
     id: N14IDNCRDogtagDoctor
     # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.

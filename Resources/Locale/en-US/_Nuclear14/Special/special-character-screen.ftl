@@ -24,6 +24,7 @@ special-effect-strength-unarmed-damage = unarmed damage {$value}
 special-effect-strength-carry-speed = carry/pull speed {$value}
 special-effect-strength-throw-speed = throw speed {$value}
 special-effect-strength-disarm-protection = disarm protection {$value}
+special-effect-strength-health = health thresholds {$value}
 special-effect-strength-duffel-slowdown = no duffel bag slowdown
 
 special-effect-perception-gun-spread = gun spread/recoil {$value}

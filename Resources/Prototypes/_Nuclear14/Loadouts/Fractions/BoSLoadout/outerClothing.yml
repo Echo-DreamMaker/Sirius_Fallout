@@ -11,12 +11,11 @@
         - BrotherhoodOfSteel
     - !type:CharacterJobRequirement
       jobs:
-        - BoSMidKnight
+        #Sirius Change: Рыцарь Братства и Рыцарь-сержант Братства больше не получают T-45 силовую броню
         - BoSHeadKnight
-        - BoSKnight
 
   items:
-    - N14ClothingOuterPowerArmorT45
+    - SiriusBoSPowerArmorT45 # Sirius Change: Brotherhood T-45 replacement sprites.
 
 - type: loadout
   id: MisfitsLoadoutClothingOuterPowerArmorT51
@@ -36,7 +35,7 @@
         - BoSMidPaladin
         - BoSPaladin
   items:
-    - N14ClothingOuterPowerArmorT51
+    - SiriusBoSPowerArmorT51 # Sirius Change: Brotherhood T-51 replacement sprites.
 
 - type: loadout
   id: MisfitsLoadoutClothingOuterPowerArmorT60
@@ -56,7 +55,7 @@
         - BoSMidPaladin
         - BoSPaladin
   items:
-    - N14ClothingOuterPowerArmorT60
+    - SiriusBoSPowerArmorT60 # Sirius Change: Brotherhood T-60 replacement sprites.
 
 - type: loadout
   id: MisfitsLoadoutClothingOuterPowerArmorT51BC
@@ -73,7 +72,7 @@
       jobs:
         - BoSWestElderCommander # Misfits Change /Add/: expand access to all BoS roles
   items:
-    - N14ClothingOuterPowerArmorT51BC
+    - SiriusBoSPowerArmorT51 # Sirius Change: Brotherhood T-51 replacement sprites.
 
 - type: loadout
   id: MisfitsLoadoutNCClothingOuterBosReconArmor

@@ -35,8 +35,15 @@
   parent: N14FoodJarBase
   id: N14FoodJamBase
   components:
+  - type: Item
+    sprite: _Sirius/Objects/Consumable/Food/jar_of_jam.rsi #Sirius Change: обновлённая банка с джемом от Rozy_Cosmic.
   - type: Sprite
-    sprite: _Nuclear14/Objects/Consumable/Food/preserves.rsi
+    sprite: _Sirius/Objects/Consumable/Food/jar_of_jam.rsi #Sirius Change: обновлённая банка с джемом от Rozy_Cosmic.
+  - type: SolutionContainerVisuals #Sirius Change: полный набор fill1…fill6 для jar_of_jam.
+    maxFillLevels: 6
+    metamorphicDefaultSprite:
+      sprite: _Sirius/Objects/Consumable/Food/jar_of_jam.rsi
+      state: icon
   - type: FlavorProfile
     flavors:
     - sweet

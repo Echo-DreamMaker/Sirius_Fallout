@@ -88,7 +88,7 @@
               doAfter: 5
 
     - node: WorkbenchLegionForgeFrame
-      entity: N14WorkbenchForgeFrame
+      entity: SiriusWorkbenchLegionForgeFrame
       actions:
       - !type:AppearanceChange
       edges:
@@ -98,7 +98,7 @@
               doAfter: 2
 
     - node: WorkbenchLegionForgeUnwelded
-      entity: N14WorkbenchForgeFrame
+      entity: SiriusWorkbenchLegionForgeFrame
       actions:
       - !type:AppearanceChange
       edges:
@@ -109,7 +109,7 @@
               doAfter: 2
 
     - node: WorkbenchLegionForgeCircuitry
-      entity: N14WorkbenchForgeFrame
+      entity: SiriusWorkbenchLegionForgeFrame
       actions:
       - !type:AppearanceChange
       edges:
@@ -119,7 +119,7 @@
               doAfter: 2
 
     - node: WorkbenchLegionForgeUnscrewed
-      entity: N14WorkbenchForgeFrame
+      entity: SiriusWorkbenchLegionForgeFrame
       actions:
       - !type:AppearanceChange
       edges:
@@ -130,7 +130,7 @@
               doAfter: 5
 
     - node: WorkbenchLegionForgeIron
-      entity: N14WorkbenchForgeFrame
+      entity: SiriusWorkbenchLegionForgeFrame
       actions:
       - !type:AppearanceChange
       edges:

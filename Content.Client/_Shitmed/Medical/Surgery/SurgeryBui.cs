@@ -164,7 +164,18 @@ public sealed class SurgeryBui : BoundUserInterface
                     continue;
 
                 if (oldPart == entity && oldSurgery?.Proto == surgeryId)
-                    OnSurgeryPressed((surgery, surgeryComp), netEntity, surgeryId);
+                // Sirius-Edit-Start
+                {
+                    if (_system.GetNextStep(Owner, entity, surgery) == null)
+                    {
+                        OnPartPressed(netEntity, surgeries);
+                    }
+                    else
+                    {
+                        OnSurgeryPressed((surgery, surgeryComp), netEntity, surgeryId);
+                    }
+                }
+                // Sirius-Edit-End
             }
 
             if (oldPart == entity && oldSurgery == null)
@@ -293,6 +304,18 @@ public sealed class SurgeryBui : BoundUserInterface
             return;
 
         var next = _system.GetNextStep(Owner, _part.Value, _surgery.Value.Ent);
+        // Sirius-Start
+        if (next == null
+            && _entities.TryGetNetEntity(_part.Value, out var netPart)
+            && State is SurgeryBuiState state
+            && state.Choices.TryGetValue(netPart.Value, out var surgeries))
+        {
+            _surgery = null;
+            _previousSurgeries.Clear();
+            OnPartPressed(netPart.Value, surgeries);
+            return;
+        }
+        // Sirius-End
         var i = 0;
         foreach (var child in _window.Steps.Children)
         {

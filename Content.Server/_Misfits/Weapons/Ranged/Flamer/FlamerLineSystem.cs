@@ -39,14 +39,12 @@ public sealed class FlamerLineSystem : EntitySystem
         if (tiles.Count == 0)
             return;
 
-        var skippedFirst = false;
+        // #Sirius Fix: never place tile fire on the shooter's cell; also skip the shooter/gun starting cell.
+        var shooterTile = GetShooterTile(user, gridUid, grid);
         foreach (var tile in tiles)
         {
-            if (!skippedFirst)
-            {
-                skippedFirst = true;
+            if (tile == start || shooterTile == tile)
                 continue;
-            }
 
             if (!_mapSystem.TryGetTileRef(gridUid, grid, tile, out var tileRef) || tileRef.Tile.IsEmpty)
                 break;
@@ -57,6 +55,15 @@ public sealed class FlamerLineSystem : EntitySystem
 
             SpawnOrRefreshTileFire(shot.FireTilePrototype, coords);
         }
+    }
+
+    private Vector2i? GetShooterTile(EntityUid user, EntityUid gridUid, MapGridComponent grid)
+    {
+        var userCoordinates = Transform(user).Coordinates;
+        if (_transform.GetGrid(userCoordinates) != gridUid)
+            return null;
+
+        return _mapSystem.TileIndicesFor(gridUid, grid, _transform.ToMapCoordinates(userCoordinates));
     }
 
     public void SpawnDiamond(EntProtoId fireTilePrototype, EntityCoordinates center, int range)

@@ -91,6 +91,10 @@ public sealed class SharedSpecialSystem : EntitySystem
     {
         // Observer ghosts may be player-controlled, but they should not inherit
         // character SPECIAL gates, bonuses, or penalties.
+        // Sirius-Edit-Start
+        if (HasComp<SpecialGhostOverrideComponent>(uid))
+            return true;
+        // Sirius-Edit-End
         return !HasComp<GhostComponent>(uid);
     }
 

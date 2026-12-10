@@ -159,15 +159,15 @@ namespace Content.Shared.Roles
         public bool Whitelisted;
 
         /// <summary>
-        ///     If true, this job is completely hidden from the lobby UI
-        ///     unless the player is on the server whitelist.
+        ///     Legacy prototype flag. #Sirius Change: WL-gated roles remain visible in lobby UI;
+        ///     <see cref="Whitelisted"/> still controls access.
         /// </summary>
         [DataField]
         public bool HideWithoutWhitelist; // #Misfits Change
 
         /// <summary>
-        ///     If true, this job is completely hidden from the lobby UI
-        ///     unless the player has an explicit job whitelist entry for it.
+        ///     Legacy prototype flag. #Sirius Change: WL-gated roles remain visible in lobby UI;
+        ///     explicit job whitelist entries still control access.
         /// </summary>
         [DataField]
         public bool HideWithoutJobWhitelist; // #Misfits Change

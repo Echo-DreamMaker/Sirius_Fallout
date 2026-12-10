@@ -139,6 +139,11 @@ namespace Content.Client.Input
             aghost.AddFunction(ContentKeyFunctions.MovePulledObject);
             aghost.AddFunction(ContentKeyFunctions.ReleasePulledObject);
 
+            // #Sirius Add: multi-entity mapping copy/paste for admin ghosts in sandbox mode.
+            aghost.AddFunction(ContentKeyFunctions.MappingSelection);
+            aghost.AddFunction(ContentKeyFunctions.MappingCopy);
+            aghost.AddFunction(ContentKeyFunctions.MappingPaste);
+
             var ghost = contexts.New("ghost", "human");
             ghost.AddFunction(EngineKeyFunctions.MoveUp);
             ghost.AddFunction(EngineKeyFunctions.MoveDown);

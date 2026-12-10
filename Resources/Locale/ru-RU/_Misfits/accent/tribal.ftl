@@ -279,7 +279,7 @@ accent-tribal-words-replace-89 = на-лицэ
 accent-tribal-words-90 = стим
 accent-tribal-words-replace-90 = шприц
 
-accent-tribal-words-91 = стимпак
+accent-tribal-words-91 = стимулятор
 accent-tribal-words-replace-91 = шприц
 
 accent-tribal-words-92 = выращивать

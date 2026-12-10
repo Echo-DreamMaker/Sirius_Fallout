@@ -42,12 +42,9 @@
     wallet: N14Wallet
     ears: N14ClothingHeadsetLegion
     jumpsuit: ClothingUniformJumpsuitGladiator
-    head: ClothingHeadHatGladiator
     shoes: ClothingShoesCult
-    outerClothing: ClothingOuterArmorBone
     id: N14IDLegionaryBadgeSlave # Gladiator serves under Legion authority
     back: N14ClothingBackpackMilitary
-    suitstorage: N14WastelandTribalSpear
 
 - type: playTimeTracker
   id: N14LegionGladiator

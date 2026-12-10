@@ -4,8 +4,8 @@
   setPreference: false
   overrideConsoleVisibility: false
   canBeAntag: false
-  name: chinese spec ops
-  description: follow orders from your superior, fight for the communism. #need work
+  name: chinese-spec-ops #Sirius Change
+  description: chinese-spec-ops-description #Sirius Change
   playTimeTracker: ChineseSpecOps
   startingGear: ChineseSpecOpsGear
   icon: "JobIconSecurityCadet"
@@ -19,16 +19,12 @@
 - type: startingGear
   id: ChineseSpecOpsGear
   equipment:
-    head: N14ClothingHeadHatChineseHelmetMk2
     back: N14ClothingBackpackMilitaryFilled
     mask: N14ClothingMaskWhiteBalaclava
     belt: ClothingBeltMilitaryFilled5
     jumpsuit: N14ClothingUniformJumpsuitChinese
     shoes: N14ClothingBootsCombatMK2
     gloves: N14ClothingHandsGlovesCombat
-    outerClothing: N14ClothingOuterCombatArmorChinese
-    pocket1: N14WeaponPistol9mmChinese
-    pocket2: N14CombatKnife
 
 - type: playTimeTracker
   id: ChineseSpecOps

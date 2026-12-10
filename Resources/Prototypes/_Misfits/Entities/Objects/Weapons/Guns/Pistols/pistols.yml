@@ -1,141 +1,5 @@
-- type: entity
-  name: desert eagle 44
-  parent: N14WeaponDesertEagle44
-  id: N14WeaponEnclaveDesertEagle44
-  description: An ancient Desert Eagle pistol, in .44 Magnum. Interest in late 20th century films made this one of the most popular handguns of all times.
-  components:
-  - type: ContainerContainer
-    containers:
-      gun_top: !type:ContainerSlot
-      gun_muzzle: !type:ContainerSlot
-      gun_bottom: !type:ContainerSlot
-      gun_handle: !type:ContainerSlot
-      gun_magazine: !type:ContainerSlot
-      gun_chamber: !type:ContainerSlot
-      craft_grip: !type:Container
-      craft_bolt: !type:Container
-      craft_barrel: !type:Container
-      craft_magazine: !type:Container
-  - type: ContainerFill
-    ignoreConstructionSpawn: true
-    containers:
-      craft_grip:
-        - N14WeaponPartGripPistol
-      craft_bolt:
-        - N14WeaponPartBoltPistolSlideLight
-      craft_barrel:
-        - N14WeaponPartBarrel44Advanced
-  - type: Construction
-    graph: N14WeaponPartFramePistolGraph
-    node: done_N14WeaponEnclaveDesertEagle44
-    deconstructionTarget: start
-    containers:
-      - craft_grip
-      - craft_bolt
-      - craft_barrel
-      - craft_magazine
-  - type: WeaponFrame
-    assemblyTarget: done_N14WeaponEnclaveDesertEagle44
-  - type: WeaponDurability
-    frameMax: 500
-    modular: true
-  - type: Damageable
-    damageContainer: WeaponDurability
-  - type: Sprite
-    sprite: _Misfits/Objects/Weapons/Guns/Pistols/enclavedeagle.rsi
-  - type: Item
-    sprite: _Misfits/Objects/Weapons/Guns/Pistols/enclavedeagle.rsi
-# #Misfits Remove - N14WeaponGaussPistol (old PPK12 gauss pistol prototype) disabled on request. The current PPK12 is N14WeaponPistol2mmECPPK12Sirius.
-# - type: entity
-#   name: PPK12
-#   parent: BaseItem
-#   id: N14WeaponGaussPistol
-#   description: Praised for its range and stopping power, the PPK12 Gauss Pistol is of German design. The pistol uses an electromagnetic field to propel rounds at tremendous speed and punch through almost any armor.
-#   components:
-#   - type: Tag
-#     tags:
-#     - Sidearm
-#   - type: MinigunToggle
-#     BypassChamber: true
-#   - type: ItemToggle
-#     onUse: false
-#     activated: false
-#     noToggleOnWield: true
-#     soundActivate:
-#       path: /Audio/Weapons/spinon.ogg
-#     soundDeactivate:
-#       path: /Audio/Weapons/spinoff.ogg
-#   - type: Sprite
-#     sprite: _Misfits/Objects/Weapons/Guns/Pistols/gausspistol.rsi
-#     layers:
-#     - state: base
-#       map: ["enum.GunVisualLayers.Base"]
-#     - state: mag-0
-#       map: ["enum.GunVisualLayers.Mag"]
-#   - type: Item
-#     sprite: _Misfits/Objects/Weapons/Guns/Pistols/gausspistol.rsi
-#   - type: AmmoCounter
-#   - type: Gun
-#     fireRate: 2.0
-#     selectedMode: FullAuto
-#     availableModes:
-#     - FullAuto
-#     soundGunshot:
-#       collection: N14AutoShotgunGunshot
-#     soundEmpty:
-#       path: /Audio/Weapons/Guns/Empty/empty.ogg
-#   - type: ItemSlots
-#     slots:
-#       gun_magazine:
-#         name: Magazine
-#         startingItem: N14MagazinePistol2mmEC
-#         priority: 2
-#         whitelist:
-#           tags:
-#           - N14MagazinePistol2mmEC
-#         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
-#         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
-#       gun_top:
-#         name: weapon-attachment-slot-top
-#         priority: 0
-#         whitelist:
-#           tags:
-#           - N14AttachmentTop
-#       gun_muzzle:
-#         name: weapon-attachment-slot-muzzle
-#         priority: 0
-#         whitelist:
-#           tags:
-#           - N14AttachmentMuzzle
-#       gun_bottom:
-#         name: weapon-attachment-slot-bottom
-#         priority: 0
-#         whitelist:
-#           tags:
-#           - N14AttachmentBottom
-#       gun_handle:
-#         name: weapon-attachment-slot-handle
-#         priority: 0
-#         whitelist:
-#           tags:
-#           - N14AttachmentHandle
-#   - type: ContainerContainer
-#     containers:
-#       gun_magazine: !type:ContainerSlot
-#       gun_top: !type:ContainerSlot
-#       gun_muzzle: !type:ContainerSlot
-#       gun_bottom: !type:ContainerSlot
-#       gun_handle: !type:ContainerSlot
-#   - type: WeaponAttachmentHost
-#   - type: MagazineAmmoProvider
-#   - type: MagazineVisuals
-#     magState: mag
-#     steps: 1
-#     zeroVisible: true
-#   - type: Appearance
-#   - type: StaticPrice
-#     price: 100
-
+# Sirius Change: removed duplicate N14WeaponEnclaveDesertEagle44; use N14WeaponDesertEagle44.
+# Sirius Change: removed disabled duplicate N14WeaponGaussPistol; use N14WeaponPistol2mmECPPK12Sirius.
 # #Misfits Add - T-60 Pistol. Pre-war .44 sidearm issued alongside T-60 power armor.
 # Ballistics and rate of fire are copied from the Desert Eagle .44
 # (N14WeaponDesertEagle44) and it shares the same N14MagazinePistol44 magazines.
@@ -240,3 +104,88 @@
             - N14Cartridge44Magnum
   - type: StaticPrice
     price: 100
+
+# Sirius Change: merged glock.yml into pistols.yml.
+# #Misfits Add - Glock chambered in .45 Magnum. Sprites by wassuythefourth_47721.
+# Feeds from N14MagGlock (15 rounds). The magazine slot whitelists the
+# MagazineMagnum tag, so vanilla 7-round magnum magazines work in it as well.
+# Clothing sprite is overridden here because N14BaseWeaponPistol inherits viper.rsi,
+# which would otherwise show the wrong art when holstered.
+- type: entity
+  name: Glock 37M
+  parent: N14BaseWeaponPistol
+  id: N14Glock
+  description: An exceedingly rare Glock chambered in .45 Magnum. Its unusual caliber and limited production make it a true collector's piece if you are pro.
+  components:
+  - type: Tag
+    tags:
+    - Sidearm
+  - type: Sprite
+    sprite: _Misfits/Objects/Weapons/Guns/Pistols/glock.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _Misfits/Objects/Weapons/Guns/Pistols/glock.rsi
+  - type: Clothing
+    sprite: _Misfits/Objects/Weapons/Guns/Pistols/glock.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Belt
+  - type: Gun
+    fireRate: 4
+  - type: ItemSlots
+    slots:
+      gun_top:
+        name: weapon-attachment-slot-top
+        priority: 0
+        whitelist:
+          tags:
+          - N14AttachmentTop
+      gun_muzzle:
+        name: weapon-attachment-slot-muzzle
+        priority: 0
+        whitelist:
+          tags:
+          - N14AttachmentMuzzle
+      gun_bottom:
+        name: weapon-attachment-slot-bottom
+        priority: 0
+        whitelist:
+          tags:
+          - N14AttachmentBottom
+      gun_handle:
+        name: weapon-attachment-slot-handle
+        priority: 0
+        whitelist:
+          tags:
+          - N14AttachmentHandle
+      gun_magazine:
+        name: Magazine
+        startingItem: N14MagGlock
+        insertSound: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
+        ejectSound: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineMagnum
+      gun_chamber:
+        name: Chamber
+        startingItem: N14CartridgeGlock45
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeMagnum
+  - type: ContainerContainer
+    containers:
+      gun_top: !type:ContainerSlot
+      gun_muzzle: !type:ContainerSlot
+      gun_bottom: !type:ContainerSlot
+      gun_handle: !type:ContainerSlot
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: StaticPrice
+    price: 45

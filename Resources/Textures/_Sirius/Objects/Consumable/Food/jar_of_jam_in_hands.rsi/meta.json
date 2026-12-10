@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "license": "All Rights Reserved",
+  "copyright": "Rozy_Cosmic",
+  "author": "Rozy_Cosmic",
+  "attribution": "Rozy_Cosmic",
+  "source": "Rozy_Cosmic",
+  "size": {
+    "x": 64,
+    "y": 64
+  },
+  "states": [
+    { "name": "jar_of_jam_in_hand_l_closed" },
+    { "name": "jar_of_jam_in_hand_l_liquid" },
+    { "name": "jar_of_jam_in_hand_l_open" },
+    { "name": "jar_of_jam_in_hand_r_closed" },
+    { "name": "jar_of_jam_in_hand_r_liquid" },
+    { "name": "jar_of_jam_in_hand_r_open" }
+  ],
+  "sirius_change": "Переименованы входные in-hand ассеты: jat-of_jam → jar_of_jam."
+}

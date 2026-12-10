@@ -328,6 +328,14 @@ namespace Content.Server.Ghost
 
             while (allQuery.MoveNext(out var uid, out var warp))
             {
+                // #Sirius Add: unpaired ladder warp points are internal endpoints, not ghost destinations.
+                if (TryComp<WarperComponent>(uid, out var warper) &&
+                    (string.IsNullOrEmpty(warper.ID) ||
+                     (string.IsNullOrEmpty(warp.ID) && string.IsNullOrEmpty(warp.Location))))
+                {
+                    continue;
+                }
+
                 yield return new GhostWarp(GetNetEntity(uid), warp.Location ?? Name(uid), true);
             }
         }

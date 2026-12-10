@@ -135,7 +135,9 @@
     - type: StorageFill
       contents:
         - id: Magazine762Rifle
+        - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
         - id: Magazine762Rifle
+        - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
         - id: N14MagazinePistol9mm
         - id: N14MagazinePistol9mm
         - id: MagazineBox9mm
@@ -187,7 +189,9 @@
     - type: StorageFill
       contents:
         - id: Magazine762Rifle
+        - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
         - id: Magazine762Rifle
+        - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
         - id: MagazineBox762
 
 - type: entity
@@ -471,6 +475,11 @@
     - type: StorageFill
       contents:
         - id: Magazine762Rifle
+          prob: 0.2
+          orGroup: Ammunition1
+          amount: 0
+          maxAmount: 2
+        - id: Magazine762RifleCarabin # Sirius Add: новый вариант магазина.
           prob: 0.2
           orGroup: Ammunition1
           amount: 0

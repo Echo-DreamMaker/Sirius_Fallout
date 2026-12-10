@@ -49,6 +49,9 @@
     - C27Integrator
     - C27Assault
     - C27Recon
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   special:
   - !type:AddComponentSpecial
     components:
@@ -85,6 +88,9 @@
     - C27Recon
   # #Misfits Tweak - SharedJobSystem requires a unique PlayTimeTracker per job; override here.
   # (Was sharing tracker 'C27' with the other two siblings, which crashed startup.)
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   special:
   - !type:AddComponentSpecial
     components:
@@ -120,6 +126,9 @@
     - C27Integrator
     - C27Assault
     - C27Recon
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   special:
   - !type:AddComponentSpecial
     components:
@@ -149,6 +158,9 @@
   - !type:CharacterSpeciesRequirement
     species:
     - C27ZAX
+  #Sirius Change: added overall playtime requirement
+  - !type:CharacterOverallTimeRequirement
+    min: 18000 # 5 hours
   special:
   - !type:AddComponentSpecial
     components:
@@ -192,7 +204,6 @@
 - type: startingGear
   id: C27GearGeneric
   equipment:
-    head: ClothingC27HelmetLightGeneric
     jumpsuit: ClothingC27Chassis
     pocket2: N14Welder #they're C-27s they cant use bandages l0l -pierow
     ears: MisfitsClothingHeadsetWastelandScrap
@@ -221,11 +232,9 @@
   id: C27GearZAX
   equipment:
     wallet: N14Wallet
-    head: ClothingC27HelmetLightGeneric
     jumpsuit: ClothingC27Chassis
     pocket1: N14Welder
     id: N14ClothingNeckDogtags
-    outerClothing: ClothingC27ArmorLightGeneric
 
 - type: playTimeTracker
   id: C27

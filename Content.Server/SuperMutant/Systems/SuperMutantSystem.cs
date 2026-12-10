@@ -17,8 +17,8 @@ using Robust.Shared.Network;
 namespace Content.Server.SuperMutant.Systems;
 
 /// <summary>
-/// Server-side half of the super mutant ability. Handles the melee damage bonus (log curve +
-/// hard cap for real super mutants, flat modifiers for other holders such as the Oni race),
+/// Server-side half of the super mutant ability. Handles the melee damage bonus (flat species
+/// coefficients + hard cap for real super mutants, flat modifiers for other holders such as the Oni race),
 /// auto-wielding two-handed firearms in one hand, stamina handling and the held-item marker.
 ///
 /// NOTE: the firearm firing rules (one-handed block + spread penalty) live in the standalone
@@ -97,15 +97,17 @@ public sealed class SuperMutantSystem : EntitySystem
     {
         // #Sirius Fix: GetDamage raises the event on the weapon AND on the user. The user has
         // innate MeleeWeaponComponent (fists), so without this guard the species coefficient
-        // was applied twice: 1.5 * 1.5 = 2.25 instead of 1.5.
+        // was applied twice: e.g. 1.25 * 1.25 = 1.5625 instead of 1.25.
         if (uid != args.Weapon)
             return;
 
         if (!TryComp<SuperMutantComponent>(args.User, out var sm))
             return;
 
-        // Super Mutants and Nightkin: log curve for wielded weapons, hard 160 cap on everything.
-        bool isWielded = TryComp<WieldableComponent>(args.Weapon, out var wield) && wield.Wielded;
+        // Super Mutants and Nightkin: flat species coefficients, hard 160 cap on everything.
+        // #Sirius Fix: no wielded-weapon log curve. It re-scaled already-boosted damage
+        // (base + wield bonus + strength + species 1.25x) and inflated weak two-handed
+        // weapons ~5x vs. ordinary ~1.25x species bonus (e.g. N14PoolCue, 20 -> ~103).
         bool isSuperMutant = TryComp<HumanoidAppearanceComponent>(args.User, out var appearance) &&
             (appearance.Species == "SuperMutant" || appearance.Species == "Nightkin");
 
@@ -123,20 +125,6 @@ public sealed class SuperMutantSystem : EntitySystem
             if (sm.MeleeModifiers != null)
             {
                 args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, sm.MeleeModifiers);
-            }
-
-            // Log curve: shape wielded weapon damage so low-damage tools aren't trivial
-            // and high-damage weapons are compressed toward the ceiling.
-            if (isWielded)
-            {
-                var baseDamage = args.Damage.GetTotal().Float();
-                if (baseDamage > 0f)
-                {
-                    var logCurveDamage = MutantMeleeDamageCeiling * MathF.Log(baseDamage + 1f) /
-                                          MathF.Log(MutantMeleeDamageCeiling + 1f);
-                    var targetDamage = MathF.Min(MathF.Max(logCurveDamage, baseDamage), MutantMeleeDamageCeiling);
-                    args.Damage *= targetDamage / baseDamage;
-                }
             }
 
             // Hard cap: super mutant damage never exceeds 160 total, period.

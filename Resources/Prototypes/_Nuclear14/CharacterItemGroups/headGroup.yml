@@ -2,6 +2,12 @@
   id: N14LoadoutHead
   items:
     - type: loadout
+      id: N14LoadoutClothingHeadHatEnclaveHelmet # Sirius Add
+    - type: loadout
+      id: N14LoadoutClothingHeadHatEnclaveHelmetHood # Sirius Add
+    - type: loadout
+      id: N14LoadoutClothingHeadHatEnclaveHelmetMarine # Sirius Add
+    - type: loadout
       id: N14LoadoutHeadHatBaseball
     - type: loadout
       id: N14LoadoutHeadHatTrucker

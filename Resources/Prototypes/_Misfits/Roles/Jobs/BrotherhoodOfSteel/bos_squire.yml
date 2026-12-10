@@ -18,12 +18,9 @@
         - Ghoul
         - SuperMutant
         - Nightkin
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T2 faction timelock (4h BoS)
-      department: BrotherhoodOfSteel
-      min: 14400 # 4 hours
-    #- !type:CharacterPlaytimeRequirement # TEMP REMOVED
-    #  tracker: BoSInitiate
-    #  min: 18000 # 5 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 3600 # 1 hour
   startingGear: BoSMidSquireGear
   alwaysUseSpawner: true
   icon: "JobIconBosMSquire" # Forge-Change
@@ -46,8 +43,6 @@
     jumpsuit: N14ClothingUniformJumpsuitBOSGreen  #Misfits Change /Tweak/: New consolidated BoS gear
     back: MisfitsClothingBackpackSquire # #Misfits Add - Squire Bag starting back item
     shoes: N14ClothingBootsLeatherFilled
-    head: N14ClothingHeadHatBanganeBoS
-    outerClothing: MisfitsBoSSquireArmor # #Misfits Tweak: T2 armor (0.85/0.80) — Squires are still in training, lighter protection than Knights
     id: N14IDBrotherhoodOfSteelHolotagSquire
     ears: N14ClothingHeadsetBrotherhoodOfSteel
     belt: MisfitsClothingBeltSquireWebbingBlack # #Misfits Add - black Squire Webbing default belt

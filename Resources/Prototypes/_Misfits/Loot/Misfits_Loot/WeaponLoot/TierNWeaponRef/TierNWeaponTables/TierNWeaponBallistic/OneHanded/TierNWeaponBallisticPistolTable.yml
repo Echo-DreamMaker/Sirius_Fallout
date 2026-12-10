@@ -6,7 +6,7 @@
       id: N14WeaponPistolM1911
       weight: 7
     - !type:EntSelector
-      id: MisfitsWeaponRangerPowerArmorPistol
+      id: N14WeaponPistol10mm
       weight: 7
     - !type:EntSelector
       id: N14WeaponDesertEagle44
@@ -15,7 +15,7 @@
       id: N14WeaponPistolT60
       weight: 7
     - !type:EntSelector
-      id: MisfitsWeaponRangerPowerArmorPistol
+      id: N14WeaponPistol10mm
       weight: 7
 
     - !type:EntSelector

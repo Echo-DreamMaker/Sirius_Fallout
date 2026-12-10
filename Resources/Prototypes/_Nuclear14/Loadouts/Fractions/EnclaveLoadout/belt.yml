@@ -1,0 +1,11 @@
+# Sirius Add: U.S. Army belt for every Enclave role.
+- type: loadout
+  id: LoadoutClothingBeltEnclave
+  category: Belt
+  cost: 1
+  requirements:
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - Enclave
+  items:
+    - ClothingBeltEnclave

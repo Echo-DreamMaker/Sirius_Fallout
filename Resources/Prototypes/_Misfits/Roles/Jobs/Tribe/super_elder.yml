@@ -21,9 +21,9 @@
       - Ghoul
       - SuperMutant #Sirius Add: роль доступна для супермутантов
       - Nightkin #Sirius Add: роль доступна для супермутантов
-    - !type:CharacterDepartmentTimeRequirement # #Misfits Add - sagely elders are senior tribal members
-      department: Tribe
-      min: 43200 # 12 hours
+    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterOverallTimeRequirement
+      min: 3600 # 1 hour
   startingGear: SuperElderGear
   alwaysUseSpawner: true
   icon: "JobIconTribal" # Corvax-Change
@@ -62,14 +62,10 @@
   - SuperMutantTribalGear
   equipment:
     wallet: N14Wallet
-    head: ClothingHeadBandRed #Sirius Change: красная бандана в слоте головы
     jumpsuit: N14ClothingUniformJumpsuitTribal
-    outerClothing: N14ClothingOuterElderwintercoat
     suitstorage: Cane # walking cane вЂ” an elder's mark
     shoes: N14ClothingShoesTribal
-    gloves: N14MeleeHandsSpikedBrassKnuckleSpecial
     back: N14ClothingBackpackTrekker # Corvax-Change
-    pocket1: N14TribalKnife
     id: N14IDTribeBulletsPendant # not command вЂ” wears the member pendant
   innerClothingSkirt: N14ClothingUniformJumpskirtTribal
   satchel: N14ClothingBackpackSatchelTribalFilled

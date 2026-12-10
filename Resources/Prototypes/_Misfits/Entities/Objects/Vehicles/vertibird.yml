@@ -83,6 +83,10 @@
   # refuses static bodies. Flight is unaffected: it drives velocity directly.
   - type: Physics
     bodyType: KinematicController
+  # #Sirius Add: the airframe is far too heavy to drag without exceptional Strength.
+  - type: SiriusHeavyPull
+    pullWeight: 700
+    minStrength: 8
   - type: MZPhysics
     bounciness: 0.05
   # #Misfits Add - co-pilot turret. Ammunition is the LimitedCharges below.

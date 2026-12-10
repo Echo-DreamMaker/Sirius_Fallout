@@ -328,6 +328,13 @@
         - SmallMobMask #this is so they can go under plastic flaps
         layer:
         - MachineLayer
+  # Sirius-Start
+  - type: Construction
+    graph: N14CrateWooden
+    node: n14cratewooden
+    containers:
+    - entity_storage
+  # Sirius-End
 
 - type: entity
   parent: [ N14CrateWooden, N14WastelandBotanyStorageTimedFill ]

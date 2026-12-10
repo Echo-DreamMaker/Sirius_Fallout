@@ -16,6 +16,9 @@
     - !type:CharacterSpeciesRequirement
       species:
         - Human
+    #Sirius Change: added overall playtime requirement
+    - !type:CharacterOverallTimeRequirement
+      min: 36000 # 10 hours
   startingGear: VaultManagementGear
   alwaysUseSpawner: true
   icon: "JobIconVaultOverseer" # Reuse overseer icon for now
@@ -41,12 +44,10 @@
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitVault14
     back: M14VaultSecuritySatchel
-    outerClothing: N14ClothingOuterOverseerCoat
     shoes: N14ClothingBootsBlack
     eyes: ClothingEyesGlassesSunglasses
     id: N14VaultOverseerPDA
     ears: N14ClothingHeadsetVaultDweller
-    pocket1: N14WeaponPistol10mm
   innerClothingSkirt: N14ClothingUniformJumpsuitVault14
   storage:
     back:

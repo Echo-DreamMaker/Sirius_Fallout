@@ -38,7 +38,9 @@ sirius-disease-evolution-transform-others = { $target } превращается
 
 # #Sirius Change: the furry virus is a strange illness, not a description of who inflicted it.
 sirius-disease-furry-name = Фурри вирус
-sirius-disease-furry-desc = Редкий вирус, меняющий речь и внешность. Заставляет пищать и щелкать клыками, а в тяжёлой форме отращивает ушки и хвост. Известное средство — теобрамин.
+sirius-disease-furry-desc = Редкий вирус, меняющий речь и внешность. Заставляет пищать и щелкать клыками, а в тяжёлой форме отращивает ушки и хвост. На летальном пороге с вероятностью 50% превращает в вульпканина. Лечится тремя единицами теобромина.
+sirius-disease-furry-transform-self = Ваше тело перестраивается — вы становитесь вульпканином!
+sirius-disease-furry-transform-others = { $target } превращается в вульпканина!
 sirius-disease-furry-symptom = Язык сам собой выговаривает "OwO", а в рту щелкают клыки.
 sirius-disease-furry-fangs = Во рту появились клыки — непривычно щёлкать ими при разговоре.
 sirius-disease-furry-examine-mild = Он неважно себя чувствует и произносит странные "OwO" и "UwU".
