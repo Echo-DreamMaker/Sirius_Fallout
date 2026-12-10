@@ -33,7 +33,7 @@ trait-description-SiriusEconomer =
 trait-name-SiriusEatAndDrinkLover = Poor absorption of nutrients
 trait-description-SiriusEatAndDrinkLover =
     Your body consumes more substances, which is why you experience hunger and thirst faster than others.
-    You feel hungry and thirsty ~33% faster.
+    You feel hungry and thirsty 30% faster.
 
 trait-name-N14UnEmergencyPatient = Unemergency patient
 trait-description-N14UnEmergencyPatient =
