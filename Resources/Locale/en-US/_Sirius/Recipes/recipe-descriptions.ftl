@@ -29,7 +29,6 @@ recipe-MaterialCardboard-desc = { ent-MaterialCardboard.desc }
 recipe-MeatSpikeConstruction-desc = { ent-MeatSpikeConstruction.desc }
 recipe-MisfitsAdvancedRepairPatch-desc = Produce 2 advanced repair patches from salvaged materials.
 recipe-MisfitsBloodShield-desc = Mash cactus fruit, cave fungus and medicinal flowers into a poison-resistant remedy.
-recipe-MisfitsBodyBag-desc = { ent-MisfitsBodyBag.desc }
 recipe-MisfitsConstructAltar-desc = An altar of New Canaan. Its candles kept burning by the faithful.
 recipe-MisfitsDaturaHide-desc = Grind sacred datura and bind it into a skin-hardening ointment.
 recipe-MisfitsFieryPurgative-desc = Brew vodka, glowpepper and white horsenettle into a brutal medicinal purge.
