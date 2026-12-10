@@ -29,7 +29,7 @@
     fireSpread: false
     canResistFire: false
     alwaysCombustible: true
-    canExtinguish: false 
+    canExtinguish: false
     damage:
       types:
         Heat: 1
@@ -59,38 +59,42 @@
         damage: 1
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
         !type:DamageTrigger
         damage: 4
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
         !type:DamageTrigger
         damage: 7
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
         !type:DamageTrigger
         damage: 10
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
         !type:DamageTrigger
         damage: 13
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
         !type:DamageTrigger
         damage: 15
       behaviors:
       - !type:TriggerBehavior
+  # Sirius-Start
+  - type: Construction
+    graph: SiriusDynamiteGraph
+    node: dynamite
+  # Sirius-End
 
-    
 - type: entity
   name: Baseball grenade
   description: Hollowed out baseball filled with explosives that explodes on impact.
@@ -210,14 +214,14 @@
     graph: N14NukaNade
     node: NukaNade
 
-- type: entity #should spawn fire only when it was activated and then thrown, but when its not activated it just breaks and spills welding fuel. 
+- type: entity #should spawn fire only when it was activated and then thrown, but when its not activated it just breaks and spills welding fuel.
   name: Nuka cocktail
   description: Nuka-Cola bottle filled with flammable fuel.
   parent: IgnitableGrenadeBase
   id: N14NukaCocktail
   components:
   - type: Sprite
-    sprite: _Nuclear14/Objects/Weapons/Grenades/NukaCocktail.rsi  
+    sprite: _Nuclear14/Objects/Weapons/Grenades/NukaCocktail.rsi
   - type: ExplodeOnTrigger
   - type: Explosive # Weak explosion in a small/medium radius. Ignites surrounding entities.
     explosionType: FireBomb
@@ -234,29 +238,29 @@
   - type: Destructible
     thresholds:
     - trigger:
-        !type:DamageGroupTrigger  
-        damageGroup: Burn 
+        !type:DamageGroupTrigger
+        damageGroup: Burn
         damage: 1
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
-        !type:DamageGroupTrigger  
-        damageGroup: Burn 
+        !type:DamageGroupTrigger
+        damageGroup: Burn
         damage: 10
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
-        !type:DamageGroupTrigger  
-        damageGroup: Burn 
+        !type:DamageGroupTrigger
+        damageGroup: Burn
         damage: 15
       behaviors:
       - !type:PlaySoundBehavior
-        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg" 
+        sound: "/Audio/_Nuclear14/Weapons/Effects/Wpn_dynam_fuse.ogg"
     - trigger:
-        !type:DamageGroupTrigger  
-        damageGroup: Burn 
+        !type:DamageGroupTrigger
+        damageGroup: Burn
         damage: 20
       behaviors:
       - !type:TriggerBehavior
@@ -267,7 +271,7 @@
       - !type:TriggerBehavior
     - trigger:
         !type:DamageGroupTrigger #20 brute damage which means wasnt set on fire, so no reason to set on fire, it should only splash some welding fuel
-        damageGroup: Brute 
+        damageGroup: Brute
         damage: 20
       behaviors:
       - !type:PlaySoundBehavior
@@ -295,7 +299,7 @@
   description: Powerful plasma grenade.
   components:
   - type: Sprite
-    sprite:  _Nuclear14/Objects/Weapons/Grenades/PlasmaGrenade.rsi  
+    sprite:  _Nuclear14/Objects/Weapons/Grenades/PlasmaGrenade.rsi
     layers:
     - state: icon
       map: ["enum.TriggerVisualLayers.Base"]
@@ -325,7 +329,7 @@
   description: Caution, hot!
   components:
   - type: Sprite
-    sprite: _Nuclear14/Objects/Weapons/Grenades/KettleBomb.rsi 
+    sprite: _Nuclear14/Objects/Weapons/Grenades/KettleBomb.rsi
     layers:
     - state: icon
       map: ["enum.TriggerVisualLayers.Base"]
@@ -355,7 +359,7 @@
   description: BIG POP POP!
   components:
   - type: Sprite
-    sprite: _Nuclear14/Objects/Weapons/Grenades/FirecrackerFull.rsi  
+    sprite: _Nuclear14/Objects/Weapons/Grenades/FirecrackerFull.rsi
     layers:
     - state: icon
       map: ["enum.TriggerVisualLayers.Base"]
@@ -383,7 +387,7 @@
   description: POP POP!
   components:
   - type: Sprite
-    sprite: _Nuclear14/Objects/Weapons/Grenades/FirecrackerHalf.rsi  
+    sprite: _Nuclear14/Objects/Weapons/Grenades/FirecrackerHalf.rsi
     layers:
     - state: icon
       map: ["enum.TriggerVisualLayers.Base"]
@@ -395,7 +399,7 @@
   - type: PacifismBlocked
   - type: EmitSoundOnTrigger
     sound:
-      path: "/Audio/Effects/snap.ogg" 
+      path: "/Audio/Effects/snap.ogg"
   - type: Damageable
     damageContainer: Inorganic
   - type: ContainerContainer
@@ -409,7 +413,7 @@
   description: POP POP!
   components:
   - type: Sprite
-    sprite: _Nuclear14/Objects/Weapons/Grenades/Firecracker.rsi  
+    sprite: _Nuclear14/Objects/Weapons/Grenades/Firecracker.rsi
     layers:
     - state: icon
       map: ["enum.TriggerVisualLayers.Base"]

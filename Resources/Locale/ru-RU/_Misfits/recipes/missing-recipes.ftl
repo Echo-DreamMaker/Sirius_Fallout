@@ -5,7 +5,6 @@ recipe-MisfitsBannerChildrenOfAtom-desc = { ent-MisfitsBannerChildrenOfAtom.desc
 recipe-MisfitsBannerChildrenOfAtom-name = { ent-MisfitsBannerChildrenOfAtom }
 recipe-MisfitsBinoculars-desc = Довоенный бинокль для наблюдения за дальними территориями.
 recipe-MisfitsBinoculars-name = { ent-N14Binoculars }
-recipe-MisfitsBodyBag-name = { ent-MisfitsBodyBag }
 recipe-MisfitsDecorationFlagBoSBonneville509-desc = { ent-MisfitsDecorationFlagBoSBonneville509.desc }
 recipe-MisfitsDecorationFlagBoSBonneville509-name = { ent-MisfitsDecorationFlagBoSBonneville509 }
 recipe-MisfitsDecorationFlagChildrenOfAtom-desc = { ent-MisfitsDecorationFlagChildrenOfAtom.desc }
