@@ -154,6 +154,7 @@
       traits:
         - N14ScriptedDeath
         - N14LifeGiver
+        - N14UnEmergencyPatient # Sirius Add
   functions:
     - !type:TraitReplaceComponent
       components:
@@ -174,6 +175,7 @@
       traits:
         - N14ScriptedDeath
         - N14LifeTaker
+        - N14UnEmergencyPatient # Sirius Add
   functions:
     - !type:TraitReplaceComponent
       components:
