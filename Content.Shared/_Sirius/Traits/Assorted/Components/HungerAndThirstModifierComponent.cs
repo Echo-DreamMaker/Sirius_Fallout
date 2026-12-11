@@ -3,7 +3,7 @@ using Robust.Shared.GameStates;
 namespace Content.Shared._Sirius.Traits.Assorted.Components;
 
 /// <summary>
-///     This is used for any trait that modifies stamina CritThreshold
+///     This is used for any trait that modifies hunger/thirst component
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class HungerAndThirstModifierComponent : Component
