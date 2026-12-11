@@ -1,7 +1,7 @@
 - type: trait
   id: N14UnEmergencyPatient
   category: Physical
-  points: -4
+  points: -2
   requirements:
     - !type:CharacterTraitRequirement
       inverted: true
@@ -13,44 +13,34 @@
     - !type:TraitReplaceComponent
       components:
         - type: DeadModifier
-          deadThresholdModifier: 100
+          deadThresholdModifier: 25
 
 - type: trait
   id: N14Atlet
   category: Physical
-  points: -3
+  points: -4
   requirements:
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
         - N14Lazy
-    #- !type:CharacterSpeciesRequirement
-    #  species:
-    #    - Human
-    #    - Ghoul
-    #    - GhoulGlowing
   functions:
     - !type:TraitReplaceComponent
       components:
-        - type: StaminaCritModifier
-          critThresholdModifier: 50
+        - type: StaminaCritMultiplier
+          critThresholdMultiplier: 1.15
 
 - type: trait
   id: N14Lazy
   category: Physical
-  points: 4
+  points: 2
   requirements:
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
         - N14Atlet
-    #- !type:CharacterSpeciesRequirement
-    #  species:
-    #    - Human
-    #    - Ghoul
-    #    - GhoulGlowing
   functions:
     - !type:TraitReplaceComponent
       components:
-        - type: StaminaCritModifier
-          critThresholdModifier: -50
+        - type: StaminaCritMultiplier
+          critThresholdMultiplier: 0.85
