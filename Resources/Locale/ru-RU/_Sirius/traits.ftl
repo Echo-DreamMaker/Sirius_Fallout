@@ -43,11 +43,11 @@ trait-description-N14UnEmergencyPatient =
 trait-name-N14Lazy = Ленивый
 trait-description-N14Lazy =
     Вы любитель полежать дома.
-    Стамина уменьшена на 50
+    Стамина уменьшена на 15
 
 trait-name-N14Atlet = Атлет
 trait-description-N14Atlet =
     Вы любитель побегать.
-    Стамина увеличена на 50
+    Стамина увеличена на 15
 
 # Connection end
