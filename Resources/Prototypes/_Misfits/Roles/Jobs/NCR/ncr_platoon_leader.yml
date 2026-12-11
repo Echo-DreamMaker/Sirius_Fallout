@@ -15,7 +15,9 @@
       species:
       - Human
       - Ghoul
-    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterDepartmentTimeRequirement
+      department: NCR
+      min: 14400 # 4 hours
     - !type:CharacterOverallTimeRequirement
       min: 28800 # 8 hours
   weight: 103 # #Misfits Tweak - platoon leader starts below aviation

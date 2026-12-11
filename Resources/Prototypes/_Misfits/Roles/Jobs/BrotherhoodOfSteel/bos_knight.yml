@@ -68,7 +68,9 @@
       - Ghoul
       - SuperMutant
       - Nightkin
-    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterDepartmentTimeRequirement
+      department: BrotherhoodOfSteel
+      min: 5400 # 1,5 hours
     - !type:CharacterOverallTimeRequirement
       min: 10800 # 3 hours
   startingGear: BoSKnightGear
