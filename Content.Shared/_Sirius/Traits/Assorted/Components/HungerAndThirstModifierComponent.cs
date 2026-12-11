@@ -9,7 +9,7 @@ namespace Content.Shared._Sirius.Traits.Assorted.Components;
 public sealed partial class HungerAndThirstModifierComponent : Component
 {
     /// <summary>
-    ///     The amount that an entity's base and actual hunger and thirst will be incremented by.
+    ///     The amount that an entity's base and actual hunger and thirst will be multiplied by.
     /// </summary>
     [DataField]
     public float HungerAndThirstModifier { get; private set; } = 1f;
