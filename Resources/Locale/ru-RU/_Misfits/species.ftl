@@ -1,6 +1,6 @@
 ## Species Names
 species-name-supermutant = Супермутант
-species-name-nightkin = Тень # Sirius Change: localize Nightkin as "Тень"
+species-name-nightkin = Тень
 species-name-c27 = Робот-гуманоид C-27
 species-name-c27-ncr = Робот-гуманоид C-27 (НКР)
 species-name-c27-bos = Робот-гуманоид C-27 (Братство)

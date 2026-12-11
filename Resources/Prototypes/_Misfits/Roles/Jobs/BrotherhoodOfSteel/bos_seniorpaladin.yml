@@ -1,6 +1,7 @@
 - type: job
   id: BoSMidPaladin
   setPreference: true
+  whitelisted: true # Sirius
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 80
