@@ -38,7 +38,7 @@ trait-description-SiriusEatAndDrinkLover =
 trait-name-N14UnEmergencyPatient = Unemergency patient
 trait-description-N14UnEmergencyPatient =
     It seems you’re used to waiting in long lines at medical facilities.
-    You are able to withstand an additional 100 damage while in a critical state.
+    You are able to withstand an additional 25 damage while in a critical state.
 
 trait-name-N14Lazy = Lazy
 trait-description-N14Lazy =

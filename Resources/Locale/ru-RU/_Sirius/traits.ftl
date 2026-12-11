@@ -38,7 +38,7 @@ trait-description-SiriusEatAndDrinkLover =
 trait-name-N14UnEmergencyPatient = Пациент отложной помощи
 trait-description-N14UnEmergencyPatient =
     Кажется, вы привыкли к многочасовым очередям в медицинских учреждениях.
-    Вы способны выдержать дополнительные 100 урона находясь в критическом состоянии
+    Вы способны выдержать дополнительные 25 урона находясь в критическом состоянии
 
 trait-name-N14Lazy = Ленивый
 trait-description-N14Lazy =
