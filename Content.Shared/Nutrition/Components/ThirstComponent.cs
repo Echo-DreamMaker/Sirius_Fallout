@@ -7,7 +7,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Nutrition.Components;
 
-[RegisterComponent, NetworkedComponent, Access(typeof(ThirstSystem), typeof(Content.Shared._Misfits.SpecialStats.SpecialEnduranceSystem), typeof(Content.Shared._Sirius.Metabolism.SiriusMetabolismSystem))] // #Misfits Change - allow SpecialEnduranceSystem to reduce BaseDecayRate via Endurance SPECIAL buff. // Sirius: metabolism traits.
+[RegisterComponent, NetworkedComponent, Access(typeof(ThirstSystem), typeof(Content.Shared._Misfits.SpecialStats.SpecialEnduranceSystem), typeof(Content.Shared._Sirius.Metabolism.SiriusMetabolismSystem), typeof(Content.Shared.Traits.Assorted.Systems.TraitStatModifierSystem))] // #Misfits Change - allow SpecialEnduranceSystem to reduce BaseDecayRate via Endurance SPECIAL buff. // Sirius: metabolism traits. Hunger/Thirst traits
 [AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class ThirstComponent : Component
 {

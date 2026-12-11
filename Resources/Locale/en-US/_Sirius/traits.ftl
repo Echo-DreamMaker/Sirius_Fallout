@@ -25,18 +25,28 @@ trait-description-SiriusPerkStinky = You are always untidy and sweat heavily.
 
 # Connection add (Hunger/Thirst)
 
-trait-name-SiriusEconomer = Dietitian
-trait-description-SiriusEconomer = You have trained your body well by refraining from food and water. You are fasting and experiencing thirst at a rate of ~33% slower.
+trait-name-SiriusEconomer = Good absorption of substances
+trait-description-SiriusEconomer =
+    Your body consumes fewer substances, allowing you to stay full and hydrated longer than others.
+    You are starving and feel thirst 30% slower.
 
-trait-name-SiriusEatAndDrinkLover = Snack Lover
-trait-description-SiriusEatAndDrinkLover = Your body is accustomed to large portions and large amounts of liquid intake. You feel hungry and thirsty ~33% faster.
+trait-name-SiriusEatAndDrinkLover = Poor absorption of nutrients
+trait-description-SiriusEatAndDrinkLover =
+    Your body consumes more substances, which is why you experience hunger and thirst faster than others.
+    You feel hungry and thirsty 30% faster.
 
-trait-name-SiriusEconomerSuperMutant = Dietitian (For super-mutants)
-#Sirius Fix: description key was trait-description-SiriusEconomerMutant, but the trait is SiriusEconomerSuperMutant.
-trait-description-SiriusEconomerSuperMutant = You have trained your body well by refraining from food and water. You are fasting and experiencing thirst at a rate of ~33% slower.
+trait-name-N14UnEmergencyPatient = Unemergency patient
+trait-description-N14UnEmergencyPatient =
+    It seems you’re used to waiting in long lines at medical facilities.
+    You are able to withstand an additional 100 damage while in a critical state.
 
-trait-name-SiriusEatAndDrinkLoverSuperMutant = Snack Lover (For super-mutants)
-#Sirius Fix: description key was trait-description-SiriusEatAndDrinkLoverMutant, but the trait is SiriusEatAndDrinkLoverSuperMutant.
-trait-description-SiriusEatAndDrinkLoverSuperMutant = Your body is accustomed to large portions and large amounts of liquid intake. You feel hungry and thirsty ~33% faster.
+trait-name-N14Lazy = Lazy
+trait-description-N14Lazy =
+    You’re a fan of lounging at home.
+    Stamina has been reduced by 50.
 
+trait-name-N14Atlet = Athlete
+trait-description-N14Atlet =
+    You’re a runner.
+    Stamina is increased by 50.
 # Connection end
