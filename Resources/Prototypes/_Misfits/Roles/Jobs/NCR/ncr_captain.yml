@@ -1,6 +1,7 @@
 - type: job
   id: NCRCommander
   setPreference: true
+  whitelisted: true # Sirius
   hideWithoutJobWhitelist: true
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true
