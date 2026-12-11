@@ -43,10 +43,10 @@ trait-description-N14UnEmergencyPatient =
 trait-name-N14Lazy = Lazy
 trait-description-N14Lazy =
     You’re a fan of lounging at home.
-    Stamina has been reduced by 15.
+    Stamina has been reduced by 15%.
 
 trait-name-N14Atlet = Athlete
 trait-description-N14Atlet =
     You’re a runner.
-    Stamina is increased by 15.
+    Stamina is increased by 15%.
 # Connection end

@@ -27,8 +27,8 @@
   functions:
     - !type:TraitReplaceComponent
       components:
-        - type: StaminaCritModifier
-          critThresholdModifier: 15
+        - type: StaminaCritMultiplier
+          critThresholdMultiplier: 1.15
 
 - type: trait
   id: N14Lazy
@@ -42,5 +42,5 @@
   functions:
     - !type:TraitReplaceComponent
       components:
-        - type: StaminaCritModifier
-          critThresholdModifier: -15
+        - type: StaminaCritMultiplier
+          critThresholdMultiplier: 0.85

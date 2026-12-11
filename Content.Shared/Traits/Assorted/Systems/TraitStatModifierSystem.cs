@@ -26,6 +26,7 @@ public sealed partial class TraitStatModifierSystem : EntitySystem
         SubscribeLocalEvent<PainToleranceComponent, GetMeleeDamageEvent>(OnPainToleranceGetMeleeDamage);
         SubscribeLocalEvent<PainToleranceComponent, GetThrowingDamageEvent>(OnPainToleranceGetThrowingDamage);
         SubscribeLocalEvent<HungerAndThirstModifierComponent, ComponentStartup>(OnHungerAndThirstStartup); ///Sirius
+        SubscribeLocalEvent<StaminaCritMultiplierComponent, ComponentStartup>(OnStaminaCritMultiplierStartup); ///Sirius
     }
 
     private void OnCritStartup(EntityUid uid, CritModifierComponent component, ComponentStartup args)
@@ -102,6 +103,14 @@ public sealed partial class TraitStatModifierSystem : EntitySystem
 
         thirst.BaseDecayRate *= component.HungerAndThirstModifier;
         thirst.ActualDecayRate *= component.HungerAndThirstModifier;
+    }
+
+    private void OnStaminaCritMultiplierStartup(EntityUid uid, StaminaCritMultiplierComponent component, ComponentStartup args)
+    {
+        if (!TryComp<StaminaComponent>(uid, out var stamina))
+            return;
+
+        stamina.CritThreshold *= component.CritThresholdMultiplier;
     }
 
     ///

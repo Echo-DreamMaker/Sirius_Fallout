@@ -12,5 +12,5 @@ public sealed partial class HungerAndThirstModifierComponent : Component
     ///     The amount that an entity's base and actual hunger and thirst will be incremented by.
     /// </summary>
     [DataField]
-    public float HungerAndThirstModifier { get; private set; } = 1;
+    public float HungerAndThirstModifier { get; private set; } = 1f;
 }
