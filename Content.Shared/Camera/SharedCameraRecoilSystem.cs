@@ -86,10 +86,10 @@ public abstract class SharedCameraRecoilSystem : EntitySystem
     /// NC changes start
     private void OnCameraFollowInit(EntityUid uid, CameraFollowComponent component, ComponentInit args)
     {
-        if (component.Action == null)
+        if (component.Action is not { } action)
             return;
 
-        _actionsSystem.AddAction(uid, ref component.ActionEntity, component.Action);
+        _actionsSystem.AddAction(uid, ref component.ActionEntity, action);
     }
 
     private void OnCameraFollowRemove(EntityUid uid, CameraFollowComponent component, ComponentRemove args)

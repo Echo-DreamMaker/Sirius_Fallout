@@ -1,6 +1,5 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._Sirius.NPC.Components;
 
@@ -37,6 +36,7 @@ public sealed partial class TameableComponent : Component
     [DataField]
     public bool CanTame = true;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<TameablePresetPrototype>))]
-    public string? Preset;
+    // #Sirius Change: use ProtoId<T> after PrototypeIdSerializer removal in RobustToolbox 295.
+    [DataField]
+    public ProtoId<TameablePresetPrototype>? Preset;
 }

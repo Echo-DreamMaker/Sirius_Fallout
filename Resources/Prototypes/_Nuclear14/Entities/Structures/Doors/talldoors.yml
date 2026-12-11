@@ -451,7 +451,12 @@
   - type: AnimationPlayer
   - type: Appearance
   - type: Occluder
-    boundingBox: "-1.5,-0.5,2.5,1" # Sirius Fix: окклюдер покрывает все 4 сегмента двери, как и физическая фикстура
+    # Sirius Change: RobustToolbox 295 uses a convex polygon; preserve the former rectangular bounds.
+    polygon: # Sirius Fix: окклюдер покрывает все 4 сегмента двери, как и физическая фикстура
+    - "-1.5,-0.5"
+    - "2.5,-0.5"
+    - "2.5,1"
+    - "-1.5,1"
   - type: Fixtures
     fixtures:
       fix1:
