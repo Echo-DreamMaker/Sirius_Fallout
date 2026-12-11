@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
 using Content.Server.Shuttles.Systems;
 using Content.Tests;
@@ -31,8 +30,8 @@ public sealed class DockTest : ContentUnitTest
         var map = await pair.CreateTestMap();
 
         var entManager = server.ResolveDependency<IEntityManager>();
-        var mapManager = server.ResolveDependency<SharedMapSystem>();
         var dockingSystem = entManager.System<DockingSystem>();
+        // #Sirius Change: entity systems are not registered in IoC; retrieve SharedMapSystem from EntityManager.
         var mapSystem = entManager.System<SharedMapSystem>();
         var xformSystem = entManager.System<SharedTransformSystem>();
 
@@ -41,8 +40,8 @@ public sealed class DockTest : ContentUnitTest
         await server.WaitAssertion(() =>
         {
             entManager.DeleteEntity(map.Grid);
-            var grid1 = mapManager.CreateGridEntity(mapId);
-            var grid2 = mapManager.CreateGridEntity(mapId);
+            var grid1 = mapSystem.CreateGridEntity(mapId);
+            var grid2 = mapSystem.CreateGridEntity(mapId);
             var grid1Ent = grid1.Owner;
             var grid2Ent = grid2.Owner;
             var grid2Offset = new Vector2(50f, 50f);
@@ -96,7 +95,6 @@ public sealed class DockTest : ContentUnitTest
         var otherMap = await pair.CreateTestMap();
 
         var entManager = server.ResolveDependency<IEntityManager>();
-        var mapManager = server.ResolveDependency<SharedMapSystem>();
         var dockingSystem = entManager.System<DockingSystem>();
         var mapSystem = entManager.System<SharedMapSystem>();
         MapGridComponent mapGrid = default!;
@@ -108,9 +106,11 @@ public sealed class DockTest : ContentUnitTest
         {
             mapGrid = entManager.AddComponent<MapGridComponent>(map.MapUid);
             entManager.DeleteEntity(map.Grid);
-            mapManager.DeleteMap(otherMap.MapId);
-            Assert.That(entManager.System<MapLoaderSystem>().TryLoadMapWithId(otherMap.MapId, new ResPath("/Maps/Shuttles/emergency.yml"), out _, out var loadedGrids));
-            shuttle = loadedGrids!.First().Owner;
+            mapSystem.DeleteMap(otherMap.MapId);
+            // #Sirius Change: emergency shuttle is a grid; create a map and load it with TryLoadGrid.
+            mapSystem.CreateMap(otherMap.MapId);
+            Assert.That(entManager.System<MapLoaderSystem>().TryLoadGrid(otherMap.MapId, new ResPath("/Maps/Shuttles/emergency.yml"), out var loadedGrid));
+            shuttle = loadedGrid.Value.Owner;
 
             var dockingConfig = dockingSystem.GetDockingConfig(shuttle, map.MapUid);
             Assert.That(dockingConfig, Is.EqualTo(null));

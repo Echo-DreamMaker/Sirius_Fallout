@@ -23,14 +23,12 @@ public sealed class MappingVisibilityUIController : UIController
 
     private MappingVisibilityWindow? _window;
     private MappingScreen? _mappingScreen;
-    [ValidatePrototypeId<TagPrototype>]
-    private const string WallTag = "Wall";
+    // #Sirius Change: ValidatePrototypeIdAttribute<T> was removed; use ProtoId<T>.
+    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
-    [ValidatePrototypeId<TagPrototype>]
-    private const string CableTag = "Cable";
+    private static readonly ProtoId<TagPrototype> CableTag = "Cable";
 
-    [ValidatePrototypeId<TagPrototype>]
-    private const string DisposalTag = "Disposal";
+    private static readonly ProtoId<TagPrototype> DisposalTag = "Disposal";
 
     private bool _entitiesVisible = true;
     private bool _tilesVisible = true;

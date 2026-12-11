@@ -206,7 +206,8 @@ namespace Content.Shared.Examine
                     continue;
                 }
 
-                var bBox = o.BoundingBox; // #Sirius Fix: pinned engine (286.0.3) uses BoundingBox
+                // #Sirius Change: RobustToolbox 295 convex occluders expose LocalBounds, not BoundingBox.
+                var bBox = o.LocalBounds;
                 bBox = bBox.Translated(_transform.GetWorldPosition(result.HitEntity));
 
                 if (bBox.Contains(origin.Position) || bBox.Contains(other.Position))

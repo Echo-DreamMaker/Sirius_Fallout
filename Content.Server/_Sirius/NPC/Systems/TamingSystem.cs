@@ -73,10 +73,11 @@ public sealed class TamingSystem : EntitySystem
 
     private void LoadTameablePreset(TameableComponent component)
     {
-        if (string.IsNullOrEmpty(component.Preset))
+        // #Sirius Change: Preset now uses ProtoId<T> instead of a validated string.
+        if (component.Preset is not { } presetId)
             return;
 
-        if (!_prototypeManager.TryIndex<TameablePresetPrototype>(component.Preset, out var preset))
+        if (!_prototypeManager.TryIndex<TameablePresetPrototype>(presetId, out var preset))
         {
             return;
         }
