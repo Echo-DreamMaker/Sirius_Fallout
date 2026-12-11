@@ -1,13 +1,17 @@
 // Misfits Change - System to play aggro/alert sounds on combat entry, separate from idle ambient sounds
 using Content.Shared._Misfits.Sound;
+using Content.Shared._Sirius.Sound; // Sirius
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Server.NPC.Components;
 using Robust.Server.Audio;
+using Robust.Server.Player; // Sirius
 using Robust.Shared.Audio;
 using Robust.Shared.Collections;
+using Robust.Shared.Network; // Sirius
+using Robust.Shared.Player;  // Sirius
 using Robust.Shared.Random;
 
 namespace Content.Server._Misfits.Sound;
@@ -21,9 +25,11 @@ public sealed class AggroSoundSystem : EntitySystem
 {
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly IPlayerManager _playerManager = default!; // Sirius
 
     // Misfits Fix: only track entities with an active cooldown so Update is O(active) not O(all_NPCs).
     private readonly HashSet<EntityUid> _activeCooldowns = new();
+    private readonly HashSet<NetUserId> _hiddenPlayers = new(); // Sirius
 
     public override void Initialize()
     {
@@ -34,8 +40,17 @@ public sealed class AggroSoundSystem : EntitySystem
         SubscribeLocalEvent<NPCRangedCombatComponent, ComponentInit>(OnRangedCombatStartup);
         // Misfits Fix: clean up when entity is removed so the set doesn't leak stale UIDs.
         SubscribeLocalEvent<AggroSoundComponent, ComponentShutdown>(OnAggroShutdown);
+        SubscribeNetworkEvent<HideAggroIconEvent>(OnHideAggroIcon); // Sirius
     }
-
+    // Sirius-Start
+    private void OnHideAggroIcon(HideAggroIconEvent msg, EntitySessionEventArgs args)
+    {
+        if (msg.Hide)
+            _hiddenPlayers.Add(args.SenderSession.UserId);
+        else
+            _hiddenPlayers.Remove(args.SenderSession.UserId);
+    }
+    // Sirius-End
     private void OnAggroShutdown(EntityUid uid, AggroSoundComponent _, ComponentShutdown args)
     {
         _activeCooldowns.Remove(uid);
@@ -75,8 +90,16 @@ public sealed class AggroSoundSystem : EntitySystem
 
         if (entity.Comp.CooldownRemaining > 0f)
             return;
+        // Sirius-Edit-Start
+        var filter = Filter.Pvs(entity.Owner);
+        foreach (var session in _playerManager.Sessions)
+        {
+            if (_hiddenPlayers.Contains(session.UserId))
+                filter.RemovePlayer(session);
+        }
 
-        _audio.PlayPvs(entity.Comp.Sound, entity.Owner);
+        _audio.PlayEntity(entity.Comp.Sound, filter, entity.Owner, false);
+        // Sirius-Edit-End
         // Pick a random cooldown each play so mobs in a group do not vocalize in sync.
         entity.Comp.CooldownRemaining = _random.NextFloat(entity.Comp.CooldownMin, entity.Comp.CooldownMax);
         // Misfits Fix: register this entity in the active-cooldown set so Update only processes it while hot.

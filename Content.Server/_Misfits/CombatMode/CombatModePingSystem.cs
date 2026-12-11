@@ -5,8 +5,12 @@ using Content.Server.NPC.HTN;
 using Content.Shared.CombatMode;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared._Sirius.Sound; // Sirius
 using Robust.Server.Audio;
+using Robust.Server.Player; // Sirius
 using Robust.Shared.Audio;
+using Robust.Shared.Network; // Sirius
+using Robust.Shared.Player;  // Sirius
 using Robust.Shared.Timing;
 
 namespace Content.Server._Misfits.CombatMode;
@@ -29,6 +33,7 @@ public sealed class CombatModePingSystem : EntitySystem
 {
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IPlayerManager _playerManager = default!; // Sirius
 
     // #Misfits Tweak - Cooldown raised to 10 s for both players and NPCs to reduce audio spam
     // during large engagements; players were previously 3 s which could flood nearby clients.
@@ -43,6 +48,7 @@ public sealed class CombatModePingSystem : EntitySystem
 
     // Per-entity timestamp of when the ping last played, used to enforce the cooldown.
     private readonly Dictionary<EntityUid, TimeSpan> _lastPingTime = new();
+    private readonly HashSet<NetUserId> _hiddenPlayers = new(); // Sirius
 
     // #Misfits Fix - Accumulator for periodic cleanup of stale entries (dead/deleted entities).
     private float _cleanupAccumulator;
@@ -56,12 +62,23 @@ public sealed class CombatModePingSystem : EntitySystem
         // instead of (CombatModeComponent, ToggleCombatActionEvent), which is exclusively owned
         // by SharedCombatModeSystem and cannot have a second subscriber.
         SubscribeLocalEvent<CombatModeComponent, CombatModeActivatedEvent>(OnCombatModeActivated);
+        SubscribeNetworkEvent<HideAggroIconEvent>(OnHideAggroIcon); // Sirius
     }
 
+    // Sirius-Start
+    private void OnHideAggroIcon(HideAggroIconEvent msg, EntitySessionEventArgs args)
+    {
+        if (msg.Hide)
+            _hiddenPlayers.Add(args.SenderSession.UserId);
+        else
+            _hiddenPlayers.Remove(args.SenderSession.UserId);
+    }
+    // Sirius-End
     public override void Shutdown()
     {
         base.Shutdown();
         _lastPingTime.Clear();
+        _hiddenPlayers.Clear(); // Sirius
     }
 
     // #Misfits Fix - Periodically prune entries for entities that no longer exist.
@@ -108,11 +125,20 @@ public sealed class CombatModePingSystem : EntitySystem
             return;
 
         _lastPingTime[uid] = now;
-
+        // Sirius-Start
+        var filter = Filter.Pvs(uid);
+        foreach (var session in _playerManager.Sessions)
+        {
+            if (_hiddenPlayers.Contains(session.UserId))
+                filter.RemovePlayer(session);
+        }
+        // Sirius-End
         // Play positional ping audible within local/voice range (~10 tiles).
-        _audio.PlayPvs(
+        _audio.PlayEntity(
             new SoundPathSpecifier(PingSound),
+            filter, // Sirius
             uid,
+            false, // Sirius
             AudioParams.Default.WithMaxDistance(PingMaxDistance));
     }
 }
