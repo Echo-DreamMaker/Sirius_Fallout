@@ -140,8 +140,7 @@ namespace Content.Client.Input
             aghost.AddFunction(ContentKeyFunctions.ReleasePulledObject);
 
             // #Sirius Add: multi-entity mapping copy/paste for admin ghosts in sandbox mode.
-            aghost.AddFunction(ContentKeyFunctions.MappingSelection);
-            aghost.AddFunction(ContentKeyFunctions.MappingCopy);
+            aghost.AddFunction(ContentKeyFunctions.MappingCopy); // #Sirius Fix: selection uses its button only
             aghost.AddFunction(ContentKeyFunctions.MappingPaste);
 
             var ghost = contexts.New("ghost", "human");

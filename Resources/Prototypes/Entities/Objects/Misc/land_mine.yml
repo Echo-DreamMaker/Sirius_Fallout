@@ -54,6 +54,8 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: LandMine
+    # #Sirius Fix: mines are armed by default (mapped/spawned). Specific variants can override.
+    armed: true
     sound:
         path: /Audio/Effects/beep_landmine.ogg
         params:
@@ -90,29 +92,24 @@
 # Misfits Tweak - modular mine; added ambient beep and Item component.
 - type: entity
   name: modular mine
-  description: This bad boy could be packing any number of dangers. Or a bike horn. Armed mines emit a soft beep.
+  description: This bad boy could be packing any number of dangers. Or a bike horn. # #Sirius Fix: removed constant armed beep.
   parent: BaseLandMine
   id: LandMineModular
   components:
+  - type: LandMine
+    armed: false # #Sirius Fix: modular mine starts unarmed until assembled/armed intentionally.
+  # Misfits Add - item so it can be carried when disarmed
+  - type: Item
+    size: Normal
   - type: PayloadCase
   - type: Construction
     graph: ModularMineGraph
     node: emptyCase
-  # Misfits Add - beep when armed; enabled toggled by LandMineSystem
-  - type: AmbientSound
-    enabled: false
-    volume: -6
-    range: 5
-    sound:
-      path: /Audio/Effects/beep_landmine.ogg
-  # Misfits Add - item so it can be carried when disarmed
-  - type: Item
-    size: Normal
 
 # Misfits Tweak - "explosive mine" keeps its name; ~4-tile blast radius. Added ambient beep when armed.
 - type: entity
   name: explosive mine
-  description: A powerful charge capable of leveling structures within a 4-tile radius. Armed mines emit a soft beep.
+  description: A powerful charge capable of leveling structures within a 4-tile radius. # #Sirius Fix: removed constant armed beep.
   parent: BaseLandMine
   id: LandMineExplosive
   components:
@@ -123,13 +120,6 @@
     intensitySlope: 3
     totalIntensity: 120 # about a ~4 tile radius
     canCreateVacuum: false
-  # Misfits Add - beep when armed; enabled toggled by LandMineSystem
-  - type: AmbientSound
-    enabled: false
-    volume: -6
-    range: 5
-    sound:
-      path: /Audio/Effects/beep_landmine.ogg
   # Misfits Add - item so it can be carried when disarmed
   - type: Item
     size: Normal

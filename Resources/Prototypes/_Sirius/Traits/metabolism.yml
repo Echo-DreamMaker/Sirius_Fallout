@@ -1,4 +1,5 @@
 # #Sirius Add: metabolism-related perks.
+# #Sirius Change: super-mutant metabolism perks merged into main perks (species-specific values).
 
 - type: trait
   id: SiriusEconomer
@@ -14,15 +15,24 @@
         - Human
         - Ghoul
         - GhoulGlowing
+        - SuperMutant
   functions:
-    - !type:TraitReplaceComponent
-      components:
+    - !type:TraitReplaceComponentBySpecies
+      defaultComponents:
         - type: Hunger
           actualDecayRate: 0.0044
           baseDecayRate: 0.0044
         - type: Thirst
           actualDecayRate: 0.0555
           baseDecayRate: 0.0555
+      speciesComponents:
+        SuperMutant:
+          - type: Hunger
+            actualDecayRate: 0.0129
+            baseDecayRate: 0.0129
+          - type: Thirst
+            actualDecayRate: 0.08
+            baseDecayRate: 0.08
 
 - type: trait
   id: SiriusEatAndDrinkLover
@@ -38,20 +48,31 @@
         - Human
         - Ghoul
         - GhoulGlowing
+        - SuperMutant
   functions:
-    - !type:TraitReplaceComponent
-      components:
+    - !type:TraitReplaceComponentBySpecies
+      defaultComponents:
         - type: Hunger
           actualDecayRate: 0.0088
           baseDecayRate: 0.0088
         - type: Thirst
           actualDecayRate: 0.11
           baseDecayRate: 0.11
+      speciesComponents:
+        SuperMutant:
+          - type: Hunger
+            actualDecayRate: 0.0255
+            baseDecayRate: 0.0255
+          - type: Thirst
+            actualDecayRate: 0.16
+            baseDecayRate: 0.16
 
+# #Sirius Change: legacy IDs kept hidden for profile compatibility; not selectable as extra perks.
 - type: trait
   id: SiriusEconomerSuperMutant
   category: Physical
   points: -3
+  hidden: true
   requirements:
     - !type:CharacterTraitRequirement
       inverted: true
@@ -74,6 +95,7 @@
   id: SiriusEatAndDrinkLoverSuperMutant
   category: Physical
   points: 4
+  hidden: true
   requirements:
     - !type:CharacterTraitRequirement
       inverted: true

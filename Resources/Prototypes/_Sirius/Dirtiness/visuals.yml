@@ -1,0 +1,36 @@
+# #Sirius Add: hidden child entities that draw the cleanliness and soap lather visuals over a mob.
+# They are spawned by SiriusDirtyVisualsSystem and framed client-side by SiriusDirtyVisualSystem.
+
+- type: entity
+  id: SiriusDirtOverlay
+  name: dirt overlay
+  description: A hidden helper entity that draws dirt on a character.
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    sprite: _Sirius/Mobs/Dirt/sirius_dirt.rsi
+    state: dirt4
+    drawdepth: OverMobs
+    noRot: true
+  - type: SiriusDirtOverlay
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: SiriusSoapOverlay
+  name: soap lather overlay
+  description: A hidden helper entity that draws soap lather on a character.
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    sprite: _Sirius/Mobs/Dirt/sirius_soap.rsi
+    state: soap
+    drawdepth: OverMobs
+    noRot: true
+  - type: SiriusSoapOverlay
+  - type: Tag
+    tags:
+    - HideContextMenu

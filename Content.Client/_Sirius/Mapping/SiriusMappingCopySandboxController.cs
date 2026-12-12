@@ -75,11 +75,7 @@ public sealed class SiriusMappingCopySandboxController : UIController, IOnStateC
         _overlay.AddOverlay(_selectionOverlay);
 
         CommandBinds.Builder
-            .BindBefore(
-                ContentKeyFunctions.MappingSelection,
-                new PointerInputCmdHandler(HandleSelectionPlace, ignoreUp: false, outsidePrediction: true),
-                typeof(SharedInteractionSystem),
-                typeof(PlacementManager))
+            // #Sirius Fix: selection is activated by its button; do not intercept the separate MappingSelection hotkey.
             // With the selection button active, ordinary LMB uses selection instead of placing / interacting.
             .BindBefore(
                 EngineKeyFunctions.EditorPlaceObject,
@@ -260,7 +256,7 @@ public sealed class SiriusMappingCopySandboxController : UIController, IOnStateC
         if (_selectionButton != null)
         {
             _selectionButton.Text = Loc.GetString("mapping-selection");
-            _selectionButton.ToolTip = Loc.GetString("mapping-selection-tooltip", ("key", GetKeyName(ContentKeyFunctions.MappingSelection)));
+            _selectionButton.ToolTip = Loc.GetString("mapping-selection-button-tooltip"); // #Sirius Fix: no separate mouse hotkey
         }
 
         if (_copyButton != null)
@@ -334,13 +330,8 @@ public sealed class SiriusMappingCopySandboxController : UIController, IOnStateC
         if (_selectionMode)
         {
             _placement.Clear();
-            SetStatus(Loc.GetString("mapping-selection-mode", ("key", GetKeyName(ContentKeyFunctions.MappingSelection))));
+            SetStatus(Loc.GetString("mapping-selection-mode", ("key", GetKeyName(EngineKeyFunctions.EditorPlaceObject)))); // #Sirius Fix
         }
-    }
-
-    private bool HandleSelectionPlace(in PointerInputCmdArgs args)
-    {
-        return HandleSelectionDrag(args);
     }
 
     private bool HandleSelectionPlaceActive(in PointerInputCmdArgs args)

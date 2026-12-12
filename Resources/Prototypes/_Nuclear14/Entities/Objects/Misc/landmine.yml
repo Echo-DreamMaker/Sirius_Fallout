@@ -1,6 +1,6 @@
 - type: entity
   name: anti-personnel mine
-  description: A small pressure-activated blast mine. Lethal to unprotected personnel within 2 tiles. Armed mines emit a soft beep. Handle with extreme care. #Misfits Tweak - renamed and updated description to reflect blast radius
+  description: A small pressure-activated blast mine. Lethal to unprotected personnel within 2 tiles. Handle with extreme care. #Misfits Tweak - renamed and updated description to reflect blast radius #Sirius Fix: removed constant armed beep.
   parent: BaseLandMine
   id: N14LandMine
   placement:
@@ -22,14 +22,18 @@
     totalIntensity: 15
     maxTileBreak: 0
     canCreateVacuum: false
-  # Misfits Add - beep when armed; enabled toggled by LandMineSystem
-  - type: AmbientSound
-    enabled: false
-    volume: -6
-    range: 5
-    sound:
-      path: /Audio/Effects/beep_landmine.ogg
   - type: PointLight # Forge-Change removed tile glow.
     color: "#FE321099"
     radius: 1.3
     energy: 0.5
+
+# #Sirius Fix: disarmed variant for mapping/admin use; regular mines are armed by default.
+- type: entity
+  name: anti-personnel mine
+  suffix: Disarmed
+  description: A small pressure-activated blast mine. Lethal to unprotected personnel within 2 tiles. This one is not armed.
+  parent: N14LandMine
+  id: N14LandMineDisarmed
+  components:
+  - type: LandMine
+    armed: false

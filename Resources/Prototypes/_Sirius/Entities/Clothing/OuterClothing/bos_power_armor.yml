@@ -10,6 +10,9 @@
   - type: ToggleableClothing
     clothingPrototypes:
       head: SiriusBoSPowerArmorT45Helmet
+      gloves: N14ClothingPAGauntlets
+      shoes: N14ClothingPABoots
+      back: N14ClothingPowerSystemsBack
 
 - type: entity
   parent: N14ClothingOuterPowerArmorT51
@@ -22,6 +25,9 @@
   - type: ToggleableClothing
     clothingPrototypes:
       head: SiriusBoSPowerArmorT51Helmet
+      gloves: N14ClothingPAGauntlets
+      shoes: N14ClothingPABoots
+      back: N14ClothingPowerSystemsBack
 
 - type: entity
   parent: N14ClothingOuterPowerArmorT60BOS
@@ -34,3 +40,6 @@
   - type: ToggleableClothing
     clothingPrototypes:
       head: SiriusBoSPowerArmorT60Helmet
+      gloves: N14ClothingPAGauntlets
+      shoes: N14ClothingPABoots
+      back: N14ClothingPowerSystemsBack

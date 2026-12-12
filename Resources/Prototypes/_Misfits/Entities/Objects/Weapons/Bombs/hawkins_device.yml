@@ -18,6 +18,7 @@
     size: Normal
     sprite: _Misfits/Objects/Devices/hawkins_device.rsi
   - type: LandMine
+    armed: false # #Sirius Fix: keep Hawkins manual-arming flow; BaseLandMine defaults mines to armed.
     allowUnanchoredArming: true
     heavyTargetsOnly: true
     sound:

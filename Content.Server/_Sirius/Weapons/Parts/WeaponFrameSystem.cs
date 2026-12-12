@@ -76,8 +76,10 @@ public sealed class WeaponFrameSystem : EntitySystem
         if (!_container.TryGetContainer(uid, CraftMagazine, out var staged) ||
             staged.ContainedEntities.Count == 0)
         {
-            // Nothing was staged: an admin-spawned weapon or an internal-magazine
-            // rifle keeps the magazine and chambered round its prototype spawns.
+            // Nothing was staged: leave prototype ammo alone. Construction-built
+            // internal-magazine weapons receive ClearBallisticAmmo; admin-spawned
+            // weapons do not. Detachable magazines are handled when staged.
+            // #Sirius Fix
             return;
         }
 
