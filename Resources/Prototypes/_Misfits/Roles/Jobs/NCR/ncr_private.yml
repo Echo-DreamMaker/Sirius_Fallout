@@ -17,7 +17,9 @@
       - Nightkin #Sirius Add: роль доступна для супермутантов
       - Human
       - Ghoul
-    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterDepartmentTimeRequirement
+      department: NCR
+      min: 1800 # 0.5 hours
     - !type:CharacterOverallTimeRequirement
       min: 3600 # 1 hour
   startingGear: NCRSoldierGear
