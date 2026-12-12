@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "By Rozy_Cosmic for Sirius Fallout",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "dirt1",
+      "directions": 4
+    },
+    {
+      "name": "dirt2",
+      "directions": 4
+    },
+    {
+      "name": "dirt3",
+      "directions": 4
+    },
+    {
+      "name": "dirt4",
+      "directions": 4
+    }
+  ]
+}

@@ -36,7 +36,6 @@ namespace Content.Server.Sandbox
         [Dependency] private readonly GameTicker _ticker = default!;
         [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
         [Dependency] private readonly IAdminLogManager _adminLogs = default!;
-        [Dependency] private readonly IEntityManager _entities = default!;
 
         private bool _isSandboxEnabled;
 
@@ -63,8 +62,7 @@ namespace Content.Server.Sandbox
 
             _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
-            // #Sirius Change: strict server-side placement. Sandbox no longer lets every player
-            // spawn; placement must come from an admin with SPAWN and from the AdminObserver ghost.
+            // #Sirius Fix: revert admin-ghost-only placement; admins with SPAWN may place anywhere.
             _placementManager.AllowPlacementFunc = placement =>
             {
                 var channel = placement.MsgChannel;
@@ -73,12 +71,6 @@ namespace Content.Server.Sandbox
                 if (!_conGroupController.CanAdminPlace(player))
                 {
                     LogBlockedPlacement(player, placement, "missing ADMIN+SPAWN");
-                    return false;
-                }
-
-                if (!IsAdminGhost(player))
-                {
-                    LogBlockedPlacement(player, placement, "not in AdminObserver");
                     return false;
                 }
 
@@ -92,9 +84,6 @@ namespace Content.Server.Sandbox
             _placementManager.AllowPlacementFunc = null;
             _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
         }
-
-        // #Sirius Change: admin ghost == AdminObserver prototype on an attached, valid entity.
-        private bool IsAdminGhost(ICommonSession player) => SiriusDangerousCommands.IsAdminGhost(player, _entities);
 
         private void LogBlockedPlacement(ICommonSession player, MsgPlacement placement, string reason)
         {

@@ -13,6 +13,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mood;
 using Content.Shared.Traits;
+using Robust.Client.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
@@ -113,6 +114,109 @@ public sealed class SiriusDirtyTests
                 Assert.That(entities.HasComponent<SiriusWashedComponent>(uid), Is.True);
                 Assert.That(comp.Cleanliness, Is.GreaterThan(3.5f));
                 Assert.That(comp.Cleanliness, Is.LessThan(4.5f));
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task DirtAndSoapOverlaysFollowState()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var testMap = await pair.CreateTestMap();
+
+        var serverEnts = server.ResolveDependency<IEntityManager>();
+        var clientEnts = client.ResolveDependency<IEntityManager>();
+        var dirty = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<SiriusDirtySystem>();
+
+        EntityUid mob = default;
+        var dirtOverlay = default(EntityUid);
+
+        await server.WaitAssertion(() =>
+        {
+            mob = serverEnts.SpawnEntity("MobHuman", testMap.MapCoords);
+            var comp = serverEnts.EnsureComponent<SiriusDirtyComponent>(mob);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(comp.DirtOverlay, Is.Not.Null, "A dirty mob must get a dirt overlay child");
+                Assert.That(comp.DirtOverlay is { } overlay &&
+                            serverEnts.HasComponent<SiriusDirtOverlayComponent>(overlay), Is.True);
+                Assert.That(comp.SoapOverlay, Is.Null, "No lather before soap is used");
+            });
+
+            dirtOverlay = comp.DirtOverlay!.Value;
+            Assert.That(serverEnts.GetComponent<TransformComponent>(dirtOverlay).ParentUid, Is.EqualTo(mob));
+        });
+
+        // Animal is the filthiest state and uses the heaviest dirt sprite.
+        await server.WaitAssertion(() =>
+        {
+            var comp = serverEnts.GetComponent<SiriusDirtyComponent>(mob);
+            comp.Cleanliness = 0f;
+            comp.Accumulator = 1f;
+        });
+
+        await pair.RunTicksSync(10);
+
+        await client.WaitAssertion(() =>
+        {
+            var clientMob = clientEnts.GetEntity(serverEnts.GetNetEntity(mob));
+            var clientOverlay = clientEnts.GetEntity(serverEnts.GetNetEntity(dirtOverlay));
+            var sprite = clientEnts.GetComponent<SpriteComponent>(clientOverlay);
+            var parentSprite = clientEnts.GetComponent<SpriteComponent>(clientMob);
+            var sprites = client.System<SpriteSystem>();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(sprite.Visible, Is.True);
+                Assert.That(sprites.LayerGetRsiState((clientOverlay, sprite), 0).Name, Is.EqualTo("dirt4"));
+                Assert.That(sprite.Scale, Is.EqualTo(parentSprite.Scale));
+            });
+        });
+
+        // RelativelyClean and above should hide the overlay completely.
+        await server.WaitAssertion(() =>
+        {
+            var comp = serverEnts.GetComponent<SiriusDirtyComponent>(mob);
+            comp.Cleanliness = 40f;
+            comp.Accumulator = 1f;
+        });
+
+        await pair.RunTicksSync(10);
+
+        await client.WaitAssertion(() =>
+        {
+            var clientOverlay = clientEnts.GetEntity(serverEnts.GetNetEntity(dirtOverlay));
+            var sprite = clientEnts.GetComponent<SpriteComponent>(clientOverlay);
+            Assert.That(sprite.Visible, Is.False);
+        });
+
+        // Soap lather gets its own child and disappears when the dirt component is gone.
+        await server.WaitAssertion(() =>
+        {
+            dirty.ApplyWashed(mob, 2f, 35f, TimeSpan.FromSeconds(5));
+            var comp = serverEnts.GetComponent<SiriusDirtyComponent>(mob);
+            Assert.That(comp.SoapOverlay is { } soap &&
+                        serverEnts.HasComponent<SiriusSoapOverlayComponent>(soap), Is.True);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            serverEnts.RemoveComponent<SiriusDirtyComponent>(mob);
+        });
+
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(serverEnts.Deleted(dirtOverlay), Is.True);
+                Assert.That(serverEnts.HasComponent<SiriusDirtyComponent>(mob), Is.False);
             });
         });
 

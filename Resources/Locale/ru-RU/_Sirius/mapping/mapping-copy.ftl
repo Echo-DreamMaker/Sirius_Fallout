@@ -2,6 +2,8 @@
 
 mapping-selection = Выделение
 mapping-selection-tooltip = Выделить несколько объектов ({$key}); ЛКМ при активной кнопке
+#Sirius Fix
+mapping-selection-button-tooltip = Выделить несколько объектов; при активной кнопке растяните рамку ЛКМ
 mapping-copy = Копировать
 mapping-copy-tooltip = Скопировать выделенные объекты ({$key})
 mapping-paste = Вставить

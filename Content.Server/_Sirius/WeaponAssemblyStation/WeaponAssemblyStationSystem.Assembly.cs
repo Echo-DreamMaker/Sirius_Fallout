@@ -9,6 +9,7 @@
 // makes the laser frames (whose first slot is "optics" and whose frame-level
 // part is a "drive") land in the same visible slots as rifles.
 using System.Diagnostics.CodeAnalysis;
+using Content.Server._Sirius.Construction.Completions;
 using Content.Server._Sirius.Weapons.Parts;
 using Content.Server.Construction.Components;
 using Content.Shared.Chemistry.Components;
@@ -286,6 +287,10 @@ public sealed partial class WeaponAssemblyStationSystem
 
         var weapon = Spawn(recipe.Result, Transform(uid).Coordinates);
 
+        // #Sirius Fix: construction-spawned weapons may inherit a full internal magazine;
+        // every assembled weapon starts empty, just like its chambered round.
+        new ClearBallisticAmmo().PerformAction(weapon, user, EntityManager);
+
         // A directly spawned weapon is filled with a fresh set of parts and a
         // chambered round; the build takes the seated parts instead.
         foreach (var name in craftContainers)
@@ -438,9 +443,22 @@ public sealed partial class WeaponAssemblyStationSystem
             }
         }
 
-        // Loose ammunition of an internal magazine is not a part either.
+        // Loose ammunition of an internal magazine is not a part either. Round
+        // counts which have not materialized into entities are converted to real
+        // cartridges first, so disassembly returns every loaded round.
         if (TryComp<BallisticAmmoProviderComponent>(weapon, out var ammo))
+        {
+            var unspawnedCount = ammo.UnspawnedCount;
+            ammo.UnspawnedCount = 0; // #Sirius Fix
+
+            if (unspawnedCount > 0 && ammo.Proto is { } ammoProto)
+            {
+                for (var i = 0; i < unspawnedCount; i++)
+                    Spawn(ammoProto, destination);
+            }
+
             _container.EmptyContainer(ammo.Container, destination: destination);
+        }
     }
 
     private void MoveToStationSlot(WeaponAssemblyStationComponent comp, string slotId, BaseContainer source, EntityUid item)

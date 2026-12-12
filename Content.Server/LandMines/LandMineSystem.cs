@@ -42,6 +42,7 @@ public sealed class LandMineSystem : EntitySystem
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<LandMineComponent, ComponentStartup>(OnStartup); // #Sirius Fix: sync armed visuals/state for spawned and mapped mines
         SubscribeLocalEvent<LandMineComponent, StepTriggeredOnEvent>(HandleStepOnTriggered);
         SubscribeLocalEvent<LandMineComponent, StepTriggeredOffEvent>(HandleStepOffTriggered);
         SubscribeLocalEvent<LandMineComponent, StepTriggerAttemptEvent>(HandleStepTriggerAttempt);
@@ -58,6 +59,16 @@ public sealed class LandMineSystem : EntitySystem
         // #Misfits Add - PA wearers suppress ordinary collision displacement, which can prevent
         // StepTrigger from observing them. Check Hawkins-type mines when the wearer moves instead.
         SubscribeLocalEvent<PowerArmorWornComponent, MoveEvent>(HandlePowerArmorMove);
+    }
+
+    // #Sirius Fix: apply initial armed state so pre-armed prototypes/maps don't stay visually disarmed.
+    private void OnStartup(EntityUid uid, LandMineComponent component, ComponentStartup args)
+    {
+        if (TryComp<AmbientSoundComponent>(uid, out _))
+            _ambientSound.SetAmbience(uid, component.Armed);
+
+        if (TryComp<AppearanceComponent>(uid, out var appearance))
+            _appearance.SetData(uid, LandMineVisuals.Armed, component.Armed, appearance);
     }
 
     private void HandleStepOnTriggered(EntityUid uid, LandMineComponent component, ref StepTriggeredOnEvent args)

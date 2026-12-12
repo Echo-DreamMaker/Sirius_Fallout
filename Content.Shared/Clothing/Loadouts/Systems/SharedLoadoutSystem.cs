@@ -222,8 +222,22 @@ public sealed class SharedLoadoutSystem : EntitySystem
                 }
 
                 // Equip the loadout
-                if (!_inventory.TryEquip(uid, item, slot, true, !string.IsNullOrEmpty(slot), true))
+                // #Sirius Fix: if a clothing item has no free equipment slot, don't let TryEquip
+                // auto-pick an occupied slot (can displace gear / fail unpredictably). Send it to
+                // server fallback so it can be stashed in storage or placed in hands.
+                if (!string.IsNullOrEmpty(slot))
+                {
+                    if (!_inventory.TryEquip(uid, item, slot, true, true, true))
+                        failedLoadouts.Add(item);
+                }
+                else if (EntityManager.TryGetComponent<ClothingComponent>(item, out _))
+                {
                     failedLoadouts.Add(item);
+                }
+                else if (!_inventory.TryEquip(uid, item, slot, true, false, true))
+                {
+                    failedLoadouts.Add(item);
+                }
 
                 i++;
             }

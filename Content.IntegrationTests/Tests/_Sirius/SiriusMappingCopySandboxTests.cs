@@ -75,13 +75,11 @@ public sealed class SiriusMappingCopySandboxTests
         await client.WaitAssertion(() =>
         {
             var context = input.Contexts.GetContext("aghost");
-            Assert.That(context.FunctionExistsHierarchy(ContentKeyFunctions.MappingSelection), Is.True);
-            Assert.That(context.FunctionExistsHierarchy(ContentKeyFunctions.MappingCopy), Is.True);
+            Assert.That(context.FunctionExistsHierarchy(ContentKeyFunctions.MappingCopy), Is.True); // #Sirius Fix
             Assert.That(context.FunctionExistsHierarchy(ContentKeyFunctions.MappingPaste), Is.True);
 
-            Assert.That(input.TryGetKeyBinding(ContentKeyFunctions.MappingSelection, out var selection), Is.True);
-            Assert.That(selection.BaseKey, Is.EqualTo(Robust.Client.Input.Keyboard.Key.MouseLeft));
-            Assert.That(selection.Mod1, Is.EqualTo(Robust.Client.Input.Keyboard.Key.Control));
+            Assert.That(context.FunctionExistsHierarchy("MappingSelection"), Is.False);
+            Assert.That(input.TryGetKeyBinding("MappingSelection", out _), Is.False);
         });
 
         await pair.CleanReturnAsync();

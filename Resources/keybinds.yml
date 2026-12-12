@@ -645,11 +645,7 @@ binds:
   type: State
   key: MouseRight
   canFocus: true
-- function: MappingSelection #Sirius Add
-  type: State
-  key: MouseLeft
-  canFocus: true
-  mod1: Control
+#Sirius Fix: multi-select is activated by its button, not a separate Ctrl+mouse hotkey.
 # Misfits Add Start - RMC holster keybinds
 - function: CMHolsterPrimary
   type: State

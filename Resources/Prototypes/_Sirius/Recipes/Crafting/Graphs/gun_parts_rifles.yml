@@ -4311,6 +4311,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_recoil_762_heavy
       entity: IncompleteN14WeaponPartFrameTribal
       edges:
@@ -4348,6 +4350,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_recoil_762_standard
       entity: IncompleteN14WeaponPartFrameTribal
       edges:
@@ -4373,6 +4377,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_recoil_762_standard
           steps:
             - tool: Prying
@@ -4390,6 +4396,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_recoil_762_heavy
           steps:
             - tool: Prying
@@ -4574,6 +4582,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_lever_308_long
       entity: IncompleteN14WeaponPartFrameLever
       edges:
@@ -4611,11 +4621,15 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponSniper44LeverShortCarbine
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_lever_44_standard
       entity: IncompleteN14WeaponPartFrameLever
       edges:
@@ -4653,6 +4667,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_lever_4570_standard
       entity: IncompleteN14WeaponPartFrameLever
       edges:
@@ -4678,6 +4694,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_lever_308_long
           steps:
             - tool: Prying
@@ -4695,6 +4713,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_lever_44_standard
           steps:
             - tool: Prying
@@ -4712,6 +4732,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_lever_4570_standard
           steps:
             - tool: Prying
@@ -6146,6 +6168,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6163,6 +6187,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6180,6 +6206,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6197,6 +6225,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6214,6 +6244,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_target
           steps:
             - tool: Prying
@@ -6231,6 +6263,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_target
           steps:
             - tool: Prying
@@ -6248,6 +6282,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_heavy
           steps:
             - tool: Prying
@@ -6265,6 +6301,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_heavy
           steps:
             - tool: Prying
@@ -6282,6 +6320,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6299,6 +6339,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_target
           steps:
             - tool: Prying
@@ -6316,6 +6358,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6333,6 +6377,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_target
           steps:
             - tool: Prying
@@ -6350,6 +6396,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_heavy
           steps:
             - tool: Prying
@@ -6367,6 +6415,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6384,6 +6434,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_target
           steps:
             - tool: Prying
@@ -6401,6 +6453,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -6418,6 +6472,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer_heavy
           steps:
             - tool: Prying
@@ -6435,6 +6491,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_revolver_hammer
           steps:
             - tool: Prying
@@ -7776,21 +7834,29 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunSawedOffNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunBoomstickNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunBloodyStickNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_shotgun_breech_12g_standard
       entity: IncompleteN14WeaponPartFrameShotgunClassic
       edges:
@@ -7828,6 +7894,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_shotgun_breech_20g_standard
       entity: IncompleteN14WeaponPartFrameShotgunClassic
       edges:
@@ -7897,6 +7965,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_shotgun_lever_20g_standard
       entity: IncompleteN14WeaponPartFrameShotgunClassic
       edges:
@@ -7980,21 +8050,29 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunTrenchNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunNeosteadNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunShort
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_shotgun_recoil_12g_standard
       entity: IncompleteN14WeaponPartFrameShotgunClassic
       edges:
@@ -8020,6 +8098,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_recoil_12g_standard
           steps:
             - tool: Prying
@@ -8037,6 +8117,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_breech_12g_standard
           steps:
             - tool: Prying
@@ -8054,6 +8136,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_breech_12g_standard
           steps:
             - tool: Prying
@@ -8071,6 +8155,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_breech_12g_standard
           steps:
             - tool: Prying
@@ -8088,6 +8174,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_breech_12g_standard
           steps:
             - tool: Prying
@@ -8105,6 +8193,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_recoil_12g_standard
           steps:
             - tool: Prying
@@ -8122,6 +8212,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_recoil_12g_standard
           steps:
             - tool: Prying
@@ -8139,6 +8231,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_breech_20g_standard
           steps:
             - tool: Prying
@@ -8156,6 +8250,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_lever_20g_standard
           steps:
             - tool: Prying
@@ -8591,16 +8687,22 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunChineseNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponShotgunCanadianNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_shotgun_recoil_12g_standard
       entity: IncompleteN14WeaponPartFrameShotgunModern
       edges:
@@ -8688,6 +8790,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_recoil_12g_standard
           steps:
             - tool: Prying
@@ -8705,6 +8809,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_recoil_12g_standard
           steps:
             - tool: Prying
@@ -8722,6 +8828,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_shotgun_recoil_12g_standard
           steps:
             - tool: Prying
@@ -9133,16 +9241,22 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponSniper308CanadianNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponSniper308RossNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_action_308_sniper
       entity: IncompleteN14WeaponPartFrameSniper
       edges:
@@ -9187,6 +9301,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponRifle308SniperRifleNoStock
           steps:
             - tag: N14Magazine308RifleSnipers
@@ -9233,6 +9349,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_action_4570_advanced
       entity: IncompleteN14WeaponPartFrameSniper
       edges:
@@ -9270,6 +9388,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_action_4570_standard
       entity: IncompleteN14WeaponPartFrameSniper
       edges:
@@ -9307,6 +9427,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_action_50_standard
       entity: IncompleteN14WeaponPartFrameSniper
       edges:
@@ -9358,16 +9480,22 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponSniperRatslayerNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponRifle556M1CarbineNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_action_556_sniper
       entity: IncompleteN14WeaponPartFrameSniper
       edges:
@@ -9405,6 +9533,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_action_762_sniper
       entity: IncompleteN14WeaponPartFrameSniper
       edges:
@@ -9481,11 +9611,15 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: done_N14WeaponSniperPacienciaNoStock
           steps:
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-final-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
     - node: seat_grip_lever_4570_standard
       entity: IncompleteN14WeaponPartFrameSniper
       edges:
@@ -9511,6 +9645,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_308_sniper
           steps:
             - tool: Prying
@@ -9528,6 +9664,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_308_sniper_heavy
           steps:
             - tool: Prying
@@ -9545,6 +9683,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_308_sniper
           steps:
             - tool: Prying
@@ -9562,6 +9702,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_308_sniper
           steps:
             - tool: Prying
@@ -9600,6 +9742,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_556_sniper
           steps:
             - tool: Prying
@@ -9617,6 +9761,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_556_sniper
           steps:
             - tool: Prying
@@ -9634,6 +9780,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_556_sniper
           steps:
             - tool: Prying
@@ -9651,6 +9799,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_4570_standard
           steps:
             - tool: Prying
@@ -9668,6 +9818,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_4570_advanced
           steps:
             - tool: Prying
@@ -9685,6 +9837,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_lever_4570_standard
           steps:
             - tool: Prying
@@ -9702,6 +9856,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_lever_4570_standard
           steps:
             - tool: Prying
@@ -9719,6 +9875,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_762_sniper
           steps:
             - tool: Prying
@@ -9736,6 +9894,8 @@
             - tool: Screwing
               doAfter: 2
               examine: misfits-weapon-step-stock-assemble
+              completed:
+                - !type:ClearBallisticAmmo #Sirius Fix
         - to: sec_grip_action_50_standard
           steps:
             - tool: Prying

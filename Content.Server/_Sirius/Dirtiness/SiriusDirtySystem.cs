@@ -60,6 +60,7 @@ public sealed class SiriusDirtySystem : EntitySystem
     [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly SharedSpecialSystem _special = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private readonly SiriusDirtyVisualsSystem _visuals = default!;
 
     private enum WaterKind : byte
     {
@@ -89,6 +90,7 @@ public sealed class SiriusDirtySystem : EntitySystem
         ApplyCharisma(ent);
         ApplySmellMood(ent, self: true, ent.Comp.State);
         Dirty(ent.Owner, ent.Comp);
+        _visuals.EnsureDirtOverlay(ent);
     }
 
     public override void Update(float frameTime)

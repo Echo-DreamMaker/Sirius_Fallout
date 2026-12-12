@@ -53,7 +53,8 @@ public static class SiriusDirtySpecies
 }
 
 // #Sirius Add: central component of the dirtiness mechanic. 0 = filthy, 40 = fragrant.
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+// raiseAfterAutoHandleState lets the client repaint the dirt overlay as soon as the state arrives.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true)]
 public sealed partial class SiriusDirtyComponent : Component
 {
     [ViewVariables(VVAccess.ReadWrite)]
@@ -127,4 +128,11 @@ public sealed partial class SiriusDirtyComponent : Component
 
     [ViewVariables]
     public SiriusDirtyState LastSmellSourceState;
+
+    // #Sirius Add: runtime child entities that draw the dirt and lather overlays. Server-side only.
+    [ViewVariables]
+    public EntityUid? DirtOverlay;
+
+    [ViewVariables]
+    public EntityUid? SoapOverlay;
 }

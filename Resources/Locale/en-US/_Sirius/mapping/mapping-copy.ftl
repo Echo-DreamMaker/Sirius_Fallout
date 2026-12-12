@@ -2,6 +2,8 @@
 
 mapping-selection = Select
 mapping-selection-tooltip = Select multiple entities ({$key}); LMB when active
+#Sirius Fix
+mapping-selection-button-tooltip = Select multiple entities; drag a rectangle with LMB when active
 mapping-copy = Copy
 mapping-copy-tooltip = Copy the selected entities ({$key})
 mapping-paste = Paste
