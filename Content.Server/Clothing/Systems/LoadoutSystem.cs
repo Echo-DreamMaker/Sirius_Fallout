@@ -98,14 +98,23 @@ public sealed class LoadoutSystem : EntitySystem
             if (!Exists(loadout) || Deleted(loadout))
                 continue;
 
+            // Sirius Fix: если слот экипировки занят (например два предмета на BACK),
+            // сначала пробуем убрать предмет в хранилище, потом в руки, и только потом удаляем.
             if (TryStashInWornStorage(uid, loadout))
                 continue;
 
             if (_hands.TryPickupAnyHand(uid, loadout, checkActionBlocker: false, animate: false))
                 continue;
 
+            // Sirius Fix: не теряем предмет молча — оставляем у ног игрока.
             if (deleteFailed)
+            {
                 EntityManager.QueueDeleteEntity(loadout);
+                continue;
+            }
+
+            _sawmill.Warning($"Loadout item {ToPrettyString(loadout)} could not be equipped/stored/held for {ToPrettyString(uid)}; dropping at feet.");
+            _xform.DropNextTo(loadout, uid);
         }
 
         // Применение дополнительных свойств к успешно экипированным предметам
@@ -164,22 +173,42 @@ public sealed class LoadoutSystem : EntitySystem
         if (!EntityManager.TryGetComponent<ItemComponent>(loadout, out var itemComp))
             return false;
 
-        foreach (var slotName in FallbackStorageSlots)
+        // Sirius Fix: пробуем все доступные storage-контейнеры на экипировке, а не только 3 слота.
+        if (_inventory.TryGetSlots(wearer, out var slots))
         {
-            if (!_inventory.TryGetSlotEntity(wearer, slotName, out var slotEnt))
-                continue;
+            var slotNames = new HashSet<string>(FallbackStorageSlots);
+            // Сначала приоритетные слоты.
+            foreach (var slotName in FallbackStorageSlots)
+            {
+                if (TryInsertIntoSlotStorage(wearer, loadout, itemComp, slotName))
+                    return true;
+            }
 
-            if (!EntityManager.TryGetComponent<StorageComponent>(slotEnt, out var storage))
-                continue;
-
-            if (!_storage.CanInsert(slotEnt.Value, loadout, out _, storage, itemComp))
-                continue;
-
-            if (_storage.Insert(slotEnt.Value, loadout, out _, storageComp: storage, playSound: false))
-                return true;
+            foreach (var slot in slots)
+            {
+                if (slotNames.Contains(slot.Name))
+                    continue;
+                if (TryInsertIntoSlotStorage(wearer, loadout, itemComp, slot.Name))
+                    return true;
+            }
         }
 
         return false;
+    }
+
+    // Sirius Fix: helper for TryStashInWornStorage.
+    private bool TryInsertIntoSlotStorage(EntityUid wearer, EntityUid loadout, ItemComponent itemComp, string slotName)
+    {
+        if (!_inventory.TryGetSlotEntity(wearer, slotName, out var slotEnt))
+            return false;
+
+        if (!EntityManager.TryGetComponent<StorageComponent>(slotEnt, out var storage))
+            return false;
+
+        if (!_storage.CanInsert(slotEnt.Value, loadout, out _, storage, itemComp))
+            return false;
+
+        return _storage.Insert(slotEnt.Value, loadout, out _, storageComp: storage, playSound: false);
     }
 
     // Corvax-Change-Start

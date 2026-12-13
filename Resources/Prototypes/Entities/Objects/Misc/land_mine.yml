@@ -56,10 +56,7 @@
   - type: LandMine
     # #Sirius Fix: mines are armed by default (mapped/spawned). Specific variants can override.
     armed: true
-    sound:
-        path: /Audio/Effects/beep_landmine.ogg
-        params:
-            maxDistance: 10
+    # Sirius Fix: removed constant loud beep sound from armed mines.
   - type: StepTrigger
     triggerGroups:
       types:
