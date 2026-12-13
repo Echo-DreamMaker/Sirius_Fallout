@@ -82,12 +82,8 @@ public sealed class PersistentCurrencySystem : EntitySystem
     // Sirius-Start
     private bool TryEnsureWalletReady(EntityUid uid, PersistentCurrencyComponent comp, ICommonSession session)
     {
-        if (comp.Loaded)
-            return true;
-
-        var msg = Loc.GetString("misfits-currency-still-loading");
-        _chatManager.ChatMessageToOne(ChatChannel.Server, msg, msg, EntityUid.Invalid, false, session.Channel);
-        return false;
+        LoadCurrencyAsync(uid, comp, session);
+        return true;
     }
     // Sirius-End
 

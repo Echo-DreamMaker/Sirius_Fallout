@@ -30,7 +30,6 @@ misfits-chat-terminal-use = использует терминал {$terminal}
 misfits-currency-no-currency = У вас нет валюты для депозита.
 misfits-currency-insufficient = Недостаточно валюты!
 misfits-currency-unsupported-type = Сдавать можно только крышки от бутылок.
-misfits-currency-still-loading = Кошелёк ещё загружается, попробуйте через секунду.
 
 misfits-currency-deposited =
     { $amount ->

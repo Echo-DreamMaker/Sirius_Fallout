@@ -21,7 +21,7 @@ misfits-chat-cuff-applied = restrains {$target}
 misfits-chat-cuff-self = restrains themselves
 
 misfits-chat-strip-remove = removes {$item} from {$target}
-misfits-chat-strip-victim-remove = {$item} removed by {$user}
+misfits-chat-strip-victim-remove = has their {$item} removed by {$user}
 misfits-chat-gag-apply = gags {$target} with {$item}
 misfits-chat-gag-victim = is gagged by {$user} with {$item}
 
@@ -30,7 +30,6 @@ misfits-chat-terminal-use = uses the {$terminal} terminal
 misfits-currency-no-currency = You have no currency to deposit.
 misfits-currency-insufficient = Not enough currency!
 misfits-currency-unsupported-type = Only bottlecaps can be deposited.
-misfits-currency-still-loading = The wallet is still loading, please try again in a second.
 
 misfits-currency-deposited =
     { $amount ->
@@ -86,9 +85,9 @@ power-armor-brace-cant-here = You cannot brace here.
 misfits-chat-gib-body-1 = bursts into gore.
 misfits-chat-gib-body-2 = is torn apart in a shower of blood.
 misfits-chat-gib-body-3 = splatters into wet chunks of viscera.
-misfits-chat-gib-part-1 = their {$part} is blown apart.
+misfits-chat-gib-part-1 = has their {$part} blown apart.
 misfits-chat-gib-part-2 = loses their {$part} in a spray of blood.
-misfits-chat-gib-part-3 = their {$part} is torn into bloody pieces.
+misfits-chat-gib-part-3 = has their {$part} torn into bloody pieces.
 
 misfits-chat-double-grab-cinch = pins {$victim} in a tight hold
 misfits-chat-double-grab-resist = breaks free from {$carrier}'s grip

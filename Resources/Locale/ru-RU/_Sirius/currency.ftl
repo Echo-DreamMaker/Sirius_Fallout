@@ -12,6 +12,3 @@ currency-name-bottlecaps = Крышки
 currency-name-ncr-dollars = Доллары НКР
 currency-name-legion-denarii = Денарии Легиона
 currency-name-prewar-money = Довоенные деньги
-currency-wallet-withdraw = Вывести
-currency-wallet-amount = Количество
-misfits-currency-still-loading = Кошелёк ещё загружается, попробуйте через секунду.

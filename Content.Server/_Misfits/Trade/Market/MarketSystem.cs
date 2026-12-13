@@ -17,6 +17,8 @@ using Robust.Shared.Containers;
 using Robust.Shared.Localization;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+using Content.Shared.Popups;
 
 namespace Content.Server._Misfits.Trade.Market;
 
@@ -30,6 +32,8 @@ public sealed class MarketSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly ActorSystem _actor = default!;
+    [Dependency] private readonly ITimerManager _timer = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
 
     private ISawmill _log = default!;
     private readonly Dictionary<string, MarketOrder> _activeOrders = new();
@@ -58,6 +62,7 @@ public sealed class MarketSystem : EntitySystem
         // Refresh market UIs when deposit storage contents change (grid drag-drop)
         SubscribeLocalEvent<EntInsertedIntoContainerMessage>(OnDepositContainerChanged);
         SubscribeLocalEvent<EntRemovedFromContainerMessage>(OnDepositContainerChanged);
+        SubscribeLocalEvent<MarketTerminalComponent, BoundUIOpenedEvent>(OnUiOpened);
         // #Cythisiax Fixed - Removed SubscribeLocalEvent<StackComponent, StackCountChangedEvent>:
         // it duplicated the pre-existing _NC StoreStructuredSystem directed subscription, and the
         // event bus allows only one directed subscription per component+event pair (server crashed
@@ -74,7 +79,10 @@ public sealed class MarketSystem : EntitySystem
             subs.Event<SelectOrderBookMessage>(OnSelectOrderBook);
         });
     }
-
+    private void NotifyDepositFailed(EntityUid user, string message)
+    {
+        _popup.PopupEntity(message, user, user);
+    }
     // ── Interaction ───────────────────────────────────────────────────────────
 
     private void OnGetVerbs(Entity<MarketTerminalComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -83,21 +91,108 @@ public sealed class MarketSystem : EntitySystem
         var user = args.User;
         args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString("market-verb-open"), Priority = 10, Act = () => OpenMarketForPlayer(user, ent) });
         args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString("market-verb-storage"), Priority = 9, Act = () => OpenDepositStorage(user, ent) });
+
+        // #Misfits Fix - Deposit every held item directly from the terminal verb menu.
+        var heldItems = _hands.EnumerateHeld(user).ToList();
+        if (heldItems.Count > 0)
+        {
+            args.Verbs.Add(new AlternativeVerb
+            {
+                Text = Loc.GetString("market-verb-deposit"),
+                Priority = 8,
+                Act = () =>
+                {
+                    foreach (var item in heldItems)
+                        DepositItemIntoMarket(item, ent.Owner, user);
+                },
+            });
+        }
     }
 
+    private void OnUiOpened(Entity<MarketTerminalComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        if (args.UiKey is not MarketUiKey) return;
+        if (!TryComp<ActorComponent>(args.Actor, out _)) return;
+
+        if (!_openMarketUis.TryGetValue(ent.Owner, out var users))
+        {
+            users = new HashSet<EntityUid>();
+            _openMarketUis[ent.Owner] = users;
+        }
+        users.Add(args.Actor);
+        RefreshMarketState(ent);
+    }
     private void OnItemVerb(GetVerbsEvent<UtilityVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess || args.Target == args.User) return;
+        // #Misfits Fix - Don't attach the deposit verb to the terminal itself; the
+        // terminal has its own verb that deposits everything in hand.
+        if (HasComp<MarketTerminalComponent>(args.Target)) return;
+
         var user = args.User;
+        var targetMap = _xform.GetMapCoordinates(args.Target);
+        var userMap = _xform.GetMapCoordinates(user);
         var query = EntityQueryEnumerator<MarketTerminalComponent, TransformComponent>();
-        while (query.MoveNext(out var terminalUid, out _, out var terminalXform))
+        while (query.MoveNext(out var terminalUid, out _, out _))
         {
-            if (!terminalXform.Coordinates.InRange(EntityManager, Transform(user).Coordinates, 2f)) continue;
+            var terminalMap = _xform.GetMapCoordinates(terminalUid);
+            if (terminalMap.MapId != targetMap.MapId || (terminalMap.Position - targetMap.Position).Length() > 2f) continue;
+            if (terminalMap.MapId != userMap.MapId || (terminalMap.Position - userMap.Position).Length() > 3f) continue;
             args.Verbs.Add(new UtilityVerb { Text = Loc.GetString("market-verb-deposit"), Act = () => DepositItemIntoMarket(args.Target, terminalUid, user) });
             break;
         }
     }
+    // Sirius-Start
+    private void DepositItemIntoMarket(EntityUid item, EntityUid terminal, EntityUid user)
+    {
+        if (!TryComp<ActorComponent>(user, out var actor) || actor.PlayerSession.AttachedEntity == null)
+        {
+            NotifyDepositFailed(user, Loc.GetString("market-deposit-no-actor"));
+            return;
+        }
 
+        var storage = GetOrCreateDepositStorage(terminal, user);
+        if (storage == EntityUid.Invalid)
+        {
+            NotifyDepositFailed(user, Loc.GetString("market-deposit-no-storage"));
+            return;
+        }
+
+        if (!TryComp<StorageComponent>(storage, out var sc) || sc.Container == null)
+        {
+            NotifyDepositFailed(user, Loc.GetString("market-deposit-storage-broken"));
+            return;
+        }
+
+        if (!_container.CanInsert(item, sc.Container))
+        {
+            NotifyDepositFailed(user, Loc.GetString(
+                "market-deposit-cannot-insert-generic",
+                ("item", MetaData(item).EntityName)));
+            return;
+        }
+
+        if (_hands.IsHolding(user, item))
+            _hands.TryDrop(user, item, checkActionBlocker: false, doDropInteraction: false);
+
+        if (!_container.Insert(item, sc.Container))
+        {
+            NotifyDepositFailed(user, Loc.GetString(
+                "market-deposit-insert-failed",
+                ("item", MetaData(item).EntityName)));
+
+            if (!_hands.TryPickupAnyHand(user, item))
+                _xform.DropNextTo(item, user);
+
+            NotifyDepositFailed(user, Loc.GetString(
+                "market-deposit-returned",
+                ("item", MetaData(item).EntityName)));
+            return;
+        }
+
+        RefreshAllMarketStates();
+    }
+    // Sirius-End
     private void OnActivate(Entity<MarketTerminalComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled || !args.Complex) return;
@@ -116,7 +211,13 @@ public sealed class MarketSystem : EntitySystem
             _openMarketUis[terminal.Owner] = users;
         }
         users.Add(user);
-        RefreshMarketState(terminal);
+        // Sirius-Edit-Start
+        Robust.Shared.Timing.Timer.Spawn(TimeSpan.Zero, () =>
+        {
+            if (Exists(terminal.Owner) && _ui.IsUiOpen(terminal.Owner, MarketUiKey.Key, user))
+                RefreshMarketState(terminal);
+        });
+        // Sirius-Edit-End
     }
 
     private void OnUiClosed(Entity<MarketTerminalComponent> ent, ref BoundUIClosedEvent args)
@@ -130,24 +231,14 @@ public sealed class MarketSystem : EntitySystem
     /// </summary>
     private void OnDepositContainerChanged(EntInsertedIntoContainerMessage ev)
     {
-        var containerEntity = ev.Container.Owner;
-        foreach (var storage in _playerStorage.Values)
-        {
-            if (storage != containerEntity) continue;
+        if (_playerStorage.Values.Contains(ev.Container.Owner)) // Sirius-Edit
             RefreshAllMarketStates();
-            return;
-        }
     }
 
     private void OnDepositContainerChanged(EntRemovedFromContainerMessage ev)
     {
-        var containerEntity = ev.Container.Owner;
-        foreach (var storage in _playerStorage.Values)
-        {
-            if (storage != containerEntity) continue;
+        if (_playerStorage.Values.Contains(ev.Container.Owner)) // Sirius-Edit
             RefreshAllMarketStates();
-            return;
-        }
     }
 
     // #Cythisiax Fixed - Removed the OnStackCountChanged handler: its
@@ -174,15 +265,6 @@ public sealed class MarketSystem : EntitySystem
         var storage = GetOrCreateDepositStorage(terminal.Owner, user);
         if (storage == EntityUid.Invalid) return;
         _ui.OpenUi(storage, StorageComponent.StorageUiKey.Key, actor.PlayerSession);
-    }
-
-    private void DepositItemIntoMarket(EntityUid item, EntityUid terminal, EntityUid user)
-    {
-        if (!TryComp<ActorComponent>(user, out _)) return;
-        var storage = GetOrCreateDepositStorage(terminal, user);
-        if (storage == EntityUid.Invalid || !TryComp<StorageComponent>(storage, out var sc)) return;
-        if (!_container.Insert(item, sc.Container)) return;
-        RefreshAllMarketStates();
     }
 
     private void OnWithdrawItem(Entity<MarketTerminalComponent> terminal, ref MarketWithdrawItemMessage msg)
@@ -367,11 +449,10 @@ public sealed class MarketSystem : EntitySystem
             SendResult(terminal, msg.Actor, Loc.GetString("market-err-escrow-failed"), false); // Sirius-Edit
             return;
         }
-
-        var protoName = _proto.TryIndex<EntityPrototype>(msg.PrototypeId, out var p) ? p.Name : msg.PrototypeId;
-        var requestedName = msg.RequestedItemId != null && _proto.TryIndex<EntityPrototype>(msg.RequestedItemId, out var requested)
-            ? requested.Name
-            : msg.RequestedItemId;
+        // Sirius-Edit-Start
+        var protoName = ResolveProtoName(msg.PrototypeId);
+        var requestedName = msg.RequestedItemId != null ? ResolveProtoName(msg.RequestedItemId) : msg.RequestedItemId;
+        // Sirius-Edit-End
         var order = new MarketOrder
         {
             OrderId = orderId, PrototypeId = msg.PrototypeId, PrototypeName = protoName,
@@ -432,7 +513,7 @@ public sealed class MarketSystem : EntitySystem
         else if (!TryTakeBarterPayment(buyerId, order, msg.Quantity, escrowHost))
         {
             SendResult(terminal, msg.Actor,
-                Loc.GetString("market-err-barter-deposit", ("qty", total), ("item", order.RequestedItemName ?? order.RequestedItemId ?? "?")), false); // Sirius-Edit
+                Loc.GetString("market-err-barter-deposit", ("qty", total), ("item", order.RequestedItemName ?? order.RequestedItemId ?? Loc.GetString("market-unknown-item"))), false); // Sirius-Edit
             return;
         }
 
@@ -585,7 +666,7 @@ public sealed class MarketSystem : EntitySystem
     private bool TryDeductCurrency(EntityUid user, string currency, int amount)
     {
         if (amount <= 0) return true;
-        var ct = currency switch { "Bottlecaps" => CurrencyType.Bottlecaps, "NCRDollars" => CurrencyType.NCRDollars, _ => (CurrencyType?)null };
+        var ct = currency switch { "Bottlecaps" => CurrencyType.Bottlecaps, "NCRDollars" => CurrencyType.NCRDollars, _ => (CurrencyType?) null }; // Sirius-Edit
         if (ct == null || !TryComp<PersistentCurrencyComponent>(user, out var w)) return false;
         var bal = ct switch { CurrencyType.Bottlecaps => w.Bottlecaps, CurrencyType.NCRDollars => w.NcrDollars, _ => 0 };
         if (bal < amount) return false;
@@ -713,16 +794,23 @@ public sealed class MarketSystem : EntitySystem
             if (_playerStorage.TryGetValue(uid, out var storage) && Exists(storage)
                 && TryComp<StorageComponent>(storage, out var sc) && sc.Container != null)
             {
+                _log.Info($"BuildState: storage {storage} for {uid} has {sc.Container.ContainedEntities.Count} entities"); // Sirius
                 foreach (var item in sc.Container.ContainedEntities)
                 {
                     var meta = MetaData(item);
+                    // Sirius-Start
+                    var rawName = meta.EntityPrototype?.Name ?? meta.EntityName;
+                    var protoName = !string.IsNullOrWhiteSpace(rawName) && Loc.TryGetString(rawName, out var localized)
+                        ? localized
+                        : rawName;
+                    // Sirius-End
                     state.DepositedItems.Add(new MarketDepositEntry
                     {
                         SlotKey = item.ToString(),
                         // #Cythisiax Add - Slot key is the exact entity id so withdraw
                         // can target the right entry inside multi-item market storage.
                         ProtoId = meta.EntityPrototype?.ID ?? "",
-                        ProtoName = meta.EntityPrototype?.Name ?? meta.EntityName,
+                        ProtoName = protoName, // Sirius-Edit
                         StackCount = TryComp<StackComponent>(item, out var stack) ? stack.Count : 0,
                         Quantity = TryComp<StackComponent>(item, out var quantityStack) ? quantityStack.Count : 1,
                     });
@@ -732,6 +820,17 @@ public sealed class MarketSystem : EntitySystem
         state.MarketName = Loc.GetString("market-window-title"); // Sirius-Edit
         return state;
     }
+    // Sirius-Start
+    private string ResolveProtoName(string prototypeId)
+    {
+        if (!_proto.TryIndex<EntityPrototype>(prototypeId, out var proto))
+            return prototypeId;
+        var rawName = proto.Name ?? prototypeId;
+        return !string.IsNullOrWhiteSpace(rawName) && Loc.TryGetString(rawName, out var localized)
+            ? localized
+            : rawName;
+    }
+    // Sirius-End
 
     private string GetSelectedPrototypeId(Guid userId, List<MarketOrder> activeOrders)
     {

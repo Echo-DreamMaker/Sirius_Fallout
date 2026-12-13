@@ -1,12 +1,5 @@
-market-window-title = Wendover Free Market Exchange
-
 market-balance-caps = Caps: { $amount }
 market-balance-ncr = NCR: { $amount }
-
-market-tab-exchange = Exchange
-market-tab-create = Create
-market-tab-my-orders = My Orders
-market-tab-activity = Activity
 
 market-item-directory = Item Directory
 market-search-items = Search items...
@@ -28,6 +21,7 @@ market-qty = Qty
 market-price = Price
 market-currency = Currency
 market-buy = Buy
+market-unknown-item = item
 
 market-storage-heading = Your Market Storage
 market-storage-hint = Right-click items near the terminal and select '{ market-verb-deposit }' to store them here.
@@ -36,7 +30,7 @@ market-list = List
 market-take = Take
 market-new-listing = New Listing
 market-item-label = Item:
-market-select-from-storage = (select from storage or search)
+market-select-from-storage = (select from storage)
 market-currency-label = Currency:
 market-price-per-unit = Price/unit:
 market-qty-label = Qty:
@@ -84,9 +78,6 @@ market-ok-barter-moved = Barter payment moved to your market storage.
 market-feed-listed = { $name } listed { $qty }x { $item }
 market-feed-bought = { $name } bought { $qty }x { $item }
 
-market-barter-request-heading = Requested Barter Item
-market-barter-request-none = No barter item selected.
-market-barter-request-selected = Selected: { $item }
 market-barter-search-placeholder = e.g. antiseptic
 market-barter-search = Search
 market-barter-select = Select
@@ -94,6 +85,13 @@ market-barter-select = Select
 market-currency-bottlecaps = Bottlecaps
 market-currency-barter = Barter
 
-market-verb-open = Open market
-market-verb-storage = Market storage
-market-verb-deposit = Deposit to market
+market-deposit-no-actor = Could not identify your session. Please try again.
+market-deposit-no-storage = Market storage is unavailable. Please contact an administrator.
+market-deposit-storage-broken = Market storage is corrupted. Please contact an administrator.
+market-deposit-cannot-insert = Cannot place { $item } into market storage: { $reason }
+market-deposit-cannot-insert-generic = Cannot place { $item } into market storage.
+market-deposit-insert-failed = Failed to place { $item } into market storage.
+market-deposit-too-big = item is too large for the storage
+market-deposit-no-space = there is no free space in the storage
+market-deposit-whitelist = this item is not allowed in the storage
+market-deposit-returned = { $item } has been returned to your hands.

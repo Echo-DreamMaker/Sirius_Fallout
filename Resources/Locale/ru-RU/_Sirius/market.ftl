@@ -1,12 +1,5 @@
-market-window-title = Биржа Уэндовера
-
 market-balance-caps = Крышки: { $amount }
 market-balance-ncr = Доллары НКР: { $amount }
-
-market-tab-exchange = Обмен
-market-tab-create = Создать
-market-tab-my-orders = Мои заявки
-market-tab-activity = Активность
 
 market-item-directory = Каталог предметов
 market-search-items = Поиск предметов...
@@ -28,6 +21,7 @@ market-qty = Кол-во
 market-price = Цена
 market-currency = Валюта
 market-buy = Купить
+market-unknown-item = предмет
 
 market-storage-heading = Ваше рыночное хранилище
 market-storage-hint = ПКМ по предмету рядом с терминалом → «{ market-verb-deposit }», чтобы положить его сюда.
@@ -36,7 +30,7 @@ market-list = Выставить
 market-take = Забрать
 market-new-listing = Новая заявка
 market-item-label = Предмет:
-market-select-from-storage = (выберите из хранилища или найдите)
+market-select-from-storage = (выберите из хранилища)
 market-currency-label = Валюта:
 market-price-per-unit = Цена/шт:
 market-qty-label = Кол-во:
@@ -84,9 +78,6 @@ market-ok-barter-moved = Оплата бартером перемещена в �
 market-feed-listed = { $name } выставил { $qty }x { $item }
 market-feed-bought = { $name } купил { $qty }x { $item }
 
-market-barter-request-heading = Запрашиваемый предмет (бартер)
-market-barter-request-none = Предмет для бартера не выбран.
-market-barter-request-selected = Выбран: { $item }
 market-barter-search-placeholder = напр. антисептик
 market-barter-search = Найти
 market-barter-select = Выбрать
@@ -94,6 +85,13 @@ market-barter-select = Выбрать
 market-currency-bottlecaps = Крышки
 market-currency-barter = Бартер
 
-market-verb-open = Открыть биржу
-market-verb-storage = Рыночное хранилище
-market-verb-deposit = Внести на рынок
+market-deposit-no-actor = Не удалось определить вашу сессию. Попробуйте ещё раз.
+market-deposit-no-storage = Хранилище рынка недоступно. Обратитесь к администратору.
+market-deposit-storage-broken = Хранилище рынка повреждено. Обратитесь к администратору.
+market-deposit-cannot-insert = Нельзя поместить { $item } в хранилище рынка: { $reason }
+market-deposit-cannot-insert-generic = Нельзя поместить { $item } в хранилище рынка.
+market-deposit-insert-failed = Не удалось поместить { $item } в хранилище рынка.
+market-deposit-too-big = предмет слишком большой для хранилища
+market-deposit-no-space = в хранилище нет свободного места
+market-deposit-whitelist = этот предмет запрещён в хранилище
+market-deposit-returned = Предмет { $item } возвращён вам в руки.

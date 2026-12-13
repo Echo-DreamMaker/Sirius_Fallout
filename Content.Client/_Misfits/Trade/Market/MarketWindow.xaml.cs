@@ -54,7 +54,7 @@ public sealed partial class MarketWindow : DefaultWindow
         OrderCurrencyBtn.OnItemSelected += args =>
         {
             OrderCurrencyBtn.SelectId(args.Id);
-            BarterSearchBox.Visible = (string?)OrderCurrencyBtn.SelectedMetadata == "Barter";
+            BarterSearchBox.Visible = (string?) OrderCurrencyBtn.SelectedMetadata == "Barter"; // Sirius-Edit
             if (!BarterSearchBox.Visible)
                 _selectedBarterId = null;
             UpdateBarterLabel();
@@ -109,21 +109,23 @@ public sealed partial class MarketWindow : DefaultWindow
                 s.PrototypeId.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
 
         ItemDirectory.RemoveAllChildren();
-        var hdr = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
         // Sirius-Edit-Start
-        hdr.AddChild(new Label { Text = Loc.GetString("market-item-header"), MinWidth = 120, HorizontalExpand = true, StyleClasses = { "LabelSubText" } });
-        hdr.AddChild(new Label { Text = Loc.GetString("market-ask-header"), MinWidth = 36, StyleClasses = { "LabelSubText" } });
-        hdr.AddChild(new Label { Text = Loc.GetString("market-bid-header"), MinWidth = 36, StyleClasses = { "LabelSubText" } });
+        var hdr = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 2 };
+        hdr.AddChild(new Label { Text = Loc.GetString("market-item-header"), HorizontalExpand = true, ClipText = true, StyleClasses = { "LabelSubText" } });
+        hdr.AddChild(new Label { Text = Loc.GetString("market-ask-header"), MinWidth = 30, StyleClasses = { "LabelSubText" } });
+        hdr.AddChild(new Label { Text = Loc.GetString("market-bid-header"), MinWidth = 30, StyleClasses = { "LabelSubText" } });
         // Sirius-Edit-End
         ItemDirectory.AddChild(hdr);
 
         foreach (var s in summaries)
         {
-            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
-            row.AddChild(new Label { Text = s.PrototypeName, MinWidth = 120, HorizontalExpand = true });
-            row.AddChild(new Label { Text = s.BestAsk > 0 ? s.BestAsk.ToString() : "-", MinWidth = 36 });
-            row.AddChild(new Label { Text = s.BestBid > 0 ? s.BestBid.ToString() : "-", MinWidth = 36 });
-            var btn = new Button { Text = Loc.GetString("market-view"), MinWidth = 46 }; // Sirius-Edit
+            // Sirius-Edit-Start
+            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 2 };
+            row.AddChild(new Label { Text = s.PrototypeName, HorizontalExpand = true, ClipText = true });
+            row.AddChild(new Label { Text = s.BestAsk > 0 ? s.BestAsk.ToString() : "-", MinWidth = 30 });
+            row.AddChild(new Label { Text = s.BestBid > 0 ? s.BestBid.ToString() : "-", MinWidth = 30 });
+            var btn = new Button { Text = Loc.GetString("market-view"), MinWidth = 52 };
+            // Sirius-Edit-End
             MarketUiStyles.ApplyActionButton(btn);
             btn.OnPressed += _ => OnViewRequest?.Invoke(s.PrototypeId);
             row.AddChild(btn);
@@ -146,7 +148,6 @@ public sealed partial class MarketWindow : DefaultWindow
         }
 
         DetailContainer.AddChild(new Label { Text = book.PrototypeName, StyleClasses = { "LabelHeading" } });
-        DetailContainer.AddChild(new Label { Text = book.PrototypeId, StyleClasses = { "LabelSubText" } });
         // Sirius-Edit-Start
         DetailContainer.AddChild(new Label
         {
@@ -176,11 +177,11 @@ public sealed partial class MarketWindow : DefaultWindow
             row.AddChild(new Label
             {
                 Text = o.Currency == "Barter"
-                    ? $"{o.Price}x {o.RequestedItemName ?? o.RequestedItemId ?? "item"}"
+                    ? $"{o.Price}x {o.RequestedItemName ?? o.RequestedItemId ?? Loc.GetString("market-unknown-item")}" // Sirius-Edit
                     : o.Price.ToString(),
                 MinWidth = 70,
             });
-            row.AddChild(new Label { Text = o.Currency, MinWidth = 80 });
+            row.AddChild(new Label { Text = GetCurrencyLabel(o.Currency), MinWidth = 80 }); // Sirius-Edit
             var qty = new LineEdit { Text = "1", MinWidth = 38 };
             row.AddChild(qty);
             var buy = new Button { Text = Loc.GetString("market-buy"), MinWidth = 45 }; // Sirius-Edit
@@ -195,10 +196,28 @@ public sealed partial class MarketWindow : DefaultWindow
             OrderBookContainer.AddChild(row);
         }
     }
-
+    // Sirius-Edit-Start
+    private static string GetCurrencyLabel(string currency)
+    {
+        return currency switch
+        {
+            "Bottlecaps" => Loc.GetString("market-currency-bottlecaps"),
+            "Barter" => Loc.GetString("market-currency-barter"),
+            _ => currency,
+        };
+    }
+    // Sirius-Edit-End
     public void UpdateDepositedItems(List<MarketDepositEntry> items, Action<string>? onWithdraw)
     {
         DepositItemsContainer.RemoveAllChildren();
+        // Sirius-Start
+        if (_selectedProtoId != null && !items.Any(e => e.ProtoId == _selectedProtoId))
+        {
+            _selectedProtoId = null;
+            _selectedProtoName = null;
+            SelectedProtoLabel.Text = Loc.GetString("market-select-from-storage");
+        }
+        // Sirius-End
         if (items.Count == 0)
         {
             DepositItemsContainer.AddChild(new Label { Text = Loc.GetString("market-no-items-in-storage"), StyleClasses = { "LabelSubText" }, Margin = new Thickness(4) }); // Sirius-Edit
@@ -216,7 +235,7 @@ public sealed partial class MarketWindow : DefaultWindow
             {
                 _selectedProtoId = protoId;
                 _selectedProtoName = protoName;
-                SelectedProtoLabel.Text = $"{protoName} ({protoId})";
+                SelectedProtoLabel.Text = protoName; // Sirius-Edit
             };
             row.AddChild(listBtn);
 
@@ -237,9 +256,9 @@ public sealed partial class MarketWindow : DefaultWindow
         {
             var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8, Margin = new Thickness(0, 1) };
             var price = o.Currency == "Barter"
-                ? $"{o.Price}x {o.RequestedItemName ?? o.RequestedItemId ?? "item"}/ea"
-                : $"{o.Price}/ea {o.Currency}";
             // Sirius-Edit-Start
+                ? $"{o.Price}x {o.RequestedItemName ?? Loc.GetString("market-unknown-item")}/ea"
+                : $"{o.Price}/ea {GetCurrencyLabel(o.Currency)}";
             row.AddChild(new Label { Text = Loc.GetString("market-my-order-sell", ("item", o.PrototypeName), ("qty", o.Quantity), ("price", price), ("fulfilled", o.FulfilledQty)), HorizontalExpand = true });
             var cb = new Button { Text = Loc.GetString("market-cancel"), MinWidth = 60 };
             // Sirius-Edit-End
@@ -283,11 +302,11 @@ public sealed partial class MarketWindow : DefaultWindow
 
     private void UpdateFeeLabel()
     {
-        var cur = (string?)OrderCurrencyBtn.SelectedMetadata;
+        var cur = (string?) OrderCurrencyBtn.SelectedMetadata; // Sirius-Edit
         if (string.IsNullOrEmpty(cur) || !int.TryParse(OrderPrice.Text, out var p) || p <= 0) { OrderFeeLabel.Text = ""; return; }
         // Sirius-Edit-Start
         if (cur == "Barter") { OrderFeeLabel.Text = Loc.GetString("market-no-fee"); return; }
-        OrderFeeLabel.Text = Loc.GetString("market-fee", ("fee", p / 10), ("currency", cur));
+        OrderFeeLabel.Text = Loc.GetString("market-fee", ("fee", p / 10), ("currency", GetCurrencyLabel(cur)));
         // Sirius-Edit-End
     }
 
@@ -297,7 +316,7 @@ public sealed partial class MarketWindow : DefaultWindow
         foreach (var (id, name) in results)
         {
             var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
-            row.AddChild(new Label { Text = $"{name} ({id})", HorizontalExpand = true, VerticalAlignment = VAlignment.Center });
+            row.AddChild(new Label { Text = name, HorizontalExpand = true, VerticalAlignment = VAlignment.Center, ClipText = true }); // Sirius-Edit
             var sel = new Button { Text = Loc.GetString("market-barter-select"), MinWidth = 50 }; // Sirius-Edit
             sel.OnPressed += _ =>
             {
@@ -311,7 +330,7 @@ public sealed partial class MarketWindow : DefaultWindow
 
     private void SubmitOrder()
     {
-        var cur = (string?)OrderCurrencyBtn.SelectedMetadata ?? "Bottlecaps";
+        var cur = (string?) OrderCurrencyBtn.SelectedMetadata ?? "Bottlecaps"; // Sirius-Edit
         if (!int.TryParse(OrderPrice.Text, out var price) || price <= 0)
         {
             ShowActionResult(Loc.GetString("market-err-price-zero"), false); // Sirius-Edit

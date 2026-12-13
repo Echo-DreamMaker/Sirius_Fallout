@@ -1,4 +1,6 @@
 // #Misfits Change - Client-side currency wallet system
+using Content.Client._Misfits.Currency.Widgets;
+using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Shared._Misfits.Currency;
 using Content.Shared._Misfits.Currency.Components;
 using Robust.Client.GameObjects;
@@ -14,14 +16,41 @@ public sealed class CurrencyWalletSystem : EntitySystem
     [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
 
     private CurrencyWalletWindow? _window;
+    private CurrencyWalletGui? _gui; // Sirius
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeNetworkEvent<CurrencyWalletStateMessage>(OnCurrencyWalletState);
+        // Sirius-Start
+        var loadController = _uiManager.GetUIController<GameplayStateLoadController>();
+        loadController.OnScreenLoad += OnScreenLoad;
+        loadController.OnScreenUnload += OnScreenUnload;
+        // Sirius-End
+    }
+    // Sirius-Start
+    private void OnScreenLoad()
+    {
+        if (_uiManager.GetActiveUIWidgetOrNull<CurrencyWalletGui>() is { } gui)
+        {
+            _gui = gui;
+            _gui.OnWalletPressed += OnHudWalletPressed;
+        }
     }
 
+    private void OnScreenUnload()
+    {
+        if (_gui != null)
+            _gui.OnWalletPressed -= OnHudWalletPressed;
+        _gui = null;
+    }
+
+    private void OnHudWalletPressed()
+    {
+        RaiseNetworkEvent(new OpenWalletHudMessage());
+    }
+    // Sirius-End
     /// <summary>
     /// Public entry-point so external UI (e.g. Character Menu) can trigger the same server-side
     /// wallet refresh and open the full wallet window. #Misfits Add

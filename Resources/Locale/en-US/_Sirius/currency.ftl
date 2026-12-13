@@ -12,6 +12,3 @@ currency-name-bottlecaps = Bottlecaps
 currency-name-ncr-dollars = NCR Dollars
 currency-name-legion-denarii = Legion Denarii
 currency-name-prewar-money = Pre-War Money
-currency-wallet-withdraw = Withdraw
-currency-wallet-amount = Amount
-misfits-currency-still-loading = The wallet is still loading, please try again in a second.
