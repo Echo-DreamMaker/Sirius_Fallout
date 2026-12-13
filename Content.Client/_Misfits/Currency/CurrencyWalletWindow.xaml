@@ -5,56 +5,66 @@
     <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="8 8 8 8">
         <!-- Deposit In Hand -->
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Currency In Hand: " HorizontalExpand="True" />
-            <Button Name="DepositInHandButton" Text="Click to Deposit" Access="Public" />
+            <Label Text="{Loc 'currency-wallet-in-hand'}" HorizontalExpand="True" />
+            <Button Name="DepositInHandButton"
+                    Text="{Loc 'currency-wallet-deposit-in-hand'}"
+                    Access="Public" />
         </BoxContainer>
         <cc:HSeparator />
 
         <!-- Bottlecaps -->
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Bottlecaps: " />
+            <Label Text="{Loc 'currency-wallet-bottlecaps'}" />
             <Label Name="BottlecapsLabel" Text="0" HorizontalExpand="True" />
         </BoxContainer>
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Withdraw: " />
-            <LineEdit Name="BottlecapsAmount" PlaceHolder="Amount" HorizontalExpand="True" />
-            <Button Name="BottlecapsWithdraw" Text="Withdraw" />
+            <Label Text="{Loc 'currency-wallet-withdraw'}" />
+            <LineEdit Name="BottlecapsAmount"
+                      PlaceHolder="{Loc 'currency-wallet-amount'}"
+                      HorizontalExpand="True" />
+            <Button Name="BottlecapsWithdraw" Text="{Loc 'currency-wallet-withdraw'}" />
         </BoxContainer>
         <cc:HSeparator />
 
         <!-- NCR Dollars -->
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="NCR Dollars: " />
+            <Label Text="{Loc 'currency-wallet-ncr-dollars'}" />
             <Label Name="NcrDollarsLabel" Text="0" HorizontalExpand="True" />
         </BoxContainer>
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Withdraw: " />
-            <LineEdit Name="NcrDollarsAmount" PlaceHolder="Amount" HorizontalExpand="True" />
-            <Button Name="NcrDollarsWithdraw" Text="Withdraw" />
+            <Label Text="{Loc 'currency-wallet-withdraw'}" />
+            <LineEdit Name="NcrDollarsAmount"
+                      PlaceHolder="{Loc 'currency-wallet-amount'}"
+                      HorizontalExpand="True" />
+            <Button Name="NcrDollarsWithdraw" Text="{Loc 'currency-wallet-withdraw'}" />
         </BoxContainer>
         <cc:HSeparator />
 
         <!-- Legion Denarii -->
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Legion Denarii: " />
+            <Label Text="{Loc 'currency-wallet-legion-denarii'}" />
             <Label Name="LegionDenariiLabel" Text="0" HorizontalExpand="True" />
         </BoxContainer>
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Withdraw: " />
-            <LineEdit Name="LegionDenariiAmount" PlaceHolder="Amount" HorizontalExpand="True" />
-            <Button Name="LegionDenariiWithdraw" Text="Withdraw" />
+            <Label Text="{Loc 'currency-wallet-withdraw'}" />
+            <LineEdit Name="LegionDenariiAmount"
+                      PlaceHolder="{Loc 'currency-wallet-amount'}"
+                      HorizontalExpand="True" />
+            <Button Name="LegionDenariiWithdraw" Text="{Loc 'currency-wallet-withdraw'}" />
         </BoxContainer>
         <cc:HSeparator />
 
         <!-- Pre-War Money -->
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Pre-War Money: " />
+            <Label Text="{Loc 'currency-wallet-prewar-money'}" />
             <Label Name="PrewarMoneyLabel" Text="0" HorizontalExpand="True" />
         </BoxContainer>
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-            <Label Text="Withdraw: " />
-            <LineEdit Name="PrewarMoneyAmount" PlaceHolder="Amount" HorizontalExpand="True" />
-            <Button Name="PrewarMoneyWithdraw" Text="Withdraw" />
+            <Label Text="{Loc 'currency-wallet-withdraw'}" />
+            <LineEdit Name="PrewarMoneyAmount"
+                      PlaceHolder="{Loc 'currency-wallet-amount'}"
+                      HorizontalExpand="True" />
+            <Button Name="PrewarMoneyWithdraw" Text="{Loc 'currency-wallet-withdraw'}" />
         </BoxContainer>
     </BoxContainer>
 </DefaultWindow>

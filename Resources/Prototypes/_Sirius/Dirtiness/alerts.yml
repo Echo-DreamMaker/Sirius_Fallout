@@ -33,3 +33,13 @@
     state: wet
   name: alerts-sirius-wet-name
   description: alerts-sirius-wet-desc
+
+# #Sirius Add - persistent currency wallet icon in the status bar.
+- type: alert
+  id: CurrencyWallet
+  icons:
+  - sprite: /Textures/_Nuclear14/Objects/Misc/currency.rsi
+    state: caps3
+  name: alerts-currency-wallet-name
+  description: alerts-currency-wallet-desc
+  onClick: !type:OpenCurrencyWalletClick

@@ -69,4 +69,8 @@ public sealed partial class PersistentCurrencyComponent : Component
     /// </summary>
     [DataField]
     public EntityUid? ActionEntity;
+    // Sirius-Start
+    [DataField]
+    public bool Loading;
+    // Sirius-End
 }
