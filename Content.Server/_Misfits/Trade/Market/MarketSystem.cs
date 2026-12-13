@@ -281,34 +281,34 @@ public sealed class MarketSystem : EntitySystem
 
         if (msg.IsBuyOrder)
         {
-            SendResult(terminal, msg.Actor, "Buy orders are no longer used. Purchase an active listing from the Market Exchange tab.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-buy-orders-disabled"), false); // Sirius-Edit
             return;
         }
 
         if (msg.Quantity <= 0 || msg.Price <= 0 || msg.Price > int.MaxValue / msg.Quantity
             || msg.Currency is not ("Bottlecaps" or "Barter"))
         {
-            SendResult(terminal, msg.Actor, "Choose a valid quantity, price, and payment type.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-invalid-listing"), false); // Sirius-Edit
             return;
         }
 
         if (_activeOrders.Values.Count(o => o.OwnerId == userId.UserId && o.Status == "Active") >= 3)
         {
-            SendResult(terminal, msg.Actor, "You already have the maximum of 3 active listings.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-max-listings"), false); // Sirius-Edit
             return;
         }
 
         if (msg.Currency == "Barter" && (string.IsNullOrWhiteSpace(msg.RequestedItemId)
             || !_proto.TryIndex<EntityPrototype>(msg.RequestedItemId, out _)))
         {
-            SendResult(terminal, msg.Actor, "Select a valid barter item before listing.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-invalid-barter"), false); // Sirius-Edit
             return;
         }
 
         if (!_playerStorage.TryGetValue(userId.UserId, out var storageUid) || !Exists(storageUid)
             || !TryComp<StorageComponent>(storageUid, out var storage))
         {
-            SendResult(terminal, msg.Actor, "Deposit the item into market storage first.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-deposit-first"), false); // Sirius-Edit
             return;
         }
 
@@ -317,7 +317,7 @@ public sealed class MarketSystem : EntitySystem
             MetaData(c).EntityPrototype?.ID == prototypeId);
         if (item == EntityUid.Invalid)
         {
-            SendResult(terminal, msg.Actor, "That item is no longer in market storage.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-item-gone"), false); // Sirius-Edit
             return;
         }
 
@@ -326,7 +326,7 @@ public sealed class MarketSystem : EntitySystem
         {
             if (stack.Count < msg.Quantity)
             {
-                SendResult(terminal, msg.Actor, "The stored stack does not contain that quantity.", false);
+                SendResult(terminal, msg.Actor, Loc.GetString("market-err-stack-too-small"), false); // Sirius-Edit
                 return;
             }
 
@@ -335,7 +335,7 @@ public sealed class MarketSystem : EntitySystem
                 var split = _stack.Split(item, msg.Quantity, Transform(storageUid).Coordinates, stack);
                 if (split == null)
                 {
-                    SendResult(terminal, msg.Actor, "The item stack could not be split.", false);
+                    SendResult(terminal, msg.Actor, Loc.GetString("market-err-stack-split"), false); // Sirius-Edit
                     return;
                 }
 
@@ -351,7 +351,7 @@ public sealed class MarketSystem : EntitySystem
         {
             if (msg.Quantity != 1)
             {
-                SendResult(terminal, msg.Actor, "Non-stackable items must be listed one at a time.", false);
+                SendResult(terminal, msg.Actor, Loc.GetString("market-err-non-stackable"), false); // Sirius-Edit
                 return;
             }
 
@@ -364,7 +364,7 @@ public sealed class MarketSystem : EntitySystem
         if (!_container.Insert(escrowItem, escrowContainer))
         {
             _container.Insert(escrowItem, storage.Container);
-            SendResult(terminal, msg.Actor, "The market could not escrow that item.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-escrow-failed"), false); // Sirius-Edit
             return;
         }
 
@@ -384,8 +384,10 @@ public sealed class MarketSystem : EntitySystem
 
         _activeOrders[orderId] = order;
         _selectedProtoByUser[userId.UserId] = msg.PrototypeId;
-        PushFeed($"{charName} listed {order.Quantity}x {order.PrototypeName}");
-        SendResult(terminal, msg.Actor, "Listing placed on the main market.", true);
+        // Sirius-Edit-Start
+        PushFeed(Loc.GetString("market-feed-listed", ("name", charName), ("qty", order.Quantity), ("item", order.PrototypeName)));
+        SendResult(terminal, msg.Actor, Loc.GetString("market-ok-listing-placed"), true);
+        // Sirius-Edit-End
         RefreshAllMarketStates();
     }
 
@@ -395,7 +397,7 @@ public sealed class MarketSystem : EntitySystem
             return;
         if (!_activeOrders.TryGetValue(msg.OrderId, out var order) || order.Status != "Active")
         {
-            SendResult(terminal, msg.Actor, "That listing is no longer available.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-listing-gone"), false); // Sirius-Edit
             return;
         }
         var buyerId = actor.PlayerSession.UserId.UserId;
@@ -403,8 +405,10 @@ public sealed class MarketSystem : EntitySystem
         if (order.OwnerId == buyerId || msg.Quantity <= 0 || msg.Quantity > remaining)
         {
             SendResult(terminal, msg.Actor, order.OwnerId == buyerId
-                ? "You cannot purchase your own listing."
-                : $"Choose a quantity between 1 and {remaining}.", false);
+            // Sirius-Edit-Start
+                ? Loc.GetString("market-err-own-listing")
+                : Loc.GetString("market-err-qty-range", ("max", remaining)), false);
+            // Sirius-Edit-End
             return;
         }
 
@@ -412,7 +416,7 @@ public sealed class MarketSystem : EntitySystem
             || !_container.TryGetContainer(escrowHost, $"{ListingSlotPrefix}{order.OrderId}", out var listingContainer)
             || listingContainer is not ContainerSlot slot || slot.ContainedEntity is not { } listedItem)
         {
-            SendResult(terminal, msg.Actor, "The listing escrow is unavailable; no payment was taken.", false);
+            SendResult(terminal, msg.Actor, Loc.GetString("market-err-escrow-unavailable"), false); // Sirius-Edit
             return;
         }
 
@@ -421,14 +425,14 @@ public sealed class MarketSystem : EntitySystem
         {
             if (!TryDeductCurrency(buyer, order.Currency, total))
             {
-                SendResult(terminal, msg.Actor, "You do not have enough caps for that purchase.", false);
+                SendResult(terminal, msg.Actor, Loc.GetString("market-err-not-enough-caps"), false); // Sirius-Edit
                 return;
             }
         }
         else if (!TryTakeBarterPayment(buyerId, order, msg.Quantity, escrowHost))
         {
             SendResult(terminal, msg.Actor,
-                $"Deposit {total}x {order.RequestedItemName ?? order.RequestedItemId} in market storage first.", false);
+                Loc.GetString("market-err-barter-deposit", ("qty", total), ("item", order.RequestedItemName ?? order.RequestedItemId ?? "?")), false); // Sirius-Edit
             return;
         }
 
@@ -439,7 +443,7 @@ public sealed class MarketSystem : EntitySystem
             if (split == null)
             {
                 if (order.Currency == "Bottlecaps") RefundCurrency(buyer, order.Currency, total);
-                SendResult(terminal, msg.Actor, "The listed stack could not be split; payment was refunded.", false);
+                SendResult(terminal, msg.Actor, Loc.GetString("market-err-split-refund"), false); // Sirius-Edit
                 return;
             }
             purchased = split.Value;
@@ -459,9 +463,10 @@ public sealed class MarketSystem : EntitySystem
 
         if (order.Currency == "Bottlecaps")
             CreditSeller(order.OwnerId, order.OwnerName, order.Currency, total - total / 10);
-
-        PushFeed($"{MetaData(buyer).EntityName} bought {msg.Quantity}x {order.PrototypeName}");
-        SendResult(terminal, msg.Actor, $"Purchased {msg.Quantity}x {order.PrototypeName}.", true);
+        // Sirius-Edit-Start
+        PushFeed(Loc.GetString("market-feed-bought", ("name", MetaData(buyer).EntityName), ("qty", msg.Quantity), ("item", order.PrototypeName)));
+        SendResult(terminal, msg.Actor, Loc.GetString("market-ok-purchased", ("qty", msg.Quantity), ("item", order.PrototypeName)), true);
+        // Sirius-Edit-End
         RefreshAllMarketStates();
     }
 
@@ -483,7 +488,7 @@ public sealed class MarketSystem : EntitySystem
         }
         if (order.Currency == "Barter" && order.FulfilledQty > 0)
             MoveBarterProceedsToPlayer(order, terminal.Owner, user.Value);
-        SendResult(terminal, msg.Actor, "Listing cancelled; the unsold item was returned.", true);
+        SendResult(terminal, msg.Actor, Loc.GetString("market-ok-cancelled"), true); // Sirius-Edit
         RefreshAllMarketStates();
     }
 
@@ -499,7 +504,7 @@ public sealed class MarketSystem : EntitySystem
             || order.Currency != "Barter" || !MoveBarterProceedsToPlayer(order, terminal.Owner, user.Value)) return;
         if (order.Status == "Fulfilled")
             order.Status = "Claimed";
-        SendResult(terminal, msg.Actor, "Barter payment moved to your market storage.", true);
+        SendResult(terminal, msg.Actor, Loc.GetString("market-ok-barter-moved"), true); // Sirius-Edit
         RefreshAllMarketStates();
     }
 
@@ -724,7 +729,7 @@ public sealed class MarketSystem : EntitySystem
                 }
             }
         }
-        state.MarketName = "Wendover Free Market Exchange";
+        state.MarketName = Loc.GetString("market-window-title"); // Sirius-Edit
         return state;
     }
 

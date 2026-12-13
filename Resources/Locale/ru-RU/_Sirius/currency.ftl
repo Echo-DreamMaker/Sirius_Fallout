@@ -1,0 +1,15 @@
+alerts-currency-wallet-name = Кошелёк
+alerts-currency-wallet-desc = Нажмите, чтобы открыть кошелёк.
+currency-wallet-window-title = Кошелёк
+currency-wallet-in-hand = Валюта в руке:
+currency-wallet-deposit-in-hand = Положить в кошелёк
+currency-wallet-bottlecaps = Крышки:
+currency-wallet-ncr-dollars = Доллары НКР:
+currency-wallet-legion-denarii = Денарии Легиона:
+currency-wallet-prewar-money = Довоенные деньги:
+currency-name-bottlecaps = Крышки
+currency-name-ncr-dollars = Доллары НКР
+currency-name-legion-denarii = Денарии Легиона
+currency-name-prewar-money = Довоенные деньги
+currency-wallet-withdraw = Вывести
+currency-wallet-amount = Количество

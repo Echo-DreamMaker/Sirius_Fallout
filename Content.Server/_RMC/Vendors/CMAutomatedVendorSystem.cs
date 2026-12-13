@@ -81,7 +81,7 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         if (!HasAuthorizedJob(vendor, args.User))
         {
             args.Cancel();
-            _popup.PopupEntity("Your assignment does not authorize this vendor.", vendor, args.User);
+            _popup.PopupEntity(Loc.GetString("vendor-denied-job"), vendor, args.User); // Sirius-Edit
             return;
         }
 
@@ -185,7 +185,7 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
 
         if (!HasTierAuthorization(vendor, user))
         {
-            Deny(vendor, user, "Your assignment does not authorize tiered armory stock.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-tier")); // Sirius-Edit
             return;
         }
 
@@ -195,7 +195,7 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         var section = pool.Comp.Sections[message.Section];
         if (!HasSectionAuthorization(vendor, section, user))
         {
-            Deny(vendor, user, "Your assignment does not authorize this allocation.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-section")); // Sirius-Edit
             return;
         }
 
@@ -205,14 +205,14 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         var entry = section.Entries[message.Entry];
         if (!HasEntryJobAuthorization(entry, user))
         {
-            Deny(vendor, user, $"This equipment is restricted to {entry.RequiredJob ?? "another assignment"}.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-entry-job", ("job", entry.RequiredJob ?? "?"))); // Sirius-Edit
             return;
         }
 
         if (entry.Tier is < 1 or > 5 || entry.Tier > Math.Min(5, vendor.Comp.MaxAuthorityTier) ||
             !HasAuthorityTier(vendor, user, entry.Tier))
         {
-            Deny(vendor, user, "Your faction authority is insufficient for this equipment.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-authority")); // Sirius-Edit
             return;
         }
 
@@ -224,31 +224,31 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         if (section.Choices is { } choices &&
             userComp.SectionPurchases.GetValueOrDefault(choices.Id) >= choices.Amount)
         {
-            Deny(vendor, user, "This equipment selection is already exhausted.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-choice-exhausted")); // Sirius-Edit
             return;
         }
 
         if (entry.Amount is <= 0)
         {
-            Deny(vendor, user, "That equipment is out of stock.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-out-of-stock")); // Sirius-Edit
             return;
         }
 
         if (entry.Points is { } cost && userComp.Points < cost)
         {
-            Deny(vendor, user, "You do not have enough armory points.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-not-enough-points")); // Sirius-Edit
             return;
         }
 
         if (section.TakeOne != null && userComp.SectionPurchases.ContainsKey(section.TakeOne))
         {
-            Deny(vendor, user, "You have already selected equipment from this section.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-take-one")); // Sirius-Edit
             return;
         }
 
         if (section.TakeAll != null && userComp.SectionPurchases.ContainsKey(section.TakeAll))
         {
-            Deny(vendor, user, "You have already claimed this equipment kit.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-take-all")); // Sirius-Edit
             return;
         }
 
@@ -283,27 +283,27 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
 
         if (vendor.Comp.Replenishment.Count == 0)
         {
-            Deny(vendor, user, "This vendor does not accept replenishment supplies.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-no-replenishment")); // Sirius-Edit
             return;
         }
 
         if (!HasReplenishmentAuthorization(vendor, user))
         {
-            Deny(vendor, user, "Your assignment does not authorize faction resupply.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-no-replenish-auth")); // Sirius-Edit
             return;
         }
 
         if (!_hands.TryGetActiveItem(user, out var heldItem) || heldItem is not { } held ||
             !TryComp<ConsumableCurrencyComponent>(held, out var currency))
         {
-            Deny(vendor, user, "Hold an accepted replenishment currency item first.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-hold-currency")); // Sirius-Edit
             return;
         }
 
         var rule = vendor.Comp.Replenishment.FirstOrDefault(rule => rule.Currency == currency.CurrencyType);
         if (rule == null)
         {
-            Deny(vendor, user, "That currency is not accepted by this vendor.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-currency-not-accepted")); // Sirius-Edit
             return;
         }
 
@@ -311,7 +311,7 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         var contribution = count * currency.ValuePerUnit * Math.Max(1, rule.Multiplier);
         if (contribution <= 0)
         {
-            Deny(vendor, user, "That item has no replenishment value.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-no-value")); // Sirius-Edit
             return;
         }
 
@@ -324,8 +324,10 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
             TryQueueReplenishment(pool);
         Dirty(pool);
         var notice = pool.Comp.NextReplenishment > TimeSpan.Zero
-            ? $"Added {contribution} resupply point(s). New {pool.Comp.DepartmentName} resupply in {FormatRemaining(pool.Comp.NextReplenishment - _timing.CurTime)}."
-            : $"Added {contribution} resupply point(s). Stock is not currently awaiting a funded shipment.";
+        // Sirius-Edit-Start
+            ? Loc.GetString("vendor-ok-replenish-timed", ("points", contribution), ("dept", pool.Comp.DepartmentName), ("time", FormatRemaining(pool.Comp.NextReplenishment - _timing.CurTime)))
+            : Loc.GetString("vendor-ok-replenish-idle", ("points", contribution));
+        // Sirius-Edit-End
         _popup.PopupEntity(notice, vendor, user);
         UpdateOpenStates(pool);
     }
@@ -340,48 +342,48 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
 
         if (!vendor.Comp.AllowEquipmentStorage)
         {
-            Deny(vendor, user, "This vendor does not accept stored equipment.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-no-storage")); // Sirius-Edit
             return;
         }
 
         if (!_hands.TryGetActiveItem(user, out var heldItem) || heldItem is not { } held || !HasComp<ItemComponent>(held))
         {
-            Deny(vendor, user, "Hold an item to store it for your department.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-hold-item")); // Sirius-Edit
             return;
         }
 
         if (HasComp<ConsumableCurrencyComponent>(held))
         {
-            Deny(vendor, user, "Currency must be contributed through replenishment, not equipment storage.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-currency-storage")); // Sirius-Edit
             return;
         }
 
         if (!_whitelist.IsWhitelistPassOrNull(vendor.Comp.StorageWhitelist, held))
         {
-            Deny(vendor, user, "That item is not accepted as department equipment.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-item-not-accepted")); // Sirius-Edit
             return;
         }
 
         if (_whitelist.IsBlacklistPass(vendor.Comp.StorageBlacklist, held))
         {
-            Deny(vendor, user, "That item belongs in the other department vendor.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-wrong-department")); // Sirius-Edit
             return;
         }
 
         var storage = _container.EnsureContainer<Container>(pool, EquipmentStorageContainer);
         if (storage.ContainedEntities.Count >= pool.Comp.MaxStoredItems)
         {
-            Deny(vendor, user, "Department equipment storage is full.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-storage-full")); // Sirius-Edit
             return;
         }
 
         if (!_container.Insert(held, storage))
         {
-            Deny(vendor, user, "The vendor could not store that equipment.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-store-failed")); // Sirius-Edit
             return;
         }
 
-        _popup.PopupEntity("Equipment stored for your department.", vendor, user);
+        _popup.PopupEntity(Loc.GetString("vendor-ok-equipment-stored"), vendor, user); // Sirius-Edit
         UpdateOpenStates(pool);
     }
 
@@ -455,13 +457,13 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         // #Cythisiax Removed - Retired the temporary action gate; standard access and job authorization remain.
         if (!vendor.Comp.Hacked && !_access.IsAllowed(user, vendor))
         {
-            Deny(vendor, user, "Your access does not authorize this vendor.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-access")); // Sirius-Edit
             return false;
         }
 
         if (!HasAuthorizedJob(vendor, user))
         {
-            Deny(vendor, user, "Your assignment does not authorize this vendor.");
+            Deny(vendor, user, Loc.GetString("vendor-denied-job")); // Sirius-Edit
             return false;
         }
 
@@ -571,7 +573,7 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
             Dirty(pool);
 
             if (restored > 0)
-                _popup.PopupEntity($"New {pool.Comp.DepartmentName} resupply has arrived.", pool);
+                _popup.PopupEntity(Loc.GetString("vendor-ok-resupply-arrived", ("dept", pool.Comp.DepartmentName)), pool); // Sirius-Edit
 
             UpdateOpenStates(pool);
         }
@@ -603,7 +605,7 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
     private static string FormatRemaining(TimeSpan remaining)
     {
         var minutes = Math.Max(1, (int) Math.Ceiling(remaining.TotalMinutes));
-        return $"{minutes} minute{(minutes == 1 ? string.Empty : "s")}";
+        return $"{minutes} min"; // Sirius-Edit
     }
 
     private void Vend(EntityUid user, EntProtoId prototype)

@@ -1,6 +1,4 @@
 // #Misfits Change - Client-side currency wallet system
-using Content.Client._Misfits.Currency.Widgets;
-using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Shared._Misfits.Currency;
 using Content.Shared._Misfits.Currency.Components;
 using Robust.Client.GameObjects;
@@ -22,28 +20,6 @@ public sealed class CurrencyWalletSystem : EntitySystem
         base.Initialize();
 
         SubscribeNetworkEvent<CurrencyWalletStateMessage>(OnCurrencyWalletState);
-
-        // #Misfits Change - hook the dedicated HUD button on screen load/unload
-        var loadController = _uiManager.GetUIController<GameplayStateLoadController>();
-        loadController.OnScreenLoad += OnScreenLoad;
-        loadController.OnScreenUnload += OnScreenUnload;
-    }
-
-    private void OnScreenLoad()
-    {
-        if (_uiManager.GetActiveUIWidgetOrNull<CurrencyWalletGui>() is { } gui)
-            gui.OnWalletPressed += OnHudWalletPressed;
-    }
-
-    private void OnScreenUnload()
-    {
-        if (_uiManager.GetActiveUIWidgetOrNull<CurrencyWalletGui>() is { } gui)
-            gui.OnWalletPressed -= OnHudWalletPressed;
-    }
-
-    private void OnHudWalletPressed()
-    {
-        RaiseNetworkEvent(new OpenWalletHudMessage());
     }
 
     /// <summary>
@@ -96,4 +72,3 @@ public sealed class CurrencyWalletSystem : EntitySystem
         });
     }
 }
-

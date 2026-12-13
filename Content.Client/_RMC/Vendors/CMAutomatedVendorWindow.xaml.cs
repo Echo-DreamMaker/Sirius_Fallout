@@ -71,7 +71,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         Sections.RemoveAllChildren();
         ActionButtons.RemoveAllChildren();
 
-        PointsLabel.Text = $"Allocation points: {state.Points}";
+        PointsLabel.Text = Loc.GetString("vendor-allocation-points", ("points", state.Points)); // Sirius-Edit
         AddPageButtons();
 
         if (_activePage == VendorPage.Allocation)
@@ -94,12 +94,12 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         if (_state is not { } state)
             return;
 
-        PageButtons.AddChild(CreateTabButton("Allocation", _activePage == VendorPage.Allocation, () =>
+        PageButtons.AddChild(CreateTabButton(Loc.GetString("vendor-tab-allocation"), _activePage == VendorPage.Allocation, () => // Sirius-Edit
         {
             _activePage = VendorPage.Allocation;
             Rebuild();
         }));
-        PageButtons.AddChild(CreateTabButton($"{state.DepartmentName} shared equipment", _activePage == VendorPage.SharedEquipment, () =>
+        PageButtons.AddChild(CreateTabButton(Loc.GetString("vendor-tab-shared", ("dept", state.DepartmentName)), _activePage == VendorPage.SharedEquipment, () => // Sirius-Edit
         {
             _activePage = VendorPage.SharedEquipment;
             Rebuild();
@@ -113,7 +113,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
             var count = state.Sections.Sum(section => section.Entries.Count(entry =>
                 entry.Category.Equals(category, StringComparison.OrdinalIgnoreCase)));
             var captured = category;
-            CategoryButtons.AddChild(CreateTabButton($"{category} ({count})",
+            CategoryButtons.AddChild(CreateTabButton(Loc.GetString("vendor-category-with-count", ("category", category), ("count", count)), // Sirius-Edit
                 category.Equals(_allocationCategory, StringComparison.OrdinalIgnoreCase), () =>
             {
                 _allocationCategory = captured;
@@ -150,7 +150,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
                 entryList.AddChild(CreateAllocationEntry(state, section, entry, section.CatalogIndex, entryIndex));
 
             var remaining = section.Choices is { } choices
-                ? $" вЂ” CHOOSE {Math.Max(0, choices - section.Purchases)}"
+                ? Loc.GetString("vendor-choose-remaining", ("count", Math.Max(0, choices - section.Purchases))) // Sirius-Edit
                 : string.Empty;
             var heading = new CollapsibleHeading($"{WithoutTierPrefix(section.Name).ToUpperInvariant()}{remaining}") { HorizontalExpand = true };
             heading.Label.HorizontalExpand = true;
@@ -166,7 +166,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         }
 
         if (!hasResults)
-            AddEmptyMessage(string.IsNullOrWhiteSpace(search) ? "No equipment is assigned to this category." : "No equipment matches your search.");
+            AddEmptyMessage(Loc.GetString(string.IsNullOrWhiteSpace(search) ? "vendor-no-equipment-in-category" : "vendor-no-matching-search")); // Sirius-Edit
     }
 
     private void AddSharedCategoryButtons(CMAutomatedVendorState state)
@@ -176,7 +176,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
             var count = state.StoredItems.Count(item =>
                 item.Category.Equals(category, StringComparison.OrdinalIgnoreCase));
             var captured = category;
-            CategoryButtons.AddChild(CreateTabButton($"{category} ({count})",
+            CategoryButtons.AddChild(CreateTabButton(Loc.GetString("vendor-category-with-count", ("category", category), ("count", count)), // Sirius-Edit
                 category.Equals(_sharedCategory, StringComparison.OrdinalIgnoreCase), () =>
             {
                 _sharedCategory = captured;
@@ -207,18 +207,19 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         var prototype = ResolvePrototype(entry.Name, entry.Id);
         var disabledReason = GetDisabledReason(state, section, entry);
         var stock = entry.Amount is { } amount
-            ? entry.MaxAmount is { } maximum ? $"Stock {amount}/{maximum}" : $"Stock {amount}"
-            : "Unlimited stock";
-        var cost = entry.Points is { } points ? $" вЂў {points} point{(points == 1 ? string.Empty : "s")}" : string.Empty;
-        var authority = entry.RequiredJob ?? WithoutTierPrefix(entry.RequiredAuthority ?? "Rank restricted");
-
+        // Sirius-Edit-Start
+            ? Loc.GetString("vendor-stock", ("amount", amount), ("max", entry.MaxAmount ?? amount))
+            : Loc.GetString("vendor-stock-unlimited");
+        var cost = entry.Points is { } points ? Loc.GetString("vendor-cost-points", ("points", points)) : string.Empty;
+        var authority = entry.RequiredJob ?? WithoutTierPrefix(entry.RequiredAuthority ?? Loc.GetString("vendor-requires-rank", ("rank", "?")));
+        // Sirius-Edit-End
         return CreateEntryRow(
             prototype.Name,
             prototype.Description,
             entry.Id,
-            $"{stock}{cost} вЂў {authority}",
+            $"{stock}{cost} • {authority}", // Sirius-Edit
             disabledReason,
-            "ISSUE",
+            Loc.GetString("vendor-issue"), // Sirius-Edit
             () => OnVend?.Invoke(sectionIndex, entryIndex));
     }
 
@@ -228,15 +229,15 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         CMVendorEntryState entry)
     {
         if (entry.Amount is <= 0)
-            return "Out of stock";
+            return Loc.GetString("vendor-out-of-stock"); // Sirius-Edit
         if (!entry.HasRequiredJob)
-            return $"Requires {entry.RequiredJob ?? "another assignment"}";
+            return Loc.GetString("vendor-requires-job", ("job", entry.RequiredJob ?? "?")); // Sirius-Edit
         if (!entry.HasAuthority)
-            return $"Requires {WithoutTierPrefix(entry.RequiredAuthority ?? "a higher rank")}";
+            return Loc.GetString("vendor-requires-rank", ("rank", WithoutTierPrefix(entry.RequiredAuthority ?? "?"))); // Sirius-Edit
         if (section.Choices is { } choices && section.Purchases >= choices)
-            return "Allocation exhausted";
+            return Loc.GetString("vendor-allocation-exhausted"); // Sirius-Edit
         if (entry.Points is { } cost && cost > state.Points)
-            return "Not enough points";
+            return Loc.GetString("vendor-not-enough-points"); // Sirius-Edit
         return null;
     }
 
@@ -244,7 +245,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
     {
         Sections.AddChild(new Label
         {
-            Text = "Shared equipment is physical department storage; item condition and contents are preserved.",
+            Text = Loc.GetString("vendor-shared-storage-hint"), // Sirius-Edit
             ModulateSelfOverride = Color.LightGray,
             Margin = new Thickness(4, 0, 4, 4),
         });
@@ -259,11 +260,12 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
 
         if (stored.Count == 0)
         {
-            AddEmptyMessage(string.IsNullOrWhiteSpace(search)
-                ? state.StoredItems.Count == 0
-                    ? $"No shared equipment is stored for the {state.DepartmentName}."
-                    : "No stored equipment is assigned to this category."
-                : "No stored equipment matches your search.");
+            // Sirius-Edit-Start
+            var key = string.IsNullOrWhiteSpace(search)
+                ? (state.StoredItems.Count == 0 ? "vendor-no-shared-equipment" : "vendor-no-stored-in-category")
+                : "vendor-no-stored-matching";
+            AddEmptyMessage(Loc.GetString(key, ("dept", state.DepartmentName)));
+            // Sirius-Edit-End
             return;
         }
 
@@ -276,7 +278,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
                 entry.Id,
                 entry.Category,
                 null,
-                "WITHDRAW",
+                Loc.GetString("vendor-withdraw"), // Sirius-Edit
                 () => OnWithdrawStored?.Invoke(entry.Entity)));
         }
     }
@@ -287,9 +289,9 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         {
             var replenish = new Button
             {
-                Text = $"Contribute held {state.ReplenishmentPrompt} ({state.ReplenishmentPoints} resupply points)",
+                Text = Loc.GetString("vendor-contribute-held", ("prompt", state.ReplenishmentPrompt), ("points", state.ReplenishmentPoints)), // Sirius-Edit
                 HorizontalExpand = true,
-                ToolTip = "Authorized requisition staff only. Currency funds replacement shipments for depleted allocations.",
+                ToolTip = Loc.GetString("vendor-contribute-tooltip"), // Sirius-Edit
             };
             replenish.OnPressed += _ => OnReplenishHeld?.Invoke();
             ActionButtons.AddChild(replenish);
@@ -299,7 +301,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         {
             var store = new Button
             {
-                Text = $"Store held equipment for the {state.DepartmentName}",
+                Text = Loc.GetString("vendor-store-held", ("dept", state.DepartmentName)), // Sirius-Edit
                 HorizontalExpand = true,
             };
             store.OnPressed += _ => OnStoreHeld?.Invoke();
@@ -314,14 +316,16 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
             var remaining = arrival - _timing.CurTime;
             if (remaining < TimeSpan.Zero)
                 remaining = TimeSpan.Zero;
-            ResupplyStatus.Text = $"New {state.DepartmentName} resupply in {FormatRemaining(remaining)}.";
+            ResupplyStatus.Text = Loc.GetString("vendor-resupply-in", ("dept", state.DepartmentName), ("time", FormatRemaining(remaining))); // Sirius-Edit
             ResupplyStatus.ModulateSelfOverride = Color.Gold;
             return;
         }
 
         ResupplyStatus.Text = state.ReplenishmentPoints > 0
-            ? $"{state.ReplenishmentPoints} resupply points available; no funded depleted allocation is queued."
-            : "No resupply shipment queued.";
+        // Sirius-Edit-Start
+            ? Loc.GetString("vendor-resupply-points-available", ("points", state.ReplenishmentPoints))
+            : Loc.GetString("vendor-resupply-none");
+        // Sirius-Edit-End
         ResupplyStatus.ModulateSelfOverride = Color.LightGray;
     }
 
@@ -382,7 +386,7 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         if (selected != null && categories.Contains(selected, StringComparer.OrdinalIgnoreCase))
             return categories.First(category => category.Equals(selected, StringComparison.OrdinalIgnoreCase));
 
-        return categories.FirstOrDefault() ?? "Other";
+        return categories.FirstOrDefault() ?? Loc.GetString("vendor-other-category"); // Sirius-Edit
     }
 
     private static string WithoutTierPrefix(string text)

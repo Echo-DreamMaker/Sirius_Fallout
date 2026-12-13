@@ -53,9 +53,55 @@ misfits-chat-terminal-use = использует терминал {$terminal}
 ## PersistentCurrencySystem
 # Private feedback (only to the player) for deposit/withdraw actions.
 misfits-currency-no-currency = У вас нет валюты для депозита.
-misfits-currency-deposited = Депонировано {$amount} {$type}. Итого: {$total}
+misfits-currency-deposited =
+    { $amount ->
+        [one] Депонирована {$amount} { $type ->
+            [bottlecaps] крышка
+            [ncr-dollars] доллар НКР
+            [legion-denarii] денарий Легиона
+            [prewar-money] довоенная деньга
+           *[other] { $type }
+        }
+        [few] Депонировано {$amount} { $type ->
+            [bottlecaps] крышки
+            [ncr-dollars] доллара НКР
+            [legion-denarii] денария Легиона
+            [prewar-money] довоенные деньги
+           *[other] { $type }
+        }
+       *[other] Депонировано {$amount} { $type ->
+            [bottlecaps] крышек
+            [ncr-dollars] долларов НКР
+            [legion-denarii] денариев Легиона
+            [prewar-money] довоенных денег
+           *[other] { $type }
+        }
+    }. Итого: {$total}
 misfits-currency-insufficient = Недостаточно валюты!
-misfits-currency-withdrew = Снял {$amount} {$type}.
+misfits-currency-withdrew =
+    { $amount ->
+        [one] Снята {$amount} { $type ->
+            [bottlecaps] крышка
+            [ncr-dollars] доллар НКР
+            [legion-denarii] денарий Легиона
+            [prewar-money] довоенная деньга
+           *[other] { $type }
+        }
+        [few] Снято {$amount} { $type ->
+            [bottlecaps] крышки
+            [ncr-dollars] доллара НКР
+            [legion-denarii] денария Легиона
+            [prewar-money] довоенные деньги
+           *[other] { $type }
+        }
+       *[other] Снято {$amount} { $type ->
+            [bottlecaps] крышек
+            [ncr-dollars] долларов НКР
+            [legion-denarii] денариев Легиона
+            [prewar-money] довоенных денег
+           *[other] { $type }
+        }
+    }.
 
 ## SpearBlockSystem
 # Emote sent from the defender describing the block — "* Jane deflects John's spear... *"
