@@ -1,0 +1,8 @@
+- type: messagePack
+  id: MedibotAds
+  messages:
+  - advertisement-medibot-1
+  - advertisement-medibot-2
+  - advertisement-medibot-3
+  - advertisement-medibot-4
+  - advertisement-medibot-5
