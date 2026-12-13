@@ -1,4 +1,3 @@
-# #Misfits Add - Automated vendor UI
 vendor-allocation-points = Очки распределения: { $points }
 vendor-tab-allocation = Распределение
 vendor-tab-shared = { $dept } — общее снаряжение
@@ -23,12 +22,12 @@ vendor-no-stored-matching = Нет сохранённого снаряжения
 vendor-contribute-held = Внести { $prompt } ({ $points } очк. снабжения)
 vendor-contribute-tooltip = Только для уполномоченных сотрудников. Валюта финансирует поставки для истощённых запасов.
 vendor-store-held = Сдать снаряжение для отдела { $dept }
-vendor-resupply-in = Новая поставка для { $dept } через { $time }.
+vendor-resupply-in = Новая поставка для { $dept } через { $minutes } мин.
 vendor-resupply-points-available = { $points } очк. снабжения доступно; нет ожидающих поставок.
 vendor-resupply-none = Нет ожидающих поставок.
 vendor-other-category = Прочее
+vendor-replenish-prompt-default = принимаемые припасы
 
-# Authorization / errors (server popups)
 vendor-denied-access = Ваш доступ не позволяет использовать этот автомат.
 vendor-denied-job = Ваша должность не даёт доступа к этому автомату.
 vendor-denied-tier = Ваша должность не даёт доступа к уровню снаряжения.
@@ -45,7 +44,7 @@ vendor-denied-no-replenish-auth = Ваша должность не даёт до
 vendor-denied-hold-currency = Сначала возьмите в руку принимаемую валюту.
 vendor-denied-currency-not-accepted = Эта валюта не принимается автоматом.
 vendor-denied-no-value = У этого предмета нет ценности снабжения.
-vendor-ok-replenish-timed = Добавлено { $points } очк. снабжения. Новая поставка для { $dept } через { $time }.
+vendor-ok-replenish-timed = Добавлено { $points } очк. снабжения. Новая поставка для { $dept } через { $minutes } мин.
 vendor-ok-replenish-idle = Добавлено { $points } очк. снабжения. Сейчас нет ожидающих поставок.
 vendor-denied-no-storage = Этот автомат не принимает снаряжение на хранение.
 vendor-denied-hold-item = Возьмите предмет в руку, чтобы сдать его.

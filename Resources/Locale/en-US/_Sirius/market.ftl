@@ -1,4 +1,3 @@
-# #Misfits Add - Free Market Exchange UI
 market-window-title = Wendover Free Market Exchange
 
 market-balance-caps = Caps: { $amount }
@@ -31,7 +30,7 @@ market-currency = Currency
 market-buy = Buy
 
 market-storage-heading = Your Market Storage
-market-storage-hint = Right-click items near the terminal and select 'Deposit to Market' to store them here.
+market-storage-hint = Right-click items near the terminal and select '{ market-verb-deposit }' to store them here.
 market-no-items-in-storage = No items in storage.
 market-list = List
 market-take = Take
@@ -39,8 +38,6 @@ market-new-listing = New Listing
 market-item-label = Item:
 market-select-from-storage = (select from storage or search)
 market-currency-label = Currency:
-market-currency-bottlecaps = Bottlecaps
-market-currency-barter = Barter
 market-price-per-unit = Price/unit:
 market-qty-label = Qty:
 market-place-listing = PLACE LISTING
@@ -53,6 +50,7 @@ market-completed-orders = Completed (Claim)
 market-no-active-orders = No active orders.
 market-no-completed-orders = No completed orders.
 market-my-order-sell = SELL { $item } x{ $qty } for { $price } — { $fulfilled }/{ $qty } sold
+market-my-order-sold = SELL { $item } x{ $qty } — Sold
 market-cancel = Cancel
 market-claim = Claim
 
@@ -92,3 +90,10 @@ market-barter-request-selected = Selected: { $item }
 market-barter-search-placeholder = e.g. antiseptic
 market-barter-search = Search
 market-barter-select = Select
+
+market-currency-bottlecaps = Bottlecaps
+market-currency-barter = Barter
+
+market-verb-open = Open market
+market-verb-storage = Market storage
+market-verb-deposit = Deposit to market

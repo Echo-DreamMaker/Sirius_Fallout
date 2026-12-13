@@ -1,17 +1,13 @@
-# #Misfits Add - Free Market Exchange UI
 market-window-title = Биржа Уэндовера
 
-# Balances
 market-balance-caps = Крышки: { $amount }
 market-balance-ncr = Доллары НКР: { $amount }
 
-# Tabs
 market-tab-exchange = Обмен
 market-tab-create = Создать
 market-tab-my-orders = Мои заявки
 market-tab-activity = Активность
 
-# Exchange tab
 market-item-directory = Каталог предметов
 market-search-items = Поиск предметов...
 market-search-go = Найти
@@ -33,9 +29,8 @@ market-price = Цена
 market-currency = Валюта
 market-buy = Купить
 
-# Create tab
 market-storage-heading = Ваше рыночное хранилище
-market-storage-hint = ПКМ по предмету рядом с терминалом → «Сдать на рынок», чтобы положить его сюда.
+market-storage-hint = ПКМ по предмету рядом с терминалом → «{ market-verb-deposit }», чтобы положить его сюда.
 market-no-items-in-storage = В хранилище нет предметов.
 market-list = Выставить
 market-take = Забрать
@@ -43,8 +38,6 @@ market-new-listing = Новая заявка
 market-item-label = Предмет:
 market-select-from-storage = (выберите из хранилища или найдите)
 market-currency-label = Валюта:
-market-currency-bottlecaps = Крышки
-market-currency-barter = Бартер
 market-price-per-unit = Цена/шт:
 market-qty-label = Кол-во:
 market-place-listing = ВЫСТАВИТЬ ЗАЯВКУ
@@ -52,19 +45,17 @@ market-fee = Комиссия: { $fee } { $currency }
 market-no-fee = Без комиссии
 market-submitting-listing = Отправка заявки...
 
-# My orders tab
 market-active-orders = Активные заявки
 market-completed-orders = Завершённые (забрать)
 market-no-active-orders = Нет активных заявок.
 market-no-completed-orders = Нет завершённых заявок.
 market-my-order-sell = ПРОДАЖА { $item } x{ $qty } за { $price } — продано { $fulfilled }/{ $qty }
+market-my-order-sold = ПРОДАЖА { $item } x{ $qty } — продано
 market-cancel = Отменить
 market-claim = Забрать
 
-# Activity tab
 market-no-activity = Пока нет активности на рынке.
 
-# Validation / results
 market-err-price-zero = Введите цену больше нуля.
 market-err-qty-zero = Введите количество больше нуля.
 market-err-select-storage-item = Сначала выберите предмет из рыночного хранилища.
@@ -93,10 +84,16 @@ market-ok-barter-moved = Оплата бартером перемещена в �
 market-feed-listed = { $name } выставил { $qty }x { $item }
 market-feed-bought = { $name } купил { $qty }x { $item }
 
-# Barter
 market-barter-request-heading = Запрашиваемый предмет (бартер)
 market-barter-request-none = Предмет для бартера не выбран.
 market-barter-request-selected = Выбран: { $item }
 market-barter-search-placeholder = напр. антисептик
 market-barter-search = Найти
 market-barter-select = Выбрать
+
+market-currency-bottlecaps = Крышки
+market-currency-barter = Бартер
+
+market-verb-open = Открыть биржу
+market-verb-storage = Рыночное хранилище
+market-verb-deposit = Внести на рынок

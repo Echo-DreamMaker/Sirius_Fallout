@@ -1,4 +1,3 @@
-# #Misfits Add - Automated vendor UI
 vendor-allocation-points = Allocation points: { $points }
 vendor-tab-allocation = Allocation
 vendor-tab-shared = { $dept } shared equipment
@@ -23,10 +22,11 @@ vendor-no-stored-matching = No stored equipment matches your search.
 vendor-contribute-held = Contribute held { $prompt } ({ $points } resupply points)
 vendor-contribute-tooltip = Authorized requisition staff only. Currency funds replacement shipments for depleted allocations.
 vendor-store-held = Store held equipment for the { $dept }
-vendor-resupply-in = New { $dept } resupply in { $time }.
+vendor-resupply-in = New { $dept } resupply in { $minutes } min.
 vendor-resupply-points-available = { $points } resupply points available; no funded depleted allocation is queued.
 vendor-resupply-none = No resupply shipment queued.
 vendor-other-category = Other
+vendor-replenish-prompt-default = accepted resupply supplies
 
 vendor-denied-access = Your access does not authorize this vendor.
 vendor-denied-job = Your assignment does not authorize this vendor.
@@ -44,7 +44,7 @@ vendor-denied-no-replenish-auth = Your assignment does not authorize faction res
 vendor-denied-hold-currency = Hold an accepted replenishment currency item first.
 vendor-denied-currency-not-accepted = That currency is not accepted by this vendor.
 vendor-denied-no-value = That item has no replenishment value.
-vendor-ok-replenish-timed = Added { $points } resupply point(s). New { $dept } resupply in { $time }.
+vendor-ok-replenish-timed = Added { $points } resupply point(s). New { $dept } resupply in { $minutes } min.
 vendor-ok-replenish-idle = Added { $points } resupply point(s). Stock is not currently awaiting a funded shipment.
 vendor-denied-no-storage = This vendor does not accept stored equipment.
 vendor-denied-hold-item = Hold an item to store it for your department.

@@ -79,6 +79,17 @@ public sealed class PersistentCurrencySystem : EntitySystem
         // One-time migration from legacy JSON file to database
         MigrateJsonToDatabase();
     }
+    // Sirius-Start
+    private bool TryEnsureWalletReady(EntityUid uid, PersistentCurrencyComponent comp, ICommonSession session)
+    {
+        if (comp.Loaded)
+            return true;
+
+        var msg = Loc.GetString("misfits-currency-still-loading");
+        _chatManager.ChatMessageToOne(ChatChannel.Server, msg, msg, EntityUid.Invalid, false, session.Channel);
+        return false;
+    }
+    // Sirius-End
 
     // #Misfits Change - clicking the status bar wallet icon opens the window.
     // Previously bound to the Z key, which now silently deposits held currency instead.
@@ -93,7 +104,11 @@ public sealed class PersistentCurrencySystem : EntitySystem
             return;
 
         var comp = ent.Comp;
+
         // Sirius-Edit-Start
+        if (!TryEnsureWalletReady(ent, comp, actor.PlayerSession))
+            return;
+        // Sirius-Edit-End
         var stateMsg = new CurrencyWalletStateMessage
         {
             Bottlecaps = comp.Bottlecaps,
@@ -114,6 +129,10 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (!TryComp<ActorComponent>(uid, out var actor))
             return;
 
+        // Sirius-Start
+        if (!TryEnsureWalletReady(uid, comp, actor.PlayerSession))
+            return;
+        // Sirius-End
         RaiseNetworkEvent(new CurrencyWalletStateMessage
         {
             Bottlecaps = comp.Bottlecaps,
@@ -137,6 +156,10 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (!TryComp<ActorComponent>(uid, out var actor))
             return;
 
+        // Sirius-Start
+        if (!TryEnsureWalletReady(uid, comp, actor.PlayerSession))
+            return;
+        // Sirius-End
         var stateMsg = new CurrencyWalletStateMessage
         {
             Bottlecaps = comp.Bottlecaps,
@@ -159,6 +182,10 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (!TryComp<PersistentCurrencyComponent>(uid, out var comp))
             return;
 
+        // Sirius-Start
+        if (!TryEnsureWalletReady(uid, comp, player))
+            return;
+        // Sirius-End
         // Find a ConsumableCurrencyComponent item in any held hand
         EntityUid? heldItem = null;
         foreach (var held in _hands.EnumerateHeld(uid))
@@ -233,6 +260,10 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (!TryComp<PersistentCurrencyComponent>(uid, out var comp))
             return;
 
+        // Sirius-Start
+        if (!TryEnsureWalletReady(uid, comp, player))
+            return;
+        // Sirius-End
         if (msg.Amount <= 0)
             return;
 
@@ -266,11 +297,10 @@ public sealed class PersistentCurrencySystem : EntitySystem
         // Try to put in hand
         _hands.TryPickupAnyHand(uid, spawned);
 
-        // Sirius-Edit-Start
+        // #Misfits Fix - pass the short plural key into FTL
         var pluralKey = CurrencyPluralKeys.GetValueOrDefault(msg.CurrencyType, "bottlecaps");
         var withdrawMsg = Loc.GetString("misfits-currency-withdrew",
             ("amount", msg.Amount), ("type", pluralKey));
-        // Sirius-Edit-End
         _chatManager.ChatMessageToOne(ChatChannel.Server, withdrawMsg, withdrawMsg, EntityUid.Invalid, false, player.Channel);
 
         // Send updated state to client
@@ -327,6 +357,12 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
         // Ensure the user has the persistent currency component
         var currencyComp = EnsureComp<PersistentCurrencyComponent>(user);
+        // Sirius-Start
+        if (!TryComp<ActorComponent>(user, out var sessionActor))
+            return;
+        if (!TryEnsureWalletReady(user, currencyComp, sessionActor.PlayerSession))
+            return;
+        // Sirius-End
 
         // Get the amount to add (from stack or single item)
         int amount = ent.Comp.ValuePerUnit;
@@ -337,20 +373,17 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
         // #Misfits Change - all tracked currency types can now be consumed into the wallet
         // #Misfits Fix - pass the short plural key into FTL
-        if (!CurrencyPluralKeys.TryGetValue(ent.Comp.CurrencyType, out var pluralKey))  // Sirius-Edit
+        if (!CurrencyPluralKeys.TryGetValue(ent.Comp.CurrencyType, out var pluralKey)) // Sirius-Edit
             return;
 
         SetBalance(currencyComp, ent.Comp.CurrencyType, GetBalance(currencyComp, ent.Comp.CurrencyType) + amount);
 
         var total = GetBalance(currencyComp, ent.Comp.CurrencyType);
-        if (TryComp<ActorComponent>(user, out var actorComp))
-        {
-            // Sirius-Edit-Start
-            var depositMsg = Loc.GetString("misfits-currency-deposited",
-                ("amount", amount), ("type", pluralKey), ("total", total));
-            // Sirius-Edit-End
-            _chatManager.ChatMessageToOne(ChatChannel.Server, depositMsg, depositMsg, EntityUid.Invalid, false, actorComp.PlayerSession.Channel);
-        }
+        // Sirius-Edit-Start
+        var depositMsg = Loc.GetString("misfits-currency-deposited",
+            ("amount", amount), ("type", pluralKey), ("total", total));
+        _chatManager.ChatMessageToOne(ChatChannel.Server, depositMsg, depositMsg, EntityUid.Invalid, false, sessionActor.PlayerSession.Channel);
+        // Sirius-Edit-End
 
         Dirty(user, currencyComp);
 

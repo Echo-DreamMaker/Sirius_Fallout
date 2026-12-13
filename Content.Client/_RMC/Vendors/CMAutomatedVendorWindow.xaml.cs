@@ -149,10 +149,15 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
             foreach (var (entry, entryIndex) in entries)
                 entryList.AddChild(CreateAllocationEntry(state, section, entry, section.CatalogIndex, entryIndex));
 
+            // Sirius-Edit-Start
             var remaining = section.Choices is { } choices
-                ? Loc.GetString("vendor-choose-remaining", ("count", Math.Max(0, choices - section.Purchases))) // Sirius-Edit
+                ? Loc.GetString("vendor-choose-remaining", ("count", Math.Max(0, choices - section.Purchases)))
                 : string.Empty;
-            var heading = new CollapsibleHeading($"{WithoutTierPrefix(section.Name).ToUpperInvariant()}{remaining}") { HorizontalExpand = true };
+            var headingText = WithoutTierPrefix(section.Name).ToUpperInvariant()
+                              + (string.IsNullOrEmpty(remaining) ? string.Empty : " " + remaining);
+            // Sirius-Edit-End
+
+            var heading = new CollapsibleHeading(headingText) { HorizontalExpand = true };
             heading.Label.HorizontalExpand = true;
             heading.Label.HorizontalAlignment = HAlignment.Left;
             var body = new CollapsibleBody { HorizontalExpand = true, Children = { entryList } };
@@ -206,18 +211,29 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
     {
         var prototype = ResolvePrototype(entry.Name, entry.Id);
         var disabledReason = GetDisabledReason(state, section, entry);
-        var stock = entry.Amount is { } amount
+
         // Sirius-Edit-Start
-            ? Loc.GetString("vendor-stock", ("amount", amount), ("max", entry.MaxAmount ?? amount))
-            : Loc.GetString("vendor-stock-unlimited");
-        var cost = entry.Points is { } points ? Loc.GetString("vendor-cost-points", ("points", points)) : string.Empty;
-        var authority = entry.RequiredJob ?? WithoutTierPrefix(entry.RequiredAuthority ?? Loc.GetString("vendor-requires-rank", ("rank", "?")));
+        string stock;
+        if (entry.Amount is { } amount)
+            stock = Loc.GetString("vendor-stock", ("amount", amount), ("max", entry.MaxAmount ?? amount));
+        else
+            stock = Loc.GetString("vendor-stock-unlimited");
+
+        var cost = entry.Points is { } points
+            ? Loc.GetString("vendor-cost-points", ("points", points))
+            : string.Empty;
+
+        var authority = entry.RequiredJob
+            ?? WithoutTierPrefix(entry.RequiredAuthority ?? Loc.GetString("vendor-requires-rank", ("rank", "?")));
+
+        var details = $"{stock}{(string.IsNullOrEmpty(cost) ? string.Empty : " " + cost)} • {authority}";
         // Sirius-Edit-End
+
         return CreateEntryRow(
             prototype.Name,
             prototype.Description,
             entry.Id,
-            $"{stock}{cost} • {authority}", // Sirius-Edit
+            details,
             disabledReason,
             Loc.GetString("vendor-issue"), // Sirius-Edit
             () => OnVend?.Invoke(sectionIndex, entryIndex));
@@ -287,9 +303,15 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
     {
         if (state.CanReplenish)
         {
+            // Sirius-Edit-Start
+            var prompt = Loc.TryGetString(state.ReplenishmentPrompt, out var localizedPrompt)
+                ? localizedPrompt
+                : state.ReplenishmentPrompt;
+            // Sirius-Edit-End
+
             var replenish = new Button
             {
-                Text = Loc.GetString("vendor-contribute-held", ("prompt", state.ReplenishmentPrompt), ("points", state.ReplenishmentPoints)), // Sirius-Edit
+                Text = Loc.GetString("vendor-contribute-held", ("prompt", prompt), ("points", state.ReplenishmentPoints)), // Sirius-Edit
                 HorizontalExpand = true,
                 ToolTip = Loc.GetString("vendor-contribute-tooltip"), // Sirius-Edit
             };
@@ -316,7 +338,12 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
             var remaining = arrival - _timing.CurTime;
             if (remaining < TimeSpan.Zero)
                 remaining = TimeSpan.Zero;
-            ResupplyStatus.Text = Loc.GetString("vendor-resupply-in", ("dept", state.DepartmentName), ("time", FormatRemaining(remaining))); // Sirius-Edit
+
+            // Sirius-Edit-Start
+            var minutes = Math.Max(1, (int) Math.Ceiling(remaining.TotalMinutes));
+            ResupplyStatus.Text = Loc.GetString("vendor-resupply-in",
+                ("dept", state.DepartmentName), ("minutes", minutes));
+            // Sirius-Edit-End
             ResupplyStatus.ModulateSelfOverride = Color.Gold;
             return;
         }
@@ -327,12 +354,6 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
             : Loc.GetString("vendor-resupply-none");
         // Sirius-Edit-End
         ResupplyStatus.ModulateSelfOverride = Color.LightGray;
-    }
-
-    private static string FormatRemaining(TimeSpan remaining)
-    {
-        var totalSeconds = Math.Max(0, (int) Math.Ceiling(remaining.TotalSeconds));
-        return $"{totalSeconds / 60}:{totalSeconds % 60:00}";
     }
 
     private Control CreateEntryRow(

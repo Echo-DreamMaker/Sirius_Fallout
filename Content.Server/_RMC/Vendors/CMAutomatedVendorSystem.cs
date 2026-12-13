@@ -174,7 +174,8 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         // Legacy Enclave categories are normalized by BlueprintTierOverrides.
         return 1;
     }
-
+    private static int GetRemainingMinutes(TimeSpan remaining)
+        => Math.Max(1, (int) Math.Ceiling(remaining.TotalMinutes));
     private void OnVend(Entity<CMAutomatedVendorComponent> vendor, ref CMAutomatedVendorVendMessage message)
     {
         var user = message.Actor;
@@ -323,10 +324,23 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
         else
             TryQueueReplenishment(pool);
         Dirty(pool);
-        var notice = pool.Comp.NextReplenishment > TimeSpan.Zero
+
         // Sirius-Edit-Start
-            ? Loc.GetString("vendor-ok-replenish-timed", ("points", contribution), ("dept", pool.Comp.DepartmentName), ("time", FormatRemaining(pool.Comp.NextReplenishment - _timing.CurTime)))
-            : Loc.GetString("vendor-ok-replenish-idle", ("points", contribution));
+        var deptLocalized = Loc.TryGetString(pool.Comp.DepartmentName, out var deptText)
+            ? deptText
+            : pool.Comp.DepartmentName;
+
+        string notice;
+        if (pool.Comp.NextReplenishment > TimeSpan.Zero)
+        {
+            var minutes = Math.Max(1, (int) Math.Ceiling((pool.Comp.NextReplenishment - _timing.CurTime).TotalMinutes));
+            notice = Loc.GetString("vendor-ok-replenish-timed",
+                ("points", contribution), ("dept", deptLocalized), ("minutes", minutes));
+        }
+        else
+        {
+            notice = Loc.GetString("vendor-ok-replenish-idle", ("points", contribution));
+        }
         // Sirius-Edit-End
         _popup.PopupEntity(notice, vendor, user);
         UpdateOpenStates(pool);
@@ -573,7 +587,14 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
             Dirty(pool);
 
             if (restored > 0)
-                _popup.PopupEntity(Loc.GetString("vendor-ok-resupply-arrived", ("dept", pool.Comp.DepartmentName)), pool); // Sirius-Edit
+            {
+                // Sirius-Edit-Start
+                var deptLocalized = Loc.TryGetString(pool.Comp.DepartmentName, out var deptText)
+                    ? deptText
+                    : pool.Comp.DepartmentName;
+                _popup.PopupEntity(Loc.GetString("vendor-ok-resupply-arrived", ("dept", deptLocalized)), pool);
+                // Sirius-Edit-End
+            }
 
             UpdateOpenStates(pool);
         }
