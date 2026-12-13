@@ -82,8 +82,13 @@ public sealed class PersistentCurrencySystem : EntitySystem
     // Sirius-Start
     private bool TryEnsureWalletReady(EntityUid uid, PersistentCurrencyComponent comp, ICommonSession session)
     {
-        LoadCurrencyAsync(uid, comp, session);
-        return true;
+        if (comp.Loaded)
+            return true;
+
+        if (!comp.Loading)
+            LoadCurrencyAsync(uid, comp, session);
+
+        return false;
     }
     // Sirius-End
 
@@ -146,26 +151,23 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (player.AttachedEntity is not { } uid)
             return;
 
-        // #Misfits Change - ensure the component exists so new players can open the wallet before touching any currency
         var comp = EnsureComp<PersistentCurrencyComponent>(uid);
 
         if (!TryComp<ActorComponent>(uid, out var actor))
             return;
+        // Sirius-Edit-Start
+        if (!comp.Loaded && !comp.Loading)
+            LoadCurrencyAsync(uid, comp, actor.PlayerSession);
 
-        // Sirius-Start
-        if (!TryEnsureWalletReady(uid, comp, actor.PlayerSession))
-            return;
-        // Sirius-End
-        var stateMsg = new CurrencyWalletStateMessage
+        RaiseNetworkEvent(new CurrencyWalletStateMessage
+        // Sirius-Edit-End
         {
             Bottlecaps = comp.Bottlecaps,
             NcrDollars = comp.NcrDollars,
             LegionDenarii = comp.LegionDenarii,
             PrewarMoney = comp.PrewarMoney,
             OpenWindow = true,
-        };
-
-        RaiseNetworkEvent(stateMsg, actor.PlayerSession.Channel);
+        }, actor.PlayerSession.Channel); // Sirius-Edit
     }
 
     // #Misfits Change - Deposit In Hand button: deposit whatever ConsumableCurrency item the player is holding
@@ -439,53 +441,67 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
     private async void LoadCurrencyAsync(EntityUid uid, PersistentCurrencyComponent comp, ICommonSession session)
     {
-        if (comp.Loaded)
+        if (comp.Loaded || comp.Loading) // Sirius-Edit
             return;
-
-        if (!_mind.TryGetMind(uid, out _, out var mind))
-            return;
-
-        var characterName = mind.CharacterName;
-        if (string.IsNullOrEmpty(characterName))
-            return;
-
-        comp.UserId = session.UserId.ToString();
-        comp.CharacterName = characterName;
-
-        var playerId = session.UserId.UserId;
+        // Sirius-Edit-Start
+        comp.Loading = true;
 
         try
         {
-            var row = await _db.GetCharacterCurrencyAsync(playerId, characterName);
-            comp.Bottlecaps = row?.Bottlecaps ?? 0;
-            comp.NcrDollars = row?.NcrDollars ?? 0; // #Cythisiax Add
-            comp.Silver = row?.Silver ?? 0; // #Cythisiax Add
-            comp.Gold = row?.Gold ?? 0; // #Cythisiax Add
-            comp.LegionDenarii = row?.LegionDenarii ?? 0; // #Nuclear14 Add
-            comp.PrewarMoney = row?.PrewarMoney ?? 0; // #Nuclear14 Add
-        }
-        catch (Exception ex)
-        {
-            _log.Error($"Failed to load currency for {characterName}: {ex}");
-        }
-
-        comp.Loaded = true;
-        Dirty(uid, comp);
-
-        // #Misfits Fix - Send updated wallet state to client after async load completes.
-        // Without this the wallet window shows 0 if opened before the load finishes.
-        if (TryComp<ActorComponent>(uid, out var actor))
-        {
-            RaiseNetworkEvent(new CurrencyWalletStateMessage
+            if (!_mind.TryGetMind(uid, out _, out var mind))
             {
-                Bottlecaps = comp.Bottlecaps,
-                NcrDollars = comp.NcrDollars,
-                LegionDenarii = comp.LegionDenarii,
-                PrewarMoney = comp.PrewarMoney,
-            }, actor.PlayerSession.Channel);
+                comp.Loading = false;
+                return;
+            }
+
+            var characterName = mind.CharacterName;
+            if (string.IsNullOrEmpty(characterName))
+            {
+                comp.Loading = false;
+                return;
+            }
+
+            comp.UserId = session.UserId.ToString();
+            comp.CharacterName = characterName;
+
+            var playerId = session.UserId.UserId;
+
+            try
+            {
+                var row = await _db.GetCharacterCurrencyAsync(playerId, characterName);
+                comp.Bottlecaps = row?.Bottlecaps ?? 0;
+                comp.NcrDollars = row?.NcrDollars ?? 0;
+                comp.Silver = row?.Silver ?? 0;
+                comp.Gold = row?.Gold ?? 0;
+                comp.LegionDenarii = row?.LegionDenarii ?? 0;
+                comp.PrewarMoney = row?.PrewarMoney ?? 0;
+            }
+            catch (Exception ex)
+            {
+                _log.Error($"Failed to load currency for {characterName}: {ex}");
+                comp.Loading = false;
+                return;
+            }
+
+            comp.Loaded = true;
+
+            if (TryComp<ActorComponent>(uid, out var actor))
+            {
+                RaiseNetworkEvent(new CurrencyWalletStateMessage
+                {
+                    Bottlecaps = comp.Bottlecaps,
+                    NcrDollars = comp.NcrDollars,
+                    LegionDenarii = comp.LegionDenarii,
+                    PrewarMoney = comp.PrewarMoney,
+                }, actor.PlayerSession.Channel);
+            }
+        }
+        finally
+        {
+            comp.Loading = false;
         }
     }
-
+    // Sirius-Edit-End
     private void SaveCurrency(string userId, string characterName, PersistentCurrencyComponent comp)
     {
         if (!Guid.TryParse(userId, out var playerId))
