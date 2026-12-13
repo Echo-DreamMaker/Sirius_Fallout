@@ -1,0 +1,949 @@
+﻿# Sirius Add: entities for _Nuclear14/Structures/Storage/ms13_objects.rsi
+
+# 1. Candles: 4 fixed-direction variants, ignitable, emit light while burning.
+# The RSI stores the four variations as the four directions of one 4-dir state.
+- type: entity
+  id: N14CandleClusterSouth
+  parent: BaseStructure
+  name: candles
+  description: A cluster of melted candles.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: candles
+    noRot: true
+    overrideDir: South
+    enableOverrideDir: true
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.15,0.2,0.15"
+        density: 30
+        mask:
+        - MachineMask
+        layer:
+        - LowImpassable
+  - type: Appearance
+  - type: N14IgnitableLight
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+  - type: Flammable
+    fireSpread: false
+    canResistFire: false
+    alwaysCombustible: true
+    canExtinguish: true
+    firestacksOnIgnite: 3.0
+    firestackFade: -0.01
+    damage:
+      types:
+        Heat: 0.1
+  - type: ToggleableLightVisuals
+    spriteLayer: null
+  - type: PointLight
+    netsync: false
+    enabled: false
+    radius: 2
+    energy: 4
+    color: "#e39c40"
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: N14CandleClusterNorth
+  parent: N14CandleClusterSouth
+  suffix: north
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: candles
+    noRot: true
+    overrideDir: North
+    enableOverrideDir: true
+
+- type: entity
+  id: N14CandleClusterEast
+  parent: N14CandleClusterSouth
+  suffix: east
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: candles
+    noRot: true
+    overrideDir: East
+    enableOverrideDir: true
+
+- type: entity
+  id: N14CandleClusterWest
+  parent: N14CandleClusterSouth
+  suffix: west
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: candles
+    noRot: true
+    overrideDir: West
+    enableOverrideDir: true
+
+# 2. Coffee machine: single entity, a vessel (cup) can be inserted and changes the state.
+- type: entity
+  id: N14CoffeeMachine
+  parent: BaseStructure
+  name: coffee machine
+  description: An old coffee machine.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    layers:
+    - state: coffee
+      map: ["coffee"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.N14CoffeeMachineVisuals.Cup:
+        coffee:
+          True: { state: coffee_cup }
+          False: { state: coffee }
+  - type: N14CoffeeMachine
+  - type: ItemSlots
+    slots:
+      cup_slot:
+        name: Vessel
+        whitelist:
+          tags:
+          - DrinkGlass
+          - DrinkCan
+          - DrinkBottle
+  - type: ContainerContainer
+    containers:
+      cup_slot: !type:ContainerSlot
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+
+# 3. Dead plant: 4 fixed-direction variants.
+- type: entity
+  id: N14DeadPlantSouth
+  parent: BaseStructure
+  name: dead plant
+  description: A long-dead potted plant.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: deadplant
+    noRot: true
+    overrideDir: South
+    enableOverrideDir: true
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 30
+        mask:
+        - MachineMask
+        layer:
+        - LowImpassable
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: N14DeadPlantNorth
+  parent: N14DeadPlantSouth
+  suffix: north
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: deadplant
+    noRot: true
+    overrideDir: North
+    enableOverrideDir: true
+
+- type: entity
+  id: N14DeadPlantEast
+  parent: N14DeadPlantSouth
+  suffix: east
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: deadplant
+    noRot: true
+    overrideDir: East
+    enableOverrideDir: true
+
+- type: entity
+  id: N14DeadPlantWest
+  parent: N14DeadPlantSouth
+  suffix: west
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: deadplant
+    noRot: true
+    overrideDir: West
+    enableOverrideDir: true
+
+# 4. IV drip: empty / with bag / with bottle + 4 fill overlays.
+- type: entity
+  id: N14IVDrip
+  parent: BaseStructure
+  name: IV drip
+  description: An intravenous drip stand.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    noRot: true
+    layers:
+    - state: drip0
+      map: ["base"]
+    - state: dripfill_100
+      map: ["fill"]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.N14IVDripVisuals.Base:
+        base:
+          drip0: { state: drip0 }
+          drip1: { state: drip1 }
+          drip2: { state: drip2 }
+      enum.N14IVDripVisuals.Fill:
+        fill:
+          none: { visible: false }
+          dripfill_25: { state: dripfill_25, visible: true }
+          dripfill_50: { state: dripfill_50, visible: true }
+          dripfill_75: { state: dripfill_75, visible: true }
+          dripfill_100: { state: dripfill_100, visible: true }
+  - type: N14IVDrip
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.12,-0.45,0.12,0.45"
+        density: 40
+        mask:
+        - MachineMask
+        layer:
+        - LowImpassable
+  - type: Pullable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: ItemSlots
+    slots:
+      drip_slot:
+        name: IV container
+        whitelist:
+          components:
+          - SolutionContainerManager
+          tags:
+          - Bloodpack
+  - type: ContainerContainer
+    containers:
+      drip_slot: !type:ContainerSlot
+
+# 5. Jukebox
+- type: entity
+  id: N14JukeboxMS13
+  parent: Jukebox
+  name: jukebox
+  description: An old jukebox.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    layers:
+    - state: "jukebox_off"
+      map: ["enum.JukeboxVisualLayers.Base"]
+  - type: Jukebox
+    onState: jukebox_on
+    offState: jukebox_off
+    selectState: jukebox_on
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.4"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+# 6. Medical beds (2 beds + a trolley)
+- type: entity
+  id: N14MedicalBedRed
+  parent: N14Bed
+  name: medical bed
+  description: A medical bed.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: medicalbedred
+    noRot: true
+    offset: "0,-0.125"
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Construction
+    graph: N14Bed
+    node: bed
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.22,0.45,0.22"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+
+- type: entity
+  id: N14MedicalBedTan
+  parent: N14MedicalBedRed
+  name: medical bed
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: medicalbedtan
+    noRot: true
+    offset: "0,-0.125"
+
+# Medical trolley: a wheeled surface, not a bed. Can be pulled around and has table placement.
+- type: entity
+  id: N14MedicalTrolley
+  parent: [BaseStructureDynamic, StructureWheeled]
+  name: medical trolley
+  description: A wheeled medical trolley with a work surface.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: medicaltrolley
+    noRot: true
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: PlaceableSurface
+  - type: Pullable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.3,0.35,0.3"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+        - BulletImpassable
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# 7. Microscope
+- type: entity
+  id: N14Microscope
+  parent: BaseStructure
+  name: microscope
+  description: An old laboratory microscope.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: microscope
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.18,0.2,0.18"
+        density: 40
+        mask:
+        - MachineMask
+        layer:
+        - LowImpassable
+  - type: Pullable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# 8. Operating lamp: manually toggled on/off.
+- type: entity
+  id: N14OperatingLight
+  parent: BaseStructure
+  name: operating lamp
+  description: A surgical lamp.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    layers:
+    - state: operating_light_off
+      map: ["lamp"]
+  - type: PointLight
+    netsync: false
+    enabled: false
+    radius: 8
+    energy: 1.2
+    color: "#dfefff"
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.N14ToggleableVisuals.Enabled:
+        lamp:
+          True: { state: operating_light_on }
+          False: { state: operating_light_off }
+  - type: N14ToggleableDevice
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: ExtensionCableReceiver
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# 9. Oxygen stand: empty / with tank / mask connected or not.
+- type: entity
+  id: N14OxygenStand
+  parent: BaseStructure
+  name: oxygen stand
+  description: An oxygen tank stand.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    noRot: true
+    layers:
+    - state: oxygenstand
+    - state: oxygenstand_bottle
+      map: ["tank"]
+      visible: false
+    - state: oxygenstand_maskoff
+      map: ["mask"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.N14OxygenStandVisuals.HasTank:
+        tank:
+          True: { visible: true }
+          False: { visible: false }
+      enum.N14OxygenStandVisuals.Connected:
+        mask:
+          True: { state: oxygenstand_maskon }
+          False: { state: oxygenstand_maskoff }
+  - type: N14OxygenStand
+  - type: ItemSlots
+    slots:
+      tank_slot:
+        name: Gas tank
+        whitelist:
+          components:
+          - GasTank
+  - type: ContainerContainer
+    containers:
+      tank_slot: !type:ContainerSlot
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.12,-0.45,0.12,0.45"
+        density: 50
+        mask:
+        - MachineMask
+        layer:
+        - LowImpassable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# 10. Phones
+- type: entity
+  id: N14PhoneBlack
+  parent: BaseStructure
+  name: phone
+  description: An old telephone.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: phone_black
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.2,0.25,0.2"
+        density: 40
+        mask:
+        - MachineMask
+        layer:
+        - LowImpassable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: N14PhoneRed
+  parent: N14PhoneBlack
+  name: phone
+  suffix: red
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: phone_red
+
+# 11. Bulletin board
+- type: entity
+  id: N14BulletinBoard
+  parent: BaseStructure
+  name: bulletin board
+  description: A board for pinned notices.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    layers:
+    - state: pinboard
+    - state: pinboard_filled
+      map: ["enum.StorageFillLayers.Fill"]
+      visible: false
+  - type: Appearance
+  - type: StorageFillVisualizer
+    maxFillLevels: 3
+    fillBaseName: pinboard_filled
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.3,0.45,0.3"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Storage
+    grid:
+    - 0,0,5,3
+    maxItemSize: Small
+    whitelist:
+      tags:
+      - Document
+      - Paper
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+
+# 12. Privacy screen
+- type: entity
+  id: N14PrivacyScreen
+  parent: BaseStructure
+  name: privacy screen
+  description: A folding privacy screen.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: privacyscreen
+    drawdepth: Mobs
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: Pullable
+  - type: Occluder
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# 13. Radios: full handheld radio behaviour with MS13 sprites.
+- type: entity
+  id: N14RadioBlack
+  parent: RadioHandheld
+  name: radio
+  description: An old tabletop radio.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: radio_black
+  - type: Item
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+
+- type: entity
+  id: N14RadioBrown
+  parent: N14RadioBlack
+  name: radio
+  suffix: brown
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: radio_brown
+  - type: Item
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+
+# 14. Robodoc: static medibot. Base sprite + small on-screen overlay.
+- type: entity
+  id: N14Robodoc
+  parent: [BaseMachinePowered, ConstructibleMachine]
+  name: robodoc
+  description: An automated medical station.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    noRot: true
+    layers:
+    - state: robodoc
+    - state: robodoc_on
+      map: ["screen"]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.N14ToggleableVisuals.Enabled:
+        screen:
+          True: { visible: true }
+          False: { visible: false }
+  - type: N14ToggleableDevice
+  - type: N14Robodoc
+  - type: ApcPowerReceiver
+    powerLoad: 1000
+  - type: ExtensionCableReceiver
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.35,0.3,0.35"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Advertise
+    pack: MedibotAds
+    minimumWait: 30
+    maximumWait: 60
+
+# 15. Rollerbed: folded is carryable, unfolded can strap and transport patients.
+- type: entity
+  id: N14RollerBedMS13
+  parent: [BaseItem, BaseFoldable]
+  name: rollerbed
+  description: A rollerbed used to carry patients.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    noRot: true
+    layers:
+    - state: rollerbed_up
+      map: ["unfoldedLayer"]
+    - state: rollerbed_down
+      map: ["foldedLayer"]
+      visible: false
+  - type: MovedByPressure
+  - type: DamageOnHighSpeedImpact
+    soundHit:
+      collection: MetalThud
+  - type: InteractionOutline
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 80
+        mask:
+        - MobMask
+  - type: Damageable
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Pullable
+  - type: Strap
+    position: Down
+    rotation: -90
+    buckleOffset: "0,0.15"
+    buckleOnInteractHand: False
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.FoldedVisuals.State:
+        foldedLayer:
+          True: { visible: true }
+          False: { visible: false }
+        unfoldedLayer:
+          True: { visible: false }
+          False: { visible: true }
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: N14RollerBedMS13
+  id: N14RollerBedMS13SpawnFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+# 16. Typewriter: insert paper, open its UI, type with keyboard sound.
+- type: entity
+  id: N14Typewriter
+  parent: BaseStructure
+  name: typewriter
+  description: An old typewriter.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    state: typewriter
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.2,0.25,0.2"
+        density: 50
+        mask:
+        - MachineMask
+        layer:
+        - LowImpassable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: N14Typewriter
+  - type: ItemSlots
+    slots:
+      paper_slot:
+        name: Paper
+        whitelist:
+          tags:
+          - Paper
+  - type: ContainerContainer
+    containers:
+      paper_slot: !type:ContainerSlot

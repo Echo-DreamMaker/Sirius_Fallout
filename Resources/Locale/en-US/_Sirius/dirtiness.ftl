@@ -56,3 +56,9 @@ sirius-soap-need-wet-self = Get wet first.
 sirius-soap-need-wet-target = Wet {$target} first.
 sirius-soap-not-enough = Not enough soap.
 sirius-soap-lather-other = {$user} lathered {$target}.
+
+# Sirius Add: towel drying
+sirius-towel-dry-start-self = You start drying yourself with the towel...
+sirius-towel-dry-start-other = You start drying {$target} with the towel...
+sirius-towel-dry-success-self = You dried yourself with the towel.
+sirius-towel-dry-success-other = You dried {$target} with the towel.

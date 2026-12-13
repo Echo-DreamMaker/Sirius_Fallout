@@ -905,6 +905,7 @@
     reviveHeal:
       types:
         Asphyxiation: -40
+  - type: SiriusSmellingSalts # Sirius Add: also usable on living mobs (injects reagent).
   - type: DoAfter
 
 - type: entity

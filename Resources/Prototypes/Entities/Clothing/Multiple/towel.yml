@@ -35,6 +35,7 @@
     fiberColor: fibers-white
   - type: Item
     size: Small
+  - type: SiriusTowelDry # Sirius Add: towel can dry wet characters
 
 - type: entity
   id: TowelColorWhite

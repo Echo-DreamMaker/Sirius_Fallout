@@ -69,6 +69,15 @@ public sealed class LandMineSystem : EntitySystem
 
         if (TryComp<AppearanceComponent>(uid, out var appearance))
             _appearance.SetData(uid, LandMineVisuals.Armed, component.Armed, appearance);
+
+        // Sirius Fix: armed mines must be anchored to be detected by StepTrigger.
+        // Map-placed or spawned armed mines may come in unanchored, which made them inactive.
+        var xform = Transform(uid);
+        if (component.Armed && !xform.Anchored && !_container.IsEntityInContainer(uid) && xform.GridUid != null
+            && !component.AllowUnanchoredArming)
+        {
+            _transform.AnchorEntity(uid, xform);
+        }
     }
 
     private void HandleStepOnTriggered(EntityUid uid, LandMineComponent component, ref StepTriggeredOnEvent args)
@@ -79,7 +88,9 @@ public sealed class LandMineSystem : EntitySystem
             args.Tripper,
             PopupType.LargeCaution);
 
-        _audioSystem.PlayPvs(component.Sound, uid);
+        // Sirius Fix: sound can be removed to avoid constant/loud mine beeping.
+        if (component.Sound != null)
+            _audioSystem.PlayPvs(component.Sound, uid);
     }
 
     private void HandleStepOffTriggered(EntityUid uid, LandMineComponent component, ref StepTriggeredOffEvent args)
@@ -113,7 +124,9 @@ public sealed class LandMineSystem : EntitySystem
                 PopupType.LargeCaution);
         }
 
-        _audioSystem.PlayPvs(component.Sound, uid);
+        // Sirius Fix: sound can be removed to avoid constant/loud mine beeping.
+        if (component.Sound != null)
+            _audioSystem.PlayPvs(component.Sound, uid);
 
         // Pass the thrower as the event user so knockdown (if any) applies to them
         _trigger.Trigger(uid, args.User);
@@ -307,7 +320,9 @@ public sealed class LandMineSystem : EntitySystem
                 Transform(mine).Coordinates,
                 uid,
                 PopupType.LargeCaution);
-            _audioSystem.PlayPvs(landMine.Sound, mine);
+            // Sirius Fix: sound can be removed to avoid constant/loud mine beeping.
+            if (landMine.Sound != null)
+                _audioSystem.PlayPvs(landMine.Sound, mine);
             _trigger.Trigger(mine, uid);
             break;
         }

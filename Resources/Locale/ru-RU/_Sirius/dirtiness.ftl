@@ -62,3 +62,9 @@ sirius-soap-lather-other =
         [neuter] {THE($user)} намылило {THE($target)}.
         *[male] {THE($user)} намылил {THE($target)}.
     }
+
+# Sirius Add: towel drying
+sirius-towel-dry-start-self = Вы начинаете вытираться полотенцем...
+sirius-towel-dry-start-other = Вы начинаете вытирать {THE($target)} полотенцем...
+sirius-towel-dry-success-self = Вы вытерлись полотенцем.
+sirius-towel-dry-success-other = Вы вытерли {THE($target)} полотенцем.

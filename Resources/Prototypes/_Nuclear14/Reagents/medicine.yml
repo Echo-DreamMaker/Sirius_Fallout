@@ -433,6 +433,13 @@
         time: 0.75
         type: Remove
       - !type:Jitter
+      # Sirius Add: visual effect similar to space mirage/meth.
+      - !type:GenericStatusEffect
+        key: SeeingRainbows
+        component: SeeingRainbows
+        type: Add
+        time: 5
+        refresh: false
       - !type:ChemVomit
         probability: 0.05
 

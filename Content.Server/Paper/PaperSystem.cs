@@ -177,7 +177,11 @@ namespace Content.Server.Paper
                 _adminLogger.Add(LogType.Chat, LogImpact.Low,
                     $"{ToPrettyString(args.Actor):player} has written on {ToPrettyString(uid):entity} the following text: {args.Text}");
 
-                _audio.PlayPvs(paperComp.Sound, uid);
+                // Sirius Add: typewriter uses its own gunshot sound instead of pen scribble.
+                var sound = paperComp.Sound;
+                if (TryComp(uid, out TransformComponent? xform) && HasComp<Content.Shared._N14.Medical.N14TypewriterComponent>(xform.ParentUid))
+                    sound = new Robust.Shared.Audio.SoundPathSpecifier("/Audio/DeltaV/Weapons/Guns/Gunshots/typewriter.ogg");
+                _audio.PlayPvs(sound, uid);
             }
 
             paperComp.Mode = PaperAction.Read;
