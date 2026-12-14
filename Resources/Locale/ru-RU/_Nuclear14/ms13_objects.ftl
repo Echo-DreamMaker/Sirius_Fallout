@@ -44,6 +44,8 @@ ent-N14RollerBedMS13SpawnFolded = { ent-N14RollerBedMS13 }
     .desc = { ent-N14RollerBedMS13.desc }
 ent-N14Typewriter = печатная машинка
     .desc = Старая печатная машинка. Вставьте бумагу и печатайте.
+n14-typewriter-no-paper = В печатную машинку не вставлена бумага.
+n14-typewriter-type = Печатать
 
 n14-candle-light = Зажечь
 n14-candle-extinguish = Погасить

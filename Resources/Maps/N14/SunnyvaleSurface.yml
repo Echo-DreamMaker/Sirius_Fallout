@@ -1822237,7 +1822237,7 @@ entities:
       linearDamping: 0
       canCollide: False
       angularDamping: 0
-- proto: N14DeadPlantNorth
+- proto: N14DeadPlant
   entities:
   - uid: 41638
     mapInit: false
@@ -1822257,7 +1822257,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 203.42068,-24.07767
-- proto: N14DeadPlantSouth
+- proto: N14DeadPlant
   entities:
   - uid: 178596
     mapInit: false
@@ -1822277,7 +1822277,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 102.5,5.5
-- proto: N14DeadPlantWest
+- proto: N14DeadPlant
   entities:
   - uid: 178606
     mapInit: false
