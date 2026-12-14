@@ -72,9 +72,8 @@ public sealed class N14IVDripSystem : EntitySystem
         }
         else
         {
-            var isBag = _tags.HasTag(container, "Bloodpack") ||
-                        (MetaData(container).EntityPrototype?.ID.Contains("Bloodbag") ?? false);
-            ent.Comp.BaseState = isBag ? "drip1" : "drip2";
+            // Sirius Add: drip1 = container attached, disconnected; drip2 = attached and connected to a patient.
+            ent.Comp.BaseState = ent.Comp.ConnectedTo != null ? "drip2" : "drip1";
             ent.Comp.FillState = GetFillState(container);
         }
 
@@ -131,6 +130,7 @@ public sealed class N14IVDripSystem : EntitySystem
                 {
                     ent.Comp.ConnectedTo = null;
                     Dirty(ent);
+                    UpdateVisuals(ent);
                     _popup.PopupEntity(Loc.GetString("n14-iv-drip-disconnected"), ent, user);
                 }
             });
@@ -163,6 +163,7 @@ public sealed class N14IVDripSystem : EntitySystem
             {
                 ent.Comp.ConnectedTo = GetNetEntity(target);
                 Dirty(ent);
+                UpdateVisuals(ent);
                 _popup.PopupEntity(Loc.GetString("n14-iv-drip-connected"), ent, user);
             }
         });
