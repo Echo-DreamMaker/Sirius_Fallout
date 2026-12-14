@@ -68,7 +68,11 @@ namespace Content.Server.Paper
 
         private void BeforeUIOpen(EntityUid uid, PaperComponent paperComp, BeforeActivatableUIOpenEvent args)
         {
-            paperComp.Mode = PaperAction.Read;
+            // Sirius Add: allow writing when paper is inserted into a typewriter.
+            if (TryComp(uid, out TransformComponent? xform) && HasComp<Content.Shared._N14.Medical.N14TypewriterComponent>(xform.ParentUid))
+                paperComp.Mode = PaperAction.Write;
+            else
+                paperComp.Mode = PaperAction.Read;
             UpdateUserInterface(uid, paperComp);
         }
 

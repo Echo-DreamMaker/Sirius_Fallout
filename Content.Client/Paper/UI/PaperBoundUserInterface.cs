@@ -39,10 +39,7 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
     {
         SendMessage(new PaperInputTextMessage(text));
 
-        if (_window != null)
-        {
-            _window.Input.TextRope = Rope.Leaf.Empty;
-            _window.Input.CursorPosition = new TextEdit.CursorPos(0, TextEdit.LineBreakBias.Top);
-        }
+        // Sirius Change: don't clear input on save; server state repopulates when needed.
+        // Clearing caused write-mode UIs (typewriter proxy) to flicker/reset cursor.
     }
 }

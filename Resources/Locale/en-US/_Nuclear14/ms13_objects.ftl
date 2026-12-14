@@ -44,6 +44,8 @@ ent-N14RollerBedMS13SpawnFolded = { ent-N14RollerBedMS13 }
     .desc = { ent-N14RollerBedMS13.desc }
 ent-N14Typewriter = typewriter
     .desc = An old typewriter. Insert paper and start typing.
+n14-typewriter-no-paper = There is no paper in the typewriter.
+n14-typewriter-type = Type
 
 n14-candle-light = Light
 n14-candle-extinguish = Extinguish

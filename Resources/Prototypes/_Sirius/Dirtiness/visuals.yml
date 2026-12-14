@@ -12,7 +12,6 @@
     sprite: _Sirius/Mobs/Dirt/sirius_dirt.rsi
     state: dirt4
     drawdepth: OverMobs
-    noRot: true
   - type: SiriusDirtOverlay
   - type: Tag
     tags:
@@ -29,7 +28,6 @@
     sprite: _Sirius/Mobs/Dirt/sirius_soap.rsi
     state: soap
     drawdepth: OverMobs
-    noRot: true
   - type: SiriusSoapOverlay
   - type: Tag
     tags:

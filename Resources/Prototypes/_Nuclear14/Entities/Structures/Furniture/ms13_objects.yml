@@ -1,4 +1,4 @@
-﻿# Sirius Add: entities for _Nuclear14/Structures/Storage/ms13_objects.rsi
+# Sirius Add: entities for _Nuclear14/Structures/Storage/ms13_objects.rsi
 
 # 1. Candles: one entity with 4 random direction variants. Ignitable, emits light while burning.
 - type: entity
@@ -15,6 +15,7 @@
   - type: N14RandomDirection
   - type: Physics
     bodyType: Static
+    canCollide: false
   - type: Fixtures
     fixtures:
       fix1:
@@ -22,8 +23,9 @@
           !type:PhysShapeAabb
           bounds: "-0.2,-0.15,0.2,0.15"
         density: 30
+        hard: false
         mask:
-        - MachineMask
+        - ItemMask
         layer:
         - LowImpassable
   - type: Appearance
@@ -146,6 +148,7 @@
   - type: N14RandomDirection
   - type: Physics
     bodyType: Static
+    canCollide: false
   - type: Fixtures
     fixtures:
       fix1:
@@ -153,8 +156,9 @@
           !type:PhysShapeAabb
           bounds: "-0.2,-0.2,0.2,0.2"
         density: 30
+        hard: false
         mask:
-        - MachineMask
+        - ItemMask
         layer:
         - LowImpassable
   - type: Damageable
@@ -169,6 +173,31 @@
         acts: ["Destruction"]
   - type: Pullable
   - type: Anchorable
+
+# Sirius Add: compatibility aliases for maps that used old directional variants.
+- type: entity
+  id: N14DeadPlantSouth
+  parent: N14DeadPlant
+  suffix: south, compat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: N14DeadPlantNorth
+  parent: N14DeadPlant
+  suffix: north, compat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: N14DeadPlantEast
+  parent: N14DeadPlant
+  suffix: east, compat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: N14DeadPlantWest
+  parent: N14DeadPlant
+  suffix: west, compat
+  categories: [ HideSpawnMenu ]
 
 # 4. IV drip: empty / attached disconnected / attached connected + 4 fill overlays.
 - type: entity
@@ -544,15 +573,17 @@
     noRot: true
   - type: Physics
     bodyType: Static
+    canCollide: false
   - type: Fixtures
     fixtures:
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.25,-0.2,0.25,0.2"
+          bounds: "-0.2,-0.15,0.2,0.15"
         density: 40
+        hard: false
         mask:
-        - MachineMask
+        - ItemMask
         layer:
         - LowImpassable
   - type: InteractionOutline
@@ -907,15 +938,17 @@
     noRot: true
   - type: Physics
     bodyType: Static
+    canCollide: false
   - type: Fixtures
     fixtures:
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.25,-0.2,0.25,0.2"
+          bounds: "-0.2,-0.15,0.2,0.15"
         density: 50
+        hard: false
         mask:
-        - MachineMask
+        - ItemMask
         layer:
         - LowImpassable
   - type: InteractionOutline
@@ -932,10 +965,20 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: N14Typewriter
+  - type: PaperVisuals
+  - type: ActivatableUI
+    key: enum.PaperUiKey.Key
+    requiresComplex: false
+  - type: UserInterface
+    interfaces:
+      enum.PaperUiKey.Key:
+        type: PaperBoundUserInterface
   - type: ItemSlots
     slots:
       paper_slot:
         name: Paper
+        insertOnInteract: true
+        ejectOnInteract: false
         whitelist:
           tags:
           - Paper
