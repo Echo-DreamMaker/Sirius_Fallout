@@ -1,9 +1,8 @@
 ﻿# Sirius Add: entities for _Nuclear14/Structures/Storage/ms13_objects.rsi
 
-# 1. Candles: 4 fixed-direction variants, ignitable, emit light while burning.
-# The RSI stores the four variations as the four directions of one 4-dir state.
+# 1. Candles: one entity with 4 random direction variants. Ignitable, emits light while burning.
 - type: entity
-  id: N14CandleClusterSouth
+  id: N14CandleCluster
   parent: BaseStructure
   name: candles
   description: A cluster of melted candles.
@@ -11,12 +10,9 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
     state: candles
-    noRot: true
-    overrideDir: South
-    enableOverrideDir: true
   - type: Transform
     anchored: false
-    noRot: true
+  - type: N14RandomDirection
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -65,42 +61,8 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
-
-- type: entity
-  id: N14CandleClusterNorth
-  parent: N14CandleClusterSouth
-  suffix: north
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: candles
-    noRot: true
-    overrideDir: North
-    enableOverrideDir: true
-
-- type: entity
-  id: N14CandleClusterEast
-  parent: N14CandleClusterSouth
-  suffix: east
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: candles
-    noRot: true
-    overrideDir: East
-    enableOverrideDir: true
-
-- type: entity
-  id: N14CandleClusterWest
-  parent: N14CandleClusterSouth
-  suffix: west
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: candles
-    noRot: true
-    overrideDir: West
-    enableOverrideDir: true
+  - type: Pullable
+  - type: Anchorable
 
 # 2. Coffee machine: single entity, a vessel (cup) can be inserted and changes the state.
 - type: entity
@@ -151,6 +113,7 @@
         layer:
         - MidImpassable
   - type: InteractionOutline
+  - type: Anchorable
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -168,9 +131,9 @@
             min: 1
             max: 2
 
-# 3. Dead plant: 4 fixed-direction variants.
+# 3. Dead plant: one entity with 4 random direction variants.
 - type: entity
-  id: N14DeadPlantSouth
+  id: N14DeadPlant
   parent: BaseStructure
   name: dead plant
   description: A long-dead potted plant.
@@ -178,12 +141,9 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
     state: deadplant
-    noRot: true
-    overrideDir: South
-    enableOverrideDir: true
   - type: Transform
     anchored: false
-    noRot: true
+  - type: N14RandomDirection
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -207,44 +167,10 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
+  - type: Pullable
+  - type: Anchorable
 
-- type: entity
-  id: N14DeadPlantNorth
-  parent: N14DeadPlantSouth
-  suffix: north
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: deadplant
-    noRot: true
-    overrideDir: North
-    enableOverrideDir: true
-
-- type: entity
-  id: N14DeadPlantEast
-  parent: N14DeadPlantSouth
-  suffix: east
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: deadplant
-    noRot: true
-    overrideDir: East
-    enableOverrideDir: true
-
-- type: entity
-  id: N14DeadPlantWest
-  parent: N14DeadPlantSouth
-  suffix: west
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: deadplant
-    noRot: true
-    overrideDir: West
-    enableOverrideDir: true
-
-# 4. IV drip: empty / with bag / with bottle + 4 fill overlays.
+# 4. IV drip: empty / attached disconnected / attached connected + 4 fill overlays.
 - type: entity
   id: N14IVDrip
   parent: BaseStructure
@@ -293,6 +219,7 @@
         layer:
         - LowImpassable
   - type: Pullable
+  - type: Anchorable
   - type: InteractionOutline
   - type: Damageable
     damageContainer: Inorganic
@@ -316,7 +243,6 @@
   - type: ContainerContainer
     containers:
       drip_slot: !type:ContainerSlot
-
 # 5. Jukebox
 - type: entity
   id: N14JukeboxMS13
@@ -427,6 +353,17 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
+  - type: Storage
+    grid:
+    - 0,0,6,3
+    maxItemSize: Huge
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
 
 # 7. Microscope
 - type: entity
@@ -455,6 +392,7 @@
         layer:
         - LowImpassable
   - type: Pullable
+  - type: Anchorable
   - type: InteractionOutline
   - type: Damageable
     damageContainer: Inorganic
@@ -467,7 +405,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
 
-# 8. Operating lamp: manually toggled on/off.
+# 8. Operating lamp: manually toggled on/off, gives light.
 - type: entity
   id: N14OperatingLight
   parent: BaseStructure
@@ -482,8 +420,8 @@
   - type: PointLight
     netsync: false
     enabled: false
-    radius: 8
-    energy: 1.2
+    radius: 10
+    energy: 2
     color: "#dfefff"
   - type: Appearance
   - type: GenericVisualizer
@@ -493,9 +431,6 @@
           True: { state: operating_light_on }
           False: { state: operating_light_off }
   - type: N14ToggleableDevice
-  - type: ApcPowerReceiver
-    powerLoad: 100
-  - type: ExtensionCableReceiver
   - type: Transform
     anchored: true
     noRot: true
@@ -512,6 +447,7 @@
         - MachineMask
         layer:
         - MidImpassable
+  - type: Anchorable
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -580,6 +516,8 @@
         layer:
         - LowImpassable
   - type: InteractionOutline
+  - type: Pullable
+  - type: Anchorable
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -618,6 +556,8 @@
         layer:
         - LowImpassable
   - type: InteractionOutline
+  - type: Pullable
+  - type: Anchorable
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -650,13 +590,18 @@
     sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
     layers:
     - state: pinboard
-    - state: pinboard_filled
+    - state: pinboard_filled-0
       map: ["enum.StorageFillLayers.Fill"]
       visible: false
   - type: Appearance
-  - type: StorageFillVisualizer
-    maxFillLevels: 3
-    fillBaseName: pinboard_filled
+  - type: N14BulletinBoard
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageFillVisuals.FillLevel:
+        enum.StorageFillLayers.Fill:
+          0: { visible: false }
+          1: { state: pinboard_filled-0, visible: true }
+          2: { state: pinboard_filled-1, visible: true }
   - type: Transform
     anchored: true
     noRot: true
@@ -674,6 +619,7 @@
         layer:
         - MidImpassable
   - type: InteractionOutline
+  - type: Anchorable
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -728,6 +674,7 @@
         layer:
         - MidImpassable
   - type: Pullable
+  - type: Anchorable
   - type: Occluder
   - type: InteractionOutline
   - type: Damageable
@@ -741,18 +688,63 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
 
-# 13. Radios: full handheld radio behaviour with MS13 sprites.
+# 13. Radios: tabletop radios with handheld radio functionality.
 - type: entity
   id: N14RadioBlack
-  parent: RadioHandheld
+  parent: BaseStructure
   name: radio
   description: An old tabletop radio.
   components:
   - type: Sprite
     sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: radio_black
-  - type: Item
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    layers:
+    - state: radio_black
+  - type: TelecomExempt
+  - type: RadioMicrophone
+    broadcastChannel: Handheld
+    toggleOnInteract: false
+    frequency: 1330
+  - type: RadioSpeaker
+    toggleOnInteract: false
+    channels:
+    - Handheld
+  - type: Speech
+    speechVerb: Robotic
+  - type: ActivatableUI
+    key: enum.HandheldRadioUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.HandheldRadioUiKey.Key:
+        type: HandheldRadioBoundUserInterface
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.15,0.2,0.15"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: Anchorable
+  - type: Pullable
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
 
 - type: entity
   id: N14RadioBrown
@@ -762,9 +754,8 @@
   components:
   - type: Sprite
     sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
-    state: radio_brown
-  - type: Item
-    sprite: _Nuclear14/Structures/Storage/ms13_objects.rsi
+    layers:
+    - state: radio_brown
 
 # 14. Robodoc: static medibot. Base sprite + small on-screen overlay.
 - type: entity
@@ -825,6 +816,8 @@
     pack: MedibotAds
     minimumWait: 30
     maximumWait: 60
+  - type: Speech
+    speechVerb: Robotic
 
 # 15. Rollerbed: folded is carryable, unfolded can strap and transport patients.
 - type: entity
@@ -926,6 +919,8 @@
         layer:
         - LowImpassable
   - type: InteractionOutline
+  - type: Pullable
+  - type: Anchorable
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible

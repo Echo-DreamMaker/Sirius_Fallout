@@ -60,8 +60,8 @@
             # NCRDoctor: [ 1, 1 ]
             NCRMedic: [ 1, 1 ]
             # NCRPrivateFirstClass: [ 5, 5 ]
-            NCRSoldier: [ 5, 5 ] #Sirius Fix: роль открыта
-            NCRCadet: [ 5, 5 ]
+            NCRSoldier: [ 3, 5 ] #Sirius Fix: роль открыта
+            NCRCadet: [ 3, 5 ]
             #NCRPrisoner : [ 5, 5 ]
             #NCRMPinvestigator : [ 1, 1 ]
             # NCRMilitaryPoliceSergeant: [ 2, 2 ]

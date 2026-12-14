@@ -1,4 +1,4 @@
-# Sirius Add: ms13 medical objects
+﻿# Sirius Add: ms13 medical objects
 n14-robodoc-enable = Включить
 n14-robodoc-disable = Выключить
 n14-robodoc-enabled = Рободок включён.
