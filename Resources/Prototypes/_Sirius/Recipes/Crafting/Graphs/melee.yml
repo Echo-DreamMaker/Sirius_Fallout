@@ -1,0 +1,15 @@
+- type: constructionGraph
+  id: N14ScrapKatanaSiriusGraph
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: scrapkatana
+          steps:
+            - material: N14Scrap
+              amount: 5
+            - material: Steel
+              amount: 8
+              doAfter: 8
+    - node: scrapkatana
+      entity: N14ScrapKatanaSirius
