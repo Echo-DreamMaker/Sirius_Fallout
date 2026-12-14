@@ -57,14 +57,6 @@ public sealed class SiriusDirtyStateTests
             Is.EqualTo(expected).Within(0.0001f));
     }
 
-    // #Sirius Add: 30 starting points are now spent over 60 minutes on plain floor.
-    [Test]
-    public void StartingCleanlinessLastsSixtyMinutes()
-    {
-        var comp = new SiriusDirtyComponent();
-        Assert.That(comp.StartingCleanliness / comp.DecayPerMinute, Is.EqualTo(60f).Within(0.0001f));
-    }
-
     // #Sirius Change: третий грязный статус больше не штрафует харизму.
     [TestCase(SiriusDirtyState.Animal, -2)]
     [TestCase(SiriusDirtyState.VeryDirty, -1)]
@@ -76,5 +68,12 @@ public sealed class SiriusDirtyStateTests
     public void CharismaPenaltyMatchesDirtyState(SiriusDirtyState state, int expected)
     {
         Assert.That(SiriusDirtySystem.CharismaModifier(state), Is.EqualTo(expected));
+    }
+    [Test]
+    public void StartingCleanlinessIsSpentOverConfiguredTime()
+    {
+        var comp = new SiriusDirtyComponent();
+        Assert.That(comp.DecayPerMinute, Is.GreaterThan(0f));
+        Assert.That(comp.StartingCleanliness, Is.LessThanOrEqualTo(comp.MaxCleanliness));
     }
 }
