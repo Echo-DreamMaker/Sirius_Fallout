@@ -86,7 +86,6 @@ public sealed class StatusIconOverlay : Overlay
                 // #Misfits Fix: guard against status icon prototypes with a null Icon to prevent NullReferenceException spam
                 if (proto.Icon == null)
                     continue;
-                // Sirius-Edit-Start
 
                 Texture texture;
                 try
@@ -100,7 +99,7 @@ public sealed class StatusIconOverlay : Overlay
 
                 if (texture == null)
                     continue;
-                // Sirius-Edit-End
+                var isSsd = proto is SsdIconPrototype; // Sirius
                 float yOffset;
                 float xOffset;
 
@@ -109,7 +108,7 @@ public sealed class StatusIconOverlay : Overlay
                 if (proto.LocationPreference == StatusIconLocationPreference.Left ||
                     proto.LocationPreference == StatusIconLocationPreference.None && countL <= countR)
                 {
-                    if (accOffsetL + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter)
+                    if (!isSsd && accOffsetL + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter) // Sirius-Edit
                         break;
                     if (proto.Layer == StatusIconLayer.Base)
                     {
@@ -121,7 +120,7 @@ public sealed class StatusIconOverlay : Overlay
                 }
                 else
                 {
-                    if (accOffsetR + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter)
+                    if (!isSsd && accOffsetR + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter) // Sirius-Edit
                         break;
                     if (proto.Layer == StatusIconLayer.Base)
                     {
@@ -137,19 +136,16 @@ public sealed class StatusIconOverlay : Overlay
                 else
                     handle.UseShader(_unshadedShader);
 
-                // Sirius-Start
                 var color = Color.White;
                 if (proto is SsdIconPrototype ssdProto && ssdProto.ID != "SSDIcon")
                     color = _cachedTint;
                 var position = new Vector2(xOffset, yOffset);
-                // Sirius-End
                 handle.DrawTexture(texture, position, color);
             }
 
             handle.UseShader(null);
         }
     }
-    // Sirius-Start
     private void UpdateCachedTint()
     {
         var themeId = _cfg.GetCVar(CCVars.UiThemePalette);
@@ -161,5 +157,4 @@ public sealed class StatusIconOverlay : Overlay
             ? theme.Accent
             : Color.White;
     }
-    // Sirius-End
 }
