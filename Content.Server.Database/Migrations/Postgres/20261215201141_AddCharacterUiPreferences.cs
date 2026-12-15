@@ -15,7 +15,7 @@ namespace Content.Server.Database.Migrations.Postgres
                 table: "profile",
                 type: "integer",
                 nullable: false,
-                defaultValue: 0);
+                defaultValue: 1);
 
             migrationBuilder.AddColumn<string>(
                 name: "ssd_indicator_style",

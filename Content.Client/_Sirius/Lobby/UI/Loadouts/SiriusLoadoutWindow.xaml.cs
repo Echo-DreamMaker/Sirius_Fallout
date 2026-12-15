@@ -89,7 +89,11 @@ public sealed partial class SiriusLoadoutWindow : FancyWindow
         _profile = profile;
         Refresh();
     }
-
+    // #Sirius Add - update the window's profile snapshot when the editor's profile changes
+    public void UpdateProfile(HumanoidCharacterProfile profile)
+    {
+        _profile = profile;
+    }
     private bool _tabsBuilt;
 
     private void BuildTabs()
@@ -318,63 +322,63 @@ public sealed partial class SiriusLoadoutWindow : FancyWindow
         switch (req)
         {
             case CharacterJobRequirement jobReq:
-            {
-                var match = jobReq.Jobs.Contains(job.ID);
-                return (jobReq.Inverted ? !match : match) ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
-            }
+                {
+                    var match = jobReq.Jobs.Contains(job.ID);
+                    return (jobReq.Inverted ? !match : match) ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
+                }
             case CharacterDepartmentRequirement deptReq:
-            {
-                var inDept = deptReq.Departments.Any(d =>
-                    _prototype.TryIndex(d, out DepartmentPrototype? dept) && dept.Roles.Contains(job.ID));
-                return (deptReq.Inverted ? !inDept : inDept) ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
-            }
+                {
+                    var inDept = deptReq.Departments.Any(d =>
+                        _prototype.TryIndex(d, out DepartmentPrototype? dept) && dept.Roles.Contains(job.ID));
+                    return (deptReq.Inverted ? !inDept : inDept) ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
+                }
             case CharacterLogicAndRequirement andReq:
-            {
-                var anyRestricted = false;
-                foreach (var child in andReq.Requirements)
                 {
-                    var r = GetRoleApplicability(child, job);
-                    if (r == RoleApplicability.NotApplicable)
-                        return RoleApplicability.NotApplicable;
-                    if (r == RoleApplicability.Applicable)
-                        anyRestricted = true;
+                    var anyRestricted = false;
+                    foreach (var child in andReq.Requirements)
+                    {
+                        var r = GetRoleApplicability(child, job);
+                        if (r == RoleApplicability.NotApplicable)
+                            return RoleApplicability.NotApplicable;
+                        if (r == RoleApplicability.Applicable)
+                            anyRestricted = true;
+                    }
+                    return anyRestricted ? RoleApplicability.Applicable : RoleApplicability.NotRestricted;
                 }
-                return anyRestricted ? RoleApplicability.Applicable : RoleApplicability.NotRestricted;
-            }
             case CharacterLogicOrRequirement orReq:
-            {
-                var anyRestricted = false;
-                var anyApplicable = false;
-                foreach (var child in orReq.Requirements)
                 {
-                    var r = GetRoleApplicability(child, job);
-                    if (r == RoleApplicability.NotRestricted)
+                    var anyRestricted = false;
+                    var anyApplicable = false;
+                    foreach (var child in orReq.Requirements)
+                    {
+                        var r = GetRoleApplicability(child, job);
+                        if (r == RoleApplicability.NotRestricted)
+                            return RoleApplicability.NotRestricted;
+                        if (r == RoleApplicability.Applicable)
+                            anyApplicable = true;
+                        anyRestricted = true;
+                    }
+                    if (!anyRestricted)
                         return RoleApplicability.NotRestricted;
-                    if (r == RoleApplicability.Applicable)
-                        anyApplicable = true;
-                    anyRestricted = true;
+                    return anyApplicable ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
                 }
-                if (!anyRestricted)
-                    return RoleApplicability.NotRestricted;
-                return anyApplicable ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
-            }
             case CharacterLogicXorRequirement xorReq:
-            {
-                var anyRestricted = false;
-                var anyApplicable = false;
-                foreach (var child in xorReq.Requirements)
                 {
-                    var r = GetRoleApplicability(child, job);
-                    if (r == RoleApplicability.NotRestricted)
+                    var anyRestricted = false;
+                    var anyApplicable = false;
+                    foreach (var child in xorReq.Requirements)
+                    {
+                        var r = GetRoleApplicability(child, job);
+                        if (r == RoleApplicability.NotRestricted)
+                            return RoleApplicability.NotRestricted;
+                        if (r == RoleApplicability.Applicable)
+                            anyApplicable = true;
+                        anyRestricted = true;
+                    }
+                    if (!anyRestricted)
                         return RoleApplicability.NotRestricted;
-                    if (r == RoleApplicability.Applicable)
-                        anyApplicable = true;
-                    anyRestricted = true;
+                    return anyApplicable ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
                 }
-                if (!anyRestricted)
-                    return RoleApplicability.NotRestricted;
-                return anyApplicable ? RoleApplicability.Applicable : RoleApplicability.NotApplicable;
-            }
             default:
                 return RoleApplicability.NotRestricted;
         }

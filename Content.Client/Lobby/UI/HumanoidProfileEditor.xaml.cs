@@ -1395,25 +1395,26 @@ namespace Content.Client.Lobby.UI
         {
             if (Profile == null)
                 return;
+
             _uiCustomizationWindow?.Dispose();
             _uiCustomizationWindow = null;
 
             var window = new CharacterUiCustomizationWindow(
                 Profile,
                 _prototypeManager,
-                // Sirius-Edit-Start
                 ssdStyle =>
                 {
                     Profile = Profile?.WithSsdIndicatorStyle(ssdStyle);
+                    SyncLoadoutWindowProfile(); // #Sirius Add - keep open loadout window in sync
                     SetDirty();
                     return Profile!;
                 },
                 pbStyle =>
                 {
                     Profile = Profile?.WithProgressBarStyle(pbStyle);
+                    SyncLoadoutWindowProfile(); // #Sirius Add - keep open loadout window in sync
                     SetDirty();
                     return Profile!;
-                // Sirius-Edit-End
                 });
 
             window.OnClose += () =>
@@ -1424,6 +1425,15 @@ namespace Content.Client.Lobby.UI
 
             _uiCustomizationWindow = window;
             window.OpenCentered();
+        }
+
+        // #Sirius Add - sync the open loadout window's profile snapshot with the editor's current profile
+        private void SyncLoadoutWindowProfile()
+        {
+            if (_siriusLoadoutWindow == null || Profile == null)
+                return;
+
+            _siriusLoadoutWindow.UpdateProfile(Profile);
         }
         // Sirius-Edit-end
         // #Sirius Add: open Horizon-styled per-job loadout window backed by Sirius loadout prototypes/preferences.
