@@ -1,13 +1,13 @@
 #Sirius Add: construction menu entries for the new workbenches.
 
 - type: construction
-  name: recipe-SiriusWorkbenchSewing-name
-  id: SiriusWorkbenchSewing
+  name: recipe-SiriusWorkbenchSewingRecipe-name
+  id: SiriusWorkbenchSewingRecipe
   graph: SiriusWorkbenchSewing
   startNode: start
   targetNode: WorkbenchSewing
   category: construction-category-machines
-  description: recipe-SiriusWorkbenchSewing-desc
+  description: recipe-SiriusWorkbenchSewingRecipe-desc
   icon:
     sprite: _Nuclear14/Structures/Misc/workbenches.rsi
     state: armorbench
@@ -20,13 +20,13 @@
   hide: false
 
 - type: construction
-  name: recipe-SiriusWorkbenchLegionForge-name
-  id: SiriusWorkbenchLegionForge
+  name: recipe-SiriusWorkbenchLegionForgeRecipe-name
+  id: SiriusWorkbenchLegionForgeRecipe
   graph: SiriusWorkbenchLegionForge
   startNode: start
   targetNode: WorkbenchLegionForge
   category: construction-category-machines
-  description: recipe-SiriusWorkbenchLegionForge-desc
+  description: recipe-SiriusWorkbenchLegionForgeRecipe-desc
   icon:
     sprite: _Nuclear14/Structures/Misc/forgeworkbench.rsi
     state: forge

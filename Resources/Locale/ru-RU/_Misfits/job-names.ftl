@@ -4,7 +4,7 @@ job-description-ncr-heavy-trooper = Вы — ходячая артиллерия
 
 # #Misfits Add - NCR role rehaul: new role-based job locale strings.
 #Sirius Change: переименование роли НКР
-job-name-ncr-commander = Командующий офицер # Sirius Change
+job-name-ncr-commander = Командующий офицер
 job-description-ncr-commander = Вы — офицер-командующий подразделением НКР. Устанавливайте оперативные приоритеты, отдавайте приказы своим офицерам и подчиняйтесь только высшему командованию.
 
 job-name-ncr-executive-officer = Исполнительный офицер НКР
@@ -14,7 +14,7 @@ job-name-ncr-platoon-leader = Полевой офицер НКР
 job-description-ncr-platoon-leader = Вы командуете взводом в полевых условиях, руководите сержантами и выполняете приказы исполнительного офицера и командира.
 
 #Sirius Change: переименование роли НКР
-job-name-ncr-nco = Сержант НКР # Sirius Change
+job-name-ncr-nco = Сержант НКР
 job-description-ncr-nco = Вы — первый сержант НКР. Возглавляете отряд солдат, отвечаете за огневую команду и за рядовых, находящихся под вашим началом. Со временем ваши шевроны увеличиваются от сержантских до старших ержантских и далее до младшего офицера.
 
 job-name-ncr-weapon-specialist = Оружейный специалист НКР
@@ -45,7 +45,7 @@ job-name-enclave-senior-officer = Старший офицер Анклава
 job-description-enclave-senior-officer = Служите правой рукой командующего, руководя полевыми операциями и управляя подчиненными офицерами.
 job-name-enclave-junior-officer = Младший офицер Анклава
 job-description-enclave-junior-officer = Возглавьте отряды на местах, выполняйте задачи миссий и устраняйте разрыв между сержантами и старшим командованием.
-job-name-enclave-nco = Сержант Анклава #Sirius Change: переименование роли
+job-name-enclave-nco = Сержант Анклава
 job-description-enclave-nco = Ваша задача - поддерживать дисциплину, обучать личный состав, обеспечивать тактическую готовность на местах. Вы также командуете своим отрядом в полевых условиях.
 job-name-enclave-enlisted = Солдат Анклава
 job-description-enclave-enlisted = Станьте передовым солдатом Анклава, выполняйте приказы и миссии.

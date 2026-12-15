@@ -5,6 +5,9 @@ using Content.Shared.Traits.Assorted.Components;
 using Content.Shared.Damage.Events;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Damage.Components;
+using Content.Shared._Sirius.Traits.Assorted.Components; ///Sirius
+using Content.Shared.Nutrition.Components; ///Sirius
+
 
 namespace Content.Shared.Traits.Assorted.Systems;
 
@@ -22,6 +25,8 @@ public sealed partial class TraitStatModifierSystem : EntitySystem
         SubscribeLocalEvent<AdrenalineComponent, GetThrowingDamageEvent>(OnAdrenalineGetThrowingDamage);
         SubscribeLocalEvent<PainToleranceComponent, GetMeleeDamageEvent>(OnPainToleranceGetMeleeDamage);
         SubscribeLocalEvent<PainToleranceComponent, GetThrowingDamageEvent>(OnPainToleranceGetThrowingDamage);
+        SubscribeLocalEvent<HungerAndThirstModifierComponent, ComponentStartup>(OnHungerAndThirstStartup); ///Sirius
+        SubscribeLocalEvent<StaminaCritMultiplierComponent, ComponentStartup>(OnStaminaCritMultiplierStartup); ///Sirius
     }
 
     private void OnCritStartup(EntityUid uid, CritModifierComponent component, ComponentStartup args)
@@ -83,4 +88,30 @@ public sealed partial class TraitStatModifierSystem : EntitySystem
         var modifier = _contests.StaminaContest(uid, component.BypassClamp, component.RangeModifier);
         return component.Inverse ? 1 / modifier : modifier;
     }
+
+    /// Sirius
+    private void OnHungerAndThirstStartup(EntityUid uid, HungerAndThirstModifierComponent component, ComponentStartup args)
+    {
+        if (!TryComp<HungerComponent>(uid, out var hunger))
+            return;
+
+        hunger.BaseDecayRate *= component.HungerAndThirstModifier;
+        hunger.ActualDecayRate *= component.HungerAndThirstModifier;
+
+        if (!TryComp<ThirstComponent>(uid, out var thirst))
+            return;
+
+        thirst.BaseDecayRate *= component.HungerAndThirstModifier;
+        thirst.ActualDecayRate *= component.HungerAndThirstModifier;
+    }
+
+    private void OnStaminaCritMultiplierStartup(EntityUid uid, StaminaCritMultiplierComponent component, ComponentStartup args)
+    {
+        if (!TryComp<StaminaComponent>(uid, out var stamina))
+            return;
+
+        stamina.CritThreshold *= component.CritThresholdMultiplier;
+    }
+
+    ///
 }

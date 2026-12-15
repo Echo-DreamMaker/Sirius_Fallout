@@ -64,7 +64,9 @@
       species:
       - Human
       - Ghoul
-    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterDepartmentTimeRequirement
+      department: BrotherhoodOfSteel
+      min: 3600 # 1 hours
     - !type:CharacterOverallTimeRequirement
       min: 7200 # 2 hours
   startingGear: BoSScribeGear

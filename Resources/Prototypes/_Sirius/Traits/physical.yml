@@ -1,0 +1,46 @@
+- type: trait
+  id: N14UnEmergencyPatient
+  category: Physical
+  points: -2
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14LifeTaker
+        - N14LifeGiver
+        - N14ScriptedDeath
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: DeadModifier
+          deadThresholdModifier: 25
+
+- type: trait
+  id: N14Atlet
+  category: Physical
+  points: -4
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14Lazy
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: StaminaCritMultiplier
+          critThresholdMultiplier: 1.15
+
+- type: trait
+  id: N14Lazy
+  category: Physical
+  points: 2
+  requirements:
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14Atlet
+  functions:
+    - !type:TraitReplaceComponent
+      components:
+        - type: StaminaCritMultiplier
+          critThresholdMultiplier: 0.85

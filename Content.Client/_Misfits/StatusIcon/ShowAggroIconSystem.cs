@@ -2,10 +2,12 @@
 // Misfits Tweak - Removed NPC aggro exclamation mark; icon now only shows for non-NPC entities (players).
 using Content.Client.NPC.HTN;
 // using Content.Shared._Misfits.Sound; // Misfits Tweak - AggroSoundComponent subscription removed; NPCs no longer show aggro icon on aggro
+using Content.Shared.CCVar; // Sirius
 using Content.Shared.CombatMode;
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Configuration; // Sirius
 
 namespace Content.Client._Misfits.StatusIcon;
 
@@ -18,7 +20,7 @@ namespace Content.Client._Misfits.StatusIcon;
 public sealed class ShowAggroIconSystem : EntitySystem
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
-
+    [Dependency] private readonly IConfigurationManager _cfg = default!; // Sirius
     public override void Initialize()
     {
         base.Initialize();
@@ -46,6 +48,10 @@ public sealed class ShowAggroIconSystem : EntitySystem
         if (HasComp<HTNComponent>(uid))
             return;
 
+        // Sirius-Start
+        if (_cfg.GetCVar(CCVars.HideAggroIcon))
+            return;
+        // Sirius-End
         if (_prototype.TryIndex<FactionIconPrototype>("N14AggroIcon", out var icon))
             ev.StatusIcons.Add(icon);
     }

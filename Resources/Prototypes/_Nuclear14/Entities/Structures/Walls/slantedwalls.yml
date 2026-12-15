@@ -652,7 +652,7 @@
   name: sheet metal wall
   suffix: slanted
   components:
-  - type: Construction  
+  - type: Construction
     graph: N14ScrapWall
     node: SheetScrapWall
 
@@ -936,3 +936,8 @@
         - TableMask
         layer:
         - TableLayer
+  # Sirius-Start
+  - type: Construction
+    graph: WallRebar
+    node: rebarwall
+  # Sirius-End

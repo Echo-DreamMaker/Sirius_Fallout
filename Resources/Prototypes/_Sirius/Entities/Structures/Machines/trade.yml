@@ -1,0 +1,19 @@
+- type: entity
+  id: TrademachineNCRBase
+  parent: Trademachine
+  name: NCR Caravan Terminal
+  description: A trading terminal of the NCR Caravan Network, stocked with goods from the west. Buy, sell, take contracts and grow your legend.
+  suffix: vendor, normal
+  components:
+  - type: NcStore
+    buyPresets:
+    - NCR_buy2
+    sellPresets:
+    - NCR_sell2
+    contractPresets:
+    - PresetBazar
+  # Доступ только для NCR-торговцев
+  - type: AccessReader
+    access:
+    - [ "NCRTrader" ]
+  - type: NcContractRoster

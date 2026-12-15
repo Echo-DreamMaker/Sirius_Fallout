@@ -890,6 +890,9 @@
     - MisfitsReinforcedPlatingPatchTinker
     - MisfitsInsulationPatchTinker
     - MisfitsAdvancedRepairPatchTinker
+    # Sirius-Start
+    - N14BasicCircuitry
+    # Sirius-End
   - type: ActivatableUIRequiresPower
 
 - type: entity
