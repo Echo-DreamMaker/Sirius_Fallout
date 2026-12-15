@@ -6,29 +6,29 @@
   locationPreference: Left
 
 - type: ssdIcon
-  id: SSD_Z
+  id: SSDIconZ
   icon:
     sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
     state: SSD_Z
   locationPreference: Left
 
 - type: ssdIcon
-  id: SSD_power
+  id: SSDIconPower
   icon:
     sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
     state: SSD_power
   locationPreference: Left
 
 - type: ssdIcon
-  id: SS_Cable
+  id: SSDIconCable
   icon:
     sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
-    state: SS_Cable
+    state: SS_cable
   locationPreference: Left
 
 - type: ssdIcon
-  id: SSD_Reboot
+  id: SSDIconReboot
   icon:
     sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
-    state: SSD_Reboot
+    state: SSD_reboot
   locationPreference: Left

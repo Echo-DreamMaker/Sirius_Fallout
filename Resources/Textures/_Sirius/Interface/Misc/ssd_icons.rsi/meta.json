@@ -22,14 +22,14 @@
       ]
     },
     {
-      "name": "SS_Cable",
+      "name": "SS_cable",
       "directions": 1,
       "delays": [
         [0.5, 0.5]
       ]
     },
     {
-      "name": "SSD_Reboot",
+      "name": "SSD_reboot",
       "directions": 1,
       "delays": [
         [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]

@@ -133,10 +133,10 @@ namespace Content.Client.Options.UI.Tabs
             var ssdIndicators = new (string Id, string LocKey)[]
             {
                 ("SSDIcon", "ui-options-ssd-indicator-default"),
-                ("SSD_Z", "ui-options-ssd-indicator-z"),
-                ("SSD_power", "ui-options-ssd-indicator-power"),
-                ("SS_Cable", "ui-options-ssd-indicator-cable"),
-                ("SSD_Reboot", "ui-options-ssd-indicator-reboot"),
+                ("SSDIconZ", "ui-options-ssd-indicator-z"),
+                ("SSDIconPower", "ui-options-ssd-indicator-power"),
+                ("SSDIconCable", "ui-options-ssd-indicator-cable"),
+                ("SSDIconReboot", "ui-options-ssd-indicator-reboot"),
             };
             var currentSsd = _cfg.GetCVar(CCVars.SsdIndicatorStyle);
             for (var i = 0; i < ssdIndicators.Length; i++)
