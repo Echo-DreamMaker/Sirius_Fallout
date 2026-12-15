@@ -508,9 +508,9 @@
     chatsan-word-123: chatsan-replacement-123
     chatsan-word-124: chatsan-replacement-124
     chatsan-word-125: chatsan-replacement-125
-    chatsan-word-125: chatsan-replacement-126
-    chatsan-word-125: chatsan-replacement-127
-    chatsan-word-125: chatsan-replacement-128
+    chatsan-word-126: chatsan-replacement-126
+    chatsan-word-127: chatsan-replacement-127
+    chatsan-word-128: chatsan-replacement-128
 
 - type: accent
   id: liar
