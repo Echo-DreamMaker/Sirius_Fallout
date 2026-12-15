@@ -914,6 +914,7 @@
   graph: WallRebar
   startNode: start
   targetNode: rebarwall
+  category: construction-category-structures # Sirius
   description: Some rebar ready for construction.
   hide: false
   icon:
@@ -921,7 +922,10 @@
     state: rebar
   objectType: Structure
   placementMode: SnapgridCenter
-
+  # Sirius-Start
+  conditions:
+  - !type:TileNotBlocked
+  # Sirius-End
 # #Cythisiax Added - Crafting menu expansion: floor torch (mapping variant, not held item)
 - type: construction
   name: torch

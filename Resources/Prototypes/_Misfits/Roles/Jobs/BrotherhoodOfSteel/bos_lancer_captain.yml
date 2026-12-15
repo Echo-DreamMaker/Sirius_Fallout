@@ -19,10 +19,9 @@
       species:
       - Human
       - Ghoul
-    #Sirius Change: отдел Лансеров расформирован — сохранён тот же 20-часовый порог
     - !type:CharacterPlaytimeRequirement
       tracker: BoSLancerKnight
-      min: 72000 # 20 hours
+      min: 36000 # 10 hours
   startingGear: BoSLancerCaptainGear
   alwaysUseSpawner: true
   icon: "JobIconBosMLancerCaptain"

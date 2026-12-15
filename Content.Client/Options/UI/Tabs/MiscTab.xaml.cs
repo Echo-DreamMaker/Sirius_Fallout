@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Client.Lobby;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Screens;
+using Content.Client._Sirius.Sound; // Sirius
 using Content.Shared._Misfits.UI; // #Misfits Add - UI theme palette prototype
 using Content.Shared.CCVar;
 using Content.Shared.HUD;
@@ -123,10 +124,12 @@ namespace Content.Client.Options.UI.Tabs
             ModernProgressBar.OnToggled += OnCheckBoxToggled;
             DisableFiltersCheckBox.OnToggled += OnCheckBoxToggled;
             CensorNudityCheckBox.OnToggled += OnCheckBoxToggled;
-
-            FalloutProgressBarCheckBox.OnToggled += OnCheckBoxToggled; // sirius
-            FalloutProgressBarCheckBox.Pressed = _cfg.GetCVar(CCVars.FalloutProgressBar); // sirius
-
+            // Sirius-Start
+            FalloutProgressBarCheckBox.OnToggled += OnCheckBoxToggled;
+            FalloutProgressBarCheckBox.Pressed = _cfg.GetCVar(CCVars.FalloutProgressBar);
+            HideAggroIconCheckBox.OnToggled += OnCheckBoxToggled;
+            HideAggroIconCheckBox.Pressed = _cfg.GetCVar(CCVars.HideAggroIcon);
+            // Sirius-End
             HudThemeOption.SelectId(_hudThemeIdToIndex.GetValueOrDefault(_cfg.GetCVar(CVars.InterfaceTheme), 0));
             DiscordRich.Pressed = _cfg.GetCVar(CVars.DiscordEnabled);
             ShowOocPatronColor.Pressed = _cfg.GetCVar(CCVars.ShowOocPatronColor);
@@ -216,7 +219,13 @@ namespace Content.Client.Options.UI.Tabs
             _cfg.SetCVar(CCVars.NoVisionFilters, DisableFiltersCheckBox.Pressed);
             _cfg.SetCVar(CCVars.AccessibilityClientCensorNudity, CensorNudityCheckBox.Pressed);
             _cfg.SetCVar(CCVars.ChatStackLastLines, ChatStackOption.SelectedId);
-            _cfg.SetCVar(CCVars.FalloutProgressBar, FalloutProgressBarCheckBox.Pressed); //sirius
+            // Sirius-Start
+            _cfg.SetCVar(CCVars.FalloutProgressBar, FalloutProgressBarCheckBox.Pressed);
+            _cfg.SetCVar(CCVars.HideAggroIcon, HideAggroIconCheckBox.Pressed);
+            IoCManager.Resolve<IEntitySystemManager>()
+                .GetEntitySystem<HideAggroIconClientSystem>()
+                .Send(HideAggroIconCheckBox.Pressed);
+            // Sirius-End
 
             if (HudLayoutOption.SelectedMetadata is string opt)
             {
@@ -266,7 +275,10 @@ namespace Content.Client.Options.UI.Tabs
             var isNoVisionFiltersSame = DisableFiltersCheckBox.Pressed == _cfg.GetCVar(CCVars.NoVisionFilters);
             var isCensorNuditySame = CensorNudityCheckBox.Pressed == _cfg.GetCVar(CCVars.AccessibilityClientCensorNudity);
             var isChatStackTheSame = ChatStackOption.SelectedId == _cfg.GetCVar(CCVars.ChatStackLastLines);
-            var isFalloutProgressBarSame = FalloutProgressBarCheckBox.Pressed == _cfg.GetCVar(CCVars.FalloutProgressBar); // sirius
+            // Sirius-Start
+            var isFalloutProgressBarSame = FalloutProgressBarCheckBox.Pressed == _cfg.GetCVar(CCVars.FalloutProgressBar);
+            var isHideAggroIconSame = HideAggroIconCheckBox.Pressed == _cfg.GetCVar(CCVars.HideAggroIcon);
+            // Sirius-End
 
             ApplyButton.Disabled = isHudThemeSame &&
                                    isUiThemeSame &&
@@ -293,7 +305,10 @@ namespace Content.Client.Options.UI.Tabs
                                    isNoVisionFiltersSame &&
                                    isCensorNuditySame &&
                                    isChatStackTheSame &&
-                                   isFalloutProgressBarSame; // sirius
+                                   // Sirius-Start
+                                   isFalloutProgressBarSame &&
+                                   isHideAggroIconSame;
+                                   // Sirius-End
         }
 
         private string GetDefaultChatHighlightTerms()

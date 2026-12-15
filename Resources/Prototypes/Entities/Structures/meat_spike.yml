@@ -51,9 +51,11 @@
         base:
           Empty: { state: spike }
           Bloody: { state: spikebloody }
-  # - type: Construction
-    # graph: MeatSpike
-    # node: MeatSpike
+  # Sirius-Start
+  - type: Construction
+    graph: MeatSpike
+    node: MeatSpikeEnd
+  # Sirius-End
   # - type: GuideHelp
     # guides:
     # - Chef

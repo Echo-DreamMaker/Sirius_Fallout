@@ -5,6 +5,7 @@
 - type: job
   id: VaultManagement
   setPreference: true
+  whitelisted: true
   hideWithoutJobWhitelist: true   # #Misfits Add - admin-only; hidden from job picker without whitelist
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true # #Misfits Add - admin bypass, no timer gate

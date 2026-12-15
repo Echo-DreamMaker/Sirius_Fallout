@@ -1,0 +1,9 @@
+- type: latheRecipe
+  id: N14BasicCircuitry
+  result: N14MaterialCircuitry1
+  category: N14Parts
+  completetime: 3
+  materials:
+    Steel: 100
+    Plastic: 50
+    N14Copper: 50

@@ -481,7 +481,7 @@ namespace Content.Client.Construction.UI
 
             if (workbenchItems.Count > 0)
             {
-                recipesList.AddItem("─── Intelligence ───", null, false);
+                recipesList.AddItem(Loc.GetString("construction-presenter-intell-section"), null, false); // Sirius-Edit
                 foreach (var (_, item) in workbenchItems)
                     recipesList.Add(item);
             }
@@ -502,7 +502,7 @@ namespace Content.Client.Construction.UI
             _constructionView.SetRecipeInfo(name, desc, icon, false);
 
             var stepList = _constructionView.RecipeStepList;
-            stepList.AddItem($"Requires INT {craftData.MinInt}", Texture.Transparent, false);
+            stepList.AddItem(Loc.GetString("construction-presenter-intell-required", ("minInt", craftData.MinInt)), Texture.Transparent, false); // Sirius-Edit
 
             foreach (var (mat, amount) in craftData.Materials)
             {

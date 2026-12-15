@@ -127,6 +127,18 @@
     - state: newcanaanaltar
     - state: lightning
       shader: unshaded
+    # Sirius-Start
+    - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+      damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: MisfitsGraphAltar
+    node: newcanaan
+    # Sirius-End
 
 - type: construction
   name: New Canaanite altar

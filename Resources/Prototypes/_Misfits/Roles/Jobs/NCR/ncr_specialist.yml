@@ -16,7 +16,9 @@
       species:
       - Human
       - Ghoul
-    #Sirius Change: replaced/set time restrictions with overall playtime
+    - !type:CharacterDepartmentTimeRequirement
+      department: NCR
+      min: 5400 # 1,5 hours
     - !type:CharacterOverallTimeRequirement
       min: 10800 # 3 hours
   startingGear: NCRWSGear

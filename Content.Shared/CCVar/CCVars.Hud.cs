@@ -27,7 +27,10 @@ public sealed partial class CCVars
 
     public static readonly CVarDef<bool> ModernProgressBar =
         CVarDef.Create("hud.modern_progress_bar", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
+    // Sirius-Start
     public static readonly CVarDef<bool> FalloutProgressBar =
-       CVarDef.Create("hud.fallout_progress_bar", false, CVar.CLIENTONLY | CVar.ARCHIVE); // Sirius
+       CVarDef.Create("hud.fallout_progress_bar", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+    public static readonly CVarDef<bool> HideAggroIcon =
+        CVarDef.Create("hud.hide_aggro_icon", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+    // Sirius-End
 }

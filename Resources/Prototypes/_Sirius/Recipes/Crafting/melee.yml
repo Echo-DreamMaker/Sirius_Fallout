@@ -1,0 +1,13 @@
+- type: construction
+  name: scrap katana
+  id: N14ScrapKatanaSiriusCraft
+  graph: N14ScrapKatanaSiriusGraph
+  startNode: start
+  targetNode: scrapkatana
+  category: construction-category-weapons
+  description: Katana from scrap
+  hide: false
+  icon:
+    sprite: _Nuclear14/Objects/Weapons/Melee/scrapkatana.rsi
+    state: icon
+  objectType: Item
