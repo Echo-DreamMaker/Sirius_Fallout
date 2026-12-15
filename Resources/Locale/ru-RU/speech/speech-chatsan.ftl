@@ -88,7 +88,7 @@ chatsan-word-29 = тб
 chatsan-replacement-29 = тебе спасибо
 
 chatsan-word-30 = афк
-chatsan-replacement-30 = спать
+chatsan-replacement-30 = отошёл
 
 chatsan-word-31 = стфу
 chatsan-replacement-31 = закрой рот
@@ -202,3 +202,12 @@ chatsan-replacement-124 = я инфантил
 
 chatsan-word-125 = ерп
 chatsan-replacement-125 = секс
+
+chatsan-word-126 = нв
+chatsan-replacement-126 = низковольтный
+
+chatsan-word-127 = св
+chatsan-replacement-127 = средневольтный
+
+chatsan-word-128 = вв
+chatsan-replacement-128 = высоковольтный
