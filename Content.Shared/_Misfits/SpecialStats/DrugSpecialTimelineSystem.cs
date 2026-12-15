@@ -154,8 +154,11 @@ public sealed class DrugSpecialTimelineSystem : EntitySystem
         // Clear the damage resist if any was active.
         ApplyDamageResist(ent, null);
 
-        // Remove the boost component (values reset to 0 = baseline).
-        RemComp<DrugSpecialBoostComponent>(uid);
+        // #Sirius Fix: remove only the timeline source; other drug sources may still be active.
+        if (TryComp<DrugSpecialBoostComponent>(uid, out var boost))
+        {
+            _boostSys.RemoveSource(uid, boost, DrugSpecialBoostComponent.TimelineSourceKey);
+        }
 
         // Force a speed recalc so the player returns to normal speed.
         _speedModifier.RefreshMovementSpeedModifiers(uid);

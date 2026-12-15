@@ -1065,9 +1065,10 @@
   - type: ExplodeOnTrigger
   - type: Explosive
     explosionType: N14DefaultStructural
-    maxIntensity: 4
-    intensitySlope: 4
-    totalIntensity: 24
+    #Sirius Change: radius x4 (slope 4->1), damage x2 (maxIntensity 4->8), total scaled for larger area
+    maxIntensity: 8
+    intensitySlope: 1
+    totalIntensity: 384
     canCreateVacuum: false
 
 # в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ

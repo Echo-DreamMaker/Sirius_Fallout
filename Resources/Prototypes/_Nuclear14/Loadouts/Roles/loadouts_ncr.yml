@@ -744,15 +744,18 @@
 - type: loadout
   id: LoadoutN14ClothingMaskGasRangerBroken
   category: Mask # #Sirius Change: moved from non-rooted category
-  cost: 5
+  cost: 1 #Sirius Change: 5 -> 1
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
+        - NCRRanger
+        - NCRPatrolRanger
         - NCRRangerRecruit
         - NCRRangerStandard
         - NCRVeteranRanger
         - NCRRangerMedic # #Misfits Add - Ranger Medic
+        - NCRChiefRanger #Sirius Change: all ranger roles
         - NCRCitizen
         - NCRTrader
   items:
