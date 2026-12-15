@@ -24,7 +24,7 @@
   items:
     - N14ClothingOuterEnclavePeacekeeper
 
-# Sirius Add: marine armor for Enclave roles.
+# Sirius Add: marine armor for Enclave roles (except Worker/Specialist).
 - type: loadout
   id: N14LoadoutClothingOuterMarineArmor
   category: Outer
@@ -32,9 +32,19 @@
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
-    - !type:CharacterDepartmentRequirement
-      departments:
-        - Enclave
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveEnlisted
+        - EnclaveNCO
+        - EnclaveCommander
+        - EnclaveCommunicationsOfficer
+        - EnclaveJuniorOfficer
+        - EnclaveSeniorOfficer
+        - EnclaveHeadScientist
+        - EnclaveReformer
+        - EnclaveVertibirdPilot
+        - EnclaveRecruit
+        - EnclaveEyebot
   items:
     - N14ClothingOuterMarineArmor
 
@@ -64,16 +74,75 @@
   items:
     - N14ClothingOuterRadSuitEnclave
 
+# Sirius Change: X-02 power armor for all Enclave roles except Worker/Admin/Specialist and Vertibird Pilot
 - type: loadout
-  id: N14LoadoutClothingOuterPowerArmorAdvanced1
+  id: N14LoadoutClothingOuterPowerArmorAdvanced2X02
   category: Outer
-  cost: 14
+  cost: 12
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
-    - !type:CharacterDepartmentRequirement
-      departments:
-        - Enclave
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveEnlisted
+        - EnclaveNCO
+        - EnclaveCommander
+        - EnclaveCommunicationsOfficer
+        - EnclaveJuniorOfficer
+        - EnclaveSeniorOfficer
+        - EnclaveReformer
+        - EnclaveRecruit
+        - EnclaveEyebot
   items:
-    #Sirius Change: улучшенная силовая броня X-01 заменена на X-02
     - N14ClothingOuterPowerArmorAdvanced2
+
+# Sirius Change: X-01 (APA MK I) for Sergeant / Operational Officer / General Adjutant only
+- type: loadout
+  id: N14LoadoutClothingOuterPowerArmorAdvanced2X01
+  category: Outer
+  cost: 16
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveNCO
+        - EnclaveCommunicationsOfficer
+        - EnclaveCommander
+  items:
+    - N14ClothingOuterPowerArmorAdvanced1
+
+# Sirius Change: Tesla X-02 for Sergeant / Operational Officer / General Adjutant only
+- type: loadout
+  id: N14LoadoutClothingOuterPowerArmorAdvanced2Tesla
+  category: Outer
+  cost: 20
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveNCO
+        - EnclaveCommunicationsOfficer
+        - EnclaveCommander
+  items:
+    - N14ClothingOuterPowerArmorAdvanced2Tesla
+
+# Sirius Change: APA MK I (X-01) for Super Mutants only, only Sergeant / Operational Officer / General Adjutant
+- type: loadout
+  id: N14LoadoutClothingOuterPowerArmorARAMKI
+  category: Outer
+  cost: 10
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterSpeciesRequirement
+      species:
+        - SuperMutant
+    - !type:CharacterJobRequirement
+      jobs:
+        - EnclaveNCO
+        - EnclaveCommunicationsOfficer
+        - EnclaveCommander
+  items:
+    - N14ClothingOuterPowerArmorAdvanced1

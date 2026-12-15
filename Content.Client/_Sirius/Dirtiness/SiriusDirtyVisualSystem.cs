@@ -135,10 +135,16 @@ public sealed class SiriusDirtyVisualSystem : EntitySystem
         if (!TryComp<SpriteComponent>(parent, out var parentSprite))
             return;
 
+        // #Sirius Add: match parent sprite appearance so overlays scale/lie down with the mob.
+        // Overlay sprite is noRot (like humanoids), so we don't inherit world-turn rotation visually.
+        // We DO copy SpriteComponent.Rotation to follow RotationVisuals lying-down animation.
         if (sprite.Scale != parentSprite.Scale)
             _sprite.SetScale((overlay, sprite), parentSprite.Scale);
 
         if (sprite.Offset != parentSprite.Offset)
             _sprite.SetOffset((overlay, sprite), parentSprite.Offset);
+
+        if (sprite.Rotation != parentSprite.Rotation)
+            _sprite.SetRotation((overlay, sprite), parentSprite.Rotation);
     }
 }

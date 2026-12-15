@@ -32,11 +32,11 @@
   roles:
   # Command (Admin Only)
   - BoSWestElderCommander        # Elder          | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_elder.yml
-  # Command (Whitelist)
-  - BoSArchivist                 # Archivist      | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_archivist.yml
+  # Command (Whitelist - closed)
+  # - BoSArchivist               # Archivist      | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_archivist.yml
   # Head Officers
   - BoSMidPaladinCommander       # Head Paladin   | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_headpaladin.yml
-  - BoSHonorGuard                # Honor Guard    | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_honor_guard.yml #Sirius Change: ниже паладина-командора, WL сохранён
+  # - BoSHonorGuard              # Honor Guard    | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_honor_guard.yml #Sirius Change: ниже паладина-командора, WL сохранён (closed)
   #Misfits Change /Comment-out/: Washington BoS jobs removed from faction — prototypes commented out.
   #- BoSWashingtonCommander       # Head Knight (old Washington)
   #- BoSHeadKnight                # Head Knight    | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_headknight.yml  #Misfits Change /Add/
