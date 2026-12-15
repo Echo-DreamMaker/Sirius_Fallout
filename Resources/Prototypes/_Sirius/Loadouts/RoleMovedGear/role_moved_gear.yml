@@ -1057,18 +1057,6 @@
     - N14ClothingHeadHatEnclaveOfficer
 
 - type: loadout
-  id: SiriusRoleGearEnclaveCommanderN14ClothingOuterPowerArmorAdvanced2
-  category: Outer
-  cost: 8
-  exclusive: true
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - EnclaveCommander
-  items:
-    - N14ClothingOuterPowerArmorAdvanced2
-
-- type: loadout
   id: SiriusRoleGearEnclaveCommunicationsOfficerN14ClothingHeadHatEnclaveIntel
   category: Head
   cost: 0
@@ -1091,18 +1079,6 @@
         - EnclaveEnlisted
   items:
     - N14ClothingHeadHatEnclavePeacekeeperCap
-
-- type: loadout
-  id: SiriusRoleGearEnclaveEnlistedN14ClothingOuterPowerArmorAdvanced2
-  category: Outer
-  cost: 8
-  exclusive: true
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - EnclaveEnlisted
-  items:
-    - N14ClothingOuterPowerArmorAdvanced2
 
 - type: loadout
   id: SiriusRoleGearEnclaveHeadScientistN14ClothingHeadHatEnclaveScientist
@@ -1163,18 +1139,6 @@
         - EnclaveNCO
   items:
     - N14ClothingHeadHatEnclavePeacekeeperCap
-
-- type: loadout
-  id: SiriusRoleGearEnclaveNCON14ClothingOuterPowerArmorAdvanced2
-  category: Outer
-  cost: 8
-  exclusive: true
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - EnclaveNCO
-  items:
-    - N14ClothingOuterPowerArmorAdvanced2
 
 - type: loadout
   id: SiriusRoleGearEnclaveReformerClothingOuterCoatGentle

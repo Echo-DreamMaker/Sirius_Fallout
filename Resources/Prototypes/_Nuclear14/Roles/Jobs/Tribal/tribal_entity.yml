@@ -32,7 +32,7 @@
     - type: RandomHumanoidAppearance
       randomizeName: true
     - type: Loadout
-      prototypes: [TribalElderGear]
+      prototypes: [TribalGear]
     - type: NpcFactionMember
       factions:
       - Wastelander

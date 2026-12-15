@@ -1,7 +1,8 @@
 - type: job
   id: BoSMidPaladinCommander
   setPreference: true
-  hideWithoutJobWhitelist: false # #Misfits Tweak - BoS Heads not whitelisted
+  whitelisted: true # #Sirius Change: Head Paladin is now whitelist-only
+  hideWithoutJobWhitelist: true # #Sirius Change: Head Paladin is now whitelist-only
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 110

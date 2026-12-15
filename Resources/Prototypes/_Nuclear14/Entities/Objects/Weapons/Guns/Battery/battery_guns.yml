@@ -630,7 +630,7 @@
           tags:
             - N14MicrofusionCell
   - type: Gun
-    fireRate: 5.0
+    fireRate: 4.0
     soundGunshot:
       collection: N14LaserAutoRifleGunshot
     selectedMode: FullAuto
@@ -826,7 +826,7 @@
           tags:
             - N14MicrofusionCell
   - type: Gun
-    fireRate: 2.75
+    fireRate: 2.25
     soundGunshot:
       collection: N14LaserAutoRifleGunshot
     selectedMode: FullAuto
@@ -948,7 +948,7 @@
   - type: Gun
     minAngle: 25
     maxAngle: 55
-    fireRate: 4 # Higher ROF than AER-9 (2.5); reflects advanced pre-war engineering
+    fireRate: 3 # Higher ROF than AER-9 (2.5); reflects advanced pre-war engineering
     soundGunshot:
       collection: N14LaserAutoRifleGunshot
     selectedMode: FullAuto
@@ -1068,7 +1068,7 @@
           tags:
             - N14MicrofusionCell
   - type: Gun
-    fireRate: 2.5 # Low ROF compensates for highest damage output
+    fireRate: 2 # Low ROF compensates for highest damage output
     soundGunshot:
       collection: N14LaserAutoRifleGunshot
     selectedMode: SemiAuto
@@ -1188,7 +1188,7 @@
           tags:
             - N14MicrofusionCell
   - type: Gun
-    fireRate: 3.5
+    fireRate: 2.5
     soundGunshot:
       collection: N14LaserAutoRifleGunshot
     selectedMode: SemiAuto
@@ -1302,7 +1302,7 @@
           tags:
             - N14MicrofusionCell
   - type: Gun
-    fireRate: 2
+    fireRate: 1.5
     soundGunshot:
       collection: N14LaserAutoRifleGunshot
     selectedMode: SemiAuto
@@ -2206,7 +2206,7 @@
     minAngle: -7 # #Misfits Tweak - wielded spread 1°/5°; rapid-fire weapons keep 1° minimum
     maxAngle: -20
   - type: Gun
-    fireRate: 5 #Misfits Change — reduced from 8; RCW is rapid-cycling and accurate. But not as fast as a rotating barrel like the AER-9 auto
+    fireRate: 4 #Misfits Change — reduced from 8; RCW is rapid-cycling and accurate. But not as fast as a rotating barrel like the AER-9 auto
     minAngle: 8
     maxAngle: 25
     angleIncrease: 4
