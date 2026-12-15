@@ -341,7 +341,7 @@
   - type: GunDamageBonus
     bonusDamage:
       types:
-        Piercing: 25
+        Piercing: 50
   - type: StrengthRequirement
     requiredStrength: 6
 - type: entity
@@ -452,7 +452,7 @@
   - type: GunDamageBonus
     bonusDamage:
       types:
-        Piercing: 25
+        Piercing: 40
   - type: StrengthRequirement
     requiredStrength: 6
 - type: entity
@@ -935,7 +935,7 @@
   - type: GunDamageBonus
     bonusDamage:
       types:
-        Piercing: 10
+        Piercing: 20
   - type: StrengthRequirement
     requiredStrength: 6
 - type: entity
@@ -1071,7 +1071,7 @@
   - type: GunDamageBonus
     bonusDamage:
       types:
-        Piercing: 2
+        Piercing: 5
 - type: entity
   name: F1 sniper rifle
   parent: N14WeaponSniperHunting
@@ -1553,7 +1553,7 @@
   - type: GunDamageBonus
     bonusDamage:
       types:
-        Piercing: 2
+        Piercing: 3
 - type: entity
   name: M1 carbine
   parent: N14WeaponSniperHunting
