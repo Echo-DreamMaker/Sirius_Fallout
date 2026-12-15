@@ -58,6 +58,7 @@ using Content.Client._NC.TTS; // Forge-Change
 using Content.Client._Misfits.Supporter; // #Cythisiax Add - Patreon supporter loadouts
 using Content.Shared._Misfits.Supporter; // #Cythisiax Add - Patreon supporter loadouts
 using Content.Client._Sirius.Lobby.UI.Loadouts; // #Sirius Add: per-job Horizon-styled loadout window
+using Content.Client._Sirius.Lobby.UI; // #Sirius Add - CharacterUiCustomizationWindow
 
 namespace Content.Client.Lobby.UI
 {
@@ -106,6 +107,7 @@ namespace Content.Client.Lobby.UI
 
         // #Sirius Add: Horizon-styled per-job loadout window (replaces old loadouts tab)
         private SiriusLoadoutWindow? _siriusLoadoutWindow;
+        private CharacterUiCustomizationWindow? _uiCustomizationWindow; // Sirius
 
         private List<SpeciesPrototype> _species = new();
         private readonly List<string> _speciesButtonSpeciesIds = new(); // #Misfits Add: maps visible species dropdown rows to species IDs.
@@ -276,7 +278,7 @@ namespace Content.Client.Lobby.UI
                     (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter,
                     _preferencesManager.Preferences?.SelectedCharacterIndex);
             };
-
+            UiCustomizationButton.OnPressed += _ => OpenUiCustomizationWindow(); // Sirius-Edit
             // #Cythisiax Added - End-of-round report anonymity toggle (account-level setting).
             RoundEndAnonymityCheckBox.OnToggled += args =>
             {
@@ -578,7 +580,7 @@ namespace Content.Client.Lobby.UI
                 ReloadProfilePreview();
             };
 
-            FacialHairPicker.OnSlotAdd += delegate()
+            FacialHairPicker.OnSlotAdd += delegate ()
             {
                 if (Profile is null)
                     return;
@@ -830,10 +832,12 @@ namespace Content.Client.Lobby.UI
                 return;
 
             _ttsTab = new TTSTab
-                {
-                    HorizontalExpand = true,
-                    VerticalExpand = true
-                };
+            // Sirius-Edit-Start
+            {
+                HorizontalExpand = true,
+                VerticalExpand = true
+            };
+            // Sirius-Edit-End
             CTabContainer.AddTab(_ttsTab, Loc.GetString("humanoid-profile-editor-voice-tab"));
 
             CTabContainer.SetTabVisible(CTabContainer.ChildCount - 1, true);
@@ -1088,6 +1092,10 @@ namespace Content.Client.Lobby.UI
         /// Sets the editor to the specified profile with the specified slot
         public void SetProfile(HumanoidCharacterProfile? profile, int? slot)
         {
+            // Sirius-Start
+            _uiCustomizationWindow?.Dispose();
+            _uiCustomizationWindow = null;
+            // Sirius-End
             Profile = profile?.Clone();
             CharacterSlot = slot;
             IsDirty = false;
@@ -1176,7 +1184,7 @@ namespace Content.Client.Lobby.UI
             {
                 var dict = new Dictionary<string, GuideEntry> { { DefaultSpeciesGuidebook, guideRoot } };
                 //TODO: Don't close the guidebook if its already open, just go to the correct page
-                guidebookController.ToggleGuidebook(dict, includeChildren:true, selected: page);
+                guidebookController.ToggleGuidebook(dict, includeChildren: true, selected: page);
             }
         }
 
@@ -1382,7 +1390,34 @@ namespace Content.Client.Lobby.UI
 
             UpdateJobPriorities();
         }
+        // #Sirius-Edit-Start
+        private void OpenUiCustomizationWindow()
+        {
+            if (Profile == null)
+                return;
+            _uiCustomizationWindow?.Dispose();
+            _uiCustomizationWindow = null;
 
+            var window = new CharacterUiCustomizationWindow(
+                Profile,
+                _prototypeManager,
+                updated =>
+                {
+                    Profile = updated;
+                    SetDirty();
+                    return Profile;
+                });
+
+            window.OnClose += () =>
+            {
+                if (_uiCustomizationWindow == window)
+                    _uiCustomizationWindow = null;
+            };
+
+            _uiCustomizationWindow = window;
+            window.OpenCentered();
+        }
+        // Sirius-Edit-end
         // #Sirius Add: open Horizon-styled per-job loadout window backed by Sirius loadout prototypes/preferences.
         private void OpenJobLoadout(JobPrototype jobProto)
         {
@@ -1744,66 +1779,68 @@ namespace Content.Client.Lobby.UI
 
             switch (skin)
             {
+                // Sirius-Edit-Start
                 case HumanoidSkinColor.HumanToned:
-                {
-                    if (!Skin.Visible)
                     {
-                        Skin.Visible = true;
-                        RgbSkinColorContainer.Visible = false;
+                        if (!Skin.Visible)
+                        {
+                            Skin.Visible = true;
+                            RgbSkinColorContainer.Visible = false;
+                        }
+
+                        var color = SkinColor.HumanSkinTone((int) Skin.Value);
+
+                        Markings.CurrentSkinColor = color;
+                        Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));//
+                        break;
                     }
-
-                    var color = SkinColor.HumanSkinTone((int) Skin.Value);
-
-                    Markings.CurrentSkinColor = color;
-                    Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));//
-                    break;
-                }
                 case HumanoidSkinColor.Hues:
-                {
-                    if (!RgbSkinColorContainer.Visible)
                     {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
-                    }
+                        if (!RgbSkinColorContainer.Visible)
+                        {
+                            Skin.Visible = false;
+                            RgbSkinColorContainer.Visible = true;
+                        }
 
-                    Markings.CurrentSkinColor = _rgbSkinColorSelector.Color;
-                    Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(_rgbSkinColorSelector.Color));
-                    break;
-                }
+                        Markings.CurrentSkinColor = _rgbSkinColorSelector.Color;
+                        Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(_rgbSkinColorSelector.Color));
+                        break;
+                    }
                 case HumanoidSkinColor.TintedHues:
                 case HumanoidSkinColor.TintedHuesSkin: // DeltaV - Tone blending
-                {
-                    if (!RgbSkinColorContainer.Visible)
                     {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
+                        if (!RgbSkinColorContainer.Visible)
+                        {
+                            Skin.Visible = false;
+                            RgbSkinColorContainer.Visible = true;
+                        }
+
+                        var color = skin switch // DeltaV - Tone blending
+                        {
+                            HumanoidSkinColor.TintedHues => SkinColor.TintedHues(_rgbSkinColorSelector.Color),
+                            HumanoidSkinColor.TintedHuesSkin => SkinColor.TintedHuesSkin(_rgbSkinColorSelector.Color, skinColor),
+                            _ => Color.White
+                        };
+
+                        Markings.CurrentSkinColor = color;
+                        Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
+                        break;
                     }
-
-                    var color = skin switch // DeltaV - Tone blending
-                    {
-                        HumanoidSkinColor.TintedHues => SkinColor.TintedHues(_rgbSkinColorSelector.Color),
-                        HumanoidSkinColor.TintedHuesSkin => SkinColor.TintedHuesSkin(_rgbSkinColorSelector.Color, skinColor),
-                        _ => Color.White
-                    };
-
-                    Markings.CurrentSkinColor = color;
-                    Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
-                    break;
-                }
                 case HumanoidSkinColor.VoxFeathers:
-                {
-                    if (!RgbSkinColorContainer.Visible)
                     {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
+                        if (!RgbSkinColorContainer.Visible)
+                        {
+                            Skin.Visible = false;
+                            RgbSkinColorContainer.Visible = true;
+                        }
+
+                        var color = SkinColor.ClosestVoxColor(_rgbSkinColorSelector.Color);
+
+                        Markings.CurrentSkinColor = color;
+                        Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
+                        break;
                     }
-
-                    var color = SkinColor.ClosestVoxColor(_rgbSkinColorSelector.Color);
-
-                    Markings.CurrentSkinColor = color;
-                    Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
-                    break;
-                }
+                    // Sirius-Edit-End
                 case HumanoidSkinColor.AnimalFur: // Einstein Engines - Tajaran
                     {
                         if (!RgbSkinColorContainer.Visible)
@@ -1817,7 +1854,7 @@ namespace Content.Client.Lobby.UI
                         Markings.CurrentSkinColor = color;
                         Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
                         break;
-                }
+                    }
             }
 
             SetDirty();
@@ -1829,7 +1866,10 @@ namespace Content.Client.Lobby.UI
             base.Dispose(disposing);
             if (!disposing)
                 return;
-
+            // Sirius-Start
+            _uiCustomizationWindow?.Dispose();
+            _uiCustomizationWindow = null;
+            // Sirius-End
             _entManager.DeleteEntity(PreviewDummy);
             PreviewDummy = EntityUid.Invalid;
 
@@ -2313,53 +2353,55 @@ namespace Content.Client.Lobby.UI
 
             switch (skin)
             {
+                // Sirius-Edit-Start
                 case HumanoidSkinColor.HumanToned:
-                {
-                    if (!Skin.Visible)
                     {
-                        Skin.Visible = true;
-                        RgbSkinColorContainer.Visible = false;
-                    }
+                        if (!Skin.Visible)
+                        {
+                            Skin.Visible = true;
+                            RgbSkinColorContainer.Visible = false;
+                        }
 
-                    Skin.Value = SkinColor.HumanSkinToneFromColor(Profile.Appearance.SkinColor);
-                    break;
-                }
+                        Skin.Value = SkinColor.HumanSkinToneFromColor(Profile.Appearance.SkinColor);
+                        break;
+                    }
                 case HumanoidSkinColor.Hues:
-                {
-                    if (!RgbSkinColorContainer.Visible)
                     {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
-                    }
+                        if (!RgbSkinColorContainer.Visible)
+                        {
+                            Skin.Visible = false;
+                            RgbSkinColorContainer.Visible = true;
+                        }
 
-                    // Set the RGB values to the direct values otherwise
-                    _rgbSkinColorSelector.Color = Profile.Appearance.SkinColor;
-                    break;
-                }
+                        // Set the RGB values to the direct values otherwise
+                        _rgbSkinColorSelector.Color = Profile.Appearance.SkinColor;
+                        break;
+                    }
                 case HumanoidSkinColor.TintedHues:
-                {
-                    if (!RgbSkinColorContainer.Visible)
                     {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
-                    }
+                        if (!RgbSkinColorContainer.Visible)
+                        {
+                            Skin.Visible = false;
+                            RgbSkinColorContainer.Visible = true;
+                        }
 
-                    // Set the RGB values to the direct values otherwise
-                    _rgbSkinColorSelector.Color = Profile.Appearance.SkinColor;
-                    break;
-                }
+                        // Set the RGB values to the direct values otherwise
+                        _rgbSkinColorSelector.Color = Profile.Appearance.SkinColor;
+                        break;
+                    }
                 case HumanoidSkinColor.VoxFeathers:
-                {
-                    if (!RgbSkinColorContainer.Visible)
                     {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
+                        if (!RgbSkinColorContainer.Visible)
+                        {
+                            Skin.Visible = false;
+                            RgbSkinColorContainer.Visible = true;
+                        }
+
+                        _rgbSkinColorSelector.Color = SkinColor.ClosestVoxColor(Profile.Appearance.SkinColor);
+
+                        break;
                     }
-
-                    _rgbSkinColorSelector.Color = SkinColor.ClosestVoxColor(Profile.Appearance.SkinColor);
-
-                    break;
-                }
+                    // Sirius-Edit-End
                 case HumanoidSkinColor.AnimalFur: // Einstein Engines - Tajaran
                     {
                         if (!RgbSkinColorContainer.Visible)
@@ -2371,7 +2413,7 @@ namespace Content.Client.Lobby.UI
                         _rgbSkinColorSelector.Color = SkinColor.ClosestAnimalFurColor(Profile.Appearance.SkinColor);
 
                         break;
-                }
+                    }
             }
         }
 
@@ -2691,7 +2733,7 @@ namespace Content.Client.Lobby.UI
 
             // hair color
             Color? hairColor = null;
-            if ( Profile.Appearance.HairStyleId != HairStyles.DefaultHairStyle &&
+            if (Profile.Appearance.HairStyleId != HairStyles.DefaultHairStyle &&
                 _markingManager.Markings.TryGetValue(Profile.Appearance.HairStyleId, out var hairProto))
             {
                 if (_markingManager.CanBeApplied(Profile.Species, Profile.Sex, hairProto, _prototypeManager))
@@ -2715,7 +2757,7 @@ namespace Content.Client.Lobby.UI
 
             // Facial hair color
             Color? facialHairColor = null;
-            if ( Profile.Appearance.FacialHairStyleId != HairStyles.DefaultFacialHairStyle &&
+            if (Profile.Appearance.FacialHairStyleId != HairStyles.DefaultFacialHairStyle &&
                 _markingManager.Markings.TryGetValue(Profile.Appearance.FacialHairStyleId, out var facialHairProto))
             {
                 if (_markingManager.CanBeApplied(Profile.Species, Profile.Sex, facialHairProto, _prototypeManager))
@@ -3961,7 +4003,7 @@ namespace Content.Client.Lobby.UI
                     loadoutPreference.CustomColorTint,
                     loadoutPreference.CustomHeirloom,
                     loadoutPreference.JobName)
-                    { Selected = loadoutPreference.Selected };
+                { Selected = loadoutPreference.Selected };
 
                 preferenceSelector.Preference = preference;
 
@@ -4120,33 +4162,36 @@ namespace Content.Client.Lobby.UI
                 .ThenBy(l => Loc.GetString($"loadout-name-{l.Key.ID}"))
                 .ThenBy(l => l.Key.Cost))
             {
-                try {
-                if (_loadoutPreferences.Select(lps => lps.Loadout.ID).Contains(loadout.ID))
+                try
                 {
-                    var first = _loadoutPreferences.First(lps => lps.Loadout.ID == loadout.ID);
-                    // #Sirius Change: per-job loadout preferences (old tab fallback).
-                    var jobId = highJob?.ID ?? "";
-                    var prof = Profile?.LoadoutPreferences.FirstOrDefault(lp => lp.LoadoutName == loadout.ID && lp.JobName == jobId)
-                               ?? Profile?.LoadoutPreferences.FirstOrDefault(lp => lp.LoadoutName == loadout.ID && string.IsNullOrEmpty(lp.JobName));
-                    first.Preference = new(loadout.ID, prof?.CustomName, prof?.CustomDescription, prof?.CustomColorTint, prof?.CustomHeirloom, jobId);
-                    UpdateSelector(first, usable);
-                    continue;
-                }
+                    if (_loadoutPreferences.Select(lps => lps.Loadout.ID).Contains(loadout.ID))
+                    {
+                        var first = _loadoutPreferences.First(lps => lps.Loadout.ID == loadout.ID);
+                        // #Sirius Change: per-job loadout preferences (old tab fallback).
+                        var jobId = highJob?.ID ?? "";
+                        var prof = Profile?.LoadoutPreferences.FirstOrDefault(lp => lp.LoadoutName == loadout.ID && lp.JobName == jobId)
+                                   ?? Profile?.LoadoutPreferences.FirstOrDefault(lp => lp.LoadoutName == loadout.ID && string.IsNullOrEmpty(lp.JobName));
+                        first.Preference = new(loadout.ID, prof?.CustomName, prof?.CustomDescription, prof?.CustomColorTint, prof?.CustomHeirloom, jobId);
+                        UpdateSelector(first, usable);
+                        continue;
+                    }
 
-                var selector = new LoadoutPreferenceSelector(
-                    loadout, highJob ?? new JobPrototype(),
-                    Profile ?? HumanoidCharacterProfile.DefaultWithSpecies(), ref _dummyLoadouts,
-                    _entManager, _prototypeManager, _cfgManager, _characterRequirementsSystem, _requirements, _sponsorMan) // Forge-Change
+                    var selector = new LoadoutPreferenceSelector(
+                        loadout, highJob ?? new JobPrototype(),
+                        Profile ?? HumanoidCharacterProfile.DefaultWithSpecies(), ref _dummyLoadouts,
+                        _entManager, _prototypeManager, _cfgManager, _characterRequirementsSystem, _requirements, _sponsorMan) // Forge-Change
                     { Preference = new(loadout.ID) };
-                UpdateSelector(selector, usable);
-                AddSelector(selector);
+                    UpdateSelector(selector, usable);
+                    AddSelector(selector);
 
-                // Look for an existing category tab
-                var match = FindCategory(loadout.Category, LoadoutsTabs);
+                    // Look for an existing category tab
+                    var match = FindCategory(loadout.Category, LoadoutsTabs);
 
-                // If there is no category put it in Uncategorized (this shouldn't happen)
-                (match ?? uncategorized).Children.First().Children.First().AddChild(selector);
-                } catch (Exception e) {
+                    // If there is no category put it in Uncategorized (this shouldn't happen)
+                    (match ?? uncategorized).Children.First().Children.First().AddChild(selector);
+                }
+                catch (Exception e)
+                {
                     Logger.ErrorS("character setup", $"failed to preview loadout {loadout.ID}: {e}");
                 }
             }
@@ -4383,7 +4428,7 @@ namespace Content.Client.Lobby.UI
                     loadout, highJob ?? new JobPrototype(),
                     Profile ?? HumanoidCharacterProfile.DefaultWithSpecies(), ref _dummyLoadouts,
                     _entManager, _prototypeManager, _cfgManager, _characterRequirementsSystem, _requirements, _sponsorMan) // Forge-Change
-                    { Preference = new LoadoutPreference(loadout.ID) };
+                { Preference = new LoadoutPreference(loadout.ID) };
 
                 UpdatePatreonSelector(selector, usable, showUnusable.Value);
                 _patreonLoadoutPreferences.Add(selector);

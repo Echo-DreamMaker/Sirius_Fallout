@@ -23,6 +23,7 @@ using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Station;
+using Content.Shared.SSDIndicator; // Sirius
 using Content.Shared.StatusIcon;
 using JetBrains.Annotations;
 using Robust.Shared.Configuration;
@@ -104,12 +105,14 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
     /// <param name="station">The station this player is being spawned on.</param>
     /// <param name="entity">The entity to use, if one already exists.</param>
     /// <returns>The spawned entity</returns>
-     public EntityUid SpawnPlayerMob(
-        EntityCoordinates coordinates,
-        JobComponent? job,
-        HumanoidCharacterProfile? profile,
-        EntityUid? station,
-        EntityUid? entity = null)
+    // Sirius-Edit-Start
+    public EntityUid SpawnPlayerMob(
+       EntityCoordinates coordinates,
+       JobComponent? job,
+       HumanoidCharacterProfile? profile,
+       EntityUid? station,
+       EntityUid? entity = null)
+    // Sirius-Edit-End
     {
         _prototypeManager.TryIndex(job?.Prototype ?? string.Empty, out var prototype);
 
@@ -134,9 +137,14 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
             {
                 _metaSystem.SetEntityName(jobEntity, profile.Name);
 
-                // # #Cythisiax Added - apply the character's height/width scale to jobEntity bodies that
-                // carry a humanoid appearance (e.g. the sentient deathclaw); the client scales the sprite
-                // from the networked Height/Width (SpriteComponent is client-side, so SetScale is the way).
+                // Sirius-Edit-Start
+                if (TryComp<SSDIndicatorComponent>(jobEntity, out var ssd))
+                {
+                    ssd.Style = profile.SsdIndicatorStyle;
+                    Dirty(jobEntity, ssd);
+                }
+
+                // Sirius-Edit-End
                 if (TryComp<HumanoidAppearanceComponent>(jobEntity, out _))
                     _humanoidSystem.SetScale(jobEntity, new Vector2(profile.Width, profile.Height));
             }
@@ -186,6 +194,13 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
             _humanoidSystem.LoadProfile(entity.Value, profile);
             _special.TryApplyProfileBaseValues(entity.Value, profile);
             _metaSystem.SetEntityName(entity.Value, profile.Name);
+            // #Sirius-Start
+            if (TryComp<SSDIndicatorComponent>(entity.Value, out var ssd))
+            {
+                ssd.Style = profile.SsdIndicatorStyle;
+                Dirty(entity.Value, ssd);
+            }
+            // Sirius-End
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
             {
                 // #Sirius Add: не затирать ЕРП-строку, добавленную при загрузке профиля.
