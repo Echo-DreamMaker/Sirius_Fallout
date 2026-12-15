@@ -2509,7 +2509,6 @@ namespace Content.Client.Lobby.UI
 
             EroButton.SelectId((int) selected);
             EroButton.ToolTip = Loc.GetString("sirius-ero-tooltip",
-                ("light", (int) SiriusEroModeExtensions.LightUnlock.TotalMinutes),
                 ("hard", (int) SiriusEroModeExtensions.HardUnlock.TotalMinutes),
                 ("current", (int) overall.TotalMinutes));
         }

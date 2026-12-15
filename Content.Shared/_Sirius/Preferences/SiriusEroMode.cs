@@ -17,7 +17,6 @@ public enum SiriusEroMode
 public static class SiriusEroModeExtensions
 {
     // #Sirius Add: пороги заданы в минутах общего времени игры, не в часах.
-    public static readonly TimeSpan LightUnlock = TimeSpan.FromMinutes(120);
     public static readonly TimeSpan HardUnlock = TimeSpan.FromMinutes(1200);
 
     public static bool IsUnlocked(this SiriusEroMode mode, TimeSpan overallPlaytime)
@@ -25,7 +24,7 @@ public static class SiriusEroModeExtensions
         return mode switch
         {
             SiriusEroMode.None => true,
-            SiriusEroMode.Light => overallPlaytime >= LightUnlock,
+            SiriusEroMode.Light => true,
             SiriusEroMode.Hard => overallPlaytime >= HardUnlock,
             _ => false,
         };
