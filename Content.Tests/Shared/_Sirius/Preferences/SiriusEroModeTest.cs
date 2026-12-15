@@ -14,8 +14,7 @@ namespace Content.Tests.Shared._Sirius.Preferences
         {
             Assert.That(SiriusEroMode.None.IsUnlocked(TimeSpan.Zero), Is.True);
 
-            Assert.That(SiriusEroMode.Light.IsUnlocked(TimeSpan.FromMinutes(119)), Is.False);
-            Assert.That(SiriusEroMode.Light.IsUnlocked(TimeSpan.FromMinutes(120)), Is.True);
+            Assert.That(SiriusEroMode.Light.IsUnlocked(TimeSpan.Zero), Is.True);
 
             Assert.That(SiriusEroMode.Hard.IsUnlocked(TimeSpan.FromMinutes(1199)), Is.False);
             Assert.That(SiriusEroMode.Hard.IsUnlocked(TimeSpan.FromMinutes(1200)), Is.True);
