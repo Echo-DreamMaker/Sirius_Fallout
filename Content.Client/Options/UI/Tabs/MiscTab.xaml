@@ -90,6 +90,11 @@
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="ModernProgressBar" Text="{Loc 'ui-options-modern-progress-bar'}" />
                 <CheckBox Name="FalloutProgressBarCheckBox" Text="{Loc 'ui-options-fallout-progress-bar'}" />
+                <BoxContainer Orientation="Horizontal">
+                    <Label Text="{Loc 'ui-options-ssd-indicator'}" />
+                    <Control MinSize="4 0" />
+                    <OptionButton Name="SsdIndicatorOption" />
+                </BoxContainer>
                 <CheckBox Name="HideAggroIconCheckBox" Text="{Loc 'ui-options-hide-aggro-icon'}" />
                 <!-- <CheckBox Name="ToggleWalk" Text="{Loc 'ui-options-hotkey-toggle-walk'}" /> -->
             </BoxContainer>

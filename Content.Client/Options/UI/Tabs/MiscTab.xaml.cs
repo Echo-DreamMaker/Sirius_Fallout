@@ -30,6 +30,7 @@ namespace Content.Client.Options.UI.Tabs
         [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
 
         private readonly Dictionary<string, int> _hudThemeIdToIndex = new();
+        private readonly Dictionary<string, int> _ssdIndicatorIdToIndex = new(); // Sirius
         private readonly string _defaultChatHighlightTerms;
 
         public MiscTab()
@@ -129,6 +130,30 @@ namespace Content.Client.Options.UI.Tabs
             FalloutProgressBarCheckBox.Pressed = _cfg.GetCVar(CCVars.FalloutProgressBar);
             HideAggroIconCheckBox.OnToggled += OnCheckBoxToggled;
             HideAggroIconCheckBox.Pressed = _cfg.GetCVar(CCVars.HideAggroIcon);
+            var ssdIndicators = new (string Id, string LocKey)[]
+            {
+                ("SSDIcon", "ui-options-ssd-indicator-default"),
+                ("SSDIconZ", "ui-options-ssd-indicator-z"),
+                ("SSDIconPower", "ui-options-ssd-indicator-power"),
+                ("SSDIconCable", "ui-options-ssd-indicator-cable"),
+                ("SSDIconReboot", "ui-options-ssd-indicator-reboot"),
+            };
+            var currentSsd = _cfg.GetCVar(CCVars.SsdIndicatorStyle);
+            for (var i = 0; i < ssdIndicators.Length; i++)
+            {
+                var (ssdId, locKey) = ssdIndicators[i];
+                SsdIndicatorOption.AddItem(Loc.GetString(locKey), i);
+                SsdIndicatorOption.SetItemMetadata(i, ssdId);
+                _ssdIndicatorIdToIndex[ssdId] = i;
+                if (ssdId == currentSsd)
+                    SsdIndicatorOption.SelectId(i);
+            }
+
+            SsdIndicatorOption.OnItemSelected += args =>
+            {
+                SsdIndicatorOption.SelectId(args.Id);
+                UpdateApplyButton();
+            };
             // Sirius-End
             HudThemeOption.SelectId(_hudThemeIdToIndex.GetValueOrDefault(_cfg.GetCVar(CVars.InterfaceTheme), 0));
             DiscordRich.Pressed = _cfg.GetCVar(CVars.DiscordEnabled);
@@ -225,6 +250,9 @@ namespace Content.Client.Options.UI.Tabs
             IoCManager.Resolve<IEntitySystemManager>()
                 .GetEntitySystem<HideAggroIconClientSystem>()
                 .Send(HideAggroIconCheckBox.Pressed);
+
+            if (SsdIndicatorOption.SelectedMetadata is string ssdId)
+                _cfg.SetCVar(CCVars.SsdIndicatorStyle, ssdId);
             // Sirius-End
 
             if (HudLayoutOption.SelectedMetadata is string opt)
@@ -278,6 +306,8 @@ namespace Content.Client.Options.UI.Tabs
             // Sirius-Start
             var isFalloutProgressBarSame = FalloutProgressBarCheckBox.Pressed == _cfg.GetCVar(CCVars.FalloutProgressBar);
             var isHideAggroIconSame = HideAggroIconCheckBox.Pressed == _cfg.GetCVar(CCVars.HideAggroIcon);
+            var isSsdIndicatorSame = SsdIndicatorOption.SelectedMetadata is string ssdId
+                && ssdId == _cfg.GetCVar(CCVars.SsdIndicatorStyle);
             // Sirius-End
 
             ApplyButton.Disabled = isHudThemeSame &&
@@ -307,7 +337,8 @@ namespace Content.Client.Options.UI.Tabs
                                    isChatStackTheSame &&
                                    // Sirius-Start
                                    isFalloutProgressBarSame &&
-                                   isHideAggroIconSame;
+                                   isHideAggroIconSame &&
+                                   isSsdIndicatorSame;
                                    // Sirius-End
         }
 
