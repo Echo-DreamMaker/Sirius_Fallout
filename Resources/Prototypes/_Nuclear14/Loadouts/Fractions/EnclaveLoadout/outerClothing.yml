@@ -128,21 +128,3 @@
   items:
     - N14ClothingOuterPowerArmorAdvanced2Tesla
 
-# Sirius Change: APA MK I (X-01) for Super Mutants only, only Sergeant / Operational Officer / General Adjutant
-- type: loadout
-  id: N14LoadoutClothingOuterPowerArmorARAMKI
-  category: Outer
-  cost: 10
-  requirements:
-    - !type:CharacterItemGroupRequirement
-      group: N14LoadoutOuter
-    - !type:CharacterSpeciesRequirement
-      species:
-        - SuperMutant
-    - !type:CharacterJobRequirement
-      jobs:
-        - EnclaveNCO
-        - EnclaveCommunicationsOfficer
-        - EnclaveCommander
-  items:
-    - N14ClothingOuterPowerArmorAdvanced1

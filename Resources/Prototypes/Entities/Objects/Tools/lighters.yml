@@ -26,6 +26,8 @@
       params:
         variation: 0.250
         volume: -17
+  - type: IgniteOnMeleeHit #Sirius Change: hot lighter ignites a bit when lit
+    fireStacks: 0.25
   - type: ItemToggleDamageOtherOnHit
   - type: ItemToggleSize
     activatedSize: Small
@@ -186,6 +188,8 @@
       params:
         variation: 0.250
         volume: -17
+  - type: IgniteOnMeleeHit #Sirius Change: hot flippo lighter ignites a bit when lit
+    fireStacks: 0.25
   - type: ItemToggleDamageOtherOnHit
   - type: ItemToggleSize
     activatedSize: Small

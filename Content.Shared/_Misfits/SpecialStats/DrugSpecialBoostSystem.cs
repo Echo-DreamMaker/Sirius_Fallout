@@ -183,6 +183,25 @@ public sealed class DrugSpecialBoostSystem : EntitySystem
         NotifyIfAgilityChanged(uid, comp);
     }
 
+    // #Sirius Fix: remove one source (e.g. finished timeline) without wiping other active drug boosts.
+    public void RemoveSource(EntityUid uid, DrugSpecialBoostComponent comp, string sourceKey)
+    {
+        if (!comp.Sources.Remove(sourceKey))
+            return;
+
+        comp.Resolve(_timing.CurTime);
+        Dirty(uid, comp);
+        NotifyIfAgilityChanged(uid, comp);
+
+        if (comp.Sources.Count == 0)
+        {
+            _tracked.RemoveAll(e => e.Owner == uid);
+            _applied.Remove(uid);
+            _special.ClearTemporaryModifiers(uid, ModifierSource);
+            RemComp<DrugSpecialBoostComponent>(uid);
+        }
+    }
+
     private void NotifyIfAgilityChanged(EntityUid uid, DrugSpecialBoostComponent comp)
     {
         if (comp.AgilityBoost == comp.LastResolvedAgility)

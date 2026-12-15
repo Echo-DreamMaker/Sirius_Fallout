@@ -184,7 +184,7 @@ public sealed partial class DrugSpecialBoostComponent : Component
     ///     Recomputes the effective fields from the active sources and derives the component
     ///     expiry. Returns true if the effective signature changed.
     /// </summary>
-    private bool Resolve(TimeSpan now)
+    internal bool Resolve(TimeSpan now)
     {
         var resolved = new StatSignature(
             Pick(now, s => s.Strength),

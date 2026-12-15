@@ -102,6 +102,10 @@ namespace Content.Server.Atmos.EntitySystems
 
         private void OnMeleeHit(EntityUid uid, IgniteOnMeleeHitComponent component, MeleeHitEvent args)
         {
+            // #Sirius Change: don't ignite when a toggleable weapon is off (e.g. welder/shishkebab).
+            if (TryComp<Content.Shared.Item.ItemToggle.Components.ItemToggleComponent>(uid, out var toggle) && !toggle.Activated)
+                return;
+
             foreach (var entity in args.HitEntities)
             {
                 if (!TryComp<FlammableComponent>(entity, out var flammable))

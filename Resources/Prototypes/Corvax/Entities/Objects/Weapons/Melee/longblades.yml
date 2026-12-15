@@ -105,6 +105,8 @@
             Heat: 60
             Shock: 20
             Structural: 150 # Can-opener. KILL THOSE FUCKING PA CHUDS RIP THEM OPEN AND GORE THEM!
+  - type: IgniteOnMeleeHit #Sirius Change: lit thermal spear ignites like incendiary rounds
+    fireStacks: 1.0
   # Misfits Fix - WelderComponent restores fuel quantity display when held
   - type: Welder
     fuelConsumption: 1
@@ -214,6 +216,8 @@
     activatedDamage:
         types:
             Heat: 50
+  - type: IgniteOnMeleeHit #Sirius Change: lit shishkebab ignites like incendiary rounds
+    fireStacks: 1.0
   # Misfits Fix - WelderComponent restores fuel quantity display when held
   - type: Welder
   - type: RefillableSolution
