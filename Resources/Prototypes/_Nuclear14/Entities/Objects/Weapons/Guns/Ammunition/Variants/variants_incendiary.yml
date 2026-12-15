@@ -618,7 +618,7 @@
   - type: ArmorPenetration
     penetration: 0.60
   - type: IgniteOnCollide
-    fireStacks: 1.50
+    fireStacks: 2.5 #Sirius Change: stronger .50 incendiary ignite
   - type: PointLight
     enabled: true
     color: "#ff4300"

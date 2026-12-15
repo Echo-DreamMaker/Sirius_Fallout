@@ -56,6 +56,8 @@
     activatedDamage:
         types:
             Heat: 7
+  - type: IgniteOnMeleeHit #Sirius Change: lit welding tool ignites a bit
+    fireStacks: 0.25
   - type: ItemToggleDamageOtherOnHit
     activatedDamage:
       types:

@@ -25,7 +25,7 @@
   - type: Projectile
     damage:
       types:
-        Heat: 30
+        Heat: 10
     impactEffect: BulletFlamerImpactEffect
     soundHit:
       path: "/Audio/Weapons/Guns/Hits/energy_meat1.ogg"

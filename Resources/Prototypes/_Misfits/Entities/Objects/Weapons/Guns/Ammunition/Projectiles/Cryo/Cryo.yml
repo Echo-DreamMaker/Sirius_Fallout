@@ -22,11 +22,17 @@
         - BulletImpassable
   - type: Ammo
     muzzleFlash: CryolatorMuzzleFlashEffect
+  - type: StaminaDamageOnCollide #Sirius Change: cryo hit drains stamina
+    damage: 15
+  - type: SlowOnCollide #Sirius Change: cryo hit temporarily slows target
+    walkSpeedModifier: 0.6
+    sprintSpeedModifier: 0.6
+    slowTime: 10
   - type: Projectile
     impactEffect: BulletCryolatorImpactEffect
     damage:
       types:
-        Cold: 30
+        Cold: 8 #Sirius Change: was 30
     soundHit:
       path: "/Audio/Weapons/Guns/Hits/energy_meat1.ogg"
   - type: TimedDespawn

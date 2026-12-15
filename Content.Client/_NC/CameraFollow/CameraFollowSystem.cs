@@ -28,7 +28,8 @@ public sealed class CameraFollowSystem : EntitySystem
     /// up to this speed after entering aim mode, then tapers to a stop as it nears the
     /// aim target.
     /// </summary>
-    private const float AimMaxMoveSpeed = 5f;
+    // #Sirius Change: faster cruise so aiming feels responsive; smooth exponential ramp below keeps it from snapping.
+    private const float AimMaxMoveSpeed = 14f;
 
     /// <summary>
     /// Distance from the aim target (world units) below which the camera is considered
@@ -49,7 +50,9 @@ public sealed class CameraFollowSystem : EntitySystem
     // The rendered eye is already smoothed per-frame on the client, so flooding the server with a
     // predictive ChangeCamOffsetEvent + Dirty every frame only adds CPU/network churn, PVS rebuilds
     // and offset echo jitter. We sync at most this often, and only when the offset actually moved.
-    private const float CamSyncInterval = 1f / 15f;       // seconds between networked syncs
+    // #Sirius Change: raised from 15Hz to 30Hz to reduce visible sawtooth correction on other clients
+    // while still avoiding per-frame network/Dirty spam.
+    private const float CamSyncInterval = 1f / 30f;       // seconds between networked syncs
     private const float CamSyncEpsilonSq = 1e-4f;         // squared world units; ignore tiny changes
 
     private readonly Dictionary<EntityUid, Vector2> _velocities = new();
@@ -168,10 +171,12 @@ public sealed class CameraFollowSystem : EntitySystem
             var arrivedEye = _manager.CurrentEye;
             if (arrivedEye != null)
                 arrivedEye.Offset = eyeComponent.Offset - followComponent.Offset + desired + shake;
-            // #Sirius Perf: only push a networked sync if we actually moved; force it so the
-            // server's PVS/eye offset lands exactly on the settled target.
+            // #Sirius Change: keep local shared offset in sync and only push network when we actually moved.
             if (dist > 0f && (desired - followComponent.Offset).LengthSquared() > 1e-6f)
+            {
+                followComponent.Offset = desired;
                 SyncCamOffset(player.Value, desired, frameTime, force: true);
+            }
             return;
         }
 
@@ -187,7 +192,9 @@ public sealed class CameraFollowSystem : EntitySystem
         // entering aim mode accelerates smoothly from a standstill and the deceleration
         // above is smooth as well. The BackStrength tuning (aimCameraChaseRate) controls
         // how quickly the speed ramps.
-        var blend = 1f - MathF.Exp(-frameTime * followComponent.BackStrength);
+        // #Sirius Change: floor the ramp rate so aiming never feels frozen/laggy at low BackStrength values.
+        var chaseRate = MathF.Max(followComponent.BackStrength, 8f);
+        var blend = 1f - MathF.Exp(-frameTime * chaseRate);
         var velocity = Vector2.Lerp(GetVelocity(player.Value), dir * targetSpeed, blend);
         _velocities[player.Value] = velocity;
 
@@ -210,7 +217,10 @@ public sealed class CameraFollowSystem : EntitySystem
         if ((offset - followComponent.Offset).LengthSquared() < 1e-6f)
             return;
 
-        // #Sirius Perf: throttled + delta-gated networked sync (was a predictive event every frame).
+        // #Sirius Change: keep the local shared offset in sync every frame so GetEyeOffsetEvent/tick
+        // reconciliation uses the current position (prevents 15Hz sawtooth "freeze" stutter), but only
+        // send the predictive network event on a throttle to avoid per-frame Dirty/network spam.
+        followComponent.Offset = offset;
         SyncCamOffset(player.Value, offset, frameTime, force: false);
     }
 

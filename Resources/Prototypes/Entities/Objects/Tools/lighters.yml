@@ -16,6 +16,8 @@
     activatedDamage:
         types:
             Heat: 1
+  - type: IgniteOnMeleeHit #Sirius Change: hot lighter ignites a bit when lit
+    fireStacks: 0.25
     activatedSoundOnHit:
       path: /Audio/Weapons/Guns/Hits/energy_meat1.ogg
       params:
@@ -176,6 +178,8 @@
     activatedDamage:
         types:
             Heat: 1
+  - type: IgniteOnMeleeHit #Sirius Change: hot flippo lighter ignites a bit when lit
+    fireStacks: 0.25
     activatedSoundOnHit:
       path: /Audio/Weapons/Guns/Hits/energy_meat1.ogg
       params:
