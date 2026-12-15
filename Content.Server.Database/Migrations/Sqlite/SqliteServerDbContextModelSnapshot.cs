@@ -1476,6 +1476,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("pref_unavailable");
 
+                    b.Property<int>("ProgressBarStyle")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("progress_bar_style");
+
                     b.Property<string>("Sex")
                         .IsRequired()
                         .HasColumnType("TEXT")
@@ -1535,6 +1539,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("speech_verb_preference");
+
+                    b.Property<string>("SsdIndicatorStyle")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ssd_indicator_style");
 
                     b.Property<string>("StationAiName")
                         .HasColumnType("TEXT")

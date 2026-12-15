@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._Sirius.Preferences;
 using Content.Shared.Preferences;
 using Content.Shared.SSDIndicator;
@@ -6,7 +7,6 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Prototypes;
-using System.Numerics;
 
 namespace Content.Client._Sirius.Lobby.UI;
 
@@ -16,28 +16,28 @@ namespace Content.Client._Sirius.Lobby.UI;
 /// </summary>
 public sealed class CharacterUiCustomizationWindow : DefaultWindow
 {
-    private readonly IPrototypeManager _prototype;
-    private readonly Func<HumanoidCharacterProfile, HumanoidCharacterProfile> _onChanged;
-    private HumanoidCharacterProfile _profile;
+    private readonly Func<ProtoId<SsdIconPrototype>, HumanoidCharacterProfile> _onSsdChanged;
+    private readonly Func<ProgressBarStyle, HumanoidCharacterProfile> _onProgressBarChanged;
+    private readonly ProtoId<SsdIconPrototype> _currentSsd;
+    private readonly ProgressBarStyle _currentProgressBar;
 
     public CharacterUiCustomizationWindow(
         HumanoidCharacterProfile profile,
         IPrototypeManager prototype,
-        Func<HumanoidCharacterProfile, HumanoidCharacterProfile> onChanged)
+        Func<ProtoId<SsdIconPrototype>, HumanoidCharacterProfile> onSsdChanged,
+        Func<ProgressBarStyle, HumanoidCharacterProfile> onProgressBarChanged)
     {
-        _profile = profile;
-        _prototype = prototype;
-        _onChanged = onChanged;
+        _onSsdChanged = onSsdChanged;
+        _onProgressBarChanged = onProgressBarChanged;
+        _currentSsd = profile.SsdIndicatorStyle;
+        _currentProgressBar = profile.ProgressBarStyle;
 
         Title = Loc.GetString("character-ui-customization-title");
-
-        // #Sirius Add - размер окна, чтобы заголовок не обрезался
         MinSize = new Vector2(340, 220);
 
         var root = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
-            // #Sirius Add - верхний отступ под заголовок окна
             Margin = new Thickness(10, 30, 10, 10),
             SeparationOverride = 4,
         };
@@ -64,7 +64,7 @@ public sealed class CharacterUiCustomizationWindow : DefaultWindow
         {
             ssdButton.AddItem(Loc.GetString(ssdOptions[i].LocKey), i);
             ssdButton.SetItemMetadata(i, ssdOptions[i].Id);
-            if (ssdOptions[i].Id == _profile.SsdIndicatorStyle.Id)
+            if (ssdOptions[i].Id == _currentSsd.Id)
                 ssdButton.SelectId(i);
         }
 
@@ -74,8 +74,7 @@ public sealed class CharacterUiCustomizationWindow : DefaultWindow
             if (ssdButton.GetItemMetadata(args.Id) is not string id)
                 return;
 
-            _profile = _profile.WithSsdIndicatorStyle(id);
-            _profile = _onChanged(_profile);
+            _onSsdChanged(id);
         };
 
         root.AddChild(ssdButton);
@@ -85,7 +84,7 @@ public sealed class CharacterUiCustomizationWindow : DefaultWindow
         {
             Text = Loc.GetString("character-ui-customization-progressbar-header"),
             StyleClasses = { "LabelKeyText" },
-            Margin = new Thickness(0, 6, 0, 0), // #Sirius Add - отступ от предыдущего блока
+            Margin = new Thickness(0, 6, 0, 0),
         });
 
         var pbOptions = new (ProgressBarStyle Style, string LocKey)[]
@@ -100,7 +99,7 @@ public sealed class CharacterUiCustomizationWindow : DefaultWindow
         {
             pbButton.AddItem(Loc.GetString(pbOptions[i].LocKey), i);
             pbButton.SetItemMetadata(i, pbOptions[i].Style);
-            if (pbOptions[i].Style == _profile.ProgressBarStyle)
+            if (pbOptions[i].Style == _currentProgressBar)
                 pbButton.SelectId(i);
         }
 
@@ -110,8 +109,7 @@ public sealed class CharacterUiCustomizationWindow : DefaultWindow
             if (pbButton.GetItemMetadata(args.Id) is not ProgressBarStyle style)
                 return;
 
-            _profile = _profile.WithProgressBarStyle(style);
-            _profile = _onChanged(_profile);
+            _onProgressBarChanged(style);
         };
 
         root.AddChild(pbButton);

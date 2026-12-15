@@ -559,7 +559,7 @@ namespace Content.Client.Lobby.UI
                 ReloadProfilePreview();
             };
 
-            HairStylePicker.OnSlotAdd += delegate()
+            HairStylePicker.OnSlotAdd += delegate ()
             {
                 if (Profile is null)
                     return;
@@ -1401,11 +1401,19 @@ namespace Content.Client.Lobby.UI
             var window = new CharacterUiCustomizationWindow(
                 Profile,
                 _prototypeManager,
-                updated =>
+                // Sirius-Edit-Start
+                ssdStyle =>
                 {
-                    Profile = updated;
+                    Profile = Profile?.WithSsdIndicatorStyle(ssdStyle);
                     SetDirty();
-                    return Profile;
+                    return Profile!;
+                },
+                pbStyle =>
+                {
+                    Profile = Profile?.WithProgressBarStyle(pbStyle);
+                    SetDirty();
+                    return Profile!;
+                // Sirius-Edit-End
                 });
 
             window.OnClose += () =>
@@ -1840,7 +1848,7 @@ namespace Content.Client.Lobby.UI
                         Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
                         break;
                     }
-                    // Sirius-Edit-End
+                // Sirius-Edit-End
                 case HumanoidSkinColor.AnimalFur: // Einstein Engines - Tajaran
                     {
                         if (!RgbSkinColorContainer.Visible)
@@ -2401,7 +2409,7 @@ namespace Content.Client.Lobby.UI
 
                         break;
                     }
-                    // Sirius-Edit-End
+                // Sirius-Edit-End
                 case HumanoidSkinColor.AnimalFur: // Einstein Engines - Tajaran
                     {
                         if (!RgbSkinColorContainer.Visible)

@@ -479,8 +479,11 @@ namespace Content.Server.Database
         public int Age { get; set; }
         public string Sex { get; set; } = null!;
         public string Gender { get; set; } = null!;
-        // #Sirius Add: 0 = Без ЕРП, 1 = Лайт ЕРП, 2 = Хард ЕРП.
+        // #Sirius-Start
         public int SiriusEro { get; set; } = 0;
+        public string SsdIndicatorStyle { get; set; } = "SSDIcon";
+        public int ProgressBarStyle { get; set; } = 1;
+        // Sirius-End
         public string? DisplayPronouns { get; set; }
         public string? StationAiName { get; set; }
         public string? CyborgName { get; set; }
