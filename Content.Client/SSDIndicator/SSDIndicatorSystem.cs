@@ -35,7 +35,13 @@ public sealed class SSDIndicatorSystem : EntitySystem
             TryComp<MindContainerComponent>(uid, out var mindContainer) &&
             mindContainer.ShowExamineInfo)
         {
-            args.StatusIcons.Add(_prototype.Index(component.Icon));
+            // Sirius-Edit-Start
+            var style = _cfg.GetCVar(CCVars.SsdIndicatorStyle);
+            var protoId = _prototype.HasIndex<SsdIconPrototype>(style)
+                ? style
+                : component.Icon.Id;
+            // Sirius-Edit-End
+            args.StatusIcons.Add(_prototype.Index<SsdIconPrototype>(protoId));
         }
     }
 }

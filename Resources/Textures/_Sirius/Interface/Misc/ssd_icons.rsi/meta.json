@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by Rozy_Cosmic",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "SSD_Z",
+      "directions": 1,
+      "delays": [
+        [0.5, 0.5]
+      ]
+    },
+    {
+      "name": "SSD_power",
+      "directions": 1,
+      "delays": [
+        [0.5, 0.5]
+      ]
+    },
+    {
+      "name": "SS_Cable",
+      "directions": 1,
+      "delays": [
+        [0.5, 0.5]
+      ]
+    },
+    {
+      "name": "SSD_Reboot",
+      "directions": 1,
+      "delays": [
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      ]
+    }
+  ]
+}
