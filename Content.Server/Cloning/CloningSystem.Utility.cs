@@ -283,16 +283,22 @@ public sealed partial class CloningSystem
     ///     If a species swap is occuring, this updates all relevant information as per server config.
     /// </summary>
     private void UpdateCloneAppearance(
-        EntityUid mob,
-        HumanoidCharacterProfile pref,
-        HumanoidAppearanceComponent humanoid,
-        List<Sex> sexes,
-        Gender oldGender,
-        bool switchingSpecies,
-        bool forceOldProfile,
-        out Gender gender)
+    // Sirius-Edit-Start
+     EntityUid mob,
+     HumanoidCharacterProfile pref,
+     HumanoidAppearanceComponent humanoid,
+     List<Sex> sexes,
+     Gender oldGender,
+     bool switchingSpecies,
+     bool forceOldProfile,
+     out Gender gender)
+     // Sirius-Edit-End
     {
         gender = oldGender;
+        // #Sirius-Start
+        var originalSsdStyle = pref.SsdIndicatorStyle;
+        var originalProgressBarStyle = pref.ProgressBarStyle;
+        // #Sirius-End
         if (!TryComp<HumanoidAppearanceComponent>(mob, out var newHumanoid))
             return;
 
@@ -303,6 +309,10 @@ public sealed partial class CloningSystem
 
             pref = HumanoidCharacterProfile.RandomWithSpecies(newHumanoid.Species);
 
+            // #Sirius=Start
+            pref = pref.WithSsdIndicatorStyle(originalSsdStyle);
+            pref = pref.WithProgressBarStyle(originalProgressBarStyle);
+            // #Sirius=End
             if (sexes.Contains(humanoid.Sex)
                 && _config.GetCVar(CCVars.CloningPreserveSex))
                 pref = pref.WithSex(humanoid.Sex);

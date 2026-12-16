@@ -30,7 +30,6 @@ namespace Content.Client.Options.UI.Tabs
         [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
 
         private readonly Dictionary<string, int> _hudThemeIdToIndex = new();
-        private readonly Dictionary<string, int> _ssdIndicatorIdToIndex = new(); // Sirius
         private readonly string _defaultChatHighlightTerms;
 
         public MiscTab()
@@ -122,38 +121,11 @@ namespace Content.Client.Options.UI.Tabs
             ScreenShakeIntensitySlider.OnValueChanged += OnScreenShakeIntensitySliderChanged;
             // ToggleWalk.OnToggled += OnCheckBoxToggled;
             StaticStorageUI.OnToggled += OnCheckBoxToggled;
-            ModernProgressBar.OnToggled += OnCheckBoxToggled;
             DisableFiltersCheckBox.OnToggled += OnCheckBoxToggled;
             CensorNudityCheckBox.OnToggled += OnCheckBoxToggled;
             // Sirius-Start
-            FalloutProgressBarCheckBox.OnToggled += OnCheckBoxToggled;
-            FalloutProgressBarCheckBox.Pressed = _cfg.GetCVar(CCVars.FalloutProgressBar);
             HideAggroIconCheckBox.OnToggled += OnCheckBoxToggled;
             HideAggroIconCheckBox.Pressed = _cfg.GetCVar(CCVars.HideAggroIcon);
-            var ssdIndicators = new (string Id, string LocKey)[]
-            {
-                ("SSDIcon", "ui-options-ssd-indicator-default"),
-                ("SSDIconZ", "ui-options-ssd-indicator-z"),
-                ("SSDIconPower", "ui-options-ssd-indicator-power"),
-                ("SSDIconCable", "ui-options-ssd-indicator-cable"),
-                ("SSDIconReboot", "ui-options-ssd-indicator-reboot"),
-            };
-            var currentSsd = _cfg.GetCVar(CCVars.SsdIndicatorStyle);
-            for (var i = 0; i < ssdIndicators.Length; i++)
-            {
-                var (ssdId, locKey) = ssdIndicators[i];
-                SsdIndicatorOption.AddItem(Loc.GetString(locKey), i);
-                SsdIndicatorOption.SetItemMetadata(i, ssdId);
-                _ssdIndicatorIdToIndex[ssdId] = i;
-                if (ssdId == currentSsd)
-                    SsdIndicatorOption.SelectId(i);
-            }
-
-            SsdIndicatorOption.OnItemSelected += args =>
-            {
-                SsdIndicatorOption.SelectId(args.Id);
-                UpdateApplyButton();
-            };
             // Sirius-End
             HudThemeOption.SelectId(_hudThemeIdToIndex.GetValueOrDefault(_cfg.GetCVar(CVars.InterfaceTheme), 0));
             DiscordRich.Pressed = _cfg.GetCVar(CVars.DiscordEnabled);
@@ -177,7 +149,6 @@ namespace Content.Client.Options.UI.Tabs
             ScreenShakeIntensitySlider.Value = _cfg.GetCVar(CCVars.ScreenShakeIntensity) * 100f;
             // ToggleWalk.Pressed = _cfg.GetCVar(CCVars.ToggleWalk);
             StaticStorageUI.Pressed = _cfg.GetCVar(CCVars.StaticStorageUI);
-            ModernProgressBar.Pressed = _cfg.GetCVar(CCVars.ModernProgressBar);
             DisableFiltersCheckBox.Pressed = _cfg.GetCVar(CCVars.NoVisionFilters);
             CensorNudityCheckBox.Pressed = _cfg.GetCVar(CCVars.AccessibilityClientCensorNudity);
 
@@ -240,19 +211,14 @@ namespace Content.Client.Options.UI.Tabs
             _cfg.SetCVar(CCVars.ScreenShakeIntensity, ScreenShakeIntensitySlider.Value / 100f);
             // _cfg.SetCVar(CCVars.ToggleWalk, ToggleWalk.Pressed);
             _cfg.SetCVar(CCVars.StaticStorageUI, StaticStorageUI.Pressed);
-            _cfg.SetCVar(CCVars.ModernProgressBar, ModernProgressBar.Pressed);
             _cfg.SetCVar(CCVars.NoVisionFilters, DisableFiltersCheckBox.Pressed);
             _cfg.SetCVar(CCVars.AccessibilityClientCensorNudity, CensorNudityCheckBox.Pressed);
             _cfg.SetCVar(CCVars.ChatStackLastLines, ChatStackOption.SelectedId);
             // Sirius-Start
-            _cfg.SetCVar(CCVars.FalloutProgressBar, FalloutProgressBarCheckBox.Pressed);
             _cfg.SetCVar(CCVars.HideAggroIcon, HideAggroIconCheckBox.Pressed);
             IoCManager.Resolve<IEntitySystemManager>()
                 .GetEntitySystem<HideAggroIconClientSystem>()
                 .Send(HideAggroIconCheckBox.Pressed);
-
-            if (SsdIndicatorOption.SelectedMetadata is string ssdId)
-                _cfg.SetCVar(CCVars.SsdIndicatorStyle, ssdId);
             // Sirius-End
 
             if (HudLayoutOption.SelectedMetadata is string opt)
@@ -299,15 +265,11 @@ namespace Content.Client.Options.UI.Tabs
             var isScreenShakeIntensitySame = Math.Abs(ScreenShakeIntensitySlider.Value / 100f - _cfg.GetCVar(CCVars.ScreenShakeIntensity)) < 0.01f;
             // var isToggleWalkSame = ToggleWalk.Pressed == _cfg.GetCVar(CCVars.ToggleWalk);
             var isStaticStorageUISame = StaticStorageUI.Pressed == _cfg.GetCVar(CCVars.StaticStorageUI);
-            var isModernProgressBarSame = ModernProgressBar.Pressed == _cfg.GetCVar(CCVars.ModernProgressBar);
             var isNoVisionFiltersSame = DisableFiltersCheckBox.Pressed == _cfg.GetCVar(CCVars.NoVisionFilters);
             var isCensorNuditySame = CensorNudityCheckBox.Pressed == _cfg.GetCVar(CCVars.AccessibilityClientCensorNudity);
             var isChatStackTheSame = ChatStackOption.SelectedId == _cfg.GetCVar(CCVars.ChatStackLastLines);
             // Sirius-Start
-            var isFalloutProgressBarSame = FalloutProgressBarCheckBox.Pressed == _cfg.GetCVar(CCVars.FalloutProgressBar);
             var isHideAggroIconSame = HideAggroIconCheckBox.Pressed == _cfg.GetCVar(CCVars.HideAggroIcon);
-            var isSsdIndicatorSame = SsdIndicatorOption.SelectedMetadata is string ssdId
-                && ssdId == _cfg.GetCVar(CCVars.SsdIndicatorStyle);
             // Sirius-End
 
             ApplyButton.Disabled = isHudThemeSame &&
@@ -331,14 +293,11 @@ namespace Content.Client.Options.UI.Tabs
                                    isScreenShakeIntensitySame &&
                                    // isToggleWalkSame &&
                                    isStaticStorageUISame &&
-                                   isModernProgressBarSame &&
                                    isNoVisionFiltersSame &&
                                    isCensorNuditySame &&
                                    isChatStackTheSame &&
                                    // Sirius-Start
-                                   isFalloutProgressBarSame &&
-                                   isHideAggroIconSame &&
-                                   isSsdIndicatorSame;
+                                   isHideAggroIconSame;
                                    // Sirius-End
         }
 

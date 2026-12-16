@@ -341,8 +341,15 @@ namespace Content.Server.Database
                 barkVoice, // Corvax-Fallout-Barks
                 speechVerbPreference // #Misfits Add - vocal style
             );
-
-            return humanoid.WithSpecial(special).WithSiriusEro(ero); // #Sirius Add
+            var ssdStyle = string.IsNullOrEmpty(profile.SsdIndicatorStyle) ? "SSDIcon" : profile.SsdIndicatorStyle;
+            var progressBarStyle = profile.ProgressBarStyle switch
+            {
+                0 => ProgressBarStyle.Vanilla,
+                1 => ProgressBarStyle.Modern,
+                2 => ProgressBarStyle.Fallout,
+                _ => ProgressBarStyle.Modern,
+            };
+            return humanoid.WithSpecial(special).WithSiriusEro(ero).WithSsdIndicatorStyle(ssdStyle).WithProgressBarStyle(progressBarStyle);
         }
 
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -375,7 +382,11 @@ namespace Content.Server.Database
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
             profile.Gender = humanoid.Gender.ToString();
-            profile.SiriusEro = (int) humanoid.Ero; // #Sirius Add
+            // Sirius-Start
+            profile.SiriusEro = (int) humanoid.Ero;
+            profile.SsdIndicatorStyle = humanoid.SsdIndicatorStyle.Id;
+            profile.ProgressBarStyle = (int) humanoid.ProgressBarStyle;
+            // Sirius-End
             profile.DisplayPronouns = humanoid.DisplayPronouns;
             profile.StationAiName = humanoid.StationAiName;
             profile.CyborgName = humanoid.CyborgName;
@@ -1496,7 +1507,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 ban.LastEditedAt,
                 ban.ExpirationTime,
                 ban.Hidden,
-                new [] { ban.RoleId.Replace(BanManager.JobPrefix, null) },
+                new[] { ban.RoleId.Replace(BanManager.JobPrefix, null) },
                 MakePlayerRecord(unbanningAdmin),
                 ban.Unban?.UnbanTime);
         }
@@ -1660,10 +1671,12 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         protected async Task<List<AdminWatchlistRecord>> GetActiveWatchlistsImpl(DbGuard db, Guid player)
         {
             var entities = await (from watchlist in db.DbContext.AdminWatchlists
-                          where watchlist.PlayerUserId == player &&
-                                !watchlist.Deleted &&
-                                (watchlist.ExpirationTime == null || DateTime.UtcNow < watchlist.ExpirationTime)
-                          select watchlist)
+            // Sirius-Edit-Start
+                                  where watchlist.PlayerUserId == player &&
+                                        !watchlist.Deleted &&
+                                        (watchlist.ExpirationTime == null || DateTime.UtcNow < watchlist.ExpirationTime)
+                                  select watchlist)
+            // Sirius-Edit-End
                 .Include(note => note.Round)
                 .ThenInclude(r => r!.Server)
                 .Include(note => note.CreatedBy)
@@ -1688,9 +1701,11 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         protected async Task<List<AdminMessageRecord>> GetMessagesImpl(DbGuard db, Guid player)
         {
             var entities = await (from message in db.DbContext.AdminMessages
-                        where message.PlayerUserId == player && !message.Deleted &&
-                              (message.ExpirationTime == null || DateTime.UtcNow < message.ExpirationTime)
-                        select message).Include(note => note.Round)
+            // Sirius-Edit-Start
+                                  where message.PlayerUserId == player && !message.Deleted &&
+                                        (message.ExpirationTime == null || DateTime.UtcNow < message.ExpirationTime)
+                                  select message).Include(note => note.Round)
+            // Sirius-Edit-End
                     .ThenInclude(r => r!.Server)
                     .Include(note => note.CreatedBy)
                     .Include(note => note.LastEditedBy)
@@ -2324,13 +2339,13 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             {
                 var utcStart = startDate.Value.ToUniversalTime();
                 adminQuery = adminQuery.Where(e => e.OccurredAt >= utcStart);
-                allQuery   = allQuery.Where(e => e.OccurredAt >= utcStart);
+                allQuery = allQuery.Where(e => e.OccurredAt >= utcStart);
             }
             if (endDate.HasValue)
             {
                 var utcEnd = endDate.Value.ToUniversalTime();
                 adminQuery = adminQuery.Where(e => e.OccurredAt <= utcEnd);
-                allQuery   = allQuery.Where(e => e.OccurredAt <= utcEnd);
+                allQuery = allQuery.Where(e => e.OccurredAt <= utcEnd);
             }
 
             // #Misfits Fix - EF Core cannot translate GroupBy+conditional Count to SQL; materialize first.
@@ -2344,8 +2359,8 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 .Select(g => new AdminStatEntry(
                     g.Key.AdminName!,
                     g.Key.AdminId!.Value,
-                    g.Count(e => e.EventType == (int)HelpTicketEventType.Resolved),
-                    g.Count(e => e.EventType == (int)HelpTicketEventType.Claimed),
+                    g.Count(e => e.EventType == (int) HelpTicketEventType.Resolved),
+                    g.Count(e => e.EventType == (int) HelpTicketEventType.Claimed),
                     (HelpTicketType) g.Key.TicketType
                 ))
                 .OrderByDescending(s => s.ResolvedCount)
@@ -2353,23 +2368,23 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
             // Period summary: Created and Answered (Resolved + AutoResolved) counts per ticket type
             var summaryEvents = await allQuery
-                .Where(e => e.EventType == (int)HelpTicketEventType.Created
-                         || e.EventType == (int)HelpTicketEventType.Resolved
-                         || e.EventType == (int)HelpTicketEventType.AutoResolved)
+                .Where(e => e.EventType == (int) HelpTicketEventType.Created
+                         || e.EventType == (int) HelpTicketEventType.Resolved
+                         || e.EventType == (int) HelpTicketEventType.AutoResolved)
                 .Select(e => new { e.EventType, e.TicketType })
                 .ToListAsync(cancel);
 
-            var ahelpType        = (int)HelpTicketType.AdminHelp;
-            var mhelpType        = (int)HelpTicketType.MentorHelp;
-            var createdEvt       = (int)HelpTicketEventType.Created;
-            var resolvedEvt      = (int)HelpTicketEventType.Resolved;
-            var autoResolvedEvt  = (int)HelpTicketEventType.AutoResolved;
+            var ahelpType = (int) HelpTicketType.AdminHelp;
+            var mhelpType = (int) HelpTicketType.MentorHelp;
+            var createdEvt = (int) HelpTicketEventType.Created;
+            var resolvedEvt = (int) HelpTicketEventType.Resolved;
+            var autoResolvedEvt = (int) HelpTicketEventType.AutoResolved;
 
             var summary = new TicketPeriodSummary
             {
-                AdminHelpCreated   = summaryEvents.Count(e => e.TicketType == ahelpType && e.EventType == createdEvt),
-                AdminHelpAnswered  = summaryEvents.Count(e => e.TicketType == ahelpType && (e.EventType == resolvedEvt || e.EventType == autoResolvedEvt)),
-                MentorHelpCreated  = summaryEvents.Count(e => e.TicketType == mhelpType && e.EventType == createdEvt),
+                AdminHelpCreated = summaryEvents.Count(e => e.TicketType == ahelpType && e.EventType == createdEvt),
+                AdminHelpAnswered = summaryEvents.Count(e => e.TicketType == ahelpType && (e.EventType == resolvedEvt || e.EventType == autoResolvedEvt)),
+                MentorHelpCreated = summaryEvents.Count(e => e.TicketType == mhelpType && e.EventType == createdEvt),
                 MentorHelpAnswered = summaryEvents.Count(e => e.TicketType == mhelpType && (e.EventType == resolvedEvt || e.EventType == autoResolvedEvt)),
             };
 

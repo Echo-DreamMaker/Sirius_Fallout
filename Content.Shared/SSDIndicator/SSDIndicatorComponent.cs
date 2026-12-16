@@ -18,4 +18,9 @@ public sealed partial class SSDIndicatorComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField]
     public ProtoId<SsdIconPrototype> Icon = "SSDIcon";
+    // #Sirius-Start
+    [ViewVariables(VVAccess.ReadWrite)]
+    [AutoNetworkedField]
+    public ProtoId<SsdIconPrototype> Style = "SSDIcon";
+    // #Sirius-End
 }

@@ -1,7 +1,10 @@
+using Content.Shared.CCVar; // Sirius
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
+using Content.Shared._Misfits.UI; // Sirius
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration; // Sirius
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -14,11 +17,14 @@ public sealed class StatusIconOverlay : Overlay
     [Dependency] private readonly IEntityManager _entity = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!; // Sirius
 
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _transform;
     private readonly StatusIconSystem _statusIcon;
     private readonly ShaderInstance _unshadedShader;
+    private string? _cachedThemeId; // Sirius
+    private Color _cachedTint = Color.White; // Sirius
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -41,6 +47,7 @@ public sealed class StatusIconOverlay : Overlay
         var xformQuery = _entity.GetEntityQuery<TransformComponent>();
         var scaleMatrix = Matrix3Helpers.CreateScale(new Vector2(1, 1));
         var rotationMatrix = Matrix3Helpers.CreateRotation(-eyeRot);
+        UpdateCachedTint(); // Sirius
 
         var query = _entity.AllEntityQueryEnumerator<StatusIconComponent, SpriteComponent, TransformComponent, MetaDataComponent>();
         while (query.MoveNext(out var uid, out var comp, out var sprite, out var xform, out var meta))
@@ -79,8 +86,20 @@ public sealed class StatusIconOverlay : Overlay
                 // #Misfits Fix: guard against status icon prototypes with a null Icon to prevent NullReferenceException spam
                 if (proto.Icon == null)
                     continue;
-                var texture = _sprite.GetFrame(proto.Icon, curTime);
 
+                Texture texture;
+                try
+                {
+                    texture = _sprite.GetFrame(proto.Icon, curTime);
+                }
+                catch (Exception)
+                {
+                    continue;
+                }
+
+                if (texture == null)
+                    continue;
+                var isSsd = proto is SsdIconPrototype; // Sirius
                 float yOffset;
                 float xOffset;
 
@@ -89,7 +108,7 @@ public sealed class StatusIconOverlay : Overlay
                 if (proto.LocationPreference == StatusIconLocationPreference.Left ||
                     proto.LocationPreference == StatusIconLocationPreference.None && countL <= countR)
                 {
-                    if (accOffsetL + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter)
+                    if (!isSsd && accOffsetL + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter) // Sirius-Edit
                         break;
                     if (proto.Layer == StatusIconLayer.Base)
                     {
@@ -98,11 +117,10 @@ public sealed class StatusIconOverlay : Overlay
                     }
                     yOffset = (bounds.Height + sprite.Offset.Y) / 2f - (float) accOffsetL / EyeManager.PixelsPerMeter;
                     xOffset = -(bounds.Width + sprite.Offset.X) / 2f;
-
                 }
                 else
                 {
-                    if (accOffsetR + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter)
+                    if (!isSsd && accOffsetR + texture.Height > sprite.Bounds.Height * EyeManager.PixelsPerMeter) // Sirius-Edit
                         break;
                     if (proto.Layer == StatusIconLayer.Base)
                     {
@@ -111,7 +129,6 @@ public sealed class StatusIconOverlay : Overlay
                     }
                     yOffset = (bounds.Height + sprite.Offset.Y) / 2f - (float) accOffsetR / EyeManager.PixelsPerMeter;
                     xOffset = (bounds.Width + sprite.Offset.X) / 2f - (float) texture.Width / EyeManager.PixelsPerMeter;
-
                 }
 
                 if (proto.IsShaded)
@@ -119,11 +136,25 @@ public sealed class StatusIconOverlay : Overlay
                 else
                     handle.UseShader(_unshadedShader);
 
+                var color = Color.White;
+                if (proto is SsdIconPrototype ssdProto && ssdProto.ID != "SSDIcon")
+                    color = _cachedTint;
                 var position = new Vector2(xOffset, yOffset);
-                handle.DrawTexture(texture, position);
+                handle.DrawTexture(texture, position, color);
             }
 
             handle.UseShader(null);
         }
+    }
+    private void UpdateCachedTint()
+    {
+        var themeId = _cfg.GetCVar(CCVars.UiThemePalette);
+        if (themeId == _cachedThemeId)
+            return;
+
+        _cachedThemeId = themeId;
+        _cachedTint = _prototype.TryIndex<UiThemePrototype>(themeId, out var theme)
+            ? theme.Accent
+            : Color.White;
     }
 }

@@ -47,6 +47,7 @@ using Content.Server.Power.Components;
 using Content.Shared.Drunk;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Power;
+using Content.Shared.SSDIndicator; // Sirius
 
 
 namespace Content.Server.Cloning;
@@ -340,7 +341,11 @@ public sealed partial class CloningSystem : EntitySystem
         UpdateGrammar(mob, gender);
         CleanupCloneComponents(mob, bodyToClone, forceOldProfile, clonePodComp.DoMetempsychosis);
         UpdateHungerAndThirst(mob, clonePodComp);
-
+        if (TryComp<SSDIndicatorComponent>(mob, out var ssd))
+        {
+            ssd.Style = pref.SsdIndicatorStyle;
+            Dirty(mob, ssd);
+        }
         return mob;
     }
 

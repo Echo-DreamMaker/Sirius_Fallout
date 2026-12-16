@@ -36,7 +36,10 @@
                         <Button Name="ResetButton" Disabled="True" Text="{Loc humanoid-profile-editor-reset-button}"/>
                         <Button Name="ExportImageButton" Text="{Loc humanoid-profile-editor-export-image-button}"/> <Button Name="OpenImagesButton" Text="{Loc humanoid-profile-editor-open-image-button}"/> </BoxContainer>
                 </prefUi:HighlightedContainer>
-                <CheckBox Name="RoundEndAnonymityCheckBox" Text="{Loc humanoid-profile-editor-round-end-anonymity}" HorizontalAlignment="Right" />
+                <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right" SeparationOverride="5">
+                <CheckBox Name="RoundEndAnonymityCheckBox" Text="{Loc 'humanoid-profile-editor-round-end-anonymity'}" />
+                <Button Name="UiCustomizationButton" Text="{Loc 'humanoid-profile-editor-ui-customization'}" />
+                </BoxContainer>
             </BoxContainer>
         </BoxContainer>
         <Control MinHeight="10" />

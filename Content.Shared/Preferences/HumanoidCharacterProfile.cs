@@ -15,6 +15,7 @@ using Content.Shared._NC.Speech.Synthesis;
 using Content.Shared._NC.TTS; // Corvax-Fallout-Barks
 using Content.Shared.Speech; // #Misfits Add - vocal style
 using Content.Shared.Traits;
+using Content.Shared.StatusIcon; // #Sirius Add
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Player;
@@ -100,13 +101,20 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
     // #Sirius Add: 0 = Без ЕРП, 1 = Лайт ЕРП, 2 = Хард ЕРП.
     [DataField]
     public SiriusEroMode Ero { get; private set; } = SiriusEroMode.None;
+    // Sirius-Start
+    [DataField]
+    public ProtoId<SsdIconPrototype> SsdIndicatorStyle { get; private set; } = "SSDIcon";
+
+    [DataField]
+    public ProgressBarStyle ProgressBarStyle { get; private set; } = ProgressBarStyle.Modern;
+    // Sirius-End
 
     [DataField] // Corvax-Fallout-Barks
     public string BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Corvax-Fallout-Barks
 
     [DataField] // #Misfits Add - vocal style preference
     public string SpeechVerbPreference { get; set; } = "Default";
-    
+
     [DataField] // Corvax-TTS
     public string Voice { get; set; } = SharedHumanoidAppearanceSystem.DefaultVoice; // Corvax-TTS
 
@@ -233,7 +241,11 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
             other.SpeechVerbPreference) // #Misfits Add - vocal style
     {
         Special = SpecialProfile.EnsureValid(other.Special);
-        Ero = other.Ero; // #Sirius Add: сохранять режим при Clone() и With...().
+        // Sirius-Start
+        Ero = other.Ero;
+        SsdIndicatorStyle = other.SsdIndicatorStyle;
+        ProgressBarStyle = other.ProgressBarStyle;
+        // Sirius-End
     }
 
     /// <summary>
@@ -297,7 +309,7 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
             sex = random.Pick(speciesPrototype.Sexes);
             age = random.Next(speciesPrototype.MinAge, speciesPrototype.OldAge); // people don't look and keep making 119 year old characters with zero rp, cap it at middle aged
         }
-        
+
         // Corvax-TTS-Start
         var voiceId = random.Pick(prototypeManager
             .EnumeratePrototypes<TTSVoicePrototype>()
@@ -342,7 +354,11 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
     public HumanoidCharacterProfile WithAge(int age) => new(this) { Age = age };
     public HumanoidCharacterProfile WithSex(Sex sex) => new(this) { Sex = sex };
     public HumanoidCharacterProfile WithGender(Gender gender) => new(this) { Gender = gender };
-    public HumanoidCharacterProfile WithSiriusEro(SiriusEroMode mode) => new(this) { Ero = mode }; // #Sirius Add
+    // Sirius-Start
+    public HumanoidCharacterProfile WithSiriusEro(SiriusEroMode mode) => new(this) { Ero = mode };
+    public HumanoidCharacterProfile WithSsdIndicatorStyle(ProtoId<SsdIconPrototype> style) => new(this) { SsdIndicatorStyle = style };
+    public HumanoidCharacterProfile WithProgressBarStyle(ProgressBarStyle style) => new(this) { ProgressBarStyle = style };
+    // Sirius-End
     public HumanoidCharacterProfile WithDisplayPronouns(string? displayPronouns) => new(this) { DisplayPronouns = displayPronouns };
     public HumanoidCharacterProfile WithStationAiName(string? stationAiName) => new(this) { StationAiName = stationAiName };
     public HumanoidCharacterProfile WithCyborgName(string? cyborgName) => new(this) { CyborgName = cyborgName };
@@ -455,7 +471,11 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
             && Appearance.MemberwiseEquals(other.Appearance)
             && SpecialProfile.EnsureValid(Special).MemberwiseEquals(SpecialProfile.EnsureValid(other.Special))
             && FlavorText == other.FlavorText
-            && Ero == other.Ero // #Sirius Add
+            // Sirius-Start
+            && Ero == other.Ero
+            && SsdIndicatorStyle == other.SsdIndicatorStyle
+            && ProgressBarStyle == other.ProgressBarStyle
+            // Sirius-End
             && BarkVoice == other.BarkVoice // Corvax-Fallout-Barks
             && SpeechVerbPreference == other.SpeechVerbPreference; // #Misfits Add - vocal style
     }
@@ -594,13 +614,15 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
             .Where(p => prototypeManager.TryIndex<JobPrototype>(p.Key, out var job) && job.SetPreference
                 && (speciesPrototype.RestrictedJobs == null || speciesPrototype.RestrictedJobs.Contains(p.Key)) // #Misfits Change
                 && p.Value switch
-            {
-                JobPriority.Never => false, // Drop never since that's assumed default.
-                JobPriority.Low => true,
-                JobPriority.Medium => true,
-                JobPriority.High => true,
-                _ => false
-            }));
+                // Sirius-Edit-Start
+                {
+                    JobPriority.Never => false, // Drop never since that's assumed default.
+                    JobPriority.Low => true,
+                    JobPriority.Medium => true,
+                    JobPriority.High => true,
+                    _ => false
+                }));
+                // Sirius-Edit-end
 
         // #Misfits Change - if this species has a restricted job list but the player hasn't
         // explicitly queued any of them, auto-promote all restricted jobs to High so the
@@ -738,14 +760,30 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
         // #Misfits Add - vocal style: fall back to Default if the stored proto no longer exists
         if (!prototypeManager.HasIndex<SpeechVerbPrototype>(SpeechVerbPreference))
             SpeechVerbPreference = "Default";
+        // #Sirius-Edit-Start
+        var ssdStyle = SsdIndicatorStyle;
+        if (!prototypeManager.HasIndex<SsdIconPrototype>(ssdStyle))
+            ssdStyle = "SSDIcon";
 
+        var progressBarStyle = ProgressBarStyle switch
+        {
+            ProgressBarStyle.Vanilla => ProgressBarStyle.Vanilla,
+            ProgressBarStyle.Modern => ProgressBarStyle.Modern,
+            ProgressBarStyle.Fallout => ProgressBarStyle.Fallout,
+            _ => ProgressBarStyle.Modern,
+        };
+        // Sirius-Edit-End
         Name = name;
         Customspeciename = customspeciename;
         FlavorText = flavortext;
         Age = age;
         Sex = sex;
         Gender = gender;
-        Ero = ero; // #Sirius Add
+        // Sirius-Start
+        Ero = ero;
+        SsdIndicatorStyle = ssdStyle;
+        ProgressBarStyle = progressBarStyle;
+        // Sirius-End
         Appearance = appearance;
         SpawnPriority = spawnPriority;
 
@@ -769,7 +807,7 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
 
         Special = special;
     }
-    
+
     // #Cythisiax Added - trait category hierarchy helpers (mirror the client editor's
     // BuildTraitCategoryRoots / GetRootTraitCategory in Content.Client/.../HumanoidProfileEditor.xaml.cs)
     // so the server-side EnsureValid species filter agrees with what the client shows as selectable.
@@ -836,7 +874,11 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
         hashCode.Add(Age);
         hashCode.Add((int) Sex);
         hashCode.Add((int) Gender);
-        hashCode.Add((int) Ero); // #Sirius Add
+        // Sirius-Start
+        hashCode.Add((int) Ero);
+        hashCode.Add(SsdIndicatorStyle);
+        hashCode.Add((int) ProgressBarStyle);
+        // Sirius-End
         hashCode.Add(Appearance);
         hashCode.Add(Special);
         hashCode.Add(BarkVoice); // Corvax-Fallout-Barks
