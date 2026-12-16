@@ -1,4 +1,4 @@
-#Sirius Add: Legion armor and helmets for the Legion forge (legate set excluded).
+﻿#Sirius Add: Legion armor and helmets for the Legion forge (legate set excluded).
 # Price: 1 combat armor (whole item) + 1 steel sheet (100 material units, placeholder).
 
 #Sirius Change: price set to 1 leather jacket + 2 threads.
@@ -135,7 +135,7 @@
 #Sirius Change: price set to 1 combat armor + 10 iron ingots.
 - type: latheRecipe
   id: SiriusLegionForgeDeanPrimeArmor
-  result: N14ClothingOuterDeanLegionnairePrimeArmor
+  result: MisfitsLegionPrimeDecanusArmor
   category: N14Armor
   completetime: 8
   itemCosts:
@@ -406,3 +406,4 @@
   materials:
     Cloth: 500
     Thread: 100
+

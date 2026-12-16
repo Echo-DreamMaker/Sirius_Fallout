@@ -335,3 +335,18 @@
   - type: ExplosionResistance
     damageCoefficient: 0.65
 #    sprite: Corvax/Clothing/Head/Helmets/InquisitorHelmetHood.rsi
+
+#Sirius Add: Legion gladiator Hercules helmet
+- type: entity
+  parent: ClothingHeadBase
+  id: N14ClothingHeadHatLegionnaireGladiatorHerculesHelmet
+  name: legionnaire Hercules gladiator helmet
+  description: A gladiator helmet worn by the Legion's champion Hercules.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/Head/Helmets/legiongladiatorherculeshelmet.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/Head/Helmets/legiongladiatorherculeshelmet.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair

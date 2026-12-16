@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using Content.Client._Sirius.Audio;
 using Content.Shared.CCVar;
 using Robust.Client.Audio;
 using Robust.Client.ResourceManagement;
@@ -52,25 +55,38 @@ public sealed class AudioUIController : UIController
 
     private void SetClickSound(string value)
     {
-        if (!string.IsNullOrEmpty(value))
-        {
-            var resource = _cache.GetResource<AudioResource>(value);
-            var source =
-                _audioManager.CreateAudioSource(resource);
+        // #Sirius Change: allow several click variants in one CVar, separated by commas.
+        var paths = value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
-            if (source != null)
-            {
-                source.Gain = ClickGain * _interfaceGain;
-                source.Global = true;
-            }
-
-            _clickSource = source;
-            UIManager.SetClickSound(source);
-        }
-        else
+        if (paths.Length == 0)
         {
             UIManager.SetClickSound(null);
+            return;
         }
+
+        var sources = new List<IAudioSource>(paths.Length);
+
+        foreach (var path in paths)
+        {
+            var resource = _cache.GetResource<AudioResource>(path);
+            var source = _audioManager.CreateAudioSource(resource);
+
+            if (source == null)
+                continue;
+
+            source.Gain = ClickGain * _interfaceGain;
+            source.Global = true;
+            sources.Add(source);
+        }
+
+        if (sources.Count == 0)
+        {
+            UIManager.SetClickSound(null);
+            return;
+        }
+
+        _clickSource = sources.Count == 1 ? sources[0] : new RandomAudioSource(sources);
+        UIManager.SetClickSound(_clickSource);
     }
 
     private void SetHoverSound(string value)

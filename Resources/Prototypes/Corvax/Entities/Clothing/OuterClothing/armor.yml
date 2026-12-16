@@ -1,4 +1,4 @@
-- type: entity
+﻿- type: entity
   parent: N14FalloutArmorBase
   id: N14ClothingOuterLegateArmor
   name: legate armor
@@ -47,13 +47,13 @@
   - type: ClothingSpecialModifier
     strengthModifier: 2
 
-#Misfits Add — Paladin-Slayer Centurion: specialised for engaging Brotherhood of Steel forces.
+#Misfits Add вЂ” Paladin-Slayer Centurion: specialised for engaging Brotherhood of Steel forces.
 # High laser/energy resistance from looted pre-war power armor polymer plating. Stats from SS13 Big-Iron (melee=35,bullet=50,laser=55,energy=35,bomb=35).
 - type: entity
   parent: N14FalloutArmorBase
   id: N14ClothingOuterPaladinSlayerCenturionArmor
   name: paladin-slayer centurion armor
-  description: Centurion armor salvaged and modified specifically for engaging Brotherhood of Steel forces — layered with pre-war polymer plating to resist energy weapons. The face plate has BOS cross etchings scored out with a knife.
+  description: Centurion armor salvaged and modified specifically for engaging Brotherhood of Steel forces вЂ” layered with pre-war polymer plating to resist energy weapons. The face plate has BOS cross etchings scored out with a knife.
   components:
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/Armor/paladinslayercent.rsi  # #Misfits Add - RSI extracted from Big-Iron DMI
@@ -74,13 +74,13 @@
   - type: StaminaDamageResistance
     coefficient: 0.85
 
-#Misfits Add — Ranger-Hunter Centurion: specialised for engaging NCR Ranger units.
+#Misfits Add вЂ” Ranger-Hunter Centurion: specialised for engaging NCR Ranger units.
 # High bullet/fire resistance and bio protection for anti-Ranger skirmish. Stats from SS13 Big-Iron (melee=35,bullet=60,fire=80,bio=60,bomb=35).
 - type: entity
   parent: N14FalloutArmorBase
   id: N14ClothingOuterRangerHunterCenturionArmor
   name: ranger-hunter centurion armor
-  description: Centurion armor field-modified to engage New California Republic Rangers — heavy ballistic inserts and fire-retardant lining fill the gaps that standard armor leaves exposed. The wearer has clearly studied NCR Ranger tactics.
+  description: Centurion armor field-modified to engage New California Republic Rangers вЂ” heavy ballistic inserts and fire-retardant lining fill the gaps that standard armor leaves exposed. The wearer has clearly studied NCR Ranger tactics.
   components:
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/Armor/rangerhuntercent.rsi  # #Misfits Add - RSI extracted from Big-Iron DMI
@@ -105,13 +105,13 @@
   parent: N14FalloutArmorBase
   id: N14ClothingOuterDeanLegionnaireVeteranArmor
   #Misfits Change /Fix:/ corrected malformed component list indentation.
-  name: heavy legionary armor
-  description: "The heavy version of legionary armor slows down the wearer, but gives good protection from external threats."
+  name: veteran decanus armor #Sirius Change
+  description: "The finest Legion field armor, worn only by a Veteran Decanus who has led countless soldiers into battle." #Sirius Change
   components:
   - type: Sprite
-    sprite: Corvax/Clothing/OuterClothing/Armor/deanveteranarmorV2.rsi
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanveteranarmor.rsi #Sirius Change
   - type: Clothing
-    sprite: Corvax/Clothing/OuterClothing/Armor/deanveteranarmorV2.rsi
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanveteranarmor.rsi #Sirius Change
   - type: ClothingSpeedModifier
     walkModifier: 0.95 # This should not be straight worse than Prime. Many picked Prime over Veteran because of this. 
     sprintModifier: 0.95 
@@ -129,39 +129,14 @@
 
 - type: entity
   parent: N14FalloutArmorBase
-  id: N14ClothingOuterDeanLegionnairePrimeArmor
-  name: heavy legionary armor
-  description: "The heavy version of legionary armor slows down the wearer, but gives good protection from external threats."
-  components:
-  - type: Sprite
-    sprite: Corvax/Clothing/OuterClothing/Armor/deanprimearmorV2.rsi
-  - type: Clothing
-    sprite: Corvax/Clothing/OuterClothing/Armor/deanprimearmorV2.rsi
-  - type: ClothingSpeedModifier
-    walkModifier: 0.9 # this is combat mk2 it can be slower
-    sprintModifier: 0.9
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.70
-        Slash: 0.70
-        Piercing: 0.60 # prime is slightly above "recruit" so here is 5% extra resist. sprite does literally have more metal on it.
-        Heat: 0.60 # light 5% buff.
-  - type: ExplosionResistance
-    damageCoefficient: 0.65
-  - type: ClothingSpecialModifier
-    strengthModifier: 2
-
-- type: entity
-  parent: N14FalloutArmorBase
   id: N14ClothingOuterDeanLegionnaireRecruitArmor
-  name: heavy legionary armor
-  description: "The heavy version of legionary armor slows down the wearer, but gives good protection from external threats."
+  name: recruit decanus armor #Sirius Change
+  description: "Heavy Legion armor of a recruit decanus. Slows the wearer down, but gives good protection from external threats." #Sirius Change
   components:
   - type: Sprite
-    sprite: Corvax/Clothing/OuterClothing/Armor/deanrecruitarmorV2.rsi
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanrecruitarmor.rsi #Sirius Change
   - type: Clothing
-    sprite: Corvax/Clothing/OuterClothing/Armor/deanrecruitarmorV2.rsi
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanrecruitarmor.rsi #Sirius Change
   - type: ClothingSpeedModifier
     walkModifier: 0.95 # made a little faster since its just worse than combat mk2
     sprintModifier: 0.95
@@ -419,7 +394,7 @@
 #  - type: ExplosionResistance
 #    damageCoefficient: 0.8
 
-#Misfits Change /Fix/: Redirected sprite — Corvax falloutNCRpaddedwebvest.rsi removed (All Rights Reserved). Using _Nuclear14 NCR web vest.
+#Misfits Change /Fix/: Redirected sprite вЂ” Corvax falloutNCRpaddedwebvest.rsi removed (All Rights Reserved). Using _Nuclear14 NCR web vest.
 - type: entity
   parent: N14ClothingOuterNCRVestDesert
   id: N14ClothingOuterNCRVestpaddedWebDesert
@@ -449,7 +424,7 @@
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
 
-#Misfits Change /Fix/: Redirected sprite — Corvax falloutNCRveteranarmor.rsi removed (All Rights Reserved). Using _Nuclear14 NCR plate vest.
+#Misfits Change /Fix/: Redirected sprite вЂ” Corvax falloutNCRveteranarmor.rsi removed (All Rights Reserved). Using _Nuclear14 NCR plate vest.
 - type: entity
   parent: N14ClothingOuterNCRVestDesert
   id: N14ClothingOuterNCRVeteranArmorDesert
@@ -468,7 +443,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.9
 
-#Misfits Change /Fix/: Redirected sprite — Corvax falloutcombatveteranNCR.rsi removed (All Rights Reserved). Using _Nuclear14 NCR combat armor mk2.
+#Misfits Change /Fix/: Redirected sprite вЂ” Corvax falloutcombatveteranNCR.rsi removed (All Rights Reserved). Using _Nuclear14 NCR combat armor mk2.
 - type: entity
   parent: N14ClothingOuterNCRCombatArmor
   id: N14ClothingOuterNCRCombatVeteranArmorDesert
@@ -485,7 +460,7 @@
         Piercing: 0.675
         Heat: 0.675
 
-#Misfits Change /Comment-out/: Inquisitor battle armor removed — no Inquisitor role in Misfits.
+#Misfits Change /Comment-out/: Inquisitor battle armor removed вЂ” no Inquisitor role in Misfits.
 #- type: entity
 #  parent: N14FalloutArmorBase
 #  id: N14ClothingOuterBOSInquisitorBattleArmor
@@ -506,7 +481,7 @@
 #  - type: ExplosionResistance
 #    damageCoefficient: 0.75
 
-#Misfits Change /Fix/: Redirected sprite — Corvax NCRMPArmorWest.rsi removed (All Rights Reserved). Using _Nuclear14 NCR vest.
+#Misfits Change /Fix/: Redirected sprite вЂ” Corvax NCRMPArmorWest.rsi removed (All Rights Reserved). Using _Nuclear14 NCR vest.
 - type: entity
   parent: N14FalloutArmorBase
   id: N14ClothingOuterNCRMPArmorWest
@@ -599,3 +574,53 @@
     sprite: Corvax/Clothing/OuterClothing/Armor/RangerStandartArmor.rsi
   - type: Clothing
     sprite: Corvax/Clothing/OuterClothing/Armor/RangerStandartArmor.rsi
+
+#Sirius Add: Legion gladiator armor (supermutant-only)
+- type: entity
+  parent: N14FalloutArmorBase
+  id: N14ClothingOuterLegionnaireGladiatorArmor
+  name: legionnaire gladiator armor
+  description: Gladiator armor of the Legion, built for arena combat.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiongladiatorarmor.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiongladiatorarmor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.80
+        Slash: 0.80
+        Piercing: 0.80
+        Heat: 0.85
+  - type: ExplosionResistance
+    damageCoefficient: 0.90
+  - type: Tag
+    tags:
+    - SuperMutantWearable
+
+#Sirius Add: Legion Hercules gladiator armor (supermutant-only)
+- type: entity
+  parent: N14FalloutArmorBase
+  id: N14ClothingOuterLegionnaireGladiatorHerculesArmor
+  name: legionnaire Hercules gladiator armor
+  description: Heavy gladiator armor of the Legion's champion Hercules.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiongladiatorherculesarmor.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiongladiatorherculesarmor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.80
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: Tag
+    tags:
+    - SuperMutantWearable
+
+

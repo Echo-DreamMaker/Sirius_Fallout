@@ -1,7 +1,7 @@
-- type: gameMap
+﻿- type: gameMap
   id: Sunnyvale
   mapName: 'Sunnyvale'
-  mapAuthor: 'Peptide90' # #Sirius Add - подпись карты в лобби
+  mapAuthor: 'Peptide90' # #Sirius Add - РїРѕРґРїРёСЃСЊ РєР°СЂС‚С‹ РІ Р»РѕР±Р±Рё
   mapPath: /Maps/N14/SunnyvaleSurface.yml
   minPlayers: 0
   stations:
@@ -21,8 +21,8 @@
             - Wastelander
           availableJobs:
             Wastelander: [ -1, -1 ]
-            NCRRangerStandard: [ 2, 2 ] #Sirius Add: миграция с удалённой SM-роли
-            # N14LegionGladiator: [ 0, 1 ] #Sirius Add: миграция с удалённой SM-роли
+            NCRRangerStandard: [ 2, 2 ] #Sirius Add: РјРёРіСЂР°С†РёСЏ СЃ СѓРґР°Р»С‘РЅРЅРѕР№ SM-СЂРѕР»Рё
+            # N14LegionGladiator: [ 0, 1 ] #Sirius Add: РјРёРіСЂР°С†РёСЏ СЃ СѓРґР°Р»С‘РЅРЅРѕР№ SM-СЂРѕР»Рё
             # WastelandScavenger: [ 3, 5 ]
             WastelandReporter: [ 1, 2 ]
             # WastelandMusician: [ 0, 0 ]
@@ -52,7 +52,7 @@
             # NCRFieldRanger: [ 3, 3 ]   #Sirius Change - restored Field Ranger role slot
 
             #NCRPatrolRanger: [ 2, 2 ]  # #Misfits Change - renamed from RangerRecruit (was Patrol Ranger by FTL)
-            # NCRRangerRecruit: [ 3, 3 ] #Sirius Fix: слот под актуальный спавнер рекрута
+            # NCRRangerRecruit: [ 3, 3 ] #Sirius Fix: СЃР»РѕС‚ РїРѕРґ Р°РєС‚СѓР°Р»СЊРЅС‹Р№ СЃРїР°РІРЅРµСЂ СЂРµРєСЂСѓС‚Р°
             #NCRFirstSergeant: [ 1, 1 ]
             #NCRStaffSergeant: [ 1, 1 ] # #Misfits Removed - replaced by NCRHeavyTrooper as T5 specialist slot
             # NCRHeavyTrooper: [ 2, 2 ] # #Misfits Add - Heavy Trooper: 2 slots, between Specialist and Sergeant
@@ -62,7 +62,7 @@
             # NCRDoctor: [ 1, 1 ]
             # NCRMedic: [ 3, 3 ]
             #NCRPrivateFirstClass: [ 0, 0 ]
-            # NCRSoldier: [ 4, 4 ] #Sirius Fix: роль открыта
+            # NCRSoldier: [ 4, 4 ] #Sirius Fix: СЂРѕР»СЊ РѕС‚РєСЂС‹С‚Р°
             # NCRCadet: [ 15, 15 ]
             #NCRPrisoner : [ 5, 5 ]
             #NCRMPinvestigator : [ 1, 1 ]
@@ -80,12 +80,12 @@
             # BoSWashingtonKnight: [ 2, 2 ]
             # BoSWashingtonInitiate: [ 0, 2 ]
             BoSMidPaladinCommander: [ 1, 1 ]
-            BoSHonorGuard: [ 1, 1 ] #Sirius Fix: актуальная WL-роль вместо BoSHeadKnight
-            BoSArchivist: [ 1, 1 ] #Sirius Fix: актуальная роль вместо BoSWestScribe
-            BoSMidPaladin: [ 1, 1 ]  #Misfits Tweak: 1 slot — Senior Paladin is a rare rank
+            BoSHonorGuard: [ 1, 1 ] #Sirius Fix: Р°РєС‚СѓР°Р»СЊРЅР°СЏ WL-СЂРѕР»СЊ РІРјРµСЃС‚Рѕ BoSHeadKnight
+            BoSArchivist: [ 1, 1 ] #Sirius Fix: Р°РєС‚СѓР°Р»СЊРЅР°СЏ СЂРѕР»СЊ РІРјРµСЃС‚Рѕ BoSWestScribe
+            BoSMidPaladin: [ 1, 1 ]  #Misfits Tweak: 1 slot вЂ” Senior Paladin is a rare rank
             BoSMidKnight: [ 1, 1 ]
             BoSMidScribe: [ 1, 1 ]
-            BoSPaladin: [ 2, 2 ]  #Misfits Tweak: 3 slots — standard Paladin complement
+            BoSPaladin: [ 2, 2 ]  #Misfits Tweak: 3 slots вЂ” standard Paladin complement
             BoSKnight: [ 3, 3 ]  #Misfits Change /Add/
             BoSScribe: [ 2, 2 ]  #Misfits Change /Add/
             BoSMidSquire: [ 3, 3 ]
@@ -99,21 +99,22 @@
             VaultEngineer: [ 2, 2 ]
             VaultSecurity: [ 4, 4 ]
             #CaesarLegionLegate: [ 1, 1 ] # Forge-Legion # #Misfits Tweak - 0 active slots (admin-notify role)
-            #CaesarLegionCenturion: [ 1, 1 ] # Forge-Legion
+            CaesarLegionCenturion: [ 1, 1 ] # Forge-Legion #Sirius Change
             #CaesarLegionVeteranDecanus: [ 1, 1 ] # Forge-Legion
-            #CaesarLegionDean: [ 1, 1 ] # Forge-Legion
-            #CaesarLegionLegionnaireVeteran: [ 2, 2 ] # Forge-Legion
-            #CaesarLegionLegionnaireWarrior: [ 3, 3 ] # Forge-Legion
+            CaesarLegionDean: [ 2, 2 ] # Forge-Legion #Sirius Change
+            CaesarLegionLegionnaireVeteran: [ 2, 2 ] # Forge-Legion #Sirius Change
+            CaesarLegionLegionnaireWarrior: [ 2, 2 ] # Forge-Legion #Sirius Change
             #CaesarLegionLegionnaireRecruit: [ 8, 8 ] # Forge-Legion
-            #CaesarLegionVexillarius: [ 1, 1 ] # Forge-Legion
-            #CaesarLegionFrumentarii: [ 2, 2 ] # Forge-Legion # #Misfits Tweak - raised total and initial slots from 1 to 2
+            CaesarLegionVexillarius: [ 1, 1 ] # Forge-Legion #Sirius Change
+            CaesarLegionFrumentarii: [ 1, 1 ] # Forge-Legion #Sirius Change
             #CaesarLegionPrimeDecanus: [ 1, 1 ] # Misfits-Legion
             #CaesarLegionExplorer: [ 2, 2 ] # Misfits-Legion
-            #CaesarLegionOrator: [ 1, 1 ] # Misfits-Legion
-            #CaesarLegionPriestessOfMars: [ 1, 1 ] # Misfits-Legion — Priestess of Mars late-join slot
+            CaesarLegionOrator: [ 1, 1 ] # Misfits-Legion #Sirius Change
+            CaesarLegionPriestessOfMars: [ 1, 1 ] # Misfits-Legion #Sirius Change
             #CaesarLegionHoundmaster: [ 1, 1 ] # Forge-Legion
-            # #Misfits Change: CaesarLegionRecruit slot removed — CaesarLegionLegionnaireRecruit (line 103) already covers entry-level.
-            #CaesarLegionAuxilia: [ 4, 4 ] # #Misfits Change - activated
+            CaesarLegionForgemaster: [ 1, 1 ] # Forge-Legion #Sirius Change
+            # #Misfits Change: CaesarLegionRecruit slot removed вЂ” CaesarLegionLegionnaireRecruit (line 103) already covers entry-level.
+            CaesarLegionAuxilia: [ 2, 2 ] # #Misfits Change - activated #Sirius Change
             #CaesarLegionSlave: [ 8, 8 ] # Forge-Legion
             # #Misfits Change - Khan removed (deactivated); Eighties expanded to 5-rank department.
             EightiesTheBlock:  [ 1, 1 ] # leader, 1 slot
@@ -137,12 +138,13 @@
             SyntheticSentryBot: [ 1, 0 ] # #Misfits Add: sentry bot late join slots
             SyntheticRobobrain: [ 1, 1 ] # #Misfits Add: robobrain late join slots
             # #Misfits Add - Enclave faction activation: whitelist-only roles. Spawns at Vault bunker (~-92.5, 50.5).
-            # #Sirius Change - Анклав: сокращены слоты ролей; скрытые роли убраны.
+            # #Sirius Change - РђРЅРєР»Р°РІ: СЃРѕРєСЂР°С‰РµРЅС‹ СЃР»РѕС‚С‹ СЂРѕР»РµР№; СЃРєСЂС‹С‚С‹Рµ СЂРѕР»Рё СѓР±СЂР°РЅС‹.
             EnclaveEnlisted: [ 2, 2 ]
-            EnclaveNCO: [ 1, 1 ] #Sirius Change: Командир отряда Анклава переименован в Сержант Анклава
+            EnclaveNCO: [ 1, 1 ] #Sirius Change: РљРѕРјР°РЅРґРёСЂ РѕС‚СЂСЏРґР° РђРЅРєР»Р°РІР° РїРµСЂРµРёРјРµРЅРѕРІР°РЅ РІ РЎРµСЂР¶Р°РЅС‚ РђРЅРєР»Р°РІР°
             EnclaveJuniorScientist: [ 1, 2 ] #Sirius Change: count adjusted
             EnclaveScientist: [ 1, 1 ] #Sirius Change: count adjusted
             # EnclaveHeadScientist: [ 1, 1 ]
             EnclaveCommander: [ 1, 1 ]
             EnclaveCommunicationsOfficer: [ 1, 1 ]
             # EnclaveVertibirdPilot: [ 1, 1 ]
+

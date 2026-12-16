@@ -1,51 +1,25 @@
-- type: entity
+﻿- type: entity
   parent: BaseStructure
   id: N14Bonfire
   suffix: Mapping
   name: bonfire
-  description: A wooden bonfire for heating and cooking.
+  description: A wooden bonfire for heating and cooking. Add wood boards to keep it burning.
   components:
-  # Misfits Change /Fix/ Make the constructible bonfire behave as a real player-managed fire source.
+  # Sirius Change: reworked campfire to use CampfireComponent (fuel = boards, timed burn states).
   - type: InteractionOutline
-  - type: Sprite
-    noRot: true
-    sprite: Structures/Decoration/bonfire.rsi
-    layers:
-      - state: bonfire_extinguished
-        map: [ "base" ]
-        color: "#666666" # Misfits Change /Add/ Start dark/unlit; brightened by GenericVisualizer when on fire.
-  - type: GenericVisualizer
-    visuals:
-      enum.FireVisuals.OnFire:
-        base:
-          True: { color: "#FFFFFF" }
-          False: { color: "#666666" }
   - type: Appearance
-  - type: Reactive
-    groups:
-      Flammable: [ Touch ]
-      Extinguish: [ Touch ]
-  - type: ExtinguishOnInteract
-    extinguishAttemptSound:
-      path: /Audio/Items/candle_blowing.ogg
-      params:
-        variation: 0.05
-        volume: 10
-  - type: UseDelay
-  - type: Flammable
-    fireSpread: false
-    canResistFire: false
-    alwaysCombustible: true
-    canExtinguish: true
-    firestacksOnIgnite: 3.0
-    firestackFade: 0 # #Misfits Tweak - No passive decay; bonfire stays lit until manually extinguished
-    damage:
-      types:
-        Heat: 0 # #Misfits Fix - was 0.1; escalating firestacks (3→10+) destroyed the 50 HP bonfire in ~1 min
-  - type: FireVisuals
-    sprite: Structures/Decoration/bonfire.rsi
-    normalState: burning
-    lightColor: "#FFC90C"
+  - type: Campfire
+    fuelRequired: true
+    fuel: 5
+    maxFuel: 15
+    fuelPerWood: 1
+    burnDuration: 60 # 1 board = 1 minute
+    kindlingDuration: 15
+  - type: PointLight
+    enabled: false
+    radius: 5
+    energy: 3
+    color: "#FFC90C"
   - type: AmbientSound
     enabled: false
     volume: -5
@@ -90,9 +64,6 @@
         - MidImpassable
         - LowImpassable
         hard: false
-  # Misfits Change /Fix/ StepTrigger + TileEntityEffect restored. Unconditional ignition is
-  # prevented by BonfireHeaterSystem.OnStepTriggerAttempt, which cancels the attempt when the
-  # bonfire is unlit or the tripper is not a mob (so placed food items are not set on fire).
   - type: StepTrigger
     requiredTriggeredSpeed: 0
     intersectRatio: 0.2
@@ -102,16 +73,271 @@
       multiplier: 1.5
       multiplierOnExisting: 0.5
     - !type:Ignite
-  # #Misfits Add - All bonfires (placed and crafted) double as tribal signal fires
   - type: SmokeSignal
     cooldown: 300
     maxMessageLength: 128
     targetDepartment: Tribe
-  # #Misfits Fix - No ActivatableUI: left-click must stay as ExtinguishOnInteract.
-  # The "Send Smoke Signal" verb opens the BUI via _ui.OpenUi directly, so ActivatableUI
-  # would collide with ExtinguishOnInteract on ActivateInWorldEvent (UseDelay fires, popup
-  # shows "you start patting the flames", and the BUI closes the same frame it opens).
   - type: UserInterface
     interfaces:
       enum.SmokeSignalUiKey.Key:
         type: SmokeSignalBoundUserInterface
+  - type: GenericVisualizer
+    visuals:
+      enum.CampfireVisuals.State:
+        base:
+          Cinder: { state: campfire_cinder }
+          Unlit: { state: campfire }
+          Embers: { state: campfire_embers }
+          Low: { state: campfire_fire1 }
+          Medium: { state: campfire_fire2 }
+          High: { state: campfire_fire2 } #Sirius Change: no campfire_fire3 in cooking.rsi; uses strongest available
+        fireOverlay:
+          Cinder: { visible: false }
+          Unlit: { visible: false }
+          Embers: { visible: false }
+          Low: { state: campfire_fire, visible: true } #Sirius Change: flame overlay
+          Medium: { state: campfire_fire4, visible: true } #Sirius Change: flame overlay
+          High: { state: campfire_fire5, visible: true } #Sirius Change: flame overlay
+      enum.CampfireVisuals.Lit:
+        fireOverlay:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Sprite
+    noRot: true
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    layers:
+      - state: campfire
+        map: ["base"]
+      - state: campfire_fire
+        map: ["fireOverlay"]
+        visible: false
+        shader: unshaded
+
+- type: entity
+  parent: BaseStructure
+  id: N14PotbellyStove
+  name: potbelly stove
+  description: A small square stove. Open it to add fuel or light it.
+  components:
+  #Sirius Add
+  - type: InteractionOutline
+  - type: Appearance
+  - type: Campfire
+    fuelRequired: true
+    fuel: 5
+    maxFuel: 15
+    fuelPerWood: 1
+    burnDuration: 60
+    kindlingDuration: 15
+    canOpenClose: true
+    open: false
+  - type: PointLight
+    enabled: false
+    radius: 5
+    energy: 3
+    color: "#FFC90C"
+  - type: AmbientSound
+    enabled: false
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 80
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: BonfireHeater
+  - type: SolutionHeater
+    heatPerSecond: 160
+    requireHot: true
+  - type: ItemPlacer
+    maxEntities: 4
+    whitelist:
+      components:
+      - FitsInDispenser
+      - Temperature
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2" #Sirius Change: small BB shape
+        mask:
+        - TabletopMachineMask
+        layer:
+        - Impassable
+        - MidImpassable
+        - LowImpassable
+        hard: true #Sirius Change: potbelly BB must be impassable
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.2
+  - type: TileEntityEffect
+    effects:
+    - !type:FlammableReaction
+      multiplier: 1.5
+      multiplierOnExisting: 0.5
+    - !type:Ignite
+  - type: UserInterface
+    interfaces:
+      enum.SmokeSignalUiKey.Key:
+        type: SmokeSignalBoundUserInterface
+  - type: SmokeSignal
+    cooldown: 300
+    maxMessageLength: 128
+    targetDepartment: Tribe
+  - type: GenericVisualizer
+    visuals:
+      enum.CampfireVisuals.State:
+        overlay:
+          Cinder: { state: potbelly_cinder, visible: true }
+          Unlit: { visible: false }
+          Embers: { state: potbelly_embers, visible: true }
+          Low: { visible: false } #Sirius Change: active flame uses fireOverlay (potbelly_fire3/4/5)
+          Medium: { visible: false } #Sirius Change
+          High: { visible: false } #Sirius Change
+          Open: { state: potbelly_open, visible: true }
+        fireOverlay:
+          Cinder: { visible: false }
+          Unlit: { visible: false }
+          Embers: { visible: false }
+          Low: { state: potbelly_fire3, visible: true } #Sirius Change: flame overlay
+          Medium: { state: potbelly_fire4, visible: true } #Sirius Change: flame overlay
+          High: { state: potbelly_fire5, visible: true } #Sirius Change: flame overlay
+          Open: { visible: false }
+  - type: Sprite
+    noRot: true
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    layers:
+      - state: potbelly
+      - state: potbelly_cinder
+        map: ["overlay"]
+        visible: false
+      - state: potbelly_fire3 #Sirius Change: flame overlay
+        map: ["fireOverlay"]
+        visible: false
+        shader: unshaded
+
+- type: entity
+  parent: BaseStructure
+  id: N14PotbellyStove2
+  name: potbelly stove
+  description: A potbelly stove. Open it to add fuel or light it.
+  components:
+  #Sirius Add
+  - type: InteractionOutline
+  - type: Appearance
+  - type: Campfire
+    fuelRequired: true
+    fuel: 5
+    maxFuel: 15
+    fuelPerWood: 1
+    burnDuration: 60
+    kindlingDuration: 15
+    canOpenClose: true
+    open: false
+  - type: PointLight
+    enabled: false
+    radius: 5
+    energy: 3
+    color: "#FFC90C"
+  - type: AmbientSound
+    enabled: false
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 80
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: BonfireHeater
+  - type: SolutionHeater
+    heatPerSecond: 160
+    requireHot: true
+  - type: ItemPlacer
+    maxEntities: 4
+    whitelist:
+      components:
+      - FitsInDispenser
+      - Temperature
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - Impassable
+        - MidImpassable
+        - LowImpassable
+        hard: true #Sirius Change: potbelly BB must be impassable
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.2
+  - type: TileEntityEffect
+    effects:
+    - !type:FlammableReaction
+      multiplier: 1.5
+      multiplierOnExisting: 0.5
+    - !type:Ignite
+  - type: UserInterface
+    interfaces:
+      enum.SmokeSignalUiKey.Key:
+        type: SmokeSignalBoundUserInterface
+  - type: SmokeSignal
+    cooldown: 300
+    maxMessageLength: 128
+    targetDepartment: Tribe
+  - type: GenericVisualizer
+    visuals:
+      enum.CampfireVisuals.State:
+        overlay:
+          Cinder: { state: potbelly2_cinder, visible: true }
+          Unlit: { visible: false }
+          Embers: { state: potbelly2_embers, visible: true }
+          Low: { visible: false } #Sirius Change: active flame uses fireOverlay (potbelly_fire3/4/5)
+          Medium: { visible: false } #Sirius Change
+          High: { visible: false } #Sirius Change
+          Open: { state: potbelly2_open, visible: true }
+        fireOverlay:
+          Cinder: { visible: false }
+          Unlit: { visible: false }
+          Embers: { visible: false }
+          Low: { state: potbelly_fire3, visible: true } #Sirius Change: flame overlay
+          Medium: { state: potbelly_fire4, visible: true } #Sirius Change: flame overlay
+          High: { state: potbelly_fire5, visible: true } #Sirius Change: flame overlay
+          Open: { visible: false }
+  - type: Sprite
+    noRot: true
+    sprite: _Nuclear14/Structures/Furniture/cooking.rsi
+    layers:
+      - state: potbelly2
+      - state: potbelly2_cinder
+        map: ["overlay"]
+        visible: false
+      - state: potbelly_fire3 #Sirius Change: flame overlay
+        map: ["fireOverlay"]
+        visible: false
+        shader: unshaded
+
+
+

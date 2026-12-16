@@ -1,4 +1,4 @@
-# EXCHANGE RATES FOR REFERENCE
+﻿# EXCHANGE RATES FOR REFERENCE
 #GOLD BAR = 25 CAPS, 1.6 GOLD BARS = 1 AUREUS, 40 CAPS
 #SILVER BAR = 20 CAPS = 5 DENARIUS
 #1 DENARIUS = 4 CAPS
@@ -61,8 +61,8 @@
     - legion_sell2
     contractPresets:
     - PresetBazar
-  # #Misfits Change — restored TownieShopkeeper access restriction (players must be shopkeeper to use terminal)
-  # #Misfits Add — track Hall of Fame roster for the tier contract system
+  # #Misfits Change вЂ” restored TownieShopkeeper access restriction (players must be shopkeeper to use terminal)
+  # #Misfits Add вЂ” track Hall of Fame roster for the tier contract system
   - type: AccessReader
     access:
     - [ "CaesarLegionTrader" ]
@@ -173,7 +173,7 @@
     price: 75
   - proto: N14ClothingLegionReconArmor
     price: 60
-  - proto: N14ClothingOuterDeanLegionnairePrimeArmor
+  - proto: MisfitsLegionPrimeDecanusArmor
     price: 200
   - proto: N14ClothingOuterDeanLegionnaireRecruitArmor
     price: 180
@@ -515,7 +515,7 @@
     price: 38
   - proto: N14ClothingLegionReconArmor
     price: 60
-  - proto: N14ClothingOuterDeanLegionnairePrimeArmor
+  - proto: MisfitsLegionPrimeDecanusArmor
     price: 100
   - proto: N14ClothingOuterDeanLegionnaireRecruitArmor
     price: 90
@@ -801,4 +801,5 @@
     price: 47
   - proto: N14WeaponPlasmaRifleUrban
     price: 52
+
 

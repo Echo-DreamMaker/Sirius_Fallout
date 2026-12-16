@@ -3,6 +3,7 @@ using Content.Shared.Mech.Components;
 using Content.Shared.MouseRotator;
 using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
@@ -14,6 +15,7 @@ public abstract class SharedCombatModeSystem : EntitySystem
     [Dependency] private   readonly INetManager _netMan = default!;
     [Dependency] private   readonly SharedActionsSystem _actionsSystem = default!;
     [Dependency] private   readonly SharedPopupSystem _popup = default!;
+    [Dependency] private   readonly SharedAudioSystem _audio = default!; //Sirius Add
 
     public override void Initialize()
     {
@@ -78,6 +80,11 @@ public abstract class SharedCombatModeSystem : EntitySystem
 
         component.IsInCombatMode = value;
         Dirty(entity, component);
+
+        // #Sirius Add: Fallout UI sound for combat mode toggle.
+        var sound = value ? component.EnableSound : component.DisableSound;
+        if (sound != null)
+            _audio.PlayPredicted(sound, entity, entity);
 
         if (component.CombatToggleActionEntity != null)
             _actionsSystem.SetToggled(component.CombatToggleActionEntity, component.IsInCombatMode);

@@ -51,7 +51,7 @@ ent-FalloutBookRandomPreWarBurned = обгоревшая довоенная кн
 ent-N14MagazineLiveDirty = журнал «Live and Love» (грязный)
     .desc = Выпуск «Live and Love», правда несколько испачканный.
 ent-N14MagazineRobCoFun = журнал «RobCo Fun»
-    .desc = Выпуск «RobCo Fun» с играми для Pip-Boy.
+    .desc = Выпуск «RobCo Fun» с играми для Пип-Боя.
 ent-N14MagazineScoutsLife = журнал «Scouts' Life»
     .desc = Выпуск «Scouts' Life» о выживании в дикой природе.
 ent-N14MagazineTabooTattoos = журнал «Taboo Tattoos»
@@ -154,5 +154,6 @@ ent-N14Crowbar = ломик
 ent-N14FloraWildCannabisClippingSeed = дикий черенок конопли
 ent-N14GroundCannabis = молотая конопля
     .desc = Молотая конопля, готовая к путешествию.
-ent-PipBoyMusicCartridge = музыкальный картридж для Pip-Boy
-    .desc = Программа, воспроизводящая музыку через динамик Pip-Boy. Другие её не услышат.
+ent-PipBoyMusicCartridge = музыкальный картридж Пип-Боя
+    .desc = Программа, воспроизводящая музыку через динамик Пип-Боя. Другие игроки её не услышат.
+

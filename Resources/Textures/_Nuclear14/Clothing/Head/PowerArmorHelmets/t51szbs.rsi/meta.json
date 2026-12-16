@@ -1,0 +1,26 @@
+﻿{
+  "version": 1,
+  "license": "CC-BY-NC-SA-4.0",
+  "copyright": "Made by Rozy_Cosmic for Sirius Fallout. Base helmet template states from T-51 helmet by baohe (discord).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    { "name": "icon" },
+    { "name": "icon-flash" },
+    { "name": "icon-unshaded" },
+    { "name": "light-overlay" },
+    { "name": "off-equipped-HELMET", "directions": 4 },
+    { "name": "off-inhand-left", "directions": 4 },
+    { "name": "off-inhand-left-unshaded", "directions": 4 },
+    { "name": "off-inhand-right", "directions": 4 },
+    { "name": "off-inhand-right-unshaded", "directions": 4 },
+    { "name": "on-equipped-HELMET", "directions": 4 },
+    { "name": "on-inhand-left", "directions": 4 },
+    { "name": "on-inhand-left-unshaded", "directions": 4 },
+    { "name": "on-inhand-right", "directions": 4 },
+    { "name": "on-inhand-right-unshaded", "directions": 4 },
+    { "name": "equipped-HELMET-unshaded", "directions": 4 }
+  ]
+}

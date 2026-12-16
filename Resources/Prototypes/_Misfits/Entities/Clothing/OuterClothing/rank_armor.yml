@@ -111,6 +111,33 @@
   - type: ExplosionResistance
     damageCoefficient: 0.85
 
+# T5 ? Recruit Decanus
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsLegionRecruitDecanusArmor
+  name: recruit decanus armor
+  description: Heavy Legion armor of a recruit decanus. Slows the wearer down, but gives good protection from external threats.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanrecruitarmor.rsi #Sirius Change
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanrecruitarmor.rsi #Sirius Change
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.70
+        Slash: 0.70
+        Piercing: 0.65
+        Heat: 0.70
+    priceMultiplier: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ExplosionResistance
+    damageCoefficient: 0.65
+  - type: ClothingSpecialModifier
+    strengthModifier: 2 #Sirius Change
+
 # T6 — NCR Staff Sergeant
 - type: entity
   parent: N14ClothingOuterNCRCombatArmor
@@ -178,11 +205,15 @@
 
 # T6 — Prime Decanus
 - type: entity
-  parent: N14ClothingOuterDeanLegionnairePrimeArmor
+  parent: N14FalloutArmorBase
   id: MisfitsLegionPrimeDecanusArmor
   name: prime decanus armor
   description: Reinforced Decanus armor bearing the insignia of a Prime Decanus; it has refined craftsmanship compared to a regular Decanus' armor.
   components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanbellatorarmor.rsi #Sirius Change
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanbellatorarmor.rsi #Sirius Change
   - type: Armor
     modifiers:
       coefficients:
@@ -196,14 +227,20 @@
     sprintModifier: 1.00
   - type: ExplosionResistance
     damageCoefficient: 0.70
+  - type: ClothingSpecialModifier
+    strengthModifier: 2 #Sirius Change
 
 # T7 — Veteran Decanus
 - type: entity
-  parent: N14ClothingOuterDeanLegionnaireVeteranArmor
+  parent: N14FalloutArmorBase
   id: MisfitsLegionVeteranDecanusArmor
   name: veteran decanus armor
   description: The finest Legion field armor, worn only by a Veteran Decanus who has led countless soldiers into battle.
   components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanveteranarmor.rsi #Sirius Change
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/legiondecanveteranarmor.rsi #Sirius Change
   - type: Armor
     modifiers:
       coefficients:
@@ -217,6 +254,8 @@
     sprintModifier: 1.00
   - type: ExplosionResistance
     damageCoefficient: 0.65
+  - type: ClothingSpecialModifier
+    strengthModifier: 2 #Sirius Change
 
 # ---------------------------------------------------------------------------
 # Brotherhood of Steel

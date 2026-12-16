@@ -1,4 +1,4 @@
-pipboy-music-program-name = Пип-Бой Музыка
+pipboy-music-program-name = Музыка Пип-Боя
 pipboy-music-search-placeholder = Поиск
 pipboy-music-button-play = Играть
 pipboy-music-button-pause = Пауза

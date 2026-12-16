@@ -61,3 +61,32 @@
     tags:
     - HidesHair
     - HidesBeard
+
+#Sirius Add: Legion hats
+- type: entity
+  parent: ClothingHeadBase
+  id: N14ClothingHeadHatLegionDogHat
+  name: legion dog hat
+  description: A Legion headpiece made from a dog pelt.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/Head/Hats/legiondoghat.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/Head/Hats/legiondoghat.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+
+- type: entity
+  parent: ClothingHeadBase
+  id: N14ClothingHeadHatLegionJackalHat
+  name: legion jackal hat
+  description: A Legion headpiece made from a jackal pelt.
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/Head/Hats/legionjackalhat.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/Head/Hats/legionjackalhat.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
