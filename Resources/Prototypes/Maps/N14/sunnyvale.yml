@@ -13,9 +13,6 @@
         - type: CP14StationAdditionalMap
           mapPaths:
           - /Maps/N14/SunnyvaleUnderground.yml
-        - type: StationDepartmentBlacklist
-          bannedDepartments:
-            - CaesarLegion
         - type: StationJobs
           overflowJobs:
             - Wastelander
