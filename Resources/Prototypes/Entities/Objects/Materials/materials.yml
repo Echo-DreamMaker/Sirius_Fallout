@@ -241,6 +241,7 @@
     - state: firewood
       map: ["base"]
   - type: Appearance
+  - type: CampfireFuel #Sirius Change: allow wood planks to fuel campfire/bonfire
   - type: Item
     sprite: _Nuclear14/Objects/Misc/materials.rsi
     heldPrefix: wood

@@ -55,3 +55,13 @@ ent-N14ClothingOuterPowerArmorT45West = силовая броня T-45 ЗБС
 # Спонсорские
 ent-N14ClothingOuterPowerArmorHellCat = силовая броня "Хеллкэт"
     .desc = Уникальный комплект силовой брони был разработан компанией "Хеллкэт".
+
+#Sirius Add
+ent-N14ClothingOuterPowerArmorT51SZBS = силовая броня T-51 "СЗБС"
+    .desc = Силовая броня T-51 в окраске СЗБС.
+ent-N14ClothingOuterPowerArmorT51SZBSArctic = силовая броня T-51 "СЗБС Арктика"
+    .desc = Силовая броня T-51 в арктической окраске СЗБС.
+ent-N14ClothingOuterPowerArmorT51SZBSDesert = силовая броня T-51 "СЗБС Пустыня"
+    .desc = Силовая броня T-51 в пустынной окраске СЗБС.
+ent-N14ClothingOuterPowerArmorT51SZBSDarkNight = силовая броня T-51 "СЗБС Тёмная ночь"
+    .desc = Силовая броня T-51 в окраске СЗБС "Тёмная ночь".

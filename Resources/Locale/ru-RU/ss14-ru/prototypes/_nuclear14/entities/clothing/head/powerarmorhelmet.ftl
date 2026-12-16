@@ -39,3 +39,13 @@ ent-N14ClothingHeadHelmetPowerArmorT60NCR = шлем силовой брони T
     .desc = Стандартный шлем, используемый НКР с их силовой бронёй T-60. Обеспечивает надёжную защиту и комфорт во время длительных миссий.
 ent-N14ClothingHeadHelmetPowerArmorX01NCR = шлем силовой брони X-01 НКР
     .desc = Высокотехнологичный шлем, используемый НКР с их продвинутой силовой бронёй X-01. Предоставляет превосходную защиту и передовые функции для элитных подразделений.
+
+#Sirius Add
+ent-N14ClothingHeadHelmetPowerArmorT51SZBS = шлем силовой брони T-51 "СЗБС"
+    .desc = Шлем силовой брони T-51 в окраске СЗБС.
+ent-N14ClothingHeadHelmetPowerArmorT51SZBSArctic = шлем силовой брони T-51 "СЗБС Арктика"
+    .desc = Шлем силовой брони T-51 в арктической окраске СЗБС.
+ent-N14ClothingHeadHelmetPowerArmorT51SZBSDesert = шлем силовой брони T-51 "СЗБС Пустыня"
+    .desc = Шлем силовой брони T-51 в пустынной окраске СЗБС.
+ent-N14ClothingHeadHelmetPowerArmorT51SZBSDarkNight = шлем силовой брони T-51 "СЗБС Тёмная ночь"
+    .desc = Шлем силовой брони T-51 в окраске СЗБС "Тёмная ночь".

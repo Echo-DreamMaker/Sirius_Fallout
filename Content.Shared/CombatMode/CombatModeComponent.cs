@@ -41,6 +41,13 @@ namespace Content.Shared.CombatMode
         [ViewVariables(VVAccess.ReadWrite), DataField("isInCombatMode"), AutoNetworkedField]
         public bool IsInCombatMode;
 
+        // #Sirius Add: Fallout interface sounds for combat mode toggle.
+        [DataField]
+        public SoundSpecifier? EnableSound = new SoundPathSpecifier("/Audio/_Sirius/Interface/ICIBOXX1.wav");
+
+        [DataField]
+        public SoundSpecifier? DisableSound = new SoundPathSpecifier("/Audio/_Sirius/Interface/ICIBCXX1.wav");
+
         /// <summary>
         ///     Will add <see cref="MouseRotatorComponent"/> and <see cref="NoRotateOnMoveComponent"/>
         ///     to entities with this flag enabled that enter combat mode, and vice versa for removal.

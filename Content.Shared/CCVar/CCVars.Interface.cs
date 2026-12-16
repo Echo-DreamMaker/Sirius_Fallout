@@ -4,8 +4,12 @@ namespace Content.Shared.CCVar;
 
 public sealed partial class CCVars
 {
+    // #Sirius Change: UI button clicks use three Fallout-style variants, picked at random.
+    // Several paths can be separated by commas; the client falls back to a single path as before.
     public static readonly CVarDef<string> UIClickSound =
-        CVarDef.Create("interface.click_sound", "/Audio/UserInterface/click.ogg", CVar.REPLICATED);
+        CVarDef.Create("interface.click_sound",
+            "/Audio/_Sirius/Interface/BUTIN1.wav,/Audio/_Sirius/Interface/BUTIN2.wav,/Audio/_Sirius/Interface/BUTIN3.wav",
+            CVar.REPLICATED);
 
     public static readonly CVarDef<string> UIHoverSound =
         CVarDef.Create("interface.hover_sound", "/Audio/UserInterface/hover.ogg", CVar.REPLICATED);

@@ -63,3 +63,9 @@ ent-N14ClothingOuterRangerRedwood = комплект патрульной бро
 # Спонсорские вещи -->
 ent-N14ClothingOuterNCRCombatVeteranKiltArmorDesert = боевая броня ветерана нкр с кителем
     .desc = { ent-N14ClothingOuterNCRCombatVeteranArmorDesert.desc }
+
+#Sirius Add
+ent-N14ClothingOuterLegionnaireGladiatorArmor = броня гладиатора легиона
+    .desc = Гладиаторская броня Легиона, сделанная для аренных боёв.
+ent-N14ClothingOuterLegionnaireGladiatorHerculesArmor = броня гладиатора "Геркулес"
+    .desc = Тяжёлая гладиаторская броня чемпиона Легиона Геркулеса.

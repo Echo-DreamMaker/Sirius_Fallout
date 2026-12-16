@@ -1,4 +1,4 @@
-# Blueprint crafting recipes for NCR and Caesar's Legion factions.
+﻿# Blueprint crafting recipes for NCR and Caesar's Legion factions.
 # All recipes require a blueprint item placed in the workbench storage.
 # Recipes are organized by faction, tier, and workbench type.
 
@@ -2525,7 +2525,7 @@
 
 - type: latheRecipe
   id: N14BPLegionArmorDeanRecruitArmor
-  result: N14ClothingOuterDeanLegionnairePrimeArmor
+  result: MisfitsLegionPrimeDecanusArmor
   category: N14BlueprintLegionArmorT4
   completetime: 14
   requiresBlueprint: true
@@ -3510,3 +3510,4 @@
 # =====================================================================
 
 # --- NCR Tier 1 Helmets (paired with vest armor) ---
+

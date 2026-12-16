@@ -113,3 +113,76 @@
       min: 144000 # 40 hrs
   items:
     - N14ClothingOuterPowerArmorMidwestSilver
+
+#Sirius Add: SZBS T-51 power armor variants for BoS paladins
+- type: loadout
+  id: LoadoutBoSMidwestT51SZBS
+  category: Outer
+  cost: 12
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidPaladinCommander
+        - BoSPaladin
+        - BoSMidPaladin
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 1200 minutes
+  items:
+    - N14ClothingOuterPowerArmorT51SZBS
+
+- type: loadout
+  id: LoadoutBoSMidwestT51SZBSArctic
+  category: Outer
+  cost: 12
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidPaladinCommander
+        - BoSPaladin
+        - BoSMidPaladin
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 1200 minutes
+  items:
+    - N14ClothingOuterPowerArmorT51SZBSArctic
+
+- type: loadout
+  id: LoadoutBoSMidwestT51SZBSDesert
+  category: Outer
+  cost: 12
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidPaladinCommander
+        - BoSPaladin
+        - BoSMidPaladin
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 1200 minutes
+  items:
+    - N14ClothingOuterPowerArmorT51SZBSDesert
+
+- type: loadout
+  id: LoadoutBoSMidwestT51SZBSDarkNight
+  category: Outer
+  cost: 12
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterJobRequirement
+      jobs:
+        - BoSMidPaladinCommander
+        - BoSPaladin
+        - BoSMidPaladin
+    - !type:CharacterOverallTimeRequirement
+      min: 72000 # 1200 minutes
+  items:
+    - N14ClothingOuterPowerArmorT51SZBSDarkNight

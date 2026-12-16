@@ -67,7 +67,7 @@
   - type: FireProtection
     reduction: 0.9
   - type: ExplosionResistance
-    damageCoefficient: 0.15 # #Misfits Tweak: PA shrugs off most grenade blast — ~18 HP at ground zero vs 120 unarmored
+    damageCoefficient: 0.35 # #Sirius Change: explosion protection -20pp (was 0.15); #Misfits Tweak: PA shrugs off most grenade blast — ~18 HP at ground zero vs 120 unarmored
   - type: HeldSpeedModifier
     mirrorClothingModifier: false
     walkModifier: 0.5
@@ -138,7 +138,7 @@
       shoes: N14ClothingPABoots
       back: N14ClothingPowerSystemsBack
   - type: ExplosionResistance
-    damageCoefficient: 0.12 # #Misfits Tweak: T-51 blast resistance — ~14 HP at ground zero
+    damageCoefficient: 0.32 # #Sirius Change: explosion protection -20pp (was 0.12); #Misfits Tweak: T-51 blast resistance — ~14 HP at ground zero
   - type: ClothingSpecialModifier
     strengthModifier: 3
     enduranceModifier: 1
@@ -186,7 +186,7 @@
       shoes: N14ClothingPABoots
       back: N14ClothingPowerSystemsBack
   - type: ExplosionResistance
-    damageCoefficient: 0.12 # #Misfits Tweak: T-51 blast resistance — ~14 HP at ground zero
+    damageCoefficient: 0.32 # #Sirius Change: explosion protection -20pp (was 0.12); #Misfits Tweak: T-51 blast resistance — ~14 HP at ground zero
   - type: ClothingSpecialModifier
     strengthModifier: 4
     enduranceModifier: 1
@@ -357,7 +357,7 @@
         Caustic: 4
         Radiation: 2
   - type: ExplosionResistance
-    damageCoefficient: 0.10 # #Misfits Tweak: APA MK I blast resistance — ~12 HP at ground zero
+    damageCoefficient: 0.30 # #Sirius Change: explosion protection -20pp (was 0.10); #Misfits Tweak: APA MK I blast resistance — ~12 HP at ground zero
   - type: UserInterface
     interfaces:
       enum.ToggleClothingUiKey.Key:
@@ -412,7 +412,7 @@
         Caustic: 2
         Radiation: 0
   - type: ExplosionResistance
-    damageCoefficient: 0.10 # #Misfits Tweak: X-02 blast resistance — ~12 HP at ground zero
+    damageCoefficient: 0.30 # #Sirius Change: explosion protection -20pp (was 0.10); #Misfits Tweak: X-02 blast resistance — ~12 HP at ground zero
   - type: UserInterface
     interfaces:
       enum.ToggleClothingUiKey.Key:
@@ -474,7 +474,7 @@
         Caustic: 6
         Radiation: 2
   - type: ExplosionResistance
-    damageCoefficient: 0.06 # #Misfits Tweak: Hellfire designed for combat — best blast resistance, ~7 HP at ground zero
+    damageCoefficient: 0.26 # #Sirius Change: explosion protection -20pp (was 0.06); #Misfits Tweak: Hellfire designed for combat — best blast resistance, ~7 HP at ground zero
   - type: UserInterface
     interfaces:
       enum.ToggleClothingUiKey.Key:
@@ -525,7 +525,7 @@
         Caustic: 0
         Radiation: 0
   - type: ExplosionResistance
-    damageCoefficient: 0.40 # #Misfits Tweak: Raider PA cobbled together — weakest blast protection, ~24 HP at ground zero
+    damageCoefficient: 0.60 # #Sirius Change: explosion protection -20pp (was 0.40); #Misfits Tweak: Raider PA cobbled together — weakest blast protection, ~24 HP at ground zero
   - type: UserInterface
     interfaces:
       enum.ToggleClothingUiKey.Key:
@@ -630,7 +630,7 @@
   - type: TemperatureProtection
     coefficient: 0.5
   - type: ExplosionResistance
-    damageCoefficient: 0.10 # #Misfits Tweak: T-51bc Paladin blast resistance — ~12 HP at ground zero
+    damageCoefficient: 0.30 # #Sirius Change: explosion protection -20pp (was 0.10); #Misfits Tweak: T-51bc Paladin blast resistance — ~12 HP at ground zero
   - type: UserInterface
     interfaces:
       enum.ToggleClothingUiKey.Key:
@@ -690,7 +690,7 @@
   - type: TemperatureProtection
     coefficient: 0.55
   - type: ExplosionResistance
-    damageCoefficient: 0.40 # #Misfits Tweak: NCR salvaged PA — weakest blast protection after raider, ~24 HP at ground zero
+    damageCoefficient: 0.60 # #Sirius Change: explosion protection -20pp (was 0.40); #Misfits Tweak: NCR salvaged PA — weakest blast protection after raider, ~24 HP at ground zero
   - type: UserInterface
     interfaces:
       enum.ToggleClothingUiKey.Key:
@@ -740,7 +740,7 @@
         Caustic: 2
         Radiation: 0
   - type: ExplosionResistance
-    damageCoefficient: 0.12 # #Misfits Tweak: Canadian Shield blast resistance — ~14 HP at ground zero
+    damageCoefficient: 0.32 # #Sirius Change: explosion protection -20pp (was 0.12); #Misfits Tweak: Canadian Shield blast resistance — ~14 HP at ground zero
   - type: Reflect # #Misfits Change Tweak: T-51bc "Canadian Shield" ricochets small-caliber rounds at 30% (innate).
     reflects:
       - SmallCaliber
@@ -775,7 +775,7 @@
         Caustic: 1
         Radiation: 0
   - type: ExplosionResistance
-    damageCoefficient: 0.12 # #Misfits Tweak: Washington BoS T-51 blast resistance — ~14 HP at ground zero
+    damageCoefficient: 0.32 # #Sirius Change: explosion protection -20pp (was 0.12); #Misfits Tweak: Washington BoS T-51 blast resistance — ~14 HP at ground zero
   - type: UserInterface
     interfaces:
       enum.ToggleClothingUiKey.Key:
@@ -856,3 +856,72 @@
   - type: ClothingSpecialModifier
     strengthModifier: 3
     enduranceModifier: 2
+
+#Sirius Add: SZBS T-51 power armor variants (Rozy_Cosmic)
+- type: entity
+  parent: N14ClothingOuterPowerArmorT51
+  id: N14ClothingOuterPowerArmorT51SZBS
+  name: T-51 SZBS power armor
+  description: A T-51 power armor suit in SZBS livery.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbs.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbs.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: N14ClothingHeadHelmetPowerArmorT51SZBS
+      gloves: N14ClothingPAGauntlets
+      shoes: N14ClothingPABoots
+      back: N14ClothingPowerSystemsBack
+
+- type: entity
+  parent: N14ClothingOuterPowerArmorT51
+  id: N14ClothingOuterPowerArmorT51SZBSArctic
+  name: T-51 SZBS arctic power armor
+  description: A T-51 power armor suit in arctic SZBS livery.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbsarctic.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbsarctic.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: N14ClothingHeadHelmetPowerArmorT51SZBSArctic
+      gloves: N14ClothingPAGauntlets
+      shoes: N14ClothingPABoots
+      back: N14ClothingPowerSystemsBack
+
+- type: entity
+  parent: N14ClothingOuterPowerArmorT51
+  id: N14ClothingOuterPowerArmorT51SZBSDesert
+  name: T-51 SZBS desert power armor
+  description: A T-51 power armor suit in desert SZBS livery.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbsdesert.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbsdesert.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: N14ClothingHeadHelmetPowerArmorT51SZBSDesert
+      gloves: N14ClothingPAGauntlets
+      shoes: N14ClothingPABoots
+      back: N14ClothingPowerSystemsBack
+
+- type: entity
+  parent: N14ClothingOuterPowerArmorT51
+  id: N14ClothingOuterPowerArmorT51SZBSDarkNight
+  name: T-51 SZBS dark night power armor
+  description: A T-51 power armor suit in dark night SZBS livery.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbsdarknight.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/PowerArmor/t51szbsdarknight.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: N14ClothingHeadHelmetPowerArmorT51SZBSDarkNight
+      gloves: N14ClothingPAGauntlets
+      shoes: N14ClothingPABoots
+      back: N14ClothingPowerSystemsBack

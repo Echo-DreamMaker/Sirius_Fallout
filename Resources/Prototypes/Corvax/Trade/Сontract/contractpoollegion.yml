@@ -1,8 +1,8 @@
-#i gave legion but not ncr its own reward pool because the main issue was some rewards being
+﻿#i gave legion but not ncr its own reward pool because the main issue was some rewards being
 #illegal drugs for legion. the default rewards work fine for NCR
 
 
-# Tytos Add — renamed reward pools for legion to fit them better (Servus, Plebeian, Auxiliary, Decanus, Centurion)
+# Tytos Add вЂ” renamed reward pools for legion to fit them better (Servus, Plebeian, Auxiliary, Decanus, Centurion)
 # didnt keep the four originals here since theyre already preserved in contractpool.yml
 
 - type: ncContractRewardPool
@@ -289,7 +289,7 @@
     id: N14ClothingOuterLegionnaireVeteranArmor
     weight: 1
   - type: Item
-    id: N14ClothingOuterDeanLegionnairePrimeArmor
+    id: MisfitsLegionPrimeDecanusArmor #Sirius Change
     weight: 1
 
 - type: ncContractRewardPool
@@ -326,7 +326,7 @@
     id: N14ClothingOuterLegionnaireVeteranArmor
     weight: 1
   - type: Item
-    id: N14ClothingOuterDeanLegionnairePrimeArmor
+    id: MisfitsLegionPrimeDecanusArmor #Sirius Change
     weight: 1
 
 
@@ -367,7 +367,7 @@
     id: N14ClothingOuterCombatArmorMK2
     weight: 1
   - type: Item
-    id: N14ClothingOuterDeanLegionnairePrimeArmor
+    id: MisfitsLegionPrimeDecanusArmor #Sirius Change
     weight: 1
   - type: Item
     id: N14WeaponShotgunBlowback
@@ -403,7 +403,7 @@
     id: N14ClothingHeadHatCombatHelmetMK2
     weight: 1
   - type: Item
-    id: N14ClothingOuterDeanLegionnairePrimeArmor
+    id: MisfitsLegionPrimeDecanusArmor #Sirius Change
     weight: 1
   - type: Item
     id: N14WeaponShotgunBlowback
@@ -423,3 +423,4 @@
   - type: Item
     id: N14WeaponRifleM7Spear
     weight: 1
+

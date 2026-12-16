@@ -1,17 +1,18 @@
-- type: loadout
-  id: LoadoutLegionPrimeHeavyArmor
-  category: Outer
-  cost: 14 # EVERY. SINGLE. POINT.
-  exclusive: true
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - CaesarLegionPrimeDecanus
-    - !type:CharacterPlaytimeRequirement
-      tracker: CaesarLegionPrimeDecanus
-      min: 72000 # unrobust primes should be filtered by the 20 hour mark
-  items:
-    - N14ClothingOuterPowerArmorLegion
+#Sirius Change: Prime Decan loadout should only have decan armor
+#- type: loadout
+#  id: LoadoutLegionPrimeHeavyArmor
+#  category: Outer
+#  cost: 14 # EVERY. SINGLE. POINT.
+#  exclusive: true
+#  requirements:
+#    - !type:CharacterJobRequirement
+#      jobs:
+#        - CaesarLegionPrimeDecanus
+#    - !type:CharacterPlaytimeRequirement
+#      tracker: CaesarLegionPrimeDecanus
+#      min: 72000 # unrobust primes should be filtered by the 20 hour mark
+#  items:
+#    - N14ClothingOuterPowerArmorLegion
 
 - type: loadout
   id: LoadoutLegionExplorerVeteranArmor

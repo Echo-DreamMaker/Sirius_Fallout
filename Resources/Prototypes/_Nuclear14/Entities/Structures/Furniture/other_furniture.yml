@@ -1,4 +1,4 @@
-- type: entity
+﻿- type: entity
   parent: Dresser
   id: N14Dresser
   components:
@@ -329,3 +329,37 @@
       reagents:
       - ReagentId: WaterIrradiated
         Quantity: 1
+
+#Sirius Add: couches from 64x32_furniture.rsi (sprite was unused)
+- type: entity
+  parent: SeatBase
+  id: N14FurnitureCouch1
+  name: big couch
+  description: A big, battered couch. Surprisingly comfortable for something that survived the wasteland.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x32_furniture.rsi
+    state: couch1
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.95,-0.45,0.95,0.45"
+        density: 100
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14FurnitureCouch1
+  id: N14FurnitureCouch2
+  name: big couch
+  description: A big, battered couch. Surprisingly comfortable for something that survived the wasteland.
+  components:
+  - type: Sprite
+    state: couch2
+

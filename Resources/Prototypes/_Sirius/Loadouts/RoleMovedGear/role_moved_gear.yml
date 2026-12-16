@@ -1,4 +1,4 @@
-# Sirius Add: верхняя одежда, головные уборы и оружие из startingGear перенесены в лодаут ровно тем ролям, у которых они были.
+﻿# Sirius Add: РІРµСЂС…РЅСЏСЏ РѕРґРµР¶РґР°, РіРѕР»РѕРІРЅС‹Рµ СѓР±РѕСЂС‹ Рё РѕСЂСѓР¶РёРµ РёР· startingGear РїРµСЂРµРЅРµСЃРµРЅС‹ РІ Р»РѕРґР°СѓС‚ СЂРѕРІРЅРѕ С‚РµРј СЂРѕР»СЏРј, Сѓ РєРѕС‚РѕСЂС‹С… РѕРЅРё Р±С‹Р»Рё.
 
 - type: loadout
   id: SiriusRoleGearBoSArchivistN14ClothingScribeBeret
@@ -385,7 +385,7 @@
     - N14ClothingHeadHatDeanRecruitHelmet
 
 - type: loadout
-  id: SiriusRoleGearCaesarLegionDeanN14ClothingOuterDeanLegionnairePrimeArmor
+  id: SiriusRoleGearCaesarLegionDeanMisfitsLegionPrimeDecanusArmor
   category: Outer
   cost: 1
   exclusive: true
@@ -394,7 +394,7 @@
       jobs:
         - CaesarLegionDean
   items:
-    - N14ClothingOuterDeanLegionnairePrimeArmor
+    - N14ClothingOuterDeanLegionnaireRecruitArmor #Sirius Change: recruit decan gets recruit decan armor
 
 - type: loadout
   id: SiriusRoleGearCaesarLegionDeanN14Gladius
@@ -481,7 +481,7 @@
     - N14ClothingHeadHatDeanRecruitHelmet
 
 - type: loadout
-  id: SiriusRoleGearCaesarLegionForgemasterN14ClothingOuterDeanLegionnairePrimeArmor
+  id: SiriusRoleGearCaesarLegionForgemasterMisfitsLegionPrimeDecanusArmor
   category: Outer
   cost: 1
   exclusive: true
@@ -490,7 +490,7 @@
       jobs:
         - CaesarLegionForgemaster
   items:
-    - N14ClothingOuterDeanLegionnairePrimeArmor
+    - MisfitsLegionPrimeDecanusArmor
 
 - type: loadout
   id: SiriusRoleGearCaesarLegionForgemasterN14Gladius
@@ -3499,3 +3499,4 @@
         - TribalShaman
   items:
     - N14TribalKnife
+
