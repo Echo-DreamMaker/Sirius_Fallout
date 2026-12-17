@@ -47,7 +47,7 @@
     ears: N14ClothingHeadsetNCR # #Misfits Add - NCR radio earpiece
     belt: ClothingBeltNCRMedicFilled
     id: N14IDNCRDogtagDoctorSenior
-    pocked: N14HandheldHealthAnalyzer
+    pocket1: N14HandheldHealthAnalyzer
     # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.
   innerClothingSkirt: N14ClothingUniformNCRDesert # Corvax-Change
   satchel: N14ClothingBackpackSatchelNCRFilled
