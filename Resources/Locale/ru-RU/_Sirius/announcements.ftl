@@ -42,6 +42,7 @@ announcement-time-number-nineteen = девятнадцать
 
 # #Sirius Add: женские формы числительных для минут/секунд ("две минуты", "одна секунда").
 announcement-time-number-feminine-one = одна
+announcement-time-number-feminine-one-accusative = одну
 announcement-time-number-feminine-two = две
 
 announcement-time-tens-twenty = двадцать
@@ -54,5 +55,24 @@ announcement-time-tens-eighty = восемьдесят
 announcement-time-tens-ninety = девяносто
 
 announcement-time-tens-ones = { $tens } { $ones }
-announcement-time-hundreds = { $hundreds } сотен { $rest }
-announcement-time-thousands = { $thousands } тысяч { $rest }
+
+# #Sirius Add: готовые названия сотен.
+announcement-time-hundreds-1 = сто
+announcement-time-hundreds-2 = двести
+announcement-time-hundreds-3 = триста
+announcement-time-hundreds-4 = четыреста
+announcement-time-hundreds-5 = пятьсот
+announcement-time-hundreds-6 = шестьсот
+announcement-time-hundreds-7 = семьсот
+announcement-time-hundreds-8 = восемьсот
+announcement-time-hundreds-9 = девятьсот
+
+announcement-time-hundreds = { $hundreds }{ $rest }
+
+# #Sirius Add: тысячи согласуются по роду (женский) и числу.
+announcement-time-thousands = { $count ->
+    [one] { $thousands } тысяча{ $rest }
+    [few] { $thousands } тысячи{ $rest }
+    [many] { $thousands } тысяч{ $rest }
+   *[other] { $thousands } тысяч{ $rest }
+}

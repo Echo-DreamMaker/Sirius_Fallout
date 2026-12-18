@@ -280,7 +280,7 @@ namespace Content.Server.Carrying
             _popupSystem.PopupEntity(Loc.GetString("carry-started", ("carrier", carrier)), carried, carried);
         }
 
-        private void Carry(EntityUid carrier, EntityUid carried)
+        private bool Carry(EntityUid carrier, EntityUid carried) // Sirius-Edit
         {
             if (TryComp<PullableComponent>(carried, out var pullable))
                 _pullingSystem.TryStopPull(carried, pullable);
@@ -289,8 +289,17 @@ namespace Content.Server.Carrying
             _transform.AttachToGridOrMap(carried);
             _transform.SetCoordinates(carried, Transform(carrier).Coordinates);
             _transform.SetParent(carried, carrier);
-            _virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier);
-            _virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier);
+            // Sirius-Edit-Start
+            var firstSpawned = _virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier);
+            var secondSpawned = _virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier);
+
+            if (!firstSpawned || !secondSpawned)
+            {
+                _virtualItemSystem.DeleteInHandsMatching(carrier, carried);
+                _transform.AttachToGridOrMap(carried);
+                return false;
+            }
+            // Sirius-Edit-End
             var carryingComp = EnsureComp<CarryingComponent>(carrier);
             ApplyCarrySlowdown(carrier, carried);
             var carriedComp = EnsureComp<BeingCarriedComponent>(carried);
@@ -298,23 +307,13 @@ namespace Content.Server.Carrying
 
             carryingComp.Carried = carried;
             carriedComp.Carrier = carrier;
-            // Sirius-Start
-            if (!_virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier) ||
-                !_virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier))
-            {
-                // откат
-                _transform.AttachToGridOrMap(carried);
-                return;
-            }
-            // Sirius-End
-            // #Misfits Add: broadcast to nearby players in chat so it is not missed on sprites alone
             var carriedName = Identity.Entity(carried, EntityManager);
             _chat.TrySendInGameICMessage(carrier, Loc.GetString("misfits-chat-carry-pickup", ("carried", carriedName)),
                 InGameICChatType.Emote, ChatTransmitRange.Normal, ignoreActionBlocker: true);
 
             _actionBlockerSystem.UpdateCanMove(carried);
+            return true; // Sirius
         }
-
         public bool TryCarry(EntityUid carrier, EntityUid toCarry, CarriableComponent? carriedComp = null)
         {
             if (!Resolve(toCarry, ref carriedComp, false)
@@ -325,10 +324,7 @@ namespace Content.Server.Carrying
                 && TryComp<PhysicsComponent>(toCarry, out var toCarryPhysics)
                 && carrierPhysics.Mass < toCarryPhysics.Mass * 2f)
                 return false;
-
-            Carry(carrier, toCarry);
-
-            return true;
+            return Carry(carrier, toCarry); // Sirius-Edit
         }
 
         public void DropCarried(EntityUid carrier, EntityUid carried)
