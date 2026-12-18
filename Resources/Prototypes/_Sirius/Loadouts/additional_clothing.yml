@@ -12,7 +12,5 @@
       inverted: false
       jobs:
         - NCRMedic
-        - NCRFieldMedic
-        - NCRCombatMedic
   items:
     - ClothingUniformNCRMedicSkirt
