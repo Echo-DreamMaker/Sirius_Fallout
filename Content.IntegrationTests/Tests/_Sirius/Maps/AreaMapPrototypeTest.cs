@@ -12,11 +12,13 @@ namespace Content.IntegrationTests.Tests._Sirius.Maps;
 [TestFixture]
 public sealed class AreaMapPrototypeTest
 {
-    [TestCase("SiriusSunnyvaleMap", "_Sirius/Maps/sunnyvale_map.png")]
-    [TestCase("SiriusSunnyvaleMapFolded", "_Sirius/Maps/sunnyvale_map.png")]
-    [TestCase("SiriusNewIslandMap", "_Sirius/Maps/newisland_map.png")]
-    [TestCase("SiriusNewIslandMapFolded", "_Sirius/Maps/newisland_map.png")]
-    public async Task AreaMapHasTextureAndInteractiveUi(string id, string texture)
+    // Sirius-Edit-Start
+    [TestCase("SiriusSunnyvaleMap", "_Sirius/Maps/sunnyvale_map.png", "Карта Саннивейл")]
+    [TestCase("SiriusSunnyvaleMapFolded", "_Sirius/Maps/sunnyvale_map.png", "Карта Саннивейл")]
+    [TestCase("SiriusNewIslandMap", "_Sirius/Maps/newisland_map.png", "Карта Новый Остров")]
+    [TestCase("SiriusNewIslandMapFolded", "_Sirius/Maps/newisland_map.png", "Карта Новый Остров")]
+    public async Task AreaMapHasTextureAndInteractiveUi(string id, string texture, string expectedTitle)
+    // Sirius-Edit-End
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -34,7 +36,7 @@ public sealed class AreaMapPrototypeTest
                 $"{id} should render the texture for its own area");
             Assert.That(comp.WorldBounds, Is.Not.EqualTo(default(Box2)),
                 $"{id} should carry real world bounds");
-            Assert.That(comp.MapTitle, Does.Contain("Map"),
+            Assert.That(comp.MapTitle, Is.EqualTo(expectedTitle), // Sirius-Edit
                 $"{id} should have a readable title");
 
             Assert.That(resMan.TryContentFileRead(new ResPath(texture), out _), Is.True,

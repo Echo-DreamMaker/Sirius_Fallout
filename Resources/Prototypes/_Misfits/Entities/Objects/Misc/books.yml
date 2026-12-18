@@ -423,7 +423,7 @@
     storySegments:
     - "Это "
     - falloutbook_genre
-    - " о "
+    - ". В центре сюжета — "
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
@@ -431,9 +431,9 @@
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
-    - ". Из-за "
+    - ". Событие: "
     - falloutbook_prewarevent
-    - ", они "
+    - ". Они "
     - falloutbook_action_trait
     - " "
     - falloutbook_action
@@ -443,7 +443,7 @@
     - falloutbook_prewarlocation
     - ". \n\n"
     - falloutbook_element
-    - " — это "
+    - " — "
     - falloutbook_element_trait
     - "."
     storySeparator: ""
@@ -457,7 +457,7 @@
     storySegments:
     - "Это "
     - falloutbook_genre
-    - " о "
+    - ". В центре сюжета — "
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
@@ -465,7 +465,7 @@
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
-    - ". Из-за "
+    - ". Событие: "
     - falloutbook_eventdamaged
     - "."
     storySeparator: ""
@@ -479,7 +479,7 @@
     storySegments:
     - "Это "
     - falloutbook_genre
-    - " о "
+    - ". В центре сюжета — "
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
@@ -487,9 +487,9 @@
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
-    - ". Из-за "
+    - ". Событие: "
     - falloutbook_postwarevent
-    - ", они "
+    - ". Они "
     - falloutbook_action_trait
     - " "
     - falloutbook_action
@@ -499,7 +499,7 @@
     - falloutbook_postwarlocation
     - ". \n\n"
     - falloutbook_element
-    - " — это "
+    - " — "
     - falloutbook_element_trait
     - "."
     storySeparator: ""
@@ -513,7 +513,7 @@
     storySegments:
     - "Это "
     - falloutbook_genre
-    - " о "
+    - ". В центре сюжета — "
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
@@ -521,7 +521,7 @@
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
-    - ". Из-за "
+    - ". Событие: "
     - falloutbook_eventdamaged
     - "."
     storySeparator: ""

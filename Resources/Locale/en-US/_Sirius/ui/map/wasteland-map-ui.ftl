@@ -78,7 +78,9 @@ wasteland-map-communications-status-no-link = NO LINK
 
 # Camera fallback / signal
 wasteland-map-camera-unavailable = CAMERA FEED UNAVAILABLE
-wasteland-map-camera-feed-lost = FEED LOST\nLAST KNOWN { $pos }
+wasteland-map-camera-feed-lost =
+    FEED LOST
+    LAST KNOWN { $pos }
 wasteland-map-camera-no-feed = NO ACTIVE CAMERA FEED
 wasteland-map-signal-active = SECURE LINK ACTIVE
 wasteland-map-signal-lock = LAST KNOWN LOCK

@@ -78,7 +78,9 @@ wasteland-map-communications-status-no-link = НЕТ СВЯЗИ
 
 # Camera fallback / signal
 wasteland-map-camera-unavailable = СИГНАЛ КАМЕРЫ НЕДОСТУПЕН
-wasteland-map-camera-feed-lost = СИГНАЛ ПОТЕРЯН\nПОСЛЕДНЕЕ ИЗВЕСТНОЕ { $pos }
+wasteland-map-camera-feed-lost =
+    СИГНАЛ ПОТЕРЯН
+    ПОСЛЕДНЕЕ ИЗВЕСТНОЕ { $pos }
 wasteland-map-camera-no-feed = НЕТ АКТИВНОГО СИГНАЛА КАМЕРЫ
 wasteland-map-signal-active = ЗАЩИЩЁННЫЙ КАНАЛ АКТИВЕН
 wasteland-map-signal-lock = ЗАХВАТ ПОСЛЕДНЕГО ИЗВЕСТНОГО
