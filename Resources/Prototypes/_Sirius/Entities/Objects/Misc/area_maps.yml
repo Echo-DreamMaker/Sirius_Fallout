@@ -9,7 +9,7 @@
   components:
   - type: WastelandMap
     mapTexturePath: _Sirius/Maps/sunnyvale_map.png
-    mapTitle: Sunnyvale Area Map
+    mapTitle: Карта Саннивейл
     # #Sirius Add: world tile bounds from the SunnyvaleSurface grid AABB.
     worldBounds: "-1280,-1420,1040,556"
     mapConfigId: Sunnyvale
@@ -34,7 +34,7 @@
   components:
   - type: WastelandMap
     mapTexturePath: _Sirius/Maps/newisland_map.png
-    mapTitle: New Island Area Map
+    mapTitle: Карта Нового Острова
     # #Sirius Add: world tile bounds from the Island grid AABB.
     worldBounds: "-208,-24,192,349"
     mapConfigId: NewIsland

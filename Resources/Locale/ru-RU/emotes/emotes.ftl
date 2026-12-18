@@ -2,6 +2,6 @@ emote-deathgasp = схватывается и безвольно падает, {
 silicon-emote-deathgasp = схватывается и безвольно падает, {POSS-ADJ($entity)} огни растворяются во тьме...
 
 # for IPC
-chat-emote-msg-deathgasp-silicon = 
-    With a hiss of grinding servos and a screech of dying myomers,
-    {CAPITALIZE($entity)} suddenly goes silent.
+chat-emote-msg-deathgasp-silicon =
+    С шипением трущихся сервоприводов и скрежетом умирающих миомеров
+    {CAPITALIZE($entity)} внезапно замолкает.

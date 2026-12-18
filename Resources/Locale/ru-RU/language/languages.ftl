@@ -1,7 +1,7 @@
 language-Universal-name = Универсальный
 language-Universal-description = Что ты?
 
-language-Bubblish-name = пузырьковый
+language-Bubblish-name = Пузырьковый
 language-Bubblish-description = Язык слаймов. Из-за смеси булькающих звуков и хлопков очень трудно говорить за людей без использования механических средств.
 
 language-RootSpeak-name = Коренной язык
@@ -12,76 +12,76 @@ language-Nekomimetic-description = Для стороннего наблюдат�
 
 language-Draconic-name = Синта'Унати
 language-Draconic-description =
-    The common language of Moghes - composed of sibilant hisses and rattles. Spoken natively by Unathi.
+    Общий язык Могхеса — состоящий из шипящих свистов и трескотни. Родной язык унати.
 
 language-Azaziba-name = Синта-Азазиба
 language-Azaziba-description =
-    A language of Moghes consisting of a combination of spoken word and gesticulation.
-    While waning since Moghes entered the galactic stage - it enjoys popular use by Unathi that never fell to the Hegemony's cultural dominance.
+    Язык Могхеса, представляющий собой сочетание устной речи и жестикуляции.
+    Постепенно угасает с тех пор, как Могхес вышел на галактическую арену, — но по-прежнему популярен среди унати, которые так и не поддались культурному господству Гегемонии.
 
 language-SolCommon-name = Соль обычная
 language-SolCommon-description =
-    With its roots in Mandarin Chinese - Common evolved as the official language of the Sol Alliance - with officials working to tie it together with a common tongue.
-    It's spoken by state officials - taught in schools - and spoken by those who either feel a sense of national pride in the Alliance or otherwise fell sway to the culture.
+    Уходящий корнями в мандаринский китайский — Общий развился как официальный язык Солнечного Альянса, чиновники которого стремились объединить его общим наречием.
+    На нём говорят государственные служащие — ему учат в школах — и на нём говорят те, кто либо испытывает чувство национальной гордости за Альянс, либо иным образом подпал под влияние культуры.
 
 language-TauCetiBasic-name = Тау-Кита Базовый
 language-TauCetiBasic-description =
-    A spiritual successor of Esperanto, established in 2404 in Tau Ceti by Ceti intellectuals.
-    Its unique, fully customized alphabet and structure allow it to be spoken even by most alien species.
-    It's the official language of Tau Ceti and has growing traction in diplomatic circles and Universalists across human space.
+    Духовный преемник эсперанто, созданный в 2404 году в Тау-Кита интеллектуалами Цети.
+    Его уникальный, полностью разработанный алфавит и структура позволяют говорить на нём даже большинству инопланетных видов.
+    Это официальный язык Тау-Кита, и он набирает всё большую популярность в дипломатических кругах и среди универсалистов по всему человеческому пространству.
 
 language-Tradeband-name = Торговая группа
 language-Tradeband-description =
-    Descended from latin and romance languages of old Earth - Tradeband remains the main tongue of the upper class of humanity.
-    The language sounds elegant and well structured to most ears. It remains in popular use with traders - diplomats - and those seeking to hold onto a piece of a romantic past.
+    Происходящий от латыни и романских языков старой Земли — Торговая группа остаётся основным наречием высшего класса человечества.
+    Для большинства ушей этот язык звучит элегантно и хорошо структурированно. Он по-прежнему популярен среди торговцев — дипломатов — и тех, кто стремится сохранить частицу романтического прошлого.
 
 language-Freespeak-name = Свободный разговор
 language-Freespeak-description =
-    A language of renegades and frontiersmen descending from various languages from Earth-- like Hindi,
-    combined into a multi-rooted jumble that sounds incoherent or even barbarian to non-native speakers.
-    This language is the only common cultural identity for humans in the frontier. Speaking this language in itself boldly declares the speaker a free spirit.
-    It is often called 'Gutter' by Alliance citizens.
+    Язык ренегатов и первопроходцев, происходящий от различных языков Земли — таких как хинди,
+    слитых в многосоставную мешанину, которая звучит бессвязно или даже варварски для неносителей.
+    Этот язык — единственная общая культурная идентичность людей на фронтире. Говоря на нём, человек смело заявляет о себе как о свободном духе.
+    Граждане Альянса часто называют его «Уличным».
 
 language-Elyran-name = Элиран Стандарт
 language-Elyran-description =
-    Elyran Standard is the official tongue of the Republic of Elyra. Constructed using elements of Farsi - Arabic - and Turkish.
-    Influence from all three of these languages can be seen throughout its grammar and vocabulary.
+    Элиран Стандарт — официальный язык Республики Элира. Построен на элементах фарси — арабского — и турецкого.
+    Влияние всех трёх этих языков прослеживается во всей его грамматике и лексике.
 
 language-Canilunzt-name = Канилунцт
 language-Canilunzt-description =
-    The guttural language spoken and utilized by the inhabitants of the Vazzend system,
-    composed of growls, barks, yaps, and heavy utilization of ears and tail movements. Vulpkanin speak this language with ease.
+    Гортанный язык, на котором говорят и который используют обитатели системы Ваззенд,
+    состоящий из рычания, лая, тявканья и активного использования движений ушей и хвоста. Вульпканины говорят на нём без труда.
 
 language-Moffic-name = Моффик
 language-Moffic-description = Язык людей-мотыльков граничит с полной неразборчивостью.
 
 language-RobotTalk-name = RobotTalk
-language-RobotTalk-description = Язык, состоящий из резкого бинарного щебетания, свиста, шипения и нытья. Органические языки не могут говорить на нем без помощи специальных переводчиков.
+language-RobotTalk-description = Язык, состоящий из резкого бинарного щебетания, свиста, шипения и нытья. Органические языки не могут говорить на нём без помощи специальных переводчиков.
 
 language-Calcic-name = Кальцик
-language-Calcic-description = Пронзительный язык скелетов и плазмаменов. Звучит как гармоничное сочетание костей с тоном плечевой кости, без каких-либо нестандартных ребер.
+language-Calcic-description = Пронзительный язык скелетов и плазмаменов. Звучит как гармоничное сочетание костей с тоном плечевой кости, без каких-либо нестандартных рёбер.
 
 language-Sign-name = Базовый язык жестов
-language-Sign-description = BSL — этот язык жестов распространен среди немых и глухих людей.
+language-Sign-description = BSL — этот язык жестов распространён среди немых и глухих людей.
 
 language-Marish-name = Мариш
-language-Marish-description = Язык, на котором говорят только тенеподобные, и который не может быть воспроизведен обычными языками.
+language-Marish-description = Язык, на котором говорят только тенеподобные, и который не может быть воспроизведён обычными языками.
 
 language-ValyrianStandard-name = Валирийский стандарт
 language-ValyrianStandard-description =
-    A language descended from eastern european languages of old earth - Valyrian Standard is the commonly spoken tongue of Harpies brought up on their homeworld of Valyrian 4b
-    It is rarely spoken outside of the worlds of its native speakers, and has in modern times been supplanted by the 'Conlangs of the Sol Alliance.
-    Its speakers are those who wish to uphold the traditions and beliefs of ancient peoples from before the colonial era.
+    Язык, происходящий от восточноевропейских языков старой Земли — Валирийский стандарт является общеупотребительным наречием гарпий, выросших на своей родной планете Валирий 4b.
+    На нём редко говорят за пределами миров его носителей, и в современную эпоху он был вытеснен «конлангами Солнечного Альянса».
+    На нём говорят те, кто желает сохранить традиции и верования древних народов до колониальной эпохи.
 
 language-Chittin-name = Читтин
 language-Chittin-description =
-    A language consisting of clicks, buzzes, and some variety of harsh insect sounds.
-    Most of what makes up their speech comes from their antennae, making it a near-impossible language for those without to learn.
+    Язык, состоящий из щелчков, жужжания и разнообразных резких насекомых звуков.
+    Большая часть их речи исходит от антенн, что делает его почти невозможным для изучения теми, у кого их нет.
 
-language-Latin-name = латинский
+language-Latin-name = Латинский
 language-Latin-description =
-    An ancient language of old Earth kept alive by scholars, traditionalists, and the Legion.
-    Its clipped, formal phrasing carries an archaic weight even when casually spoken.
+    Древний язык старой Земли, сохраняемый учёными, традиционалистами и Легионом.
+    Его отрывистые, формальные обороты несут на себе архаичную тяжесть даже в непринуждённой речи.
 
 # Animal Languages
 
@@ -132,8 +132,8 @@ language-Hissing-description = Шипение!
 
 language-Eldritch-name = Элдрич
 language-Eldritch-description =
-    A language that is considered to be long forgotten - now the only speakers of this profaned tongue of screeches and
-    mumbles are the followers of an ancient God of Blood.
+    Язык, считающийся давно забытым — теперь единственными носителями этого осквернённого наречия визгов и
+    бормотания являются последователи древнего Бога Крови.
 
 language-Penguin-name = Пингвин
 language-Penguin-description = Бваап!
