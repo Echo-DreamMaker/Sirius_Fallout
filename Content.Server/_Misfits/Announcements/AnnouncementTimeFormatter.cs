@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Robust.Shared.Localization; // если ещё не подключено
 
 namespace Content.Server._Misfits.Announcements;
 
@@ -12,13 +11,13 @@ public static class AnnouncementTimeFormatter
         "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"
     };
 
-    // #Sirius Add: женский род числительных (только 1 и 2 отличаются; 3+ совпадают с мужским).
+    // Sirius-Start
     private static readonly string[] FeminineOnes =
     {
         "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
         "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"
     };
-
+    // Sirius-End
     private static readonly string[] Tens =
     {
         string.Empty, string.Empty, "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
