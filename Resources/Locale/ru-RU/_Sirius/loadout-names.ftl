@@ -1,1 +1,1 @@
-loadout-name-N14LoadoutUniversalUniformNCRMedicSkirt = Медицинская юбка-униформа НКР
+loadout-name-N14LoadoutUniversalUniformNCRMedicSkirt = медицинская юбка-униформа НКР
