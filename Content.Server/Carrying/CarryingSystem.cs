@@ -298,7 +298,15 @@ namespace Content.Server.Carrying
 
             carryingComp.Carried = carried;
             carriedComp.Carrier = carrier;
-
+            // Sirius-Start
+            if (!_virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier) ||
+                !_virtualItemSystem.TrySpawnVirtualItemInHand(carried, carrier))
+            {
+                // откат
+                _transform.AttachToGridOrMap(carried);
+                return;
+            }
+            // Sirius-End
             // #Misfits Add: broadcast to nearby players in chat so it is not missed on sprites alone
             var carriedName = Identity.Entity(carried, EntityManager);
             _chat.TrySendInGameICMessage(carrier, Loc.GetString("misfits-chat-carry-pickup", ("carried", carriedName)),
@@ -325,8 +333,6 @@ namespace Content.Server.Carrying
 
         public void DropCarried(EntityUid carrier, EntityUid carried)
         {
-            // #Misfits Add: broadcast put-down in chat, but only if carrier is still alive/conscious
-            // (prevents confusing "X puts down Y" messages when a carrier dies or goes crit)
             if (_mobStateSystem.IsAlive(carrier))
             {
                 var dropName = Identity.Entity(carried, EntityManager);
@@ -340,6 +346,10 @@ namespace Content.Server.Carrying
             RemComp<KnockedDownComponent>(carried);
             _actionBlockerSystem.UpdateCanMove(carried);
             _virtualItemSystem.DeleteInHandsMatching(carrier, carried);
+            // Sirius-Start
+            if (Transform(carried).ParentUid == carrier)
+                _transform.SetParent(carried, Transform(carrier).ParentUid);
+            // Sirius-End
             _transform.AttachToGridOrMap(carried);
             _standingState.Stand(carried);
             _movementSpeed.RefreshMovementSpeedModifiers(carrier);

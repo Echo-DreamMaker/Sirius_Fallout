@@ -5,7 +5,7 @@ round-end-system-shuttle-already-called-announcement = Буря уже приб�
 round-end-system-shuttle-auto-called-announcement = К региону приближается крупный шторм. Прогнозное время: { $duration }. Если шторм не сменит направление, найдите укрытие или погибнете под открытым небом.
 round-end-system-shuttle-recalled-announcement = Эвакуационный шаттл был отозван.
 round-end-system-shuttle-sender-announcement = Станция
-round-end-system-round-restart-eta-announcement = Раунд перезапустится через { $time } { $units }...
+round-end-system-round-restart-eta-announcement = Раунд перезапустится через { $duration }...
 
 eta-units-minutes = минут
 eta-units-seconds = секунд
