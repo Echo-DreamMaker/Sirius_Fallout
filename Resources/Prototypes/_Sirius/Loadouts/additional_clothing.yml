@@ -1,0 +1,18 @@
+- type: loadout
+  id: N14LoadoutUniversalUniformNCRMedicSkirt
+  category: Uniform
+  cost: 0
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutUniform
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - NCR
+    - !type:CharacterJobRequirement
+      inverted: false
+      jobs:
+        - NCRMedic
+        - NCRFieldMedic
+        - NCRCombatMedic
+  items:
+    - ClothingUniformNCRMedicSkirt
