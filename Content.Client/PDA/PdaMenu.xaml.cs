@@ -59,7 +59,7 @@ namespace Content.Client.PDA
         private string _stationName = Loc.GetString("comp-pda-ui-unknown");
         private string _alertLevel = Loc.GetString("comp-pda-ui-unknown");
         private string _instructions = Loc.GetString("comp-pda-ui-unknown");
-        
+
 
         private int _currentView;
 
@@ -74,9 +74,9 @@ namespace Content.Client.PDA
 
             // #Misfits Add - Pick a random tip from the Tips dataset on open
             if (_protoManager.TryIndex<DatasetPrototype>("Tips", out var tips) && tips.Values.Count > 0)
-                _randomTip = _random.Pick(tips.Values);
+                _randomTip = Loc.GetString(_random.Pick(tips.Values)); // Sirius-Edit
             else
-                _randomTip = "Stay alert. The wasteland is unforgiving.";
+                _randomTip = Loc.GetString("tips-dataset-fallback"); // Sirius-Edit
 
             // #Misfits Add - Map body part TextureRects for health doll
             _bodyPartControls = new Dictionary<TargetBodyPart, TextureRect>
@@ -174,7 +174,7 @@ namespace Content.Client.PDA
                 _clipboard.SetText(_instructions);
             };
 
-            
+
 
 
             HideAllViews();
@@ -210,7 +210,7 @@ namespace Content.Client.PDA
             // #Misfits Change - Override location to Wendover, Utah for Nuclear-14
             StationNameLabel.SetMarkup(Loc.GetString("comp-pda-ui-station",
                 ("station", "Wendover, Utah")));
-            
+
 
             var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
 

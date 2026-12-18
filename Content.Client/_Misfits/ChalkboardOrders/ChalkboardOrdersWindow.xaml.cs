@@ -39,62 +39,70 @@ public sealed partial class ChalkboardOrdersWindow : FancyWindow
         PanModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.None);
-            FooterText.Text = "Pan mode: scroll to zoom and drag to move around the board";
+            FooterText.Text = Loc.GetString("chalkboard-orders-footer-pan"); // Sirius-Edit
         };
 
         MarkerModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Marker);
-            FooterText.Text = "Marker mode: left click to place a labeled order marker";
+            FooterText.Text = Loc.GetString("chalkboard-orders-footer-marker"); // Sirius-Edit
         };
 
         BoxModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Box);
-            FooterText.Text = "Box mode: drag to outline a key area for orders";
+            FooterText.Text = Loc.GetString("chalkboard-orders-footer-box"); // Sirius-Edit
         };
 
         DrawModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Draw);
-            FooterText.Text = "Draw mode: click and drag to sketch routes, sectors, or plans";
+            FooterText.Text = Loc.GetString("chalkboard-orders-footer-draw"); // Sirius-Edit
         };
 
         EraseButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Erase);
-            FooterText.Text = "Erase mode: hover and left click to remove an annotation";
+            FooterText.Text = Loc.GetString("chalkboard-orders-footer-erase"); // Sirius-Edit
         };
 
         ClearBoardButton.OnPressed += _ => _mapViewer.ClearAnnotations();
         AnnotationText.OnTextChanged += args => _mapViewer.SetPendingAnnotationText(args.Text);
         _mapViewer.SetPendingAnnotationText(AnnotationText.Text);
-
-        var swatches = new (Color Color, string Name)[]
+        // Sirius-Edit-Start
+        var swatches = new (Color Color, string LocKey)[]
         {
-            (new Color(0.98f, 0.98f, 0.98f, 1f), "Chalk White"),
-            (new Color(0.90f, 0.55f, 0.20f, 1f), "Orange"),
-            (new Color(0.90f, 0.20f, 0.20f, 1f), "Red"),
-            (new Color(0.95f, 0.90f, 0.25f, 1f), "Yellow"),
-            (new Color(0.30f, 0.85f, 0.35f, 1f), "Green"),
-            (new Color(0.30f, 0.65f, 0.98f, 1f), "Blue"),
+            (new Color(0.98f, 0.98f, 0.98f, 1f), "wasteland-map-color-chalk-white"),
+            (new Color(0.90f, 0.55f, 0.20f, 1f), "wasteland-map-color-orange"),
+            (new Color(0.90f, 0.20f, 0.20f, 1f), "wasteland-map-color-red"),
+            (new Color(0.95f, 0.90f, 0.25f, 1f), "wasteland-map-color-yellow"),
+            (new Color(0.30f, 0.85f, 0.35f, 1f), "wasteland-map-color-green"),
+            (new Color(0.30f, 0.65f, 0.98f, 1f), "wasteland-map-color-blue"),
         };
 
-        ColorRow.AddChild(new Label { Text = "Color: " });
-        foreach (var (swatch, name) in swatches)
+        ColorRow.AddChild(new Label { Text = Loc.GetString("wasteland-map-color-label") });
+        foreach (var (swatch, locKey) in swatches)
+        // Sirius-Edit-End
         {
             var color = swatch;
-            var button = new Button { Text = "Clr", ToolTip = name };
+            var button = new Button { Text = "Clr", ToolTip = Loc.GetString(locKey) }; // Sirius-Edit
             button.ModulateSelfOverride = color;
             button.OnPressed += _ => _mapViewer.SetAnnotationColor(color);
             ColorRow.AddChild(button);
         }
-
-        ColorRow.AddChild(new Label { Text = "  Width: " });
-        foreach (var (pixels, label) in new (float, string)[] { (2f, "Thin"), (4f, "Med"), (8f, "Thick"), (12f, "Max") })
+        // Sirius-Edit-Start
+        ColorRow.AddChild(new Label { Text = Loc.GetString("wasteland-map-width-label") });
+        foreach (var (pixels, locKey) in new (float, string)[]
+                 {
+                     (2f, "wasteland-map-width-thin"),
+                     (4f, "wasteland-map-width-med"),
+                     (8f, "wasteland-map-width-thick"),
+                     (12f, "wasteland-map-width-max"),
+                 })
+        // Sirius-Edit-End
         {
             var width = pixels;
-            var widthButton = new Button { Text = label };
+            var widthButton = new Button { Text = Loc.GetString(locKey) }; // Sirius-Edit
             widthButton.OnPressed += _ => _mapViewer.SetAnnotationStrokeWidth(width);
             ColorRow.AddChild(widthButton);
         }

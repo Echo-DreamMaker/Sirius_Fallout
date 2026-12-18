@@ -10,7 +10,7 @@
   components:
   - type: WastelandMap
     mapTexturePath: _Misfits/Maps/wendover_map.png
-    mapTitle: Wendover Area Map
+    mapTitle: Карта Уэндовер
     # World tile bounds of the rendered image (left, bottom, right, top).
     # #Misfits Fix - Restored the wider Wendover AABB so tactical markers line up with the NCR-side map art.
     worldBounds: "-517,-308,484,311"

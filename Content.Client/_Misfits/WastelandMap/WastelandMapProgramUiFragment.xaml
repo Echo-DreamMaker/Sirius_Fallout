@@ -3,7 +3,7 @@
                                             Margin="1 0 2 0">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
         <PanelContainer StyleClasses="BackgroundDark">
-            <Label Name="MapTitle" Text="Map" StyleClasses="LabelBig" Align="Center" Margin="6"/>
+            <Label Name="MapTitle" Text="{Loc 'wasteland-map-title'}" StyleClasses="LabelBig" Align="Center" Margin="6"/>
         </PanelContainer>
         <PanelContainer Name="MapContainer" HorizontalExpand="True" VerticalExpand="True"
                         MinHeight="300"
@@ -12,19 +12,18 @@
             <PanelContainer StyleClasses="LowDivider"/>
             <BoxContainer Orientation="Vertical" Margin="4 4 4 0" VerticalAlignment="Bottom">
                 <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
-                    <Button Name="PanModeButton" Text="Pan"/>
-                    <Button Name="MarkerModeButton" Text="Marker" Margin="4 0 0 0"/>
-                    <Button Name="BoxModeButton" Text="Box" Margin="4 0 0 0"/>
-                    <Button Name="DrawModeButton" Text="Draw" Margin="4 0 0 0"/>
-                    <Button Name="EraseButton" Text="Erase" Margin="4 0 0 0"/>
-                    <Button Name="ClearMapButton" Text="Clear Map" Margin="4 0 0 0"/>
+                    <Button Name="PanModeButton" Text="{Loc 'wasteland-map-button-pan'}"/>
+                    <Button Name="MarkerModeButton" Text="{Loc 'wasteland-map-button-marker'}" Margin="4 0 0 0"/>
+                    <Button Name="BoxModeButton" Text="{Loc 'wasteland-map-button-box'}" Margin="4 0 0 0"/>
+                    <Button Name="DrawModeButton" Text="{Loc 'wasteland-map-button-draw'}" Margin="4 0 0 0"/>
+                    <Button Name="EraseButton" Text="{Loc 'wasteland-map-button-erase'}" Margin="4 0 0 0"/>
+                    <Button Name="ClearMapButton" Text="{Loc 'wasteland-map-button-clear-map'}" Margin="4 0 0 0"/>
                     <LineEdit Name="AnnotationText" HorizontalExpand="True" Margin="6 0 0 0"
-                              PlaceHolder="Annotation text"/>
+                              PlaceHolder="{Loc 'wasteland-map-annotation-placeholder'}"/>
                 </BoxContainer>
-                <!-- Color swatches: populated in code-behind -->
                 <BoxContainer Name="ColorRow" Orientation="Horizontal" Margin="0 0 0 2" VerticalAlignment="Center"/>
             </BoxContainer>
-            <Label Name="FooterText" Text="Scroll to zoom | Click and drag to pan | Right click an annotation to delete it"
+            <Label Name="FooterText" Text="{Loc 'wasteland-map-footer'}"
                    StyleClasses="WindowFooterText"
                    Margin="4 2 4 0"/>
         </BoxContainer>

@@ -197,8 +197,10 @@ public sealed class TipsSystem : EntitySystem
     {
         if (!_prototype.TryIndex<DatasetPrototype>(_tipsDataset, out var tips))
             return;
-
-        var tip = _random.Pick(tips.Values);
+        // Sirius-Edit-Start
+        var tipKey = _random.Pick(tips.Values);
+        var tip = Loc.GetString(tipKey);
+        // Sirius-Edit-End
         var msg = Loc.GetString("tips-system-chat-message-wrap", ("tip", tip));
 
         if (_random.Prob(_tipTippyChance))
