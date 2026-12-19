@@ -1,0 +1,329 @@
+﻿# Sirius Add: connectable tables from MS13 furniture sprites.
+- type: entity
+  id: N14TableMetalSmooth
+  parent: TableBase
+  name: metal table
+  description: A square piece of metal standing on four metal legs.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metal.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metal.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableMetalSmooth
+
+- type: entity
+  id: N14TableMetalDiamond
+  parent: TableBase
+  name: diamond plate table
+  description: A sturdy metal table with a diamond plate surface.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metaldiamond.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metaldiamond.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableMetalDiamond
+
+- type: entity
+  id: N14TableMetalOrnate
+  parent: TableBase
+  name: ornate metal table
+  description: A decorative metal table with an ornate pattern.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalornate.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalornate.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableMetalOrnate
+
+- type: entity
+  id: N14TableMetalPlate
+  parent: TableBase
+  name: metal plate table
+  description: A metal table made from heavy plates.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalplate.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalplate.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableMetalPlate
+
+- type: entity
+  id: N14TableMetalRiveted
+  parent: TableBase
+  name: riveted metal table
+  description: A metal table held together with rivets.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalriveted.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalriveted.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableMetalRiveted
+
+- type: entity
+  id: N14TablePattern
+  parent: TableBase
+  name: patterned table
+  description: A table with a patterned surface.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_pattern.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_pattern.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TablePattern
+
+- type: entity
+  id: N14TableScrapMetal
+  parent: TableBase
+  name: scrap metal table
+  description: A table cobbled together from scrap metal.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_scrapmetal.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_scrapmetal.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableScrapMetal
+
+- type: entity
+  id: N14TableWoodSmooth
+  parent: TableWood
+  name: wooden table
+  description: A simple wooden table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_wood.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_wood.rsi
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableWoodSmooth
+
+- type: entity
+  id: N14TableWoodPlank
+  parent: TableWood
+  name: wooden plank table
+  description: A wooden table made of rough planks.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_woodplank.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_woodplank.rsi
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableWoodPlank
+
+- type: entity
+  id: N14TableWoodScrap
+  parent: TableWood
+  name: scrap wood table
+  description: A wooden table cobbled together from scrap.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_woodscrap.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_woodscrap.rsi
+  - type: Construction
+    graph: N14TableConnectableRecipes
+    node: TableWoodScrap

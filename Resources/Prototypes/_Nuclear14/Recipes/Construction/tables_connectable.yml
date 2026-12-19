@@ -1,0 +1,180 @@
+﻿# Sirius Add: construction recipes for connectable tables.
+- type: construction
+  name: metal table
+  id: N14TableMetalSmooth
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableMetalSmooth
+  category: construction-category-structures
+  description: A square piece of metal standing on four metal legs.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metal.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: diamond plate table
+  id: N14TableMetalDiamond
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableMetalDiamond
+  category: construction-category-structures
+  description: A sturdy metal table with a diamond plate surface.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metaldiamond.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: ornate metal table
+  id: N14TableMetalOrnate
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableMetalOrnate
+  category: construction-category-structures
+  description: A decorative metal table with an ornate pattern.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalornate.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: metal plate table
+  id: N14TableMetalPlate
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableMetalPlate
+  category: construction-category-structures
+  description: A heavy table assembled from metal plates.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalplate.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: riveted metal table
+  id: N14TableMetalRiveted
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableMetalRiveted
+  category: construction-category-structures
+  description: A metal table held together with rivets.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_metalriveted.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: patterned table
+  id: N14TablePattern
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TablePattern
+  category: construction-category-structures
+  description: A table with a patterned surface.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_pattern.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: scrap metal table
+  id: N14TableScrapMetal
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableScrapMetal
+  category: construction-category-structures
+  description: A table cobbled together from scrap metal.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_scrapmetal.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: wooden table
+  id: N14TableWoodSmooth
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableWoodSmooth
+  category: construction-category-structures
+  description: A simple wooden table.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_wood.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: wooden plank table
+  id: N14TableWoodPlank
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableWoodPlank
+  category: construction-category-structures
+  description: A wooden table made of rough planks.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_woodplank.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false
+
+- type: construction
+  name: scrap wood table
+  id: N14TableWoodScrap
+  graph: N14TableConnectableRecipes
+  startNode: start
+  targetNode: TableWoodScrap
+  category: construction-category-structures
+  description: A wooden table cobbled together from scrap wood.
+  icon:
+    sprite: _Nuclear14/Structures/Furniture/Tables/table_woodscrap.rsi
+    state: full
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+  hide: false

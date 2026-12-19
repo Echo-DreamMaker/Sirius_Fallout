@@ -38,6 +38,7 @@ using Content.Shared.Players.RateLimiting;
 using Content.Shared._NC.Sponsor; // Forge-Change
 using Content.Server._NC.Sponsor;
 using Content.Server._NC.TTS; // Forge-Change
+using Content.Server._Sirius.Administration; // #Sirius Add
 using Content.Shared._Misfits.Supporter; // #Cythisiax Add - Patreon supporter tier sync
 
 namespace Content.Server.IoC
@@ -93,6 +94,7 @@ namespace Content.Server.IoC
             IoCManager.Register<TerminalDatabaseDataStore>(); // #Misfits Add - Persistent faction database storage
             IoCManager.Register<ISupporterManager, SupporterManager>(); // #Misfits Add
             IoCManager.Register<ISharedSupporterManager, SupporterManager>(); // #Cythisiax Add - same singleton via IoC dupe detection
+            IoCManager.Register<LoadoutEditorPersistence>(); // #Sirius Add - persistent loadout editor delta
         }
     }
 }

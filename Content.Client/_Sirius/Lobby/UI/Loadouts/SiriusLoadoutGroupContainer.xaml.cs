@@ -54,7 +54,9 @@ public sealed partial class SiriusLoadoutGroupContainer : BoxContainer
         RobustXamlLoader.Load(this);
 
         _protos = protos
-            .OrderBy(p =>
+            // #Sirius Add: Order from the admin loadout editor is respected in the lobby UI.
+            .OrderBy(p => p.Order)
+            .ThenBy(p =>
             {
                 var name = Loc.GetString($"loadout-name-{p.ID}");
                 return name == $"loadout-name-{p.ID}" ? p.ID : name;

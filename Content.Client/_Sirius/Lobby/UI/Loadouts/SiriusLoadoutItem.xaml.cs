@@ -77,11 +77,15 @@ public sealed partial class SiriusLoadoutItem : BoxContainer
             }
         }
 
-        var nameKey = $"loadout-name-{proto.ID}";
-        var name = Loc.GetString(nameKey);
-        if (name == nameKey)
+        // #Sirius Add: admin editor can set a custom display name for a loadout.
+        var name = proto.DisplayName;
+        if (string.IsNullOrWhiteSpace(name))
         {
-            if (preview != null && _entManager.TryGetComponent(preview.Value, out MetaDataComponent? meta))
+            var nameKey = $"loadout-name-{proto.ID}";
+            var localized = Loc.GetString(nameKey);
+            if (localized != nameKey)
+                name = localized;
+            else if (preview != null && _entManager.TryGetComponent(preview.Value, out MetaDataComponent? meta))
                 name = meta.EntityName;
             else
                 name = proto.ID;

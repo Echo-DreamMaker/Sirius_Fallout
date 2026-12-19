@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Taken from MS13 (split from 32x64_furniture.rsi — sofa frame is 64×32) and edited to contain custom directionals and color variants for Uranium Fever by Luck / V7V7V7V7V7V7V7 in discord.",
+  "size": {
+    "x": 64,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "sofa1",
+      "directions": 4
+    },
+    {
+      "name": "sofa1BlackDecadent",
+      "directions": 4
+    },
+    {
+      "name": "sofa1Blue",
+      "directions": 4
+    },
+    {
+      "name": "sofa1DarkBrown",
+      "directions": 4
+    },
+    {
+      "name": "sofa1DarkBrownDecadent",
+      "directions": 4
+    },
+    {
+      "name": "sofa1Green",
+      "directions": 4
+    },
+    {
+      "name": "sofa1Beige",
+      "directions": 4
+    },
+    {
+      "name": "sofa1Black",
+      "directions": 4
+    }
+  ]
+}

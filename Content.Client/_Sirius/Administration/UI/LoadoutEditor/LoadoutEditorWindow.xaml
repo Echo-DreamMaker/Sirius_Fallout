@@ -1,0 +1,100 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               Title="{Loc misfits-loadout-editor-title}"
+               MinSize="1280 760"
+               SetSize="1500 860">
+    <!-- #Sirius Add: admin loadout editor -->
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="8">
+        <BoxContainer Orientation="Vertical" MinWidth="420" MaxWidth="520" HorizontalExpand="False" SeparationOverride="4">
+            <Label Text="{Loc misfits-loadout-editor-roles}" StyleClasses="LabelHeading" />
+            <LineEdit Name="RoleSearch" PlaceHolder="{Loc misfits-loadout-editor-search-role}" />
+            <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="RolesList" Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True" />
+            </ScrollContainer>
+        </BoxContainer>
+
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+            <Label Name="SelectedRoleLabel" Text="{Loc misfits-loadout-editor-select-role}" StyleClasses="LabelHeading" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6" VerticalExpand="True" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" MinWidth="360" HorizontalExpand="True" SeparationOverride="4">
+                    <Label Text="{Loc misfits-loadout-editor-loadouts}" StyleClasses="LabelHeading" />
+                    <LineEdit Name="LoadoutSearch" PlaceHolder="{Loc misfits-loadout-editor-search-loadout}" />
+                    <!-- #Sirius Add: unchecked = only loadouts explicitly bound to the selected role. -->
+                    <CheckBox Name="ShowAllRolesCheck" Text="{Loc misfits-loadout-editor-show-all-roles}" />
+                    <ItemList Name="LoadoutsList" SelectMode="Single" VerticalExpand="True" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                        <Button Name="NewButton" Text="{Loc misfits-loadout-editor-new}" />
+                        <Button Name="RefreshButton" Text="{Loc misfits-loadout-editor-refresh}" />
+                    </BoxContainer>
+                </BoxContainer>
+
+                <ScrollContainer HorizontalExpand="True" MinWidth="460">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="4" HorizontalExpand="True">
+                        <Label Text="{Loc misfits-loadout-editor-editor}" StyleClasses="LabelHeading" />
+
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Label Text="{Loc misfits-loadout-editor-id}" MinWidth="120" />
+                            <LineEdit Name="IdEdit" HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Label Text="{Loc misfits-loadout-editor-name}" MinWidth="120" />
+                            <LineEdit Name="DisplayNameEdit" HorizontalExpand="True" PlaceHolder="{Loc misfits-loadout-editor-name-placeholder}" />
+                        </BoxContainer>
+
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Label Text="{Loc misfits-loadout-editor-category}" MinWidth="120" />
+                            <OptionButton Name="CategoryOption" HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Label Text="{Loc misfits-loadout-editor-cost}" MinWidth="120" />
+                            <SpinBox Name="CostSpin" HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Label Text="{Loc misfits-loadout-editor-order}" MinWidth="120" />
+                            <SpinBox Name="OrderSpin" HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Label Text="{Loc misfits-loadout-editor-max-limit}" MinWidth="120" />
+                            <SpinBox Name="MaxLimitSpin" HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <CheckBox Name="ExclusiveCheck" Text="{Loc misfits-loadout-editor-exclusive}" />
+                        <CheckBox Name="WhitelistedCheck" Text="{Loc misfits-loadout-editor-whitelisted}" />
+                        <CheckBox Name="RestrictRoleCheck" Text="{Loc misfits-loadout-editor-restrict-role}" />
+                        <CheckBox Name="RestrictDepartmentCheck" Text="{Loc misfits-loadout-editor-restrict-department}" />
+
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Label Text="{Loc misfits-loadout-editor-species}" MinWidth="120" />
+                            <OptionButton Name="SpeciesOption" HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <Label Text="{Loc misfits-loadout-editor-items}" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <LineEdit Name="ItemSearch" PlaceHolder="{Loc misfits-loadout-editor-search-item}" HorizontalExpand="True" />
+                            <Button Name="ItemSearchButton" Text="{Loc misfits-loadout-editor-search-button}" MinWidth="90" />
+                        </BoxContainer>
+                        <Label Text="{Loc misfits-loadout-editor-search-hint}" StyleClasses="LabelSubText" />
+                        <ScrollContainer MinSize="0 260" VerticalExpand="False" HScrollEnabled="False">
+                            <BoxContainer Name="EntityPickerList" Orientation="Vertical" SeparationOverride="2" />
+                        </ScrollContainer>
+                        <Label Name="SelectedItemsLabel" Text="" />
+
+                        <Label Name="StatusLabel" Text="" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <Button Name="SaveButton" Text="{Loc misfits-loadout-editor-save}" />
+                            <Button Name="DeleteButton" Text="{Loc misfits-loadout-editor-delete}" />
+                        </BoxContainer>
+                        <!-- #Sirius Add: export the persistent delta or import one from a local build. -->
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <Button Name="ExportButton" Text="{Loc misfits-loadout-editor-export}" />
+                            <Button Name="ImportButton" Text="{Loc misfits-loadout-editor-import}" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </ScrollContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

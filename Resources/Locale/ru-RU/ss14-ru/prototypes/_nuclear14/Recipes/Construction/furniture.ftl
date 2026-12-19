@@ -50,3 +50,25 @@ recipe-N14TableMetalGrate-name = { ent-N14TableMetalGrate }
 recipe-N14TableMetalGrate-desc = { ent-N14TableMetalGrate.desc }
 recipe-N14TableWoodSettler-name = { ent-N14TableWoodSettler }
 recipe-N14TableWoodSettler-desc = { ent-N14TableWoodSettler.desc }
+
+# Sirius Add: connectable tables
+recipe-N14TableMetalSmooth-name = { ent-N14TableMetalSmooth }
+recipe-N14TableMetalSmooth-desc = { ent-N14TableMetalSmooth.desc }
+recipe-N14TableMetalDiamond-name = { ent-N14TableMetalDiamond }
+recipe-N14TableMetalDiamond-desc = { ent-N14TableMetalDiamond.desc }
+recipe-N14TableMetalOrnate-name = { ent-N14TableMetalOrnate }
+recipe-N14TableMetalOrnate-desc = { ent-N14TableMetalOrnate.desc }
+recipe-N14TableMetalPlate-name = { ent-N14TableMetalPlate }
+recipe-N14TableMetalPlate-desc = { ent-N14TableMetalPlate.desc }
+recipe-N14TableMetalRiveted-name = { ent-N14TableMetalRiveted }
+recipe-N14TableMetalRiveted-desc = { ent-N14TableMetalRiveted.desc }
+recipe-N14TablePattern-name = { ent-N14TablePattern }
+recipe-N14TablePattern-desc = { ent-N14TablePattern.desc }
+recipe-N14TableScrapMetal-name = { ent-N14TableScrapMetal }
+recipe-N14TableScrapMetal-desc = { ent-N14TableScrapMetal.desc }
+recipe-N14TableWoodSmooth-name = { ent-N14TableWoodSmooth }
+recipe-N14TableWoodSmooth-desc = { ent-N14TableWoodSmooth.desc }
+recipe-N14TableWoodPlank-name = { ent-N14TableWoodPlank }
+recipe-N14TableWoodPlank-desc = { ent-N14TableWoodPlank.desc }
+recipe-N14TableWoodScrap-name = { ent-N14TableWoodScrap }
+recipe-N14TableWoodScrap-desc = { ent-N14TableWoodScrap.desc }
