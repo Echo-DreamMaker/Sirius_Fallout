@@ -98,6 +98,9 @@ public sealed class SharedLoadoutSystem : EntitySystem
         var remainingPoints = Math.Max(0, _configuration.GetCVar(CCVars.GameLoadoutsPoints)
             + SharedSpecialSystem.GetCharismaLoadoutPointModifier(SpecialProfile.EnsureValid(profile.Special).Charisma));
 
+        // #Sirius Add: MaxLimit from the admin loadout editor is enforced here.
+        var taken = new Dictionary<string, int>();
+
         // #Sirius Change: per-job loadouts. If job has explicit per-job entries, ignore legacy/global ones for it.
         var hasJobSpecific = profile.LoadoutPreferences.Any(l => l.Selected && l.JobName == job.ID);
 
@@ -139,9 +142,16 @@ public sealed class SharedLoadoutSystem : EntitySystem
                 out _))
                 continue;
 
+            // #Sirius Add: a profile cannot take the same loadout more times than MaxLimit.
+            var limit = Math.Max(1, loadoutProto.MaxLimit);
+            taken.TryGetValue(loadoutProto.ID, out var alreadyTaken);
+            if (alreadyTaken >= limit)
+                continue;
+
             if (loadoutProto.Cost > remainingPoints)
                 continue;
 
+            taken[loadoutProto.ID] = alreadyTaken + 1;
             remainingPoints -= loadoutProto.Cost;
 
             // Spawn the loadout items

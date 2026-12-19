@@ -1,0 +1,79 @@
+﻿# Sirius Add: sofas from MS13 sofa1.rsi.
+- type: entity
+  parent: SeatBase
+  id: N14FurnitureSofa
+  name: sofa
+  description: A battered old sofa. Surprisingly comfortable for something that survived the wasteland.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/sofa1.rsi
+    state: sofa1
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.95,-0.45,0.95,0.45"
+        density: 100
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14FurnitureSofa
+  id: N14FurnitureSofaBeige
+  suffix: beige
+  components:
+  - type: Sprite
+    state: sofa1Beige
+
+- type: entity
+  parent: N14FurnitureSofa
+  id: N14FurnitureSofaBlack
+  suffix: black
+  components:
+  - type: Sprite
+    state: sofa1Black
+
+- type: entity
+  parent: N14FurnitureSofa
+  id: N14FurnitureSofaBlackDecadent
+  suffix: black decadent
+  components:
+  - type: Sprite
+    state: sofa1BlackDecadent
+
+- type: entity
+  parent: N14FurnitureSofa
+  id: N14FurnitureSofaBlue
+  suffix: blue
+  components:
+  - type: Sprite
+    state: sofa1Blue
+
+- type: entity
+  parent: N14FurnitureSofa
+  id: N14FurnitureSofaDarkBrown
+  suffix: dark brown
+  components:
+  - type: Sprite
+    state: sofa1DarkBrown
+
+- type: entity
+  parent: N14FurnitureSofa
+  id: N14FurnitureSofaDarkBrownDecadent
+  suffix: dark brown decadent
+  components:
+  - type: Sprite
+    state: sofa1DarkBrownDecadent
+
+- type: entity
+  parent: N14FurnitureSofa
+  id: N14FurnitureSofaGreen
+  suffix: green
+  components:
+  - type: Sprite
+    state: sofa1Green

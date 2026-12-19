@@ -4227,8 +4227,12 @@ namespace Content.Client.Lobby.UI
 
                 foreach (var item in selector.Loadout.Items)
                 {
-                    if (_dummyLoadouts.TryGetValue(selector.Loadout.ID + selector.Loadout.Items.IndexOf(item), out var entity)
-                        && _entManager.GetComponent<MetaDataComponent>(entity).EntityPrototype!.ID == item)
+                    // #Sirius Fix: stale/deleted cached dummy (e.g. after runtime loadout edits) must not crash UI.
+                    var key = selector.Loadout.ID + selector.Loadout.Items.IndexOf(item);
+                    if (_dummyLoadouts.TryGetValue(key, out var entity)
+                        && _entManager.EntityExists(entity)
+                        && _entManager.TryGetComponent<MetaDataComponent>(entity, out var meta)
+                        && string.Equals(meta.EntityPrototype?.ID, (string) item, StringComparison.Ordinal))
                     {
                         if (!_entManager.HasComponent<ClothingComponent>(entity))
                         {
@@ -4239,8 +4243,13 @@ namespace Content.Client.Lobby.UI
                         continue;
                     }
 
+                    _dummyLoadouts.Remove(key);
+
+                    if (!_prototypeManager.HasIndex<EntityPrototype>(item))
+                        continue;
+
                     entity = _entManager.SpawnEntity(item, MapCoordinates.Nullspace);
-                    _dummyLoadouts[selector.Loadout.ID + selector.Loadout.Items.IndexOf(item)] = entity;
+                    _dummyLoadouts[key] = entity;
 
                     if (!_entManager.HasComponent<ClothingComponent>(entity))
                     {
@@ -4496,8 +4505,12 @@ namespace Content.Client.Lobby.UI
 
             foreach (var item in selector.Loadout.Items)
             {
-                if (_dummyLoadouts.TryGetValue(selector.Loadout.ID + selector.Loadout.Items.IndexOf(item), out var entity)
-                    && _entManager.GetComponent<MetaDataComponent>(entity).EntityPrototype!.ID == item)
+                // #Sirius Fix: stale/deleted cached dummy (e.g. after runtime loadout edits) must not crash UI.
+                var key = selector.Loadout.ID + selector.Loadout.Items.IndexOf(item);
+                if (_dummyLoadouts.TryGetValue(key, out var entity)
+                    && _entManager.EntityExists(entity)
+                    && _entManager.TryGetComponent<MetaDataComponent>(entity, out var meta)
+                    && string.Equals(meta.EntityPrototype?.ID, (string) item, StringComparison.Ordinal))
                 {
                     if (!_entManager.HasComponent<ClothingComponent>(entity))
                     {
@@ -4508,8 +4521,13 @@ namespace Content.Client.Lobby.UI
                     continue;
                 }
 
+                _dummyLoadouts.Remove(key);
+
+                if (!_prototypeManager.HasIndex<EntityPrototype>(item))
+                    continue;
+
                 entity = _entManager.SpawnEntity(item, MapCoordinates.Nullspace);
-                _dummyLoadouts[selector.Loadout.ID + selector.Loadout.Items.IndexOf(item)] = entity;
+                _dummyLoadouts[key] = entity;
 
                 if (!_entManager.HasComponent<ClothingComponent>(entity))
                 {

@@ -27,6 +27,18 @@ public sealed partial class LoadoutPrototype : IPrototype
     [DataField]
     public int Cost = 1;
 
+    // #Sirius Add: display/order value for loadout editor and sorting.
+    [DataField]
+    public int Order;
+
+    // #Sirius Add: max selections for this loadout (editor field; default 1).
+    [DataField]
+    public int MaxLimit = 1;
+
+    // #Sirius Add: admin-editable visible name shown in lobby loadout UI.
+    [DataField]
+    public string DisplayName = string.Empty;
+
     /// Should this item override other items in the same slot
     [DataField]
     public bool Exclusive;
