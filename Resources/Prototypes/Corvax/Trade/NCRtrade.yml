@@ -373,7 +373,7 @@
 
 - type: storeCategoryStructured # IF YOU CHANGE ONE EXCHANGE RATE, YOU MUST CHANGE ALL OTHERS ACROSS ALL FOUR FILES TO MATCH, OR YOU WILL CREATE AN INFINITE MONEY GLITCH
   id: NCRBuy2_Currency
-  name: "Currency"
+  name: nc-store-category-ncrbuy2-currency
   entries:
   - proto: N14CurrencyCap
     amount: 1
@@ -657,7 +657,7 @@
 
 - type: storeCategoryStructured
   id: NCRSell2_Currency # IF YOU CHANGE ONE EXCHANGE RATE, YOU MUST CHANGE ALL OTHERS ACROSS ALL FOUR FILES TO MATCH, OR YOU WILL CREATE AN INFINITE MONEY GLITCH
-  name: "Currency"
+  name: nc-store-category-ncrsell2-currency
   entries:
   - proto: N14CurrencyCap
     amount: 1
