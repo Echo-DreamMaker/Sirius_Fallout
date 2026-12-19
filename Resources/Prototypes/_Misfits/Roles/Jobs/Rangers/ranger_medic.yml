@@ -53,9 +53,10 @@
     jumpsuit: N14ClothingUniformNCRMedicVariant
     ears: MisfitsClothingHeadsetNCRRanger
     shoes: N14ClothingBootsLeather
-    belt: ClothingBeltMedicalFilled
+    belt: ClothingBeltNCRMedicFilled
     gloves: N14ClothingHandsGlovesBlackLeather
     pocket1: N14Stimpak
+    pocket2: N14HandheldHealthAnalyzer
     eyes: ClothingEyesGlassesSunglasses
     id: N14IDBadgeNCRDesertRanger
   innerClothingSkirt: N14ClothingUniformNCRMedicVariant

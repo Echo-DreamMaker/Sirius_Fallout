@@ -1,0 +1,17 @@
+- type: loadout
+  id: N14LoadoutUniversalUniformNCRMedicSkirt
+  category: Uniform
+  cost: 1
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRMedic
+        - NCRDoctor
+        - NCRRangerMedic
+    - !type:CharacterSexRequirement
+      sex: Female
+    - !type:CharacterGenderRequirement
+      gender: Female
+  items:
+    - ClothingUniformNCRMedicSkirt

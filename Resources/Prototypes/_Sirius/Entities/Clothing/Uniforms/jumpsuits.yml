@@ -4,7 +4,18 @@
   name: state governor formal jumpsuit
   description: A modest, white office shirt with hard-earned rank epaulets.
   components:
-  - type: Sprite
-    sprite: DeltaV/Clothing/Uniforms/Jumpsuit/cj_white.rsi
-  - type: Clothing
-    sprite: DeltaV/Clothing/Uniforms/Jumpsuit/cj_white.rsi
+    - type: Sprite
+      sprite: DeltaV/Clothing/Uniforms/Jumpsuit/cj_white.rsi
+    - type: Clothing
+      sprite: DeltaV/Clothing/Uniforms/Jumpsuit/cj_white.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformMinutmenDEBUG
+  name: minutmen costume
+  description: Another settlement needs your help i'll mark it on your map!
+  components:
+    - type: Sprite
+      sprite: _Sirius/Clothing/Uniforms/Jumpsuit/minutmendebug.rsi
+    - type: Clothing
+      sprite: _Sirius/Clothing/Uniforms/Jumpsuit/minutmendebug.rsi

@@ -287,19 +287,6 @@
   items:
     - N14ClothingUniformNCRMedicVariant
 
-- type: loadout
-  id: LoadoutNCRUniformNCRMedicSkirt
-  category: Uniform # #Sirius Change: moved from non-rooted category
-  cost: 1
-  exclusive: true
-  requirements:
-    - !type:CharacterJobRequirement
-      jobs:
-        - NCRMedic
-        - NCRDoctor
-  items:
-    - N14ClothingUniformNCRMedicVariant
-
 # Sirius Fix: cavalry stetson was gated behind RidingPerk+40h NCR time, making it unselectable for most roles.
 - type: loadout
   id: LoadoutNCRStetson
