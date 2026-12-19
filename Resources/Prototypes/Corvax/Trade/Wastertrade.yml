@@ -444,7 +444,7 @@
 
 - type: storeCategoryStructured
   id: WasterBuy2_Currency # IF YOU CHANGE ONE EXCHANGE RATE, YOU MUST CHANGE ALL OTHERS ACROSS ALL FOUR FILES TO MATCH, OR YOU WILL CREATE AN INFINITE MONEY GLITCH
-  name: "Currency"
+  name: nc-store-category-wasterbuy2-currency
   entries:
   - proto: N14CurrencyNCRDollar2
     amount: 2
@@ -768,7 +768,7 @@
 
 - type: storeCategoryStructured
   id: WasterSell2_Currency # IF YOU CHANGE ONE EXCHANGE RATE, YOU MUST CHANGE ALL OTHERS ACROSS ALL FOUR FILES TO MATCH, OR YOU WILL CREATE AN INFINITE MONEY GLITCH
-  name: "Currency"
+  name: nc-store-category-wastersell2-currency
   entries:
   - proto: N14CurrencyLegionDenarius
     price: 4
