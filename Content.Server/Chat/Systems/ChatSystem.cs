@@ -100,6 +100,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     private bool _deadLoocEnabled;
     private bool _critLoocEnabled;
     private readonly bool _adminLoocEnabled = true;
+    private bool _oocAutoDisabled;
 
     public override void Initialize()
     {
@@ -146,11 +147,22 @@ public sealed partial class ChatSystem : SharedChatSystem
         {
             case GameRunLevel.InRound:
                 if (!_configurationManager.GetCVar(CCVars.OocEnableDuringRound))
+                // Sirius-Start
+                {
                     _configurationManager.SetCVar(CCVars.OocEnabled, false);
+                    _oocAutoDisabled = true;
+                }
+                // Sirius-End
                 break;
             case GameRunLevel.PostRound:
-                if (!_configurationManager.GetCVar(CCVars.OocEnableDuringRound))
+            // Sirius-Edit-Start
+            case GameRunLevel.PreRoundLobby:
+                if (_oocAutoDisabled && !_configurationManager.GetCVar(CCVars.OocEnableDuringRound))
+                {
                     _configurationManager.SetCVar(CCVars.OocEnabled, true);
+                }
+                _oocAutoDisabled = false;
+            // Sirius-Edit-End
                 break;
         }
     }
