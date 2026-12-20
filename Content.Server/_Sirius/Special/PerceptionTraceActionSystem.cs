@@ -1,5 +1,6 @@
 using Content.Server.Actions;
 using Content.Shared._Misfits.Special;
+using Content.Shared._Misfits.Special.Components;
 using Content.Shared._Misfits.SpecialStats;
 using Content.Shared._N14.Special;
 using Content.Shared._Sirius.Special.Components;
@@ -27,6 +28,8 @@ public sealed partial class PerceptionTraceActionSystem : EntitySystem
         SubscribeLocalEvent<SpecialStatsReadyEvent>(OnStatsReady);
         SubscribeLocalEvent<SpecialShutdownEvent>(OnSpecialShutdown);
         SubscribeLocalEvent<PerceptionTraceToggleComponent, ComponentShutdown>(OnToggleShutdown);
+        SubscribeLocalEvent<SpecialComponent, ComponentStartup>(OnSpecialStartup);
+        SubscribeLocalEvent<SpecialGhostOverrideComponent, ComponentStartup>(OnGhostOverrideStartup);
     }
 
     private void OnSpecialChanged(ref SpecialChangedEvent args) => Refresh(args.ChangedEntity);
@@ -34,6 +37,16 @@ public sealed partial class PerceptionTraceActionSystem : EntitySystem
     private void OnStatsReady(ref SpecialStatsReadyEvent args) => Refresh(args.Entity);
 
     private void OnSpecialShutdown(ref SpecialShutdownEvent args) => RemoveToggle(args.Entity);
+
+    private void OnSpecialStartup(EntityUid uid, SpecialComponent comp, ComponentStartup args)
+    {
+        Refresh(uid);
+    }
+
+    private void OnGhostOverrideStartup(EntityUid uid, SpecialGhostOverrideComponent comp, ComponentStartup args)
+    {
+        Refresh(uid);
+    }
 
     private void OnToggleShutdown(EntityUid uid, PerceptionTraceToggleComponent comp, ComponentShutdown args)
     {
