@@ -1,6 +1,10 @@
 using System.Numerics;
 using Content.Shared.Body.Components;
 using Content.Shared._Misfits.Special;
+// Sirius-Start
+using Content.Shared._Sirius.Special.Components;
+using Content.Shared.Actions;
+// Sirius-End
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -21,6 +25,7 @@ public sealed class PerceptionTraceSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedSpecialSystem _special = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private readonly SharedActionsSystem _actions = default!; // Sirius
 
     private PerceptionTraceOverlay _overlay = default!;
 
@@ -71,7 +76,13 @@ public sealed class PerceptionTraceSystem : EntitySystem
             CurrentAlpha = 0f;
             return;
         }
-
+        // #Sirius-Start
+        if (!IsTraceToggledOn(player.Value))
+        {
+            CurrentAlpha = 0f;
+            return;
+        }
+        // Sirius-End
         CurrentAlpha = alpha;
 
         var tuning = _special.GetTuning();
@@ -191,4 +202,16 @@ public sealed class PerceptionTraceSystem : EntitySystem
         _scanAccum = 0f;
         _overlayMan.RemoveOverlay(_overlay);
     }
+    // Sirius-Start
+    private bool IsTraceToggledOn(EntityUid player)
+    {
+        if (!TryComp<PerceptionTraceToggleComponent>(player, out var toggle))
+            return false;
+
+        if (toggle.ToggleActionEntity is not { } actionId)
+            return false;
+
+        return _actions.TryGetActionData(actionId, out var action) && action.Toggled;
+    }
+    // Sirius-End
 }
