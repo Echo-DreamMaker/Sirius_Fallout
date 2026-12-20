@@ -80,6 +80,13 @@ public sealed class PerceptionTraceSystem : EntitySystem
         if (!IsTraceToggledOn(player.Value))
         {
             CurrentAlpha = 0f;
+            if (_lastPositions.Count > 0)
+            {
+                _lastPositions.Clear();
+                _activeTimers.Clear();
+                _seen.Clear();
+                _scanAccum = 0f;
+            }
             return;
         }
         // Sirius-End
@@ -181,7 +188,7 @@ public sealed class PerceptionTraceSystem : EntitySystem
                 continue;
 
             var remaining = (expire - now).TotalSeconds;
-            var fade = Math.Clamp((float)(remaining / Math.Max(_persistenceTime, 0.001f)), 0f, 1f);
+            var fade = Math.Clamp((float) (remaining / Math.Max(_persistenceTime, 0.001f)), 0f, 1f);
 
             yield return (uid, fade);
         }

@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Actions;
 using Content.Shared._Misfits.Special;
 using Content.Shared._Misfits.Special.Components;
@@ -20,6 +21,7 @@ public sealed partial class PerceptionTraceActionSystem : EntitySystem
     [Dependency] private SharedSpecialSystem _special = default!;
 
     private const string ToggleAction = "ActionTogglePerceptionTrace";
+    private readonly HashSet<EntityUid> _pendingRefresh = new();
 
     public override void Initialize()
     {
@@ -32,16 +34,33 @@ public sealed partial class PerceptionTraceActionSystem : EntitySystem
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
     }
 
-    private void OnSpecialChanged(ref SpecialChangedEvent args) => Refresh(args.ChangedEntity);
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
 
-    private void OnStatsReady(ref SpecialStatsReadyEvent args) => Refresh(args.Entity);
+        if (_pendingRefresh.Count == 0)
+            return;
+
+        var toRefresh = _pendingRefresh.ToArray();
+        _pendingRefresh.Clear();
+
+        foreach (var uid in toRefresh)
+        {
+            if (!TerminatingOrDeleted(uid))
+                RefreshImmediate(uid);
+        }
+    }
+
+    private void OnSpecialChanged(ref SpecialChangedEvent args) => QueueRefresh(args.ChangedEntity);
+
+    private void OnStatsReady(ref SpecialStatsReadyEvent args) => QueueRefresh(args.Entity);
 
     private void OnSpecialShutdown(ref SpecialShutdownEvent args) => RemoveToggle(args.Entity);
 
     private void OnPlayerAttached(PlayerAttachedEvent args)
     {
         if (args.Player.AttachedEntity is { } uid)
-            Refresh(uid);
+            QueueRefresh(uid);
     }
 
     private void OnToggleShutdown(EntityUid uid, PerceptionTraceToggleComponent comp, ComponentShutdown args)
@@ -50,7 +69,13 @@ public sealed partial class PerceptionTraceActionSystem : EntitySystem
             _actions.RemoveAction(uid, actionId);
     }
 
-    private void Refresh(EntityUid uid)
+    private void QueueRefresh(EntityUid uid)
+    {
+        if (!TerminatingOrDeleted(uid))
+            _pendingRefresh.Add(uid);
+    }
+
+    private void RefreshImmediate(EntityUid uid)
     {
         if (!_special.UsesSpecialStats(uid))
             return;
