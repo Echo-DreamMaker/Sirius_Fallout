@@ -55,6 +55,34 @@ public sealed class StepTriggerSystem : EntitySystem
         if (!component.Active || component.Colliding.Count == 0)
             return true;
 
+        // Sirius Fix: prune entities deleted without EndCollideEvent to avoid stale net-ids in PVS state.
+        if (component.Colliding.Count > 0)
+        {
+            List<EntityUid>? toRemove = null;
+            foreach (var otherUid in component.Colliding)
+            {
+                if (!TerminatingOrDeleted(otherUid))
+                    continue;
+
+                toRemove ??= new List<EntityUid>();
+                toRemove.Add(otherUid);
+            }
+
+            if (toRemove != null)
+            {
+                foreach (var otherUid in toRemove)
+                {
+                    component.Colliding.Remove(otherUid);
+                    component.CurrentlySteppedOn.Remove(otherUid);
+                }
+
+                Dirty(uid, component);
+
+                if (component.Colliding.Count == 0)
+                    return true;
+            }
+        }
+
         if (component.Blacklist != null && TryComp<MapGridComponent>(transform.GridUid, out var grid))
         {
             var positon = _map.LocalToTile(transform.GridUid.Value, grid, transform.Coordinates);
@@ -70,16 +98,28 @@ public sealed class StepTriggerSystem : EntitySystem
             }
         }
 
-        foreach (var otherUid in component.Colliding)
-            UpdateColliding(uid, component, transform, otherUid, query);
+        // Sirius Fix: iterate over a snapshot because UpdateColliding may prune stale entities.
+        foreach (var otherUid in component.Colliding.ToArray())
+        {
+            if (!component.Colliding.Contains(otherUid))
+                continue;
 
-        return false;
+            UpdateColliding(uid, component, transform, otherUid, query);
+        }
+
+        return component.Colliding.Count == 0;
     }
 
     private void UpdateColliding(EntityUid uid, StepTriggerComponent component, TransformComponent ownerXform, EntityUid otherUid, EntityQuery<PhysicsComponent> query)
     {
-        if (!query.TryGetComponent(otherUid, out var otherPhysics))
+        // Sirius Fix: stale colliding entities can survive deletion and break PVS state serialization.
+        if (TerminatingOrDeleted(otherUid) || !query.TryGetComponent(otherUid, out var otherPhysics))
+        {
+            component.Colliding.Remove(otherUid);
+            component.CurrentlySteppedOn.Remove(otherUid);
+            Dirty(uid, component);
             return;
+        }
 
         var otherXform = Transform(otherUid);
         // TODO: This shouldn't be calculating based on world AABBs.

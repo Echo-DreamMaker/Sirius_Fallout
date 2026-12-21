@@ -1,0 +1,2444 @@
+
+# Sirius Fix: MS13 side/corner edge overlays are attached to parent tiles via edgeSprites.
+- type: tile
+  id: FloorMS13FactoryFloorCorner3
+  name: tiles-ms13-factory-floor-corner-3
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory Floor corner 3.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorT1
+  name: tiles-ms13-factory-floor-t-1
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor T 1.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorT2
+  name: tiles-ms13-factory-floor-t-2
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor T 2.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorT3
+  name: tiles-ms13-factory-floor-t-3
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor T 3.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorT4
+  name: tiles-ms13-factory-floor-t-4
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor T 4.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorCorner2
+  name: tiles-ms13-factory-floor-corner-2
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor corner 2.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorCorner4
+  name: tiles-ms13-factory-floor-corner-4
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor corner 4.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorNormal1
+  name: tiles-ms13-factory-floor-normal-1
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor normal 1.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorNormal2
+  name: tiles-ms13-factory-floor-normal-2
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Factory floor normal 2.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13GrassGreen
+  name: tiles-ms13-grassgreen
+  sprite: /Textures/_Nuclear14/Tiles/MS13/GrassGreen.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13IceSheet
+  name: tiles-ms13-ice-sheet
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Ice sheet.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoofMetal
+  name: tiles-ms13-roofmetal
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RoofMetal.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoofMetalRusted
+  name: tiles-ms13-roofmetalrusted
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RoofMetalRusted.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoofWood
+  name: tiles-ms13-roofwood
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RoofWood.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13StairsDown4
+  name: tiles-ms13-stairs-down-4
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Stairs down 4.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13AirlockFloor1
+  name: tiles-ms13-airlock-floor-1
+  sprite: /Textures/_Nuclear14/Tiles/MS13/airlock floor 1.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13AirlockFloor2
+  name: tiles-ms13-airlock-floor-2
+  sprite: /Textures/_Nuclear14/Tiles/MS13/airlock floor 2.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BlackFoundationTile
+  name: tiles-ms13-black-foundation-tile
+  sprite: /Textures/_Nuclear14/Tiles/MS13/black foundation tile.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BlackTileGrateHorizontal
+  name: tiles-ms13-black-tile-grate-horizontal
+  sprite: /Textures/_Nuclear14/Tiles/MS13/black tile grate horizontal.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BlackTileGrateVertical
+  name: tiles-ms13-black-tile-grate-vertical
+  sprite: /Textures/_Nuclear14/Tiles/MS13/black tile grate vertical.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FactoryFloorCorner1
+  name: tiles-ms13-factory-floor-corner-1
+  sprite: /Textures/_Nuclear14/Tiles/MS13/factory floor corner 1.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Factoryfloor01
+  name: tiles-ms13-factoryfloor01
+  sprite: /Textures/_Nuclear14/Tiles/MS13/factoryfloor01.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Factoryfloor02
+  name: tiles-ms13-factoryfloor02
+  sprite: /Textures/_Nuclear14/Tiles/MS13/factoryfloor02.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Factoryfloor03
+  name: tiles-ms13-factoryfloor03
+  sprite: /Textures/_Nuclear14/Tiles/MS13/factoryfloor03.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fancy
+  name: tiles-ms13-fancy
+  sprite: /Textures/_Nuclear14/Tiles/MS13/fancy.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13FoundationDirt
+  name: tiles-ms13-foundation-dirt
+  sprite: /Textures/_Nuclear14/Tiles/MS13/foundation dirt.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13GrateSewerExtra
+  name: tiles-ms13-grate-sewer-extra
+  sprite: /Textures/_Nuclear14/Tiles/MS13/grate sewer extra.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13GrateSewer
+  name: tiles-ms13-grate-sewer
+  sprite: /Textures/_Nuclear14/Tiles/MS13/grate sewer.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13IceSheetCracked
+  name: tiles-ms13-ice-sheet-cracked
+  sprite: /Textures/_Nuclear14/Tiles/MS13/ice sheet cracked.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13MilitaryCorridor1
+  name: tiles-ms13-military-corridor-1
+  sprite: /Textures/_Nuclear14/Tiles/MS13/military corridor 1.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13MilitaryCorridor2
+  name: tiles-ms13-military-corridor-2
+  sprite: /Textures/_Nuclear14/Tiles/MS13/military corridor 2.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Sierra
+  name: tiles-ms13-sierra
+  sprite: /Textures/_Nuclear14/Tiles/MS13/sierra.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Sierrabroken
+  name: tiles-ms13-sierrabroken
+  sprite: /Textures/_Nuclear14/Tiles/MS13/sierrabroken.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13StairsDown1
+  name: tiles-ms13-stairs-down-1
+  sprite: /Textures/_Nuclear14/Tiles/MS13/stairs down 1.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13StairsDown2
+  name: tiles-ms13-stairs-down-2
+  sprite: /Textures/_Nuclear14/Tiles/MS13/stairs down 2.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13StairsDown3
+  name: tiles-ms13-stairs-down-3
+  sprite: /Textures/_Nuclear14/Tiles/MS13/stairs down 3.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13SteelTurretFoundation
+  name: tiles-ms13-steel-turret-foundation
+  sprite: /Textures/_Nuclear14/Tiles/MS13/steel turret foundation.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Tileornate
+  name: tiles-ms13-tileornate
+  sprite: /Textures/_Nuclear14/Tiles/MS13/tileornate.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13TurretFoundationTile
+  name: tiles-ms13-turret-foundation-tile
+  sprite: /Textures/_Nuclear14/Tiles/MS13/turret foundation tile.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ArtDecodecoCarpetGreen
+  name: tiles-ms13-artdeco-deco-carpet-green
+  sprite: /Textures/_Nuclear14/Tiles/MS13/ArtDeco/deco_carpet_green.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ArtDecodecoCarpetRed
+  name: tiles-ms13-artdeco-deco-carpet-red
+  sprite: /Textures/_Nuclear14/Tiles/MS13/ArtDeco/deco_carpet_red.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ArtDecodecoChecker
+  name: tiles-ms13-artdeco-deco-checker
+  sprite: /Textures/_Nuclear14/Tiles/MS13/ArtDeco/deco_checker.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ArtDecodecoGreenmarble
+  name: tiles-ms13-artdeco-deco-greenmarble
+  sprite: /Textures/_Nuclear14/Tiles/MS13/ArtDeco/deco_greenmarble.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ArtDecodecoParquet
+  name: tiles-ms13-artdeco-deco-parquet
+  sprite: /Textures/_Nuclear14/Tiles/MS13/ArtDeco/deco_parquet.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ArtDecoparisPaving
+  name: tiles-ms13-artdeco-paris-paving
+  sprite: /Textures/_Nuclear14/Tiles/MS13/ArtDeco/paris_paving.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Brickbrickhorizontal
+  name: tiles-ms13-brick-brickhorizontal
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Brick/brickhorizontal.png
+  variants: 9
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Brickbrickvertical
+  name: tiles-ms13-brick-brickvertical
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Brick/brickvertical.png
+  variants: 9
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BrickLightbrickhorizontal
+  name: tiles-ms13-bricklight-brickhorizontal
+  sprite: /Textures/_Nuclear14/Tiles/MS13/BrickLight/brickhorizontal.png
+  variants: 9
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    South: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+    East: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+    North: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+    West: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BrickLightbrickvertical
+  name: tiles-ms13-bricklight-brickvertical
+  sprite: /Textures/_Nuclear14/Tiles/MS13/BrickLight/brickvertical.png
+  variants: 9
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/BrickLight/single_edge.png
+    South: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+    East: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+    North: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+    West: /Textures/_Nuclear14/Tiles/MS13/BrickLight/double_edge.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Bridgedeck
+  name: tiles-ms13-bridge-deck
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Bridge/deck.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BridgedeckEdgeEast
+  name: tiles-ms13-bridge-deck-edge-east
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Bridge/deck_edge_east.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BridgedeckEdgeNorth
+  name: tiles-ms13-bridge-deck-edge-north
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Bridge/deck_edge_north.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BridgedeckEdgeSouth
+  name: tiles-ms13-bridge-deck-edge-south
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Bridge/deck_edge_south.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13BridgedeckEdgeWest
+  name: tiles-ms13-bridge-deck-edge-west
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Bridge/deck_edge_west.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetBlue
+  name: tiles-ms13-carpet-carpet-blue
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_blue.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetFancyBlue
+  name: tiles-ms13-carpet-carpet-fancy-blue
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_fancy_blue.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetFancyGreen
+  name: tiles-ms13-carpet-carpet-fancy-green
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_fancy_green.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetFancyRed
+  name: tiles-ms13-carpet-carpet-fancy-red
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_fancy_red.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetFancyViolet
+  name: tiles-ms13-carpet-carpet-fancy-violet
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_fancy_violet.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetGreen
+  name: tiles-ms13-carpet-carpet-green
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_green.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetRed
+  name: tiles-ms13-carpet-carpet-red
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_red.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13CarpetcarpetViolet
+  name: tiles-ms13-carpet-carpet-violet
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Carpet/carpet_violet.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Concretebrickconcrete
+  name: tiles-ms13-concrete-brickconcrete
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Concrete/brickconcrete.png
+  variants: 9
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Concretebrickconcreteworn
+  name: tiles-ms13-concrete-brickconcreteworn
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Concrete/brickconcreteworn.png
+  variants: 7
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ConcreteconcreteBig
+  name: tiles-ms13-concrete-concrete-big
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Concrete/concrete_big.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ConcreteconcreteIndustrial
+  name: tiles-ms13-concrete-concrete-industrial
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Concrete/concrete_industrial.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ConcreteconcreteIndustrialAlt
+  name: tiles-ms13-concrete-concrete-industrial-alt
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Concrete/concrete_industrial_alt.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13ConcreteconcreteIndustrialSplit
+  name: tiles-ms13-concrete-concrete-industrial-split
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Concrete/concrete_industrial_split.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Concretetileconcretesmall
+  name: tiles-ms13-concrete-tileconcretesmall
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Concrete/tileconcretesmall.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2adobe
+  name: tiles-ms13-fallout2-adobe
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/adobe.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2asphalt
+  name: tiles-ms13-fallout2-asphalt
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Fallout2/asphalt_double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2boardwalk
+  name: tiles-ms13-fallout2-boardwalk
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/boardwalk.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2boxingCanvas
+  name: tiles-ms13-fallout2-boxing-canvas
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/boxing_canvas.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2checker
+  name: tiles-ms13-fallout2-checker
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/checker.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2cobble
+  name: tiles-ms13-fallout2-cobble
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Fallout2/cobble_double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2driedmud
+  name: tiles-ms13-fallout2-driedmud
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Fallout2/driedmud_double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2hay
+  name: tiles-ms13-fallout2-hay
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/hay.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2redbrick
+  name: tiles-ms13-fallout2-redbrick
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/redbrick.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fallout2rustgrate
+  name: tiles-ms13-fallout2-rustgrate
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Fallout2/rustgrate.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fulltileblackfull
+  name: tiles-ms13-full-tileblackfull
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Full/tileblackfull.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fulltilegreenfull
+  name: tiles-ms13-full-tilegreenfull
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Full/tilegreenfull.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fulltilenavyfull
+  name: tiles-ms13-full-tilenavyfull
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Full/tilenavyfull.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Fulltilewhitefull
+  name: tiles-ms13-full-tilewhitefull
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Full/tilewhitefull.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13GrassSavannahsavannah
+  name: tiles-ms13-grasssavannah-savannah
+  sprite: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/savannah.png
+  variants: 1
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/GrassSavannah/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Gravelgravel
+  name: tiles-ms13-gravel-gravel
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Gravel/gravel.png
+  variants: 1
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Gravel/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Gravel/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Gravel/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Gravel/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Gravel/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Gravel/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Gravel/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Gravel/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetileblacklarge
+  name: tiles-ms13-large-tileblacklarge
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tileblacklarge.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetilecafe
+  name: tiles-ms13-large-tilecafe
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tilecafe.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetileceramic
+  name: tiles-ms13-large-tileceramic
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tileceramic.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetileceramicbroken
+  name: tiles-ms13-large-tileceramicbroken
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tileceramicbroken.png
+  variants: 7
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetilecheck
+  name: tiles-ms13-large-tilecheck
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tilecheck.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetilegreen
+  name: tiles-ms13-large-tilegreen
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tilegreen.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetilegreylarge
+  name: tiles-ms13-large-tilegreylarge
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tilegreylarge.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetilenavylarge
+  name: tiles-ms13-large-tilenavylarge
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tilenavylarge.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Largetilewhitelarge
+  name: tiles-ms13-large-tilewhitelarge
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Large/tilewhitelarge.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Longtilebluelong
+  name: tiles-ms13-long-tilebluelong
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Long/tilebluelong.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Longtilegreylong
+  name: tiles-ms13-long-tilegreylong
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Long/tilegreylong.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Mudmud
+  name: tiles-ms13-mud-mud
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Mud/mud.png
+  variants: 1
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Mud/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Mud/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Mud/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Mud/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Mud/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Mud/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Mud/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Mud/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13PathBrickstonebricks
+  name: tiles-ms13-pathbrick-stonebricks
+  sprite: /Textures/_Nuclear14/Tiles/MS13/PathBrick/stonebricks.png
+  variants: 1
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/PathBrick/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/PathBrick/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/PathBrick/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/PathBrick/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/PathBrick/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/PathBrick/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/PathBrick/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/PathBrick/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RedRockredrockCracked
+  name: tiles-ms13-redrock-redrock-cracked
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RedRock/redrock_cracked.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RedRockredrockGround
+  name: tiles-ms13-redrock-redrock-ground
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RedRock/redrock_ground.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Roadroad
+  name: tiles-ms13-road-road
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Road/road.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoadroadWorn
+  name: tiles-ms13-road-road-worn
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Road/road_worn.png
+  variants: 16
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Road/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Road/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoadDamage1road
+  name: tiles-ms13-roaddamage1-road
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/road.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/RoadDamage1/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoadDamage2road
+  name: tiles-ms13-roaddamage2-road
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/road.png
+  variants: 3
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/RoadDamage2/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoofAsphaltasphalt
+  name: tiles-ms13-roofasphalt-asphalt
+  sprite: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/asphalt.png
+  variants: 1
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/RoofAsphalt/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Saltsaltflat
+  name: tiles-ms13-salt-saltflat
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Salt/saltflat.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Sewersewer
+  name: tiles-ms13-sewer-sewer
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Sewer/sewer.png
+  variants: 1
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Sewer/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Sewer/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Sewer/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Sewer/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Sewer/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Sewer/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Sewer/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Sewer/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Sidewalksidewalk
+  name: tiles-ms13-sidewalk-sidewalk
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/sidewalk.png
+  variants: 1
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13SidewalksidewalkWorn
+  name: tiles-ms13-sidewalk-sidewalk-worn
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/sidewalk_worn.png
+  variants: 10
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Sidewalk/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Smalltileblack
+  name: tiles-ms13-small-tileblack
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Small/tileblack.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Smalltilebrown
+  name: tiles-ms13-small-tilebrown
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Small/tilebrown.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Smalltilegrey
+  name: tiles-ms13-small-tilegrey
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Small/tilegrey.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Smalltilenavy
+  name: tiles-ms13-small-tilenavy
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Small/tilenavy.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Snowsnow
+  name: tiles-ms13-snow-snow
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Snow/snow.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Snow/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Snow/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Snow/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Snow/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Snow/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Snow/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Snow/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Snow/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13StationPlatformplatform
+  name: tiles-ms13-stationplatform-platform
+  sprite: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/platform.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Fix: MS13 edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13StationPlatformplatformEdge
+  name: tiles-ms13-stationplatform-platform-edge
+  sprite: /Textures/_Nuclear14/Tiles/MS13/StationPlatform/platform_edge.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13SteelsteelGrate
+  name: tiles-ms13-steel-steel-grate
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Steel/steel_grate.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13SteelsteelIndustrial
+  name: tiles-ms13-steel-steel-industrial
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Steel/steel_industrial.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13SteelsteelSolid
+  name: tiles-ms13-steel-steel-solid
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Steel/steel_solid.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13SteelsteelTiles
+  name: tiles-ms13-steel-steel-tiles
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Steel/steel_tiles.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WatersewerDeep
+  name: tiles-ms13-water-sewer-deep
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/sewer_deep.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WatersewerMedium
+  name: tiles-ms13-water-sewer-medium
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/sewer_medium.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WatersewerShallow
+  name: tiles-ms13-water-sewer-shallow
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/sewer_shallow.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterwaterDeepCopy
+  name: tiles-ms13-water-water-deep-copy
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/water_deep - Copy.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterwaterDeep
+  name: tiles-ms13-water-water-deep
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/water_deep.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterwaterMediumCopy
+  name: tiles-ms13-water-water-medium-copy
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/water_medium - Copy.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterwaterMedium
+  name: tiles-ms13-water-water-medium
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/water_medium.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterwaterShallowCopy
+  name: tiles-ms13-water-water-shallow-copy
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/water_shallow - Copy.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterwaterShallow
+  name: tiles-ms13-water-water-shallow
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/water_shallow.png
+  variants: 13
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterwaterSubseaShallow
+  name: tiles-ms13-water-water-subsea-shallow
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water/water_subsea_shallow.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterrsisewerDeep
+  name: tiles-ms13-water-rsi-sewer-deep
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water.rsi/sewer_deep.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterrsisewerMedium
+  name: tiles-ms13-water-rsi-sewer-medium
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water.rsi/sewer_medium.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterrsisewerShallow
+  name: tiles-ms13-water-rsi-sewer-shallow
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water.rsi/sewer_shallow.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterrsiwaterDeep
+  name: tiles-ms13-water-rsi-water-deep
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water.rsi/water_deep.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterrsiwaterMedium
+  name: tiles-ms13-water-rsi-water-medium
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water.rsi/water_medium.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WaterrsiwaterShallow
+  name: tiles-ms13-water-rsi-water-shallow
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Water.rsi/water_shallow.png
+  variants: 6
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13Woodframe
+  name: tiles-ms13-wood-frame
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/frame.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodCommon
+  name: tiles-ms13-wood-wood-common
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_common.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodCommonDamaged
+  name: tiles-ms13-wood-wood-common-damaged
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_common_damaged.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodFancy
+  name: tiles-ms13-wood-wood-fancy
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_fancy.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodFancyDamaged
+  name: tiles-ms13-wood-wood-fancy-damaged
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_fancy_damaged.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodMosaic
+  name: tiles-ms13-wood-wood-mosaic
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_mosaic.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodMosaicDamaged
+  name: tiles-ms13-wood-wood-mosaic-damaged
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_mosaic_damaged.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodWide
+  name: tiles-ms13-wood-wood-wide
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_wide.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13WoodwoodWideDamaged
+  name: tiles-ms13-wood-wood-wide-damaged
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Wood/wood_wide_damaged.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000

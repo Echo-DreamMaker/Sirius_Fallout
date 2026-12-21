@@ -230,6 +230,10 @@
   suffix: Filled, Nuka-Cola
   parent: N14CrateBreakPlain
   components:
+  - type: Storage # Sirius Change: 18 small bottles need more than 7x4 grid
+    grid:
+    - 0,0,7,5
+    maxItemSize: Huge
   - type: StorageFill
     contents:
     - id: N14DrinkNukaCola
