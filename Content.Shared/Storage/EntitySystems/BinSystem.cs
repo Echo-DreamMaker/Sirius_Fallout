@@ -54,6 +54,10 @@ public sealed class BinSystem : EntitySystem
         if (_net.IsClient)
             return;
 
+        // Sirius Change: if the bin already contains items (e.g. map-saved contents), don't spawn InitialContents again.
+        if (component.Items.Count > 0)
+            return;
+
         var xform = Transform(uid);
         foreach (var id in component.InitialContents)
         {
@@ -61,6 +65,7 @@ public sealed class BinSystem : EntitySystem
             if (!TryInsertIntoBin(uid, ent, component))
             {
                 Log.Error($"Entity {ToPrettyString(ent)} was unable to be initialized into bin {ToPrettyString(uid)}");
+                QueueDel(ent); // Sirius Change: avoid orphaned entities when bin can't accept spawn
                 return;
             }
         }

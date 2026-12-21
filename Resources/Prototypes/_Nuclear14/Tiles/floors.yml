@@ -1904,6 +1904,7 @@
   id: WaterShallow
   name: tiles-water-shallow
   sprite: /Textures/_Nuclear14/Tiles/ms13/Water/water_shallow.png
+  variants: 13 # Sirius Fix: 13-frame horizontal strip (32*variants x 32)
   friction: 0.01
   isSubfloor: true
   isSpace: false # TODO: Make this true once default gas mix is set, water = space for boats
