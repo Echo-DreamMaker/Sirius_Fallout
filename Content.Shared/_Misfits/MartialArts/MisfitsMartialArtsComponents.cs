@@ -51,7 +51,8 @@ public sealed partial class MartialArtsKnowledgeComponent : GrabStagesOverrideCo
 public sealed partial class CanPerformComboComponent : Component
 {
     /// <summary>The entity this combatant is currently targeting (resets buffer if target changes).</summary>
-    [DataField, AutoNetworkedField]
+    // Sirius Fix: not networked - stale deleted target uid breaks PVS state (GetNetEntity on deleted entity).
+    [DataField]
     public EntityUid? CurrentTarget;
 
     /// <summary>ID of the combo currently being performed (if any).</summary>

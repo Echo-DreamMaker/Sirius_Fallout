@@ -1,0 +1,4 @@
+- files: ["Terracotta/roof.png", "Terracotta/double_edge_N.png", "Terracotta/double_edge_E.png", "Terracotta/double_edge_S.png", "Terracotta/double_edge_W.png", "Terracotta/single_edge_NE.png", "Terracotta/single_edge_NW.png", "Terracotta/single_edge_SE.png", "Terracotta/single_edge_SW.png", "Copper/roof.png", "Copper/double_edge_N.png", "Copper/double_edge_E.png", "Copper/double_edge_S.png", "Copper/double_edge_W.png", "Copper/single_edge_NE.png", "Copper/single_edge_NW.png", "Copper/single_edge_SE.png", "Copper/single_edge_SW.png", "Shingle/roof.png", "Shingle/double_edge_N.png", "Shingle/double_edge_E.png", "Shingle/double_edge_S.png", "Shingle/double_edge_W.png", "Shingle/single_edge_NE.png", "Shingle/single_edge_NW.png", "Shingle/single_edge_SE.png", "Shingle/single_edge_SW.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Drawn by Peptide90 for Nuclear 14 (Tools/_Nuclear14/roof_tiles_art.py)"
+  source: "https://github.com/Vault-Overseers/Nuclear-14-redux"

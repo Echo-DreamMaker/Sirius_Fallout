@@ -1,0 +1,81 @@
+# Sirius Add: MS13 roof tiles (Copper/Shingle/Terracotta) with side/corner edge overlays
+- type: tile
+  id: FloorMS13RoofCopper
+  name: tiles-ms13-roof-copper
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/roof.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Add: roof edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Roofs/Copper/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoofShingle
+  name: tiles-ms13-roof-shingle
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/roof.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Add: roof edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Roofs/Shingle/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13RoofTerracotta
+  name: tiles-ms13-roof-terracotta
+  sprite: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/roof.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1 # Sirius Add: roof edge overlays
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/MS13/Roofs/Terracotta/double_edge_W.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
