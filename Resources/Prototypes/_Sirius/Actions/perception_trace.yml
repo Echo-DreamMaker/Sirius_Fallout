@@ -1,0 +1,12 @@
+- type: entity
+  id: ActionTogglePerceptionTrace
+  name: action-name-toggle-perception-trace
+  description: action-desc-toggle-perception-trace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    checkCanInteract: false
+    checkConsciousness: false
+    icon: { sprite: _Sirius/Interface/Actions/perception_trace.rsi, state: icon }
+    iconOn: { sprite: _Sirius/Interface/Actions/perception_trace.rsi, state: icon-on }
+    event: !type:ToggleActionEvent
