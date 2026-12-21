@@ -386,7 +386,7 @@
 
 - type: storeCategoryStructured
   id: LegionBuy2_Currency # IF YOU CHANGE ONE EXCHANGE RATE, YOU MUST CHANGE ALL OTHERS ACROSS ALL FOUR FILES TO MATCH, OR YOU WILL CREATE AN INFINITE MONEY GLITCH
-  name: "Currency"
+  name: nc-store-category-legionbuy2-currency
   entries:
   - proto: N14CurrencyLegionAureus
     price: 10
@@ -682,7 +682,7 @@
 
 - type: storeCategoryStructured
   id: LegionSell2_Currency # IF YOU CHANGE ONE EXCHANGE RATE, YOU MUST CHANGE ALL OTHERS ACROSS ALL FOUR FILES TO MATCH, OR YOU WILL CREATE AN INFINITE MONEY GLITCH
-  name: "Currency"
+  name: nc-store-category-legionsell2-currency
   entries:
   - proto: N14IngotGold1
     price: 6

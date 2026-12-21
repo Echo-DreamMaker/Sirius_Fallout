@@ -1549,6 +1549,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("pref_unavailable");
 
+                    b.Property<int>("ProgressBarStyle")
+                        .HasColumnType("integer")
+                        .HasColumnName("progress_bar_style");
+
                     b.Property<string>("Sex")
                         .IsRequired()
                         .HasColumnType("text")
@@ -1608,6 +1612,11 @@ namespace Content.Server.Database.Migrations.Postgres
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("speech_verb_preference");
+
+                    b.Property<string>("SsdIndicatorStyle")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("ssd_indicator_style");
 
                     b.Property<string>("StationAiName")
                         .HasColumnType("text")

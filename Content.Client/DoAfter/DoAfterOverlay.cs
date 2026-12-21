@@ -3,6 +3,11 @@ using Content.Shared.DoAfter;
 using Content.Client.UserInterface.Systems;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+// Sirius-Start
+using Content.Shared._Sirius.Preferences;
+using Content.Shared.Preferences;
+using Content.Client.Lobby;
+// Sirius-End
 using Robust.Shared.Enums;
 using Robust.Client.Player;
 using Robust.Shared.Prototypes;
@@ -62,19 +67,24 @@ public sealed class DoAfterOverlay : Overlay
         _unshadedShader = protoManager.Index<ShaderPrototype>("unshaded").Instance();
 
         _useModernHUD = _cfg.GetCVar(CCVars.ModernProgressBar);
-        _cfg.OnValueChanged(CCVars.ModernProgressBar, (newValue) => { _useModernHUD = newValue; });
 
         var resCache = IoCManager.Resolve<IResourceCache>();
         _falloutBgTexture = resCache.GetResource<TextureResource>("/Textures/_Sirius/Interface/Misc/fallout_bg.png").Texture;
         _falloutBlocksTexture = resCache.GetResource<TextureResource>("/Textures/_Sirius/Interface/Misc/fallout_blocks.png").Texture;
 
         _useFalloutHUD = _cfg.GetCVar(CCVars.FalloutProgressBar);
-        _cfg.OnValueChanged(CCVars.FalloutProgressBar, (newValue) => { _useFalloutHUD = newValue; });
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
+        // Sirius-Start
+        var prefs = IoCManager.Resolve<IClientPreferencesManager>();
+        var selected = prefs.Preferences?.SelectedCharacter as HumanoidCharacterProfile;
+        var pbStyle = selected?.ProgressBarStyle ?? ProgressBarStyle.Modern;
+        _useModernHUD = pbStyle == ProgressBarStyle.Modern;
+        _useFalloutHUD = pbStyle == ProgressBarStyle.Fallout;
+        // Sirius-End
         var rotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
         var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
 

@@ -1,0 +1,11 @@
+# NCR
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformNCRMedicSkirt
+  name: NCR medic skirt uniform
+  description: A medical variant of the NCR uniform with a skirt, issued to field medics.
+  components:
+    - type: Sprite
+      sprite: _Sirius/Clothing/Uniforms/Jumpsuit/NCR/ncrmedicskirt.rsi
+    - type: Clothing
+      sprite: _Sirius/Clothing/Uniforms/Jumpsuit/NCR/ncrmedicskirt.rsi

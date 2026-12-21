@@ -38,6 +38,7 @@ using Robust.Shared.Utility; // #Misfits Add - ResPath for auto-detect
 using Content.Server.GameTicking;
 using Content.Server.Maps;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Localization; // Sirius
 
 namespace Content.Server._Misfits.WastelandMap;
 
@@ -708,7 +709,7 @@ public sealed class WastelandMapSystem : EntitySystem
         _uiSystem.SetUiState((uid, ui), WastelandMapUiKey.Key, BuildState(uid, comp, Transform(actor).MapID, actor: actor));
     }
 
-    private static WastelandMapAnnotation? SanitizeAnnotation(WastelandMapAnnotation annotation)
+    private WastelandMapAnnotation? SanitizeAnnotation(WastelandMapAnnotation annotation) // Sirius-Edit
     {
         if (annotation.Type is not (WastelandMapAnnotationType.Marker
             or WastelandMapAnnotationType.Box
@@ -730,7 +731,7 @@ public sealed class WastelandMapSystem : EntitySystem
             for (var i = 0; i < count; i++)
                 sanitizedPts[i] = Math.Clamp(pts[i], 0f, 1f);
             if (string.IsNullOrWhiteSpace(label))
-                label = "Drawing";
+                label = Loc.GetString("wasteland-map-annotation-drawing"); // Sirius-Edit
             return new WastelandMapAnnotation(WastelandMapAnnotationType.Draw, 0f, 0f, 0f, 0f, label, annotation.PackedColor, Math.Clamp(annotation.StrokeWidth, 1f, 12f), sanitizedPts);
         }
 
@@ -741,8 +742,11 @@ public sealed class WastelandMapSystem : EntitySystem
         var endY = Math.Clamp(annotation.EndY, 0f, 1f);
 
         if (string.IsNullOrWhiteSpace(label))
-            label = annotation.Type == WastelandMapAnnotationType.Marker ? "Marker" : "Box";
-
+            // Sirius-Edit-Start
+            label = annotation.Type == WastelandMapAnnotationType.Marker
+                ? Loc.GetString("wasteland-map-annotation-marker")
+                : Loc.GetString("wasteland-map-annotation-box");
+            // Sirius-Edit-End
         return new WastelandMapAnnotation(annotation.Type, startX, startY, endX, endY, label, annotation.PackedColor, Math.Clamp(annotation.StrokeWidth, 1f, 12f), null);
     }
 
@@ -875,7 +879,7 @@ public sealed class WastelandMapSystem : EntitySystem
             buffer.Add(new WastelandMapTrackedBlip(
                 rallyPoint.Value.Position.X,
                 rallyPoint.Value.Position.Y,
-                "RALLY",
+                Loc.GetString("wasteland-map-blip-rally"), // Sirius-Edit
                 WastelandMapTrackedBlipKind.GroupRallyPoint));
         }
     }
@@ -925,7 +929,11 @@ public sealed class WastelandMapSystem : EntitySystem
                 continue;
 
             var position = coordinates.Position;
-            var label = $"Seismic Extractor GPS: {MathF.Round(position.X)}, {MathF.Round(position.Y)}";
+            // Sirius-Edit-Start
+            var label = Loc.GetString("wasteland-map-blip-extractor-gps",
+                ("x", MathF.Round(position.X)),
+                ("y", MathF.Round(position.Y)));
+            // Sirius-Edit-End
             buffer.Add(new WastelandMapTrackedBlip(
                 position.X,
                 position.Y,
@@ -952,9 +960,10 @@ public sealed class WastelandMapSystem : EntitySystem
                 continue;
 
             var label = string.IsNullOrWhiteSpace(legendary.CreatureName)
-                ? "Legendary Target"
-                : $"Legendary {legendary.CreatureName}";
-
+            // Sirius-Edit-Start
+                ? Loc.GetString("wasteland-map-blip-legendary-target")
+                : Loc.GetString("wasteland-map-blip-legendary", ("name", legendary.CreatureName));
+            // Sirius-Edit-End
             buffer.Add(new WastelandMapTrackedBlip(
                 pos.X,
                 pos.Y,
@@ -978,8 +987,10 @@ public sealed class WastelandMapSystem : EntitySystem
                 continue;
 
             var label = string.IsNullOrWhiteSpace(minor.CreatureName)
-                ? "Minor Hunt Target"
-                : $"Minor {minor.CreatureName}";
+                // Sirius-Edit-Start
+                ? Loc.GetString("wasteland-map-blip-minor-target")
+                : Loc.GetString("wasteland-map-blip-minor", ("name", minor.CreatureName));
+                // Sirius-Edit-End
 
             buffer.Add(new WastelandMapTrackedBlip(
                 pos.X,
@@ -1178,13 +1189,13 @@ public sealed class WastelandMapSystem : EntitySystem
         }
     }
 
-    private static string GetHolotagLabel(IdCardComponent idCard, PresetIdCardComponent presetId)
+    private string GetHolotagLabel(IdCardComponent idCard, PresetIdCardComponent presetId) // Sirius-Edit
     {
         var fullName = idCard.FullName?.Trim();
         var rank = idCard.LocalizedJobTitle?.Trim();
 
         if (string.IsNullOrWhiteSpace(fullName))
-            return "Unknown Holotag";
+            return Loc.GetString("wasteland-map-blip-unknown-holotag"); // Sirius-Edit
 
         if (string.IsNullOrWhiteSpace(rank))
             rank = presetId.JobName?.ToString()?.Trim();

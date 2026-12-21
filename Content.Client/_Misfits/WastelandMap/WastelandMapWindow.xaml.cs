@@ -73,31 +73,31 @@ public sealed partial class WastelandMapWindow : FancyWindow
         PanModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.None);
-            FooterText.Text = "Scroll to zoom | Click and drag to pan | Right click an annotation to delete it";
+            FooterText.Text = Loc.GetString("wasteland-map-footer-pan"); // Sirius-Edit
         };
 
         MarkerModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Marker);
-            FooterText.Text = "Marker mode: left click on the map to place a labeled marker";
+            FooterText.Text = Loc.GetString("wasteland-map-footer-marker"); // Sirius-Edit
         };
 
         BoxModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Box);
-            FooterText.Text = "Box mode: drag on the map to draw a labeled box";
+            FooterText.Text = Loc.GetString("wasteland-map-footer-box"); // Sirius-Edit
         };
 
         DrawModeButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Draw);
-            FooterText.Text = "Draw mode: click and drag to freehand draw. Use the color swatches to change color";
+            FooterText.Text = Loc.GetString("wasteland-map-footer-draw"); // Sirius-Edit
         };
 
         EraseButton.OnPressed += _ =>
         {
             _mapViewer.SetAnnotationMode(MapViewerControl.AnnotationMode.Erase);
-            FooterText.Text = "Erase mode: hover over an annotation and left click to delete it. Right click also works in any mode";
+            FooterText.Text = Loc.GetString("wasteland-map-footer-erase"); // Sirius-Edit
         };
 
         ClearMapButton.OnPressed += _ => _mapViewer.ClearAnnotations();
@@ -105,31 +105,41 @@ public sealed partial class WastelandMapWindow : FancyWindow
         _mapViewer.SetPendingAnnotationText(AnnotationText.Text);
 
         // Color swatches
-        var swatches = new (Color Color, string Name)[]
+        // Sirius-Edit-Start
+        var swatches = new (Color Color, string LocKey)[]
         {
-            (new Color(0.95f, 0.50f, 0.15f, 1f), "Orange"),
-            (new Color(0.87f, 0.15f, 0.15f, 1f), "Red"),
-            (new Color(0.94f, 0.88f, 0.10f, 1f), "Yellow"),
-            (new Color(0.20f, 0.80f, 0.25f, 1f), "Green"),
-            (new Color(0.20f, 0.60f, 1.00f, 1f), "Blue"),
-            (new Color(1.00f, 1.00f, 1.00f, 1f), "White"),
+            (new Color(0.95f, 0.50f, 0.15f, 1f), "wasteland-map-color-orange"),
+            (new Color(0.87f, 0.15f, 0.15f, 1f), "wasteland-map-color-red"),
+            (new Color(0.94f, 0.88f, 0.10f, 1f), "wasteland-map-color-yellow"),
+            (new Color(0.20f, 0.80f, 0.25f, 1f), "wasteland-map-color-green"),
+            (new Color(0.20f, 0.60f, 1.00f, 1f), "wasteland-map-color-blue"),
+            (new Color(1.00f, 1.00f, 1.00f, 1f), "wasteland-map-color-white"),
         };
-        ColorRow.AddChild(new Label { Text = "Color: " });
-        foreach (var (swatch, name) in swatches)
+        ColorRow.AddChild(new Label { Text = Loc.GetString("wasteland-map-color-label") });
+        foreach (var (swatch, locKey) in swatches)
+        // Sirius-Edit-End
         {
             var captured = swatch;
-            var btn = new Button { Text = "\u25a0", ToolTip = name };
+            var btn = new Button { Text = "\u25a0", ToolTip = Loc.GetString(locKey) }; // Sirius-Edit
             btn.ModulateSelfOverride = swatch;
             btn.OnPressed += _ => _mapViewer.SetAnnotationColor(captured);
             ColorRow.AddChild(btn);
         }
 
         // Stroke-width presets
-        ColorRow.AddChild(new Label { Text = "  Width: " });
-        foreach (var (pixels, label) in new (float, string)[] { (2f, "Thin"), (4f, "Med"), (8f, "Thick"), (12f, "Max") })
+        // Sirius-Edit-Start
+        ColorRow.AddChild(new Label { Text = Loc.GetString("wasteland-map-width-label") });
+        foreach (var (pixels, locKey) in new (float, string)[]
+                 {
+                     (2f, "wasteland-map-width-thin"),
+                     (4f, "wasteland-map-width-med"),
+                     (8f, "wasteland-map-width-thick"),
+                     (12f, "wasteland-map-width-max"),
+                 })
+        // Sirius-Edit-End
         {
             var pw = pixels;
-            var wb = new Button { Text = label };
+            var wb = new Button { Text = Loc.GetString(locKey) }; // Sirius-Edit
             wb.OnPressed += _ => _mapViewer.SetAnnotationStrokeWidth(pw);
             ColorRow.AddChild(wb);
         }
@@ -190,7 +200,7 @@ public sealed partial class WastelandMapWindow : FancyWindow
             return;
 
         var names = string.Join(", ", state.Viewers.Select(FormattedMessage.EscapeText));
-        SetMarkup(OverwatchViewersLabel, $"[color={TermDimGreen}]Viewing: {names}[/color]");
+        SetMarkup(OverwatchViewersLabel, $"[color={TermDimGreen}]{Loc.GetString("wasteland-map-overwatch-viewing", ("names", names))}[/color]"); // Sirius-Edit
     }
 
     public void UpdateCommunications(WastelandMapCommunicationsState? state)
@@ -205,9 +215,12 @@ public sealed partial class WastelandMapWindow : FancyWindow
                 SwitchToMap();
             return;
         }
-
-        CommunicationsHeaderLabel.Text = "COMMUNICATIONS";
-        CommunicationsChannelLabel.Text = $"{state.FactionChannelName} / {state.WastelandChannelName} LINK";
+        // Sirius-Edit-Start
+        CommunicationsHeaderLabel.Text = Loc.GetString("wasteland-map-communications-header");
+        CommunicationsChannelLabel.Text = Loc.GetString("wasteland-map-communications-link",
+            ("faction", state.FactionChannelName),
+            ("wasteland", state.WastelandChannelName));
+        // Sirius-Edit-End
         RefreshCommunicationsView();
     }
 
@@ -267,26 +280,34 @@ public sealed partial class WastelandMapWindow : FancyWindow
         OverwatchStopWatchingButton.Disabled = _overwatchWatch?.WatchedNumber == null;
         SetMarkup(OverwatchRosterSummaryLabel,
             _overwatchState.Personnel.Count == 0
-                ? $"[color={TermDimGreen}]No linked personnel detected.[/color]"
-                : $"[color={TermGreen}]{visibleEntries.Count} of {_overwatchState.Personnel.Count} linked personnel visible.[/color]");
-
+                // Sirius-Edit-Start
+                ? $"[color={TermDimGreen}]{Loc.GetString("wasteland-map-overwatch-no-linked")}[/color]"
+                : $"[color={TermGreen}]{Loc.GetString("wasteland-map-overwatch-visible-count", ("visible", visibleEntries.Count), ("total", _overwatchState.Personnel.Count))}[/color]");
+                // Sirius-Edit-End
         var hasCurrent = _overwatchWatch?.WatchedNumber != null &&
                          _overwatchState.Personnel.Any(entry => entry.Number == _overwatchWatch.WatchedNumber.Value);
-
+        // Sirius-Start
+        var soundLabel = Loc.GetString("wasteland-map-overwatch-sound");
+        var cameraLabel = Loc.GetString("wasteland-map-overwatch-camera");
+        var live = Loc.GetString("wasteland-map-overwatch-live");
+        var lost = Loc.GetString("wasteland-map-overwatch-lost");
+        var idle = Loc.GetString("wasteland-map-overwatch-idle");
+        var lastKnown = Loc.GetString("wasteland-map-overwatch-last-known");
+        // Sirius-End
         if (hasCurrent)
         {
             SetMarkup(OverwatchStatusLabel,
-                $"[color={TermGreen}]SOUND[/color] live   [color={TermGreen}]CAMERA[/color] live");
+                $"[color={TermGreen}]{soundLabel}[/color] {live}   [color={TermGreen}]{cameraLabel}[/color] {live}"); // Sirius-Edit
         }
         else if (_overwatchWatch?.WatchedNumber != null && HasLastKnownOverwatchPosition())
         {
             SetMarkup(OverwatchStatusLabel,
-                $"[color={TermGreen}]SOUND[/color] lost   [color={TermGreen}]CAMERA[/color] lost   [color={TermDimGreen}]Last known:[/color] {FormattedMessage.EscapeText(GetLastKnownOverwatchText())}");
+                $"[color={TermGreen}]{soundLabel}[/color] {lost}   [color={TermGreen}]{cameraLabel}[/color] {lost}   [color={TermDimGreen}]{lastKnown}[/color] {FormattedMessage.EscapeText(GetLastKnownOverwatchText())}"); // Sirius-Edit
         }
         else
         {
             SetMarkup(OverwatchStatusLabel,
-                $"[color={TermGreen}]SOUND[/color] idle   [color={TermGreen}]CAMERA[/color] idle");
+                $"[color={TermGreen}]{soundLabel}[/color] {idle}   [color={TermGreen}]{cameraLabel}[/color] {idle}"); // Sirius-Edit
         }
 
         OverwatchPersonnelList.RemoveAllChildren();
@@ -362,15 +383,23 @@ public sealed partial class WastelandMapWindow : FancyWindow
             Margin = new Thickness(6, 4, 6, 4),
         };
         row.AddChild(contents);
-
+        // Sirius-Start
+        var displayName = string.IsNullOrWhiteSpace(entry.Name)
+            ? Loc.GetString("wasteland-map-overwatch-unknown")
+            : entry.Name!;
+        // Sirius-End
         var title = new RichTextLabel { HorizontalExpand = true };
         SetMarkup(title,
-            $"[color={TermGreen}][bold]> {FormattedMessage.EscapeText(entry.Name ?? "UNKNOWN")}[/bold][/color] [color={TermDimGreen}]#{entry.Number:D4}[/color]");
+            $"[color={TermGreen}][bold]> {FormattedMessage.EscapeText(displayName)}[/bold][/color] [color={TermDimGreen}]#{entry.Number:D4}[/color]"); // Sirius-Edit
         contents.AddChild(title);
 
         var detail = new RichTextLabel { HorizontalExpand = true };
-        SetMarkup(detail,
-            $"[color={TermDimGreen}]{FormattedMessage.EscapeText(string.IsNullOrWhiteSpace(entry.JobTitle) ? "Unknown role" : entry.JobTitle!)}[/color]");
+        // Sirius-Edit-Start
+        var roleText = string.IsNullOrWhiteSpace(entry.JobTitle)
+            ? Loc.GetString("wasteland-map-overwatch-unknown-role")
+            : entry.JobTitle!;
+        SetMarkup(detail, $"[color={TermDimGreen}]{FormattedMessage.EscapeText(roleText)}[/color]");
+        // Sirius-Edit-End
         contents.AddChild(detail);
 
         var bottom = new BoxContainer
@@ -422,9 +451,10 @@ public sealed partial class WastelandMapWindow : FancyWindow
         CommunicationsNoPersonnelLabel.Visible = visibleList.Count == 0;
         SetMarkup(CommunicationsSummaryLabel,
             _communicationsState.CanManage
-                ? $"[color={TermGreen}]{visibleList.Count} of {_communicationsState.Personnel.Length} online personnel visible.[/color]"
-                : $"[color={TermDimGreen}]Leadership authorization required.[/color]");
-
+                // Sirius-Edit-Start
+                ? $"[color={TermGreen}]{Loc.GetString("wasteland-map-communications-visible-count", ("visible", visibleList.Count), ("total", _communicationsState.Personnel.Length))}[/color]"
+                : $"[color={TermDimGreen}]{Loc.GetString("wasteland-map-communications-leadership-required")}[/color]");
+                // Sirius-Edit-End
         CommunicationsPersonnelList.RemoveAllChildren();
         foreach (var entry in visibleList.OrderBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase))
             CommunicationsPersonnelList.AddChild(MakeCommunicationsRow(entry));
@@ -467,12 +497,20 @@ public sealed partial class WastelandMapWindow : FancyWindow
         var title = new RichTextLabel { HorizontalExpand = true };
         SetMarkup(title, $"[color={TermGreen}][bold]> {FormattedMessage.EscapeText(entry.Name)}[/bold][/color]");
         labels.AddChild(title);
-
+        // Sirius-Start
+        var roleText = string.IsNullOrWhiteSpace(entry.JobTitle)
+            ? Loc.GetString("wasteland-map-overwatch-unknown-role")
+            : entry.JobTitle!;
+        var factionLabel = Loc.GetString("wasteland-map-communications-faction");
+        var wastelandLabel = Loc.GetString("wasteland-map-communications-wasteland");
+        // Sirius-End
         var detail = new RichTextLabel { HorizontalExpand = true };
         SetMarkup(detail,
-            $"[color={TermDimGreen}]{FormattedMessage.EscapeText(string.IsNullOrWhiteSpace(entry.JobTitle) ? "Unknown role" : entry.JobTitle!)}[/color]   " +
-            $"[color={TermDimGreen}]Faction: {GetCommunicationsStatus(entry.HasFactionHeadset, factionRevoked)}[/color]   " +
-            $"[color={TermDimGreen}]Wasteland: {GetCommunicationsStatus(entry.HasWastelandHeadset, wastelandRevoked)}[/color]");
+        // Sirius-Edit-Start
+            $"[color={TermDimGreen}]{FormattedMessage.EscapeText(roleText)}[/color]   " +
+            $"[color={TermDimGreen}]{factionLabel}: {GetCommunicationsStatus(entry.HasFactionHeadset, factionRevoked)}[/color]   " +
+            $"[color={TermDimGreen}]{wastelandLabel}: {GetCommunicationsStatus(entry.HasWastelandHeadset, wastelandRevoked)}[/color]");
+        // Sirius-Edit-End
         labels.AddChild(detail);
 
         var actions = new BoxContainer
@@ -488,13 +526,13 @@ public sealed partial class WastelandMapWindow : FancyWindow
             WastelandMapCommunicationsChannelKind.Faction,
             factionRevoked,
             entry.HasFactionHeadset,
-            "Faction"));
+            factionLabel)); // Sirius-Edit
         actions.AddChild(MakeCommunicationsActionButton(
             entry,
             WastelandMapCommunicationsChannelKind.Wasteland,
             wastelandRevoked,
             entry.HasWastelandHeadset,
-            "Wasteland"));
+            wastelandLabel)); // Sirius-Edit
 
         return row;
     }
@@ -508,7 +546,11 @@ public sealed partial class WastelandMapWindow : FancyWindow
     {
         var action = new Button
         {
-            Text = revoked ? $"Restore {label}" : $"Disable {label}",
+            // Sirius-Edit-Start
+            Text = revoked
+                ? Loc.GetString("wasteland-map-communications-restore", ("label", label))
+                : Loc.GetString("wasteland-map-communications-disable", ("label", label)),
+            // Sirius-Edit-End
             Disabled = _communicationsState?.CanManage != true || !hasHeadset,
             MinWidth = 126,
         };
@@ -519,9 +561,12 @@ public sealed partial class WastelandMapWindow : FancyWindow
     private static string GetCommunicationsStatus(bool hasHeadset, bool revoked)
     {
         if (revoked)
-            return "DISABLED";
-
-        return hasHeadset ? "ACTIVE" : "NO LINK";
+            return Loc.GetString("wasteland-map-communications-status-disabled"); // Sirius-Edit
+        // Sirius-Edit-Start
+        return hasHeadset
+            ? Loc.GetString("wasteland-map-communications-status-active")
+            : Loc.GetString("wasteland-map-communications-status-no-link");
+        // Sirius-Edit-End
     }
 
     private void UpdateOverwatchCamera(IEye? eye)
@@ -534,15 +579,19 @@ public sealed partial class WastelandMapWindow : FancyWindow
         var hasCurrent = TryGetCurrentOverwatchEntry(out _);
         var hasLastKnown = _overwatchWatch?.WatchedNumber != null && HasLastKnownOverwatchPosition();
         OverwatchCameraFallbackLabel.Text = hasCurrent
-            ? "CAMERA FEED UNAVAILABLE"
+            ? Loc.GetString("wasteland-map-camera-unavailable") // Sirius-Edit
             : hasLastKnown
-                ? $"FEED LOST\nLAST KNOWN {GetLastKnownOverwatchText()}"
-                : "NO ACTIVE CAMERA FEED";
+                // Sirius-Edit-Start
+                ? Loc.GetString("wasteland-map-camera-feed-lost", ("pos", GetLastKnownOverwatchText()))
+                : Loc.GetString("wasteland-map-camera-no-feed");
+                // Sirius-Edit-End
         OverwatchSignalLabel.Text = hasCurrent
-            ? "SECURE LINK ACTIVE"
+            ? Loc.GetString("wasteland-map-signal-active") // Sirius-Edit
             : hasLastKnown
-                ? "LAST KNOWN LOCK"
-                : "SECURE LINK STANDBY";
+                // Sirius-Edit-Start
+                ? Loc.GetString("wasteland-map-signal-lock")
+                : Loc.GetString("wasteland-map-signal-standby");
+                // Sirius-Edit-End
         OverwatchSignalLabel.FontColorOverride = Color.FromHex(hasCurrent || hasLastKnown ? TermGreen : TermDimGreen);
         SyncOverwatchFeedEye();
     }
@@ -592,7 +641,7 @@ public sealed partial class WastelandMapWindow : FancyWindow
             _overwatchWatch.LastKnownY == null ||
             string.IsNullOrWhiteSpace(_overwatchWatch.LastKnownTimestamp))
         {
-            return "UNAVAILABLE";
+            return Loc.GetString("wasteland-map-last-known-unavailable"); // Sirius-Edit
         }
 
         return $"{_overwatchWatch.LastKnownX.Value:0.0}, {_overwatchWatch.LastKnownY.Value:0.0} @ {_overwatchWatch.LastKnownTimestamp}";
@@ -617,11 +666,13 @@ public sealed partial class WastelandMapWindow : FancyWindow
     {
         return state switch
         {
-            MobState.Alive => "STABLE",
-            MobState.Critical => "CRITICAL",
-            MobState.SoftCritical => "DOWN",
-            MobState.Dead => "DECEASED",
-            _ => "STANDBY",
+            // Sirius-Edit-Start
+            MobState.Alive => Loc.GetString("wasteland-map-state-stable"),
+            MobState.Critical => Loc.GetString("wasteland-map-state-critical"),
+            MobState.SoftCritical => Loc.GetString("wasteland-map-state-down"),
+            MobState.Dead => Loc.GetString("wasteland-map-state-deceased"),
+            _ => Loc.GetString("wasteland-map-state-standby"),
+            // Sirius-Edit-End
         };
     }
 

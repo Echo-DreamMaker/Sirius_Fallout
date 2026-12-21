@@ -121,12 +121,9 @@ namespace Content.Client.Options.UI.Tabs
             ScreenShakeIntensitySlider.OnValueChanged += OnScreenShakeIntensitySliderChanged;
             // ToggleWalk.OnToggled += OnCheckBoxToggled;
             StaticStorageUI.OnToggled += OnCheckBoxToggled;
-            ModernProgressBar.OnToggled += OnCheckBoxToggled;
             DisableFiltersCheckBox.OnToggled += OnCheckBoxToggled;
             CensorNudityCheckBox.OnToggled += OnCheckBoxToggled;
             // Sirius-Start
-            FalloutProgressBarCheckBox.OnToggled += OnCheckBoxToggled;
-            FalloutProgressBarCheckBox.Pressed = _cfg.GetCVar(CCVars.FalloutProgressBar);
             HideAggroIconCheckBox.OnToggled += OnCheckBoxToggled;
             HideAggroIconCheckBox.Pressed = _cfg.GetCVar(CCVars.HideAggroIcon);
             // Sirius-End
@@ -152,7 +149,6 @@ namespace Content.Client.Options.UI.Tabs
             ScreenShakeIntensitySlider.Value = _cfg.GetCVar(CCVars.ScreenShakeIntensity) * 100f;
             // ToggleWalk.Pressed = _cfg.GetCVar(CCVars.ToggleWalk);
             StaticStorageUI.Pressed = _cfg.GetCVar(CCVars.StaticStorageUI);
-            ModernProgressBar.Pressed = _cfg.GetCVar(CCVars.ModernProgressBar);
             DisableFiltersCheckBox.Pressed = _cfg.GetCVar(CCVars.NoVisionFilters);
             CensorNudityCheckBox.Pressed = _cfg.GetCVar(CCVars.AccessibilityClientCensorNudity);
 
@@ -215,12 +211,10 @@ namespace Content.Client.Options.UI.Tabs
             _cfg.SetCVar(CCVars.ScreenShakeIntensity, ScreenShakeIntensitySlider.Value / 100f);
             // _cfg.SetCVar(CCVars.ToggleWalk, ToggleWalk.Pressed);
             _cfg.SetCVar(CCVars.StaticStorageUI, StaticStorageUI.Pressed);
-            _cfg.SetCVar(CCVars.ModernProgressBar, ModernProgressBar.Pressed);
             _cfg.SetCVar(CCVars.NoVisionFilters, DisableFiltersCheckBox.Pressed);
             _cfg.SetCVar(CCVars.AccessibilityClientCensorNudity, CensorNudityCheckBox.Pressed);
             _cfg.SetCVar(CCVars.ChatStackLastLines, ChatStackOption.SelectedId);
             // Sirius-Start
-            _cfg.SetCVar(CCVars.FalloutProgressBar, FalloutProgressBarCheckBox.Pressed);
             _cfg.SetCVar(CCVars.HideAggroIcon, HideAggroIconCheckBox.Pressed);
             IoCManager.Resolve<IEntitySystemManager>()
                 .GetEntitySystem<HideAggroIconClientSystem>()
@@ -271,12 +265,10 @@ namespace Content.Client.Options.UI.Tabs
             var isScreenShakeIntensitySame = Math.Abs(ScreenShakeIntensitySlider.Value / 100f - _cfg.GetCVar(CCVars.ScreenShakeIntensity)) < 0.01f;
             // var isToggleWalkSame = ToggleWalk.Pressed == _cfg.GetCVar(CCVars.ToggleWalk);
             var isStaticStorageUISame = StaticStorageUI.Pressed == _cfg.GetCVar(CCVars.StaticStorageUI);
-            var isModernProgressBarSame = ModernProgressBar.Pressed == _cfg.GetCVar(CCVars.ModernProgressBar);
             var isNoVisionFiltersSame = DisableFiltersCheckBox.Pressed == _cfg.GetCVar(CCVars.NoVisionFilters);
             var isCensorNuditySame = CensorNudityCheckBox.Pressed == _cfg.GetCVar(CCVars.AccessibilityClientCensorNudity);
             var isChatStackTheSame = ChatStackOption.SelectedId == _cfg.GetCVar(CCVars.ChatStackLastLines);
             // Sirius-Start
-            var isFalloutProgressBarSame = FalloutProgressBarCheckBox.Pressed == _cfg.GetCVar(CCVars.FalloutProgressBar);
             var isHideAggroIconSame = HideAggroIconCheckBox.Pressed == _cfg.GetCVar(CCVars.HideAggroIcon);
             // Sirius-End
 
@@ -301,12 +293,10 @@ namespace Content.Client.Options.UI.Tabs
                                    isScreenShakeIntensitySame &&
                                    // isToggleWalkSame &&
                                    isStaticStorageUISame &&
-                                   isModernProgressBarSame &&
                                    isNoVisionFiltersSame &&
                                    isCensorNuditySame &&
                                    isChatStackTheSame &&
                                    // Sirius-Start
-                                   isFalloutProgressBarSame &&
                                    isHideAggroIconSame;
                                    // Sirius-End
         }

@@ -2,48 +2,45 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:viewport="clr-namespace:Content.Client.Viewport"
-                      Title="Map"
+                      Title="{Loc 'wasteland-map-window-title'}"
                       Resizable="True"
-                      SetSize="700 600"
-                      MinSize="400 350">
+                      SetSize="900 600"
+                      MinSize="700 350">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
         <!-- Map title header -->
         <controls:StripeBack>
             <PanelContainer>
-                <Label Name="MapTitle" Text="Map" StyleClasses="LabelBig" Align="Center"/>
+                <Label Name="MapTitle" Text="{Loc 'wasteland-map-title'}" StyleClasses="LabelBig" Align="Center"/>
             </PanelContainer>
         </controls:StripeBack>
 
         <BoxContainer Name="ModeBar" Orientation="Horizontal" SeparationOverride="4" Margin="10 4 10 4" Visible="False">
-            <Button Name="MapTabButton" Text="Map" MinWidth="80"/>
-            <Button Name="OverwatchTabButton" Text="Overwatch" MinWidth="110"/>
-            <Button Name="CommunicationsTabButton" Text="Communications" MinWidth="150" Visible="False"/>
+            <Button Name="MapTabButton" Text="{Loc 'wasteland-map-tab-map'}" MinWidth="80"/>
+            <Button Name="OverwatchTabButton" Text="{Loc 'wasteland-map-tab-overwatch'}" MinWidth="110"/>
+            <Button Name="CommunicationsTabButton" Text="{Loc 'wasteland-map-tab-communications'}" MinWidth="150" Visible="False"/>
         </BoxContainer>
 
         <BoxContainer Name="MapPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-            <!-- Map image area - MapViewerControl added in code-behind -->
             <PanelContainer Name="MapContainer" HorizontalExpand="True" VerticalExpand="True"
                             StyleClasses="AngleRect"/>
 
-            <!-- Footer -->
             <BoxContainer Name="FooterContainer" Orientation="Vertical">
                 <PanelContainer StyleClasses="LowDivider"/>
                 <BoxContainer Name="ToolbarContainer" Orientation="Vertical" Margin="10 4 10 0" VerticalAlignment="Bottom">
                     <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
-                        <Button Name="PanModeButton" Text="Pan"/>
-                        <Button Name="MarkerModeButton" Text="Marker" Margin="6 0 0 0"/>
-                        <Button Name="BoxModeButton" Text="Box" Margin="6 0 0 0"/>
-                        <Button Name="DrawModeButton" Text="Draw" Margin="6 0 0 0"/>
-                        <Button Name="EraseButton" Text="Erase" Margin="6 0 0 0"/>
-                        <Button Name="ClearMapButton" Text="Clear Map" Margin="6 0 0 0"/>
+                        <Button Name="PanModeButton" Text="{Loc 'wasteland-map-button-pan'}"/>
+                        <Button Name="MarkerModeButton" Text="{Loc 'wasteland-map-button-marker'}" Margin="6 0 0 0"/>
+                        <Button Name="BoxModeButton" Text="{Loc 'wasteland-map-button-box'}" Margin="6 0 0 0"/>
+                        <Button Name="DrawModeButton" Text="{Loc 'wasteland-map-button-draw'}" Margin="6 0 0 0"/>
+                        <Button Name="EraseButton" Text="{Loc 'wasteland-map-button-erase'}" Margin="6 0 0 0"/>
+                        <Button Name="ClearMapButton" Text="{Loc 'wasteland-map-button-clear-map'}" Margin="6 0 0 0"/>
                         <LineEdit Name="AnnotationText" HorizontalExpand="True" Margin="8 0 0 0"
-                                  PlaceHolder="Annotation text"/>
+                                  PlaceHolder="{Loc 'wasteland-map-annotation-placeholder'}"/>
                     </BoxContainer>
-                    <!-- Color swatches: populated in code-behind -->
                     <BoxContainer Name="ColorRow" Orientation="Horizontal" Margin="0 0 0 2" VerticalAlignment="Center"/>
                 </BoxContainer>
                 <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                    <Label Name="FooterText" Text="Scroll to zoom | Click and drag to pan | Right click an annotation to delete it"
+                    <Label Name="FooterText" Text="{Loc 'wasteland-map-footer'}"
                            StyleClasses="WindowFooterText"
                            HorizontalAlignment="Left" HorizontalExpand="True" Margin="0 0 5 0"/>
                 </BoxContainer>
@@ -52,16 +49,16 @@
 
         <BoxContainer Name="OverwatchPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="4" Visible="False" Margin="10 4 10 8">
             <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
-                <Label Name="OverwatchHeaderLabel" Text="PERSONNEL MONITOR" StyleClasses="monospace" HorizontalExpand="True" />
-                <Label Name="OverwatchSignalLabel" Text="UPLINK READY" StyleClasses="monospace" HorizontalAlignment="Right" />
+                <Label Name="OverwatchHeaderLabel" Text="{Loc 'wasteland-map-overwatch-header'}" StyleClasses="monospace" HorizontalExpand="True" />
+                <Label Name="OverwatchSignalLabel" Text="{Loc 'wasteland-map-overwatch-signal'}" StyleClasses="monospace" HorizontalAlignment="Right" />
             </BoxContainer>
             <PanelContainer Name="SepOverwatch" MinHeight="1" HorizontalExpand="True" />
             <RichTextLabel Name="OverwatchViewersLabel" StyleClasses="monospace" HorizontalExpand="True" Visible="False" />
             <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="8">
                 <BoxContainer Orientation="Vertical" MinWidth="300" MaxWidth="380" SeparationOverride="4">
                     <RichTextLabel Name="OverwatchRosterSummaryLabel" StyleClasses="monospace" HorizontalExpand="True" />
-                    <LineEdit Name="OverwatchSearchBar" PlaceHolder="Search linked personnel..." HorizontalExpand="True" />
-                    <Label Name="OverwatchNoPersonnelLabel" Text="No eligible personnel found." StyleClasses="monospace" />
+                    <LineEdit Name="OverwatchSearchBar" PlaceHolder="{Loc 'wasteland-map-overwatch-search'}" HorizontalExpand="True" />
+                    <Label Name="OverwatchNoPersonnelLabel" Text="{Loc 'wasteland-map-overwatch-no-personnel'}" StyleClasses="monospace" />
                     <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
                         <BoxContainer Name="OverwatchPersonnelList" Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" />
                     </ScrollContainer>
@@ -70,11 +67,11 @@
                 <PanelContainer MinWidth="1" VerticalExpand="True" />
 
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6">
-                    <Button Name="OverwatchStopWatchingButton" Text="Stop Watch" HorizontalAlignment="Left" MinWidth="120" />
+                    <Button Name="OverwatchStopWatchingButton" Text="{Loc 'wasteland-map-overwatch-stop-watch'}" HorizontalAlignment="Left" MinWidth="120" />
                     <LayoutContainer Name="OverwatchCameraViewBox" MinSize="320 220" HorizontalExpand="True" VerticalExpand="True">
                         <viewport:ScalingViewport Name="OverwatchCameraView" VerticalExpand="True" HorizontalExpand="True" MouseFilter="Ignore" />
                         <PanelContainer Name="OverwatchCameraFallback" VerticalExpand="True" HorizontalExpand="True">
-                            <Label Name="OverwatchCameraFallbackLabel" Text="NO ACTIVE CAMERA FEED" StyleClasses="monospace" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Label Name="OverwatchCameraFallbackLabel" Text="{Loc 'wasteland-map-overwatch-no-camera'}" StyleClasses="monospace" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </PanelContainer>
                     </LayoutContainer>
                     <RichTextLabel Name="OverwatchStatusLabel" StyleClasses="monospace" HorizontalExpand="True" />
@@ -84,13 +81,13 @@
 
         <BoxContainer Name="CommunicationsPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="6" Visible="False" Margin="10 4 10 8">
             <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
-                <Label Name="CommunicationsHeaderLabel" Text="COMMUNICATIONS" StyleClasses="monospace" HorizontalExpand="True" />
-                <Label Name="CommunicationsChannelLabel" Text="CHANNEL READY" StyleClasses="monospace" HorizontalAlignment="Right" />
+                <Label Name="CommunicationsHeaderLabel" Text="{Loc 'wasteland-map-communications-header'}" StyleClasses="monospace" HorizontalExpand="True" />
+                <Label Name="CommunicationsChannelLabel" Text="{Loc 'wasteland-map-communications-channel'}" StyleClasses="monospace" HorizontalAlignment="Right" />
             </BoxContainer>
             <PanelContainer MinHeight="1" HorizontalExpand="True" />
             <RichTextLabel Name="CommunicationsSummaryLabel" StyleClasses="monospace" HorizontalExpand="True" />
-            <LineEdit Name="CommunicationsSearchBar" PlaceHolder="Search online faction personnel..." HorizontalExpand="True" />
-            <Label Name="CommunicationsNoPersonnelLabel" Text="No online faction personnel found." StyleClasses="monospace" />
+            <LineEdit Name="CommunicationsSearchBar" PlaceHolder="{Loc 'wasteland-map-communications-search'}" HorizontalExpand="True" />
+            <Label Name="CommunicationsNoPersonnelLabel" Text="{Loc 'wasteland-map-communications-no-personnel'}" StyleClasses="monospace" />
             <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
                 <BoxContainer Name="CommunicationsPersonnelList" Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" />
             </ScrollContainer>

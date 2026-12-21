@@ -4,3 +4,31 @@
     sprite: /Textures/Effects/ssd.rsi
     state: default0
   locationPreference: Left
+
+- type: ssdIcon
+  id: SSDIconZ
+  icon:
+    sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
+    state: SSD_Z
+  locationPreference: Left
+
+- type: ssdIcon
+  id: SSDIconPower
+  icon:
+    sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
+    state: SSD_power
+  locationPreference: Left
+
+- type: ssdIcon
+  id: SSDIconCable
+  icon:
+    sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
+    state: SS_cable
+  locationPreference: Left
+
+- type: ssdIcon
+  id: SSDIconReboot
+  icon:
+    sprite: /Textures/_Sirius/Interface/Misc/ssd_icons.rsi
+    state: SSD_reboot
+  locationPreference: Left

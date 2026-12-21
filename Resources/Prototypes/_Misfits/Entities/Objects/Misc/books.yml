@@ -421,19 +421,19 @@
   components:
   - type: PaperRandomStory
     storySegments:
-    - "This is a "
+    - "Это "
     - falloutbook_genre
-    - " about a "
+    - ". В центре сюжета — "
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
-    - " and "
+    - " и "
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
-    - ". Due to "
+    - ". Событие: "
     - falloutbook_prewarevent
-    - ", they "
+    - ". Они "
     - falloutbook_action_trait
     - " "
     - falloutbook_action
@@ -443,7 +443,7 @@
     - falloutbook_prewarlocation
     - ". \n\n"
     - falloutbook_element
-    - " is "
+    - " — "
     - falloutbook_element_trait
     - "."
     storySeparator: ""
@@ -455,17 +455,17 @@
   components:
   - type: PaperRandomStory
     storySegments:
-    - "This is a "
+    - "Это "
     - falloutbook_genre
-    - " about a "
+    - ". В центре сюжета — "
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
-    - " and "
+    - " и "
     - falloutbook_character_prewartrait
     - " "
     - falloutbook_characterprewar
-    - ". Due to "
+    - ". Событие: "
     - falloutbook_eventdamaged
     - "."
     storySeparator: ""
@@ -477,19 +477,19 @@
   components:
   - type: PaperRandomStory
     storySegments:
-    - "This is a "
+    - "Это "
     - falloutbook_genre
-    - " about a "
+    - ". В центре сюжета — "
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
-    - " and "
+    - " и "
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
-    - ". Due to "
+    - ". Событие: "
     - falloutbook_postwarevent
-    - ", they "
+    - ". Они "
     - falloutbook_action_trait
     - " "
     - falloutbook_action
@@ -499,7 +499,7 @@
     - falloutbook_postwarlocation
     - ". \n\n"
     - falloutbook_element
-    - " is "
+    - " — "
     - falloutbook_element_trait
     - "."
     storySeparator: ""
@@ -511,17 +511,17 @@
   components:
   - type: PaperRandomStory
     storySegments:
-    - "This is a "
+    - "Это "
     - falloutbook_genre
-    - " about a "
+    - ". В центре сюжета — "
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
-    - " and "
+    - " и "
     - falloutbook_character_postwartrait
     - " "
     - falloutbook_characterpostwar
-    - ". Due to "
+    - ". Событие: "
     - falloutbook_eventdamaged
     - "."
     storySeparator: ""

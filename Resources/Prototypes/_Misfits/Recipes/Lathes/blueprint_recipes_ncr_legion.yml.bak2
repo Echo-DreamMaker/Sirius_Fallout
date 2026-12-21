@@ -2035,29 +2035,6 @@
 
     N14Iron: 20
 
-
-- type: latheRecipe
-  id: N14BPLegionArmorDeanPrimeArmor
-  result: N14ClothingOuterDeanLegionnairePrimeArmor
-  category: N14BlueprintLegionArmorT4
-  completetime: 20
-  requiresBlueprint: true
-  availableFaction:
-  - CaesarLegion
-  materials:
-    Steel: 105
-
-    Leather: 35
-
-    Cloth: 27
-
-    Thread: 20
-
-    N14Iron: 20
-
-    N14Gold: 5
-
-
 - type: latheRecipe
   id: N14BPLegionArmorHeavyCenturionArmor
   result: N14ClothingOuterHeavyCenturionArmor

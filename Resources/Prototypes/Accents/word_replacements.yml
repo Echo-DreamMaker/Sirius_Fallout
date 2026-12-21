@@ -429,7 +429,7 @@
     chatsan-word-46: chatsan-replacement-46
     chatsan-word-47: chatsan-replacement-47
     chatsan-word-48: chatsan-replacement-48
-    chatsan-word-49: chatsan-replacement-49
+   # chatsan-word-49: chatsan-replacement-49
     chatsan-word-50: chatsan-replacement-50
     chatsan-word-51: chatsan-replacement-51
     chatsan-word-52: chatsan-replacement-52
@@ -500,14 +500,17 @@
 #    chatsan-word-115: chatsan-replacement-115
 #    chatsan-word-116: chatsan-replacement-116
     chatsan-word-117: chatsan-replacement-117
-#    chatsan-word-118: chatsan-replacement-118
-#    chatsan-word-119: chatsan-replacement-119
-#    chatsan-word-120: chatsan-replacement-120
-#    chatsan-word-121: chatsan-replacement-121
-#    chatsan-word-122: chatsan-replacement-122
-#    chatsan-word-123: chatsan-replacement-123
-#    chatsan-word-124: chatsan-replacement-124
-#    chatsan-word-125: chatsan-replacement-125
+    chatsan-word-118: chatsan-replacement-118
+    chatsan-word-119: chatsan-replacement-119
+    chatsan-word-120: chatsan-replacement-120
+    chatsan-word-121: chatsan-replacement-121
+    chatsan-word-122: chatsan-replacement-122
+    chatsan-word-123: chatsan-replacement-123
+    chatsan-word-124: chatsan-replacement-124
+    chatsan-word-125: chatsan-replacement-125
+    chatsan-word-126: chatsan-replacement-126
+    chatsan-word-127: chatsan-replacement-127
+    chatsan-word-128: chatsan-replacement-128
 
 - type: accent
   id: liar
