@@ -1,31 +1,30 @@
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    Title="Supporter Manager"
+    Title="{Loc 'supporter-manager-title'}"
     MinSize="520 500">
     <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
 
         <!-- Add / Edit Section -->
-        <Label Text="Add or Edit Supporter" StyleClasses="LabelHeadingBig" />
+        <Label Text="{Loc 'supporter-manager-add-edit-header'}" StyleClasses="LabelHeadingBig" />
 
         <GridContainer Columns="2" VSeparationOverride="6" HSeparationOverride="6">
-            <Label Text="Username:" VerticalAlignment="Center" />
-            <LineEdit Name="UsernameEdit" PlaceHolder="Player username" HorizontalExpand="True" />
+            <Label Text="{Loc 'supporter-manager-username-label'}" VerticalAlignment="Center" />
+            <LineEdit Name="UsernameEdit" PlaceHolder="{Loc 'supporter-manager-username-placeholder'}" HorizontalExpand="True" />
 
-            <Label Text="Title (prefix):" VerticalAlignment="Center" />
-            <LineEdit Name="TitleEdit" PlaceHolder="e.g. Supporter  (leave blank to clear)" HorizontalExpand="True" />
+            <Label Text="{Loc 'supporter-manager-title-label'}" VerticalAlignment="Center" />
+            <LineEdit Name="TitleEdit" PlaceHolder="{Loc 'supporter-manager-title-placeholder'}" HorizontalExpand="True" />
 
-            <Label Text="Name color:" VerticalAlignment="Center" />
-            <LineEdit Name="ColorEdit" PlaceHolder="Hex color e.g. #FFD700  (leave blank to clear)" HorizontalExpand="True" />
+            <Label Text="{Loc 'supporter-manager-color-label'}" VerticalAlignment="Center" />
+            <LineEdit Name="ColorEdit" PlaceHolder="{Loc 'supporter-manager-color-placeholder'}" HorizontalExpand="True" />
 
-            <!-- #Cythisiax Added - Patreon tier selector for supporter-exclusive loadouts -->
-            <Label Text="Patreon tier:" VerticalAlignment="Center" />
+            <Label Text="{Loc 'supporter-manager-tier-label'}" VerticalAlignment="Center" />
             <OptionButton Name="TierEdit" HorizontalExpand="True" />
         </GridContainer>
 
         <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-            <Button Name="AddButton" Text="Add / Update" HorizontalExpand="True" />
-            <Button Name="ClearFormButton" Text="Clear Form" />
+            <Button Name="AddButton" Text="{Loc 'supporter-manager-add-button'}" HorizontalExpand="True" />
+            <Button Name="ClearFormButton" Text="{Loc 'supporter-manager-clear-button'}" />
         </BoxContainer>
 
         <Label Name="StatusLabel" StyleClasses="LabelSubText" />
@@ -33,13 +32,13 @@
         <PanelContainer StyleClasses="LowDivider" Margin="0 4 0 4" />
 
         <!-- Supporter List -->
-        <Label Text="Current Supporters" StyleClasses="LabelHeadingBig" />
+        <Label Text="{Loc 'supporter-manager-list-header'}" StyleClasses="LabelHeadingBig" />
 
         <ScrollContainer VerticalExpand="True" MinSize="0 200">
             <BoxContainer Name="SupporterListContainer" Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True" />
         </ScrollContainer>
 
-        <Label Name="NoSupportersLabel" Text="No supporters configured." StyleClasses="LabelSubText"
+        <Label Name="NoSupportersLabel" Text="{Loc 'supporter-manager-no-supporters'}" StyleClasses="LabelSubText"
                HorizontalAlignment="Center" Visible="False" />
 
     </BoxContainer>

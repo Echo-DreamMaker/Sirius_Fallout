@@ -592,6 +592,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("character_name");
 
+                    b.Property<int>("CharacterSlot")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("character_slot");
+
                     b.Property<int>("Gold")
                         .HasColumnType("INTEGER")
                         .HasColumnName("gold");

@@ -2,18 +2,18 @@
 <controls:FancyWindow
         xmlns="https://spacestation14.io"
         xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    Title="Whitelist Viewer" MinSize="400 500">
+    Title="{Loc 'whitelist-view-window-title'}" MinSize="400 500">
     <BoxContainer Orientation="Vertical" Margin="4">
         <!-- Header row with count and refresh -->
         <BoxContainer Orientation="Horizontal" Margin="0 0 0 4" SeparationOverride="6">
-            <Label Name="CountLabel" Text="Whitelisted players: 0" HorizontalExpand="True" VerticalAlignment="Center" />
-            <Button Name="RefreshButton" Text="Refresh" MinWidth="80" />
+            <Label Name="CountLabel" Text="{Loc 'whitelist-view-count-zero'}" HorizontalExpand="True" VerticalAlignment="Center" />
+            <Button Name="RefreshButton" Text="{Loc 'whitelist-view-refresh'}" MinWidth="80" />
         </BoxContainer>
 
         <!-- Filter box -->
         <BoxContainer Orientation="Horizontal" Margin="0 0 0 4" SeparationOverride="6">
-            <Label Text="Filter:" VerticalAlignment="Center" />
-            <LineEdit Name="FilterBox" PlaceHolder="Filter by CKEY..." HorizontalExpand="True" />
+            <Label Text="{Loc 'whitelist-view-filter-label'}" VerticalAlignment="Center" />
+            <LineEdit Name="FilterBox" PlaceHolder="{Loc 'whitelist-view-filter-placeholder'}" HorizontalExpand="True" />
         </BoxContainer>
 
         <!-- Player list -->

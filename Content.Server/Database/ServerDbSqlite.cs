@@ -88,7 +88,69 @@ namespace Content.Server.Database
 
             return (await GetServerBanQueryAsync(db, address, userId, hwId, modernHWIds, includeUnbanned: false)).FirstOrDefault();
         }
+        // Sirius-Edit-Start
+        public override async Task<CharacterCurrency?> GetCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, CancellationToken cancel = default)
+        {
+            await using var db = await GetDbImpl(cancel);
 
+            return await db.SqliteDbContext.CharacterCurrency
+                .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterSlot == characterSlot, cancel);
+        }
+
+        public override async Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
+        {
+            await using var db = await GetDbImpl();
+
+            var existing = await db.SqliteDbContext.CharacterCurrency
+                .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterSlot == characterSlot);
+
+            if (existing == null)
+            {
+                var legacy = await db.SqliteDbContext.CharacterCurrency
+                // Sirius-Edit-Start
+                    .FirstOrDefaultAsync(c => c.PlayerId == playerId
+                        && c.CharacterName == characterName
+                        && c.CharacterSlot == -1);
+                // Sirius-Edit-End
+                if (legacy != null)
+                {
+                    legacy.CharacterSlot = characterSlot;
+                    legacy.Bottlecaps = bottlecaps;
+                    legacy.NcrDollars = ncrDollars;
+                    legacy.Silver = silver;
+                    legacy.Gold = gold;
+                    legacy.LegionDenarii = legionDenarii;
+                    legacy.PrewarMoney = prewarMoney;
+                }
+                else
+                {
+                    db.SqliteDbContext.CharacterCurrency.Add(new CharacterCurrency
+                    {
+                        PlayerId = playerId,
+                        CharacterName = characterName,
+                        CharacterSlot = characterSlot,
+                        Bottlecaps = bottlecaps,
+                        NcrDollars = ncrDollars,
+                        Silver = silver,
+                        Gold = gold,
+                        LegionDenarii = legionDenarii,
+                        PrewarMoney = prewarMoney,
+                    });
+                }
+            }
+            else
+            {
+                existing.Bottlecaps = bottlecaps;
+                existing.NcrDollars = ncrDollars;
+                existing.Silver = silver;
+                existing.Gold = gold;
+                existing.LegionDenarii = legionDenarii;
+                existing.PrewarMoney = prewarMoney;
+            }
+
+            await db.SqliteDbContext.SaveChangesAsync();
+        }
+        // Sirius-Edit-End
         public override async Task<List<ServerBanDef>> GetServerBansAsync(
             IPAddress? address,
             NetUserId? userId,
@@ -486,8 +548,10 @@ namespace Content.Server.Database
 
             var admins = await db.SqliteDbContext.Admin
                 .Include(a => a.Flags)
-                .GroupJoin(db.SqliteDbContext.Player, a => a.UserId, p => p.UserId, (a, grouping) => new {a, grouping})
-                .SelectMany(t => t.grouping.DefaultIfEmpty(), (t, p) => new {t.a, p!.LastSeenUserName})
+                // Sirius-Edit-Start
+                .GroupJoin(db.SqliteDbContext.Player, a => a.UserId, p => p.UserId, (a, grouping) => new { a, grouping })
+                .SelectMany(t => t.grouping.DefaultIfEmpty(), (t, p) => new { t.a, p!.LastSeenUserName })
+                // Sirius-Edit-End
                 .ToArrayAsync(cancel);
 
             var adminRanks = await db.DbContext.AdminRank.Include(a => a.Flags).ToArrayAsync(cancel);

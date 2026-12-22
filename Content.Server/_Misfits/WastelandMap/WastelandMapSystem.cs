@@ -47,7 +47,7 @@ namespace Content.Server._Misfits.WastelandMap;
 /// when the UI is opened. Box2 is not NetSerializable, so we unpack it into
 /// 4 floats inside the BUI state.
 /// </summary>
-public sealed class WastelandMapSystem : EntitySystem
+public sealed partial class WastelandMapSystem : EntitySystem // Sirius-Edit
 {
     private const string WastelandGlobalChannel = "WastelandGlobal";
 
@@ -90,28 +90,28 @@ public sealed class WastelandMapSystem : EntitySystem
     private static readonly HashSet<string> FollowersCommunicationsJobs =
     [
         "FollowerDoctor",
-            ];
+    ]; // Sirius-Edit
 
     private static readonly HashSet<string> VaultCommunicationsJobs =
     [
         "Overseer",
     ];
-
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!; // #Misfits Add - Tree map leadership lookup
-    [Dependency] private readonly SharedJobSystem _jobs = default!; // #Misfits Add - Tree map leadership lookup
-    [Dependency] private readonly GroupSystem _groupSystem = default!; // #Misfits Add - group member map blips
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly EncryptionKeySystem _encryptionKeys = default!;
+    // Sirius-Edit-Start
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private SharedMindSystem _mind = default!; // #Misfits Add - Tree map leadership lookup
+    [Dependency] private SharedJobSystem _jobs = default!; // #Misfits Add - Tree map leadership lookup
+    [Dependency] private GroupSystem _groupSystem = default!; // #Misfits Add - group member map blips
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private EncryptionKeySystem _encryptionKeys = default!;
     // #Misfits Add - Followers dead body tracking & death alerts
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private IChatManager _chatManager = default!;
     // #Misfits Add - Auto-detect map bounds and texture
-    [Dependency] private readonly SharedMapSystem _mapManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] private SharedMapSystem _mapManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    // Sirius-Edit-End
 
     private const int MaxSharedAnnotations = 128;
     private const int MaxStrokePoints = 512; // 256 UV points × 2 floats each
@@ -168,7 +168,7 @@ public sealed class WastelandMapSystem : EntitySystem
     //   2. If component has MapConfigId set, look up that WastelandMapConfig prototype.
     //   3. If we know the MapId's game map (from PostGameMapLoad), look up config by that ID.
     //   4. Fall back to computing world bounds from all grids on the given MapId.
-    private (ResPath TexturePath, Box2 Bounds) ResolveMapConfig(
+    public (ResPath TexturePath, Box2 Bounds) ResolveMapConfig( // Sirius-Edit
         WastelandMapComponent comp, MapId mapId)
     {
         // Priority 1: component has explicit values
@@ -200,44 +200,63 @@ public sealed class WastelandMapSystem : EntitySystem
         return (fallbackTex, fallbackBounds);
     }
 
+    // Sirius-Start
+    public void ApplyResolvedTitle(WastelandMapComponent comp, MapId mapId)
+    {
+        if (!string.IsNullOrWhiteSpace(comp.MapTitle) &&
+            comp.MapTitle != "Map" &&
+            !comp.AutoResolvedTitle)
+            return;
+
+        if (!_gameMapByMapId.TryGetValue(mapId, out var gameMapId))
+            return;
+
+        if (_prototypeManager.TryIndex<GameMapPrototype>(gameMapId, out var gameMap) &&
+            !string.IsNullOrWhiteSpace(gameMap.MapName))
+        {
+            comp.MapTitle = gameMap.MapName;
+            comp.AutoResolvedTitle = true;
+            Dirty(comp.Owner, comp);
+        }
+    }
+    // Sirius-End
     // #Misfits Add - Compute the combined world AABB of all grids on a MapId.
     private Box2 ComputeMapBounds(MapId mapId)
     {
-        var bounds = new Box2(float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
-        var any = false;
+        Box2? bounds = null; // Sirius-Edit
 
         foreach (var grid in _mapManager.GetAllGrids(mapId))
         {
             var gridBounds = grid.Comp.LocalAABB;
             if (gridBounds.IsEmpty())
-                continue;
-            any = true;
-            // #Misfits Fix - Map-grid combos may have empty LocalAABB but non-empty tile data.
-            // Compute from tiles in that case (same pattern as MapPainter).
-            if (gridBounds.IsEmpty() && grid.Comp.ChunkCount > 0)
+            // Sirius-Edit-Start
             {
+                // #Misfits Fix - Map-grid combos may have empty LocalAABB but non-empty tile data.
+                // Compute from tiles in that case (same pattern as MapPainter).
+                if (grid.Comp.ChunkCount <= 0)
+                    continue;
+
                 int minX = int.MaxValue, minY = int.MaxValue;
                 int maxX = int.MinValue, maxY = int.MinValue;
-                var enumerator = _mapSystem.GetAllTilesEnumerator(grid.Owner, grid.Comp);
-                while (enumerator.MoveNext(out var tileRef))
+                foreach (var tileRef in _mapManager.GetAllTiles(grid.Owner, grid.Comp))
                 {
-                    if (tileRef.Value.X < minX) minX = tileRef.Value.X;
-                    if (tileRef.Value.X > maxX) maxX = tileRef.Value.X;
-                    if (tileRef.Value.Y < minY) minY = tileRef.Value.Y;
-                    if (tileRef.Value.Y > maxY) maxY = tileRef.Value.Y;
+                    if (tileRef.X < minX) minX = tileRef.X;
+                    if (tileRef.X > maxX) maxX = tileRef.X;
+                    if (tileRef.Y < minY) minY = tileRef.Y;
+                    if (tileRef.Y > maxY) maxY = tileRef.Y;
                 }
-                if (minX <= maxX)
-                {
-                    gridBounds = new Box2(minX, minY, maxX + 1, maxY + 1);
-                    any = true;
-                }
+                if (minX > maxX || minY > maxY)
+                    continue;
+
+                gridBounds = new Box2(minX, minY, maxX + 1, maxY + 1);
             }
-            bounds = bounds.Union(gridBounds);
+
+            bounds = bounds.HasValue ? bounds.Value.Union(gridBounds) : gridBounds;
         }
 
-        return any ? bounds : new Box2(-517, -308, 484, 311); // fallback to Wendover bounds
+        return bounds ?? new Box2(-517, -308, 484, 311); // fallback to Wendover bounds
     }
-
+    // Sirius-Edit-End
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -746,7 +765,7 @@ public sealed class WastelandMapSystem : EntitySystem
             label = annotation.Type == WastelandMapAnnotationType.Marker
                 ? Loc.GetString("wasteland-map-annotation-marker")
                 : Loc.GetString("wasteland-map-annotation-box");
-            // Sirius-Edit-End
+        // Sirius-Edit-End
         return new WastelandMapAnnotation(annotation.Type, startX, startY, endX, endY, label, annotation.PackedColor, Math.Clamp(annotation.StrokeWidth, 1f, 12f), null);
     }
 
@@ -990,7 +1009,7 @@ public sealed class WastelandMapSystem : EntitySystem
                 // Sirius-Edit-Start
                 ? Loc.GetString("wasteland-map-blip-minor-target")
                 : Loc.GetString("wasteland-map-blip-minor", ("name", minor.CreatureName));
-                // Sirius-Edit-End
+            // Sirius-Edit-End
 
             buffer.Add(new WastelandMapTrackedBlip(
                 pos.X,
@@ -1083,7 +1102,7 @@ public sealed class WastelandMapSystem : EntitySystem
 
         // Only care about transitions to or from Dead.
         var wasDead = args.OldMobState == MobState.Dead;
-        var isDead  = args.NewMobState == MobState.Dead;
+        var isDead = args.NewMobState == MobState.Dead; // Sirius-Edit
         if (!wasDead && !isDead)
             return;
 

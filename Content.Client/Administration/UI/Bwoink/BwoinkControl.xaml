@@ -19,8 +19,6 @@
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
 
             <!-- ═══ HEADER BAR ═══ -->
-            <!-- #Misfits Add - Named HeaderBar so SetMode can swap background color
-                 between admin red (#5a0f0f) and mentor green (#0f3a1a). -->
             <PanelContainer Name="HeaderBar" Access="Public" MinHeight="42">
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#5a0f0f"
@@ -30,7 +28,7 @@
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True"
                               Margin="12 0 12 0" VerticalAlignment="Center">
                     <Label Name="HeaderTitle" Access="Public"
-                           Text="Admin message"
+                           Text="{Loc 'bwoink-header-admin'}"
                            FontColorOverride="#ffffff"
                            StyleClasses="LabelHeading" />
                     <Control MinWidth="8" />
@@ -43,10 +41,9 @@
                                               ContentMarginTopOverride="2"
                                               ContentMarginBottomOverride="2" />
                         </PanelContainer.PanelOverride>
-                        <Label Name="HeaderBadgeLabel" Access="Public"
-                               Text="0 open"
-                               FontColorOverride="#ffffff"
-                               StyleClasses="LabelSmall" />
+                <Label Name="HeaderBadgeLabel" Access="Public"
+                    FontColorOverride="#ffffff"
+                    StyleClasses="LabelSmall" />
                     </PanelContainer>
                     <Control HorizontalExpand="True" />
                     <Button Name="PopOut" Access="Public" Text="{Loc 'admin-logs-pop-out'}"
@@ -54,9 +51,7 @@
                 </BoxContainer>
             </PanelContainer>
 
-            <!-- ═══ MODE TABS — Admin Help / Mentor Help ═══ -->
-            <!-- #Misfits Add - Clean rectangular mode tabs. Hidden when the user lacks
-                 mentor permissions. Distinct color blocks: dark red admin, dark green mentor. -->
+            <!-- ═══ MODE TABS — Admin Help / Mentor Help / Raid Requests ═══ -->
             <PanelContainer Name="ModeTabBar" Access="Public" MinHeight="34">
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#141422"
@@ -65,14 +60,13 @@
                 </PanelContainer.PanelOverride>
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True"
                               Margin="4 2 4 2" SeparationOverride="4">
-                    <Button Name="TabAdmin" Access="Public" Text="ADMIN MESSAGE"
+                    <Button Name="TabAdmin" Access="Public" Text="{Loc 'bwoink-tab-admin'}"
                             HorizontalExpand="True" StyleClasses="ButtonSmall"
                             MinHeight="28" ToggleMode="True" Pressed="True" />
-                    <Button Name="TabMentor" Access="Public" Text="MENTOR MESSAGE"
+                    <Button Name="TabMentor" Access="Public" Text="{Loc 'bwoink-tab-mentor'}"
                             HorizontalExpand="True" StyleClasses="ButtonSmall"
                             MinHeight="28" ToggleMode="True" />
-                    <!-- #Misfits Add - Third tab for the /raid request admin queue. -->
-                    <Button Name="TabRaid" Access="Public" Text="RAID REQUESTS"
+                    <Button Name="TabRaid" Access="Public" Text="{Loc 'bwoink-tab-raid'}"
                             HorizontalExpand="True" StyleClasses="ButtonSmall"
                             MinHeight="28" ToggleMode="True" />
                 </BoxContainer>
@@ -91,14 +85,14 @@
                     </PanelContainer.PanelOverride>
                     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
 
-                        <!-- Search / Message Player input with 5px+ internal breathing room -->
+                        <!-- Search / Message Player input -->
                         <BoxContainer Orientation="Vertical" Margin="8 8 8 6">
                             <LineEdit Name="SearchPlayerEdit" Access="Public"
                                       HorizontalExpand="True" MinHeight="28"
                                       PlaceHolder="{Loc 'ticket-search-player-placeholder'}" />
                         </BoxContainer>
 
-                        <!-- Filter tabs: MinWidth prevents text cutoff on dynamic counts like "(12)" -->
+                        <!-- Filter tabs -->
                         <PanelContainer MinHeight="34">
                             <PanelContainer.PanelOverride>
                                 <gfx:StyleBoxFlat BackgroundColor="#141422"
@@ -108,16 +102,20 @@
                             <BoxContainer Name="FilterTabsContainer" Access="Public"
                                           Orientation="Horizontal" HorizontalExpand="True"
                                           Margin="4 2 4 2" SeparationOverride="2">
-                                <Button Name="FilterOpen" Access="Public" Text="OPEN"
+                                <Button Name="FilterOpen" Access="Public"
+                                        Text="{Loc 'bwoink-filter-open'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="50" ToggleMode="True" Pressed="True" />
-                                <Button Name="FilterClaimed" Access="Public" Text="CLAIMED"
+                                <Button Name="FilterClaimed" Access="Public"
+                                        Text="{Loc 'bwoink-filter-claimed'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="50" ToggleMode="True" />
-                                <Button Name="FilterResolved" Access="Public" Text="RESOLVED"
+                                <Button Name="FilterResolved" Access="Public"
+                                        Text="{Loc 'bwoink-filter-resolved'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="50" ToggleMode="True" />
-                                <Button Name="FilterAll" Access="Public" Text="ALL"
+                                <Button Name="FilterAll" Access="Public"
+                                        Text="{Loc 'bwoink-filter-all'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="40" ToggleMode="True" />
                             </BoxContainer>
@@ -133,7 +131,7 @@
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
                               SizeFlagsStretchRatio="2">
 
-                    <!-- Player header bar: username, charname, connection status -->
+                    <!-- Player header bar -->
                     <PanelContainer Name="PlayerHeaderBar" Access="Public" MinHeight="36" Visible="False">
                         <PanelContainer.PanelOverride>
                             <gfx:StyleBoxFlat BackgroundColor="#0f162a"
@@ -156,9 +154,7 @@
                         </BoxContainer>
                     </PanelContainer>
 
-                    <!-- #Misfits Add - Action toolbelt: dedicated row of uniform-sized buttons.
-                         All buttons share MinWidth="60" MinHeight="28" for visual consistency.
-                         Includes new Rejuv button for quick rejuvenation. -->
+                    <!-- Action toolbelt -->
                     <PanelContainer Name="ActionToolbelt" Access="Public" MinHeight="34" Visible="False">
                         <PanelContainer.PanelOverride>
                             <gfx:StyleBoxFlat BackgroundColor="#0c1220"
@@ -189,7 +185,6 @@
                             <Button Visible="False" Name="Rejuv" Access="Public"
                                     Text="{Loc 'admin-player-actions-rejuv'}"
                                     StyleClasses="ButtonSmall" MinWidth="55" MinHeight="26" />
-                            <!-- #Misfits Add - Logs button: opens admin logs panel filtered for the selected player. -->
                             <Button Visible="False" Name="Logs" Access="Public"
                                     Text="{Loc 'admin-player-actions-logs'}"
                                     StyleClasses="ButtonSmall" MinWidth="55" MinHeight="26" />
@@ -223,11 +218,11 @@
                         </BoxContainer>
                     </PanelContainer>
 
-                    <!-- Chat / message history area: HorizontalExpand ensures it fills remaining space -->
+                    <!-- Chat / message history area -->
                     <BoxContainer Access="Public" Name="BwoinkArea"
                                   HorizontalExpand="True" VerticalExpand="True" />
 
-                    <!-- Footer: Bwoink toggle + open count, aligned bottom-right -->
+                    <!-- Footer -->
                     <PanelContainer MinHeight="36">
                         <PanelContainer.PanelOverride>
                             <gfx:StyleBoxFlat BackgroundColor="#0f162a"
@@ -249,15 +244,11 @@
                 </BoxContainer>
             </BoxContainer>
 
-            <!-- ═══ MENTOR BODY — holds embedded MentorHelpControl ═══ -->
-            <!-- #Misfits Add - Container for the embedded MentorHelpControl instance.
-                 Populated programmatically on first mentor tab click. -->
+            <!-- ═══ MENTOR BODY ═══ -->
             <BoxContainer Name="MentorBody" Access="Public"
                           HorizontalExpand="True" VerticalExpand="True" Visible="False" />
 
-            <!-- ═══ RAID BODY — holds embedded RaidRequestAdminControl ═══ -->
-            <!-- #Misfits Add - Container for the embedded /raid admin control. Populated
-                 programmatically on first Raid tab click (lazy, mirrors MentorBody pattern). -->
+            <!-- ═══ RAID BODY ═══ -->
             <BoxContainer Name="RaidBody" Access="Public"
                           HorizontalExpand="True" VerticalExpand="True" Visible="False" />
 

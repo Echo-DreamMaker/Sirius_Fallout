@@ -612,10 +612,12 @@ namespace Content.Client.Administration.UI.Bwoink
             // Update the shared header with the active mode's context
             HeaderTitle.Text = mode switch
             {
-                "admin" => "Admin message",
-                "mentor" => "Mentor message",
-                "raid" => "Raid requests", // #Misfits Add
-                _ => "Admin message",
+                // Sirius-Edit-Start
+                "admin" => Loc.GetString("bwoink-header-admin"),
+                "mentor" => Loc.GetString("bwoink-header-mentor"),
+                "raid" => Loc.GetString("bwoink-header-raid"),
+                _ => Loc.GetString("bwoink-header-admin"),
+                // Sirius-Edit-End
             };
             UpdateHeaderBadge();
         }
@@ -787,12 +789,12 @@ namespace Content.Client.Administration.UI.Bwoink
 
             if (_currentPlayer.Connected)
             {
-                PhStatus.Text = "● connected";
+                PhStatus.Text = Loc.GetString("bwoink-player-status-connected"); // Sirius-Edit
                 PhStatus.FontColorOverride = Color.FromHex("#00cc55");
             }
             else
             {
-                PhStatus.Text = "○ disconnected";
+                PhStatus.Text = Loc.GetString("bwoink-player-status-disconnected"); // Sirius-Edit
                 PhStatus.FontColorOverride = Color.FromHex("#4a5068");
             }
         }
@@ -805,7 +807,7 @@ namespace Content.Client.Administration.UI.Bwoink
         {
             // #Misfits Change — badge reflects the active mode's open ticket count
             var openCount = _tickets.Values.Count(t => t.Status == HelpTicketStatus.Open);
-            HeaderBadgeLabel.Text = $"{openCount} open";
+            HeaderBadgeLabel.Text = Loc.GetString("bwoink-header-badge-open", ("count", openCount)); // Sirius-Edit
             // Hide badge when no open tickets
             HeaderBadgePanel.Visible = openCount > 0;
         }
@@ -820,11 +822,20 @@ namespace Content.Client.Administration.UI.Bwoink
             var claimedCount = _tickets.Values.Count(t => t.Status == HelpTicketStatus.Claimed);
             var resolvedCount = _tickets.Values.Count(t => t.Status == HelpTicketStatus.Resolved);
             var totalCount = _tickets.Count;
-
-            FilterOpen.Text = openCount > 0 ? $"OPEN ({openCount})" : "OPEN";
-            FilterClaimed.Text = claimedCount > 0 ? $"CLAIMED ({claimedCount})" : "CLAIMED";
-            FilterResolved.Text = resolvedCount > 0 ? $"RESOLVED ({resolvedCount})" : "RESOLVED";
-            FilterAll.Text = totalCount > 0 ? $"ALL ({totalCount})" : "ALL";
+        // Sirius-Edit-Start
+            FilterOpen.Text = openCount > 0
+        ? Loc.GetString("bwoink-filter-open-count", ("count", openCount))
+        : Loc.GetString("bwoink-filter-open");
+            FilterClaimed.Text = claimedCount > 0
+        ? Loc.GetString("bwoink-filter-claimed-count", ("count", claimedCount))
+        : Loc.GetString("bwoink-filter-claimed");
+            FilterResolved.Text = resolvedCount > 0
+        ? Loc.GetString("bwoink-filter-resolved-count", ("count", resolvedCount))
+        : Loc.GetString("bwoink-filter-resolved");
+            FilterAll.Text = totalCount > 0
+        ? Loc.GetString("bwoink-filter-all-count", ("count", totalCount))
+        : Loc.GetString("bwoink-filter-all");
+        // Sirius-Edit-End
         }
 
         /// <summary>
