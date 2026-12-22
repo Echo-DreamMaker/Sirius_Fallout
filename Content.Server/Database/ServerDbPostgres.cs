@@ -583,7 +583,9 @@ namespace Content.Server.Database
             {
                 // Если есть legacy-строка по имени — перепривязываем её к слоту, а не вставляем вторую
                 var legacy = await db.PgDbContext.CharacterCurrency
-                    .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterName == characterName);
+                    .FirstOrDefaultAsync(c => c.PlayerId == playerId
+                        && c.CharacterName == characterName
+                        && c.CharacterSlot == -1);
                 if (legacy != null)
                 {
                     legacy.CharacterSlot = characterSlot;

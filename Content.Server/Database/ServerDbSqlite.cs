@@ -107,7 +107,11 @@ namespace Content.Server.Database
             if (existing == null)
             {
                 var legacy = await db.SqliteDbContext.CharacterCurrency
-                    .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterName == characterName);
+                // Sirius-Edit-Start
+                    .FirstOrDefaultAsync(c => c.PlayerId == playerId
+                        && c.CharacterName == characterName
+                        && c.CharacterSlot == -1);
+                // Sirius-Edit-End
                 if (legacy != null)
                 {
                     legacy.CharacterSlot = characterSlot;

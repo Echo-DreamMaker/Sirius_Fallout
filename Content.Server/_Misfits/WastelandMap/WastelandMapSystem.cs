@@ -203,8 +203,9 @@ public sealed partial class WastelandMapSystem : EntitySystem // Sirius-Edit
     // Sirius-Start
     public void ApplyResolvedTitle(WastelandMapComponent comp, MapId mapId)
     {
-        // #Misfits Fix - default MapTitle is "Map"; treat it as unset so GameMapPrototype.MapName can apply
-        if (!string.IsNullOrWhiteSpace(comp.MapTitle) && comp.MapTitle != "Map")
+        if (!string.IsNullOrWhiteSpace(comp.MapTitle) &&
+            comp.MapTitle != "Map" &&
+            !comp.AutoResolvedTitle)
             return;
 
         if (!_gameMapByMapId.TryGetValue(mapId, out var gameMapId))
@@ -213,7 +214,9 @@ public sealed partial class WastelandMapSystem : EntitySystem // Sirius-Edit
         if (_prototypeManager.TryIndex<GameMapPrototype>(gameMapId, out var gameMap) &&
             !string.IsNullOrWhiteSpace(gameMap.MapName))
         {
-            comp.MapTitle = Loc.GetString(gameMap.MapName);
+            comp.MapTitle = gameMap.MapName;
+            comp.AutoResolvedTitle = true;
+            Dirty(comp.Owner, comp);
         }
     }
     // Sirius-End

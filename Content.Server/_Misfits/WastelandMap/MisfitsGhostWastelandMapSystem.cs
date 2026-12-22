@@ -54,6 +54,7 @@ public sealed partial class MisfitsGhostWastelandMapSystem : EntitySystem // Sir
         map.MapTexturePath = null;
         map.WorldBounds = default;
         map.MapConfigId = null;
+        map.AutoResolvedTitle = false;
 
         var mapId = Transform(uid).MapID;
         var mapSystem = EntityManager.System<WastelandMapSystem>();

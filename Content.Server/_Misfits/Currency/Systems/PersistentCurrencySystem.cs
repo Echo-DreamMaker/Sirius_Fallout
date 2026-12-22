@@ -98,13 +98,25 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (!_prefs.TryGetCachedPreferences(userId, out var prefs))
             return -1;
 
-        foreach (var (slot, profile) in prefs.Characters)
+        if (prefs.SelectedCharacterIndex >= 0 &&
+            prefs.Characters.TryGetValue(prefs.SelectedCharacterIndex, out var selected) &&
+            selected.Name == characterName)
         {
-            if (profile.Name == characterName)
-                return slot;
+            return prefs.SelectedCharacterIndex;
         }
 
-        return -1;
+        var match = -1;
+        foreach (var (slot, profile) in prefs.Characters)
+        {
+            if (profile.Name != characterName)
+                continue;
+
+            if (match != -1)
+                return -1; // ambiguous — cannot safely resolve
+            match = slot;
+        }
+
+        return match;
     }
     // Sirius-End
     // #Misfits Change - clicking the status bar wallet icon opens the window.

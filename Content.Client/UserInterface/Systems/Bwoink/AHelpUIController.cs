@@ -283,14 +283,7 @@ public sealed class AHelpUIController : UIController, IOnSystemChanged<BwoinkSys
 
     public void OnStateEntered(GameplayState state)
     {
-        if (GameAHelpButton != null)
-        {
-            // Sirius-Edit-Start
-            GameAHelpButton.StyleClasses.Add(MenuButton.StyleClassRedTopButton);
-            if (GameAHelpButton.Pressed)
-                GameAHelpButton.StyleClasses.Add(MenuButton.StyleClassRedTopButton);
-            // Sirius-Edit-End
-        }
+        ApplyUnreadStateToButton(); // Sirius-Edit
     }
 
     public void OnStateExited(GameplayState state)
