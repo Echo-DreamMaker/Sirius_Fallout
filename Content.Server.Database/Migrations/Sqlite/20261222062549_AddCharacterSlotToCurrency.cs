@@ -15,7 +15,7 @@ namespace Content.Server.Database.Migrations.Sqlite
                 table: "character_currency",
                 type: "INTEGER",
                 nullable: false,
-                defaultValue: 0);
+                defaultValue: -1);
         }
 
         /// <inheritdoc />

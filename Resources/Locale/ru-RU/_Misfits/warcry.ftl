@@ -9,7 +9,7 @@ chat-speech-verb-name-tribal-warcry = Племенной боевой клич
 chat-speech-verb-tribal-warcry = издаёт боевой клич
 
 action-name-mars-warcry = Призыв к Марсу
-action-desc-mars-warcry = Призовите к богу войны, чтобы воодушевить союзников Легиона поблизости.
+action-desc-mars-warcry = Обратитесь к богу войны, чтобы воодушевить союзников Легиона поблизости.
 chat-speech-verb-name-mars-warcry = Призыв к Марсу
 chat-speech-verb-mars-warcry = призывает
 

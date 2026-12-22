@@ -572,7 +572,7 @@ namespace Content.Server.Database
                 .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterSlot == characterSlot, cancel);
         }
 
-        public override async Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
+        public override async Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
         {
             await using var db = await GetDbImpl();
 
@@ -581,17 +581,34 @@ namespace Content.Server.Database
 
             if (existing == null)
             {
-                db.PgDbContext.CharacterCurrency.Add(new CharacterCurrency
+                // Если есть legacy-строка по имени — перепривязываем её к слоту, а не вставляем вторую
+                var legacy = await db.PgDbContext.CharacterCurrency
+                    .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterName == characterName);
+                if (legacy != null)
                 {
-                    PlayerId = playerId,
-                    CharacterSlot = characterSlot,
-                    Bottlecaps = bottlecaps,
-                    NcrDollars = ncrDollars,
-                    Silver = silver,
-                    Gold = gold,
-                    LegionDenarii = legionDenarii,
-                    PrewarMoney = prewarMoney,
-                });
+                    legacy.CharacterSlot = characterSlot;
+                    legacy.Bottlecaps = bottlecaps;
+                    legacy.NcrDollars = ncrDollars;
+                    legacy.Silver = silver;
+                    legacy.Gold = gold;
+                    legacy.LegionDenarii = legionDenarii;
+                    legacy.PrewarMoney = prewarMoney;
+                }
+                else
+                {
+                    db.PgDbContext.CharacterCurrency.Add(new CharacterCurrency
+                    {
+                        PlayerId = playerId,
+                        CharacterName = characterName,
+                        CharacterSlot = characterSlot,
+                        Bottlecaps = bottlecaps,
+                        NcrDollars = ncrDollars,
+                        Silver = silver,
+                        Gold = gold,
+                        LegionDenarii = legionDenarii,
+                        PrewarMoney = prewarMoney,
+                    });
+                }
             }
             else
             {

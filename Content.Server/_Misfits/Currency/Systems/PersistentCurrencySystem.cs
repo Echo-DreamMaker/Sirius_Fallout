@@ -98,11 +98,10 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (!_prefs.TryGetCachedPreferences(userId, out var prefs))
             return -1;
 
-        for (var i = 0; i < prefs.Characters.Count; i++)
+        foreach (var (slot, profile) in prefs.Characters)
         {
-            var profile = prefs.Characters[i];
             if (profile.Name == characterName)
-                return i;
+                return slot;
         }
 
         return -1;
@@ -519,10 +518,8 @@ public sealed class PersistentCurrencySystem : EntitySystem
                     if (row != null && comp.CharacterSlot >= 0)
                     {
                         // Re-save under slot so subsequent logins hit the fast path.
-                        await _db.UpsertCharacterCurrencyBySlotAsync(
-                            playerId, comp.CharacterSlot,
-                            row.Bottlecaps, row.NcrDollars, row.Silver, row.Gold,
-                            row.LegionDenarii, row.PrewarMoney);
+                        await _db.UpsertCharacterCurrencyBySlotAsync(playerId, comp.CharacterSlot, characterName!,
+                            row.Bottlecaps, row.NcrDollars, row.Silver, row.Gold, row.LegionDenarii, row.PrewarMoney);
                     }
                 }
                 // Sirius-Edit-End
@@ -569,7 +566,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (comp.CharacterSlot >= 0)
         {
             _db.UpsertCharacterCurrencyBySlotAsync(
-                playerId, comp.CharacterSlot,
+                playerId, comp.CharacterSlot, comp.CharacterName!,
                 comp.Bottlecaps, comp.NcrDollars, comp.Silver, comp.Gold,
                 comp.LegionDenarii, comp.PrewarMoney);
             return;

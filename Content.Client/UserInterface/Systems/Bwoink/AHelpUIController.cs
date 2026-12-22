@@ -31,13 +31,14 @@ using Robust.Shared.Utility;
 namespace Content.Client.UserInterface.Systems.Bwoink;
 
 [UsedImplicitly]
-public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSystem>, IOnStateChanged<GameplayState>, IOnStateChanged<LobbyState>
+public sealed class AHelpUIController : UIController, IOnSystemChanged<BwoinkSystem>, IOnStateChanged<GameplayState>, IOnStateChanged<LobbyState>
 {
     [Dependency] private readonly IClientAdminManager _adminManager = default!;
     [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly IClyde _clyde = default!;
     [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
     [UISystemDependency] private readonly AudioSystem _audio = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = IoCManager.Resolve<IConfigurationManager>();
 
     private BwoinkSystem? _bwoinkSystem;
 
@@ -67,8 +68,21 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
         SubscribeNetworkEvent<RoundRestartCleanupEvent>(OnRoundRestart);
 
         _adminManager.AdminStatusUpdated += OnAdminStatusUpdated;
+        _cfg.OnValueChanged(CCVars.UILayout, _ => ApplyUnreadStateToButton(), true); // Sirius
     }
+    // Sirius-Start
+    private void ApplyUnreadStateToButton()
+    {
+        var button = GameAHelpButton;
+        if (button == null)
+            return;
 
+        if (_hasUnreadAHelp)
+            button.StyleClasses.Add(MenuButton.StyleClassRedTopButton);
+        else
+            button.StyleClasses.Remove(MenuButton.StyleClassRedTopButton);
+    }
+    // Sirius-End
     // #Misfits Add — on round restart, dispose all bwoink panels so old messages
     // from the previous round don't leak into the new round's UI.
     private void OnRoundRestart(RoundRestartCleanupEvent ev, EntitySessionEventArgs args)
@@ -126,9 +140,6 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
 
     private void SetAHelpPressed(bool pressed)
     {
-        if (GameAHelpButton != null)
-            GameAHelpButton.Pressed = pressed;
-
         if (LobbyAHelpButton != null)
             LobbyAHelpButton.Pressed = pressed;
 
@@ -188,7 +199,7 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
         UIHelper.SendMessageAction = (userId, textMessage, playSound) => _bwoinkSystem?.Send(userId, textMessage, playSound);
         UIHelper.InputTextChanged += (channel, text) => _bwoinkSystem?.SendInputTextUpdated(channel, text.Length > 0);
         UIHelper.OnClose += () => { SetAHelpPressed(false); };
-        UIHelper.OnOpen +=  () => { SetAHelpPressed(true); };
+        UIHelper.OnOpen += () => { SetAHelpPressed(true); }; // Sirius-Edit
         SetAHelpPressed(UIHelper.IsOpen);
     }
 
@@ -274,19 +285,11 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
     {
         if (GameAHelpButton != null)
         {
-            // #Misfits Fix — do NOT subscribe OnPressed here. HelpSelectorUIController is the sole
-            // OnPressed handler for the combined Help button (opens the selector popup). We only
-            // manage the unread highlight/pressed visual state in this controller.
-            GameAHelpButton.Pressed = UIHelper?.IsOpen ?? false;
-
-            if (_hasUnreadAHelp)
-            {
-                UnreadAHelpReceived();
-            }
-            else
-            {
-                UnreadAHelpRead();
-            }
+            // Sirius-Edit-Start
+            GameAHelpButton.StyleClasses.Add(MenuButton.StyleClassRedTopButton);
+            if (GameAHelpButton.Pressed)
+                GameAHelpButton.StyleClasses.Add(MenuButton.StyleClassRedTopButton);
+            // Sirius-Edit-End
         }
     }
 
@@ -594,9 +597,11 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
         _chatPanel.RelayedToDiscordLabel.Visible = relayActive;
         _window = new DefaultWindow()
         {
-            TitleClass="windowTitleAlert",
-            HeaderClass="windowHeaderAlert",
-            Title=Loc.GetString("bwoink-user-title"),
+            // Sirius-Edit-Start
+            TitleClass = "windowTitleAlert",
+            HeaderClass = "windowHeaderAlert",
+            Title = Loc.GetString("bwoink-user-title"),
+            // Sirius-Edit-End
             MinSize = new Vector2(500, 300),
         };
         _window.OnClose += () => { OnClose?.Invoke(); };

@@ -5,7 +5,7 @@ earlyleave-cryo-job-unknown = Unknown
 earlyleave-cryo-announcement = {$character} ({$job}) { GENDER($entity) ->
     [male] has left
     [female] has left
-    [epicene] have left
+    [epicene] has left
     *[neuter] has left
 } the region!
 earlyleave-cryo-sender = Wasteland

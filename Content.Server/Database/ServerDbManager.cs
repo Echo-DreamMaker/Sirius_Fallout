@@ -379,7 +379,7 @@ namespace Content.Server.Database
         Task UpsertCharacterCurrencyAsync(Guid playerId, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
         // Sirius-Start
         Task<CharacterCurrency?> GetCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, CancellationToken cancel = default);
-        Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
+        Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
         // Sirius-End
         #endregion
 
@@ -1224,10 +1224,10 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.GetCharacterCurrencyBySlotAsync(playerId, characterSlot, cancel));
         }
 
-        public Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
+        public Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.UpsertCharacterCurrencyBySlotAsync(playerId, characterSlot, bottlecaps, ncrDollars, silver, gold, legionDenarii, prewarMoney));
+            return RunDbCommand(() => _db.UpsertCharacterCurrencyBySlotAsync(playerId, characterSlot, characterName, bottlecaps, ncrDollars, silver, gold, legionDenarii, prewarMoney));
         }
         // Sirius-End
         #endregion

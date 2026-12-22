@@ -15,7 +15,7 @@ namespace Content.Server.Database.Migrations.Postgres
                 table: "character_currency",
                 type: "integer",
                 nullable: false,
-                defaultValue: 0);
+                defaultValue: -1);
         }
 
         /// <inheritdoc />

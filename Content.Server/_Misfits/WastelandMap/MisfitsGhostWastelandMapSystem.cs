@@ -26,6 +26,7 @@ public sealed partial class MisfitsGhostWastelandMapSystem : EntitySystem // Sir
         // at the same logical moment for this purpose and is unclaimed server-side.
         SubscribeLocalEvent<GhostComponent, ComponentStartup>(OnGhostMapInit);
         SubscribeLocalEvent<PostGameMapLoad>(OnPostGameMapLoad); // Sirius
+        SubscribeLocalEvent<WastelandMapComponent, EntParentChangedMessage>(OnGhostMapParentChanged); // Sirius
     }
 
     private void OnGhostMapInit(EntityUid uid, GhostComponent component, ComponentStartup args)
@@ -50,19 +51,21 @@ public sealed partial class MisfitsGhostWastelandMapSystem : EntitySystem // Sir
         if (!TryComp<WastelandMapComponent>(uid, out var map))
             return;
 
-        // Force the auto-detect path by clearing any stale explicit values.
         map.MapTexturePath = null;
         map.WorldBounds = default;
         map.MapConfigId = null;
 
         var mapId = Transform(uid).MapID;
         var mapSystem = EntityManager.System<WastelandMapSystem>();
-        var resolved = mapSystem.ResolveMapConfig(map, mapId);
-        map.MapTexturePath = resolved.TexturePath;
-        map.WorldBounds = resolved.Bounds;
         mapSystem.ApplyResolvedTitle(map, mapId);
 
         Dirty(uid, map);
+    }
+    private void OnGhostMapParentChanged(EntityUid uid, WastelandMapComponent component, ref EntParentChangedMessage args)
+    {
+        if (!HasComp<GhostComponent>(uid))
+            return;
+        ApplyGhostMapConfig(uid);
     }
     // Sirius-End
 }

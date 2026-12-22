@@ -203,7 +203,8 @@ public sealed partial class WastelandMapSystem : EntitySystem // Sirius-Edit
     // Sirius-Start
     public void ApplyResolvedTitle(WastelandMapComponent comp, MapId mapId)
     {
-        if (!string.IsNullOrWhiteSpace(comp.MapTitle))
+        // #Misfits Fix - default MapTitle is "Map"; treat it as unset so GameMapPrototype.MapName can apply
+        if (!string.IsNullOrWhiteSpace(comp.MapTitle) && comp.MapTitle != "Map")
             return;
 
         if (!_gameMapByMapId.TryGetValue(mapId, out var gameMapId))
@@ -761,7 +762,7 @@ public sealed partial class WastelandMapSystem : EntitySystem // Sirius-Edit
             label = annotation.Type == WastelandMapAnnotationType.Marker
                 ? Loc.GetString("wasteland-map-annotation-marker")
                 : Loc.GetString("wasteland-map-annotation-box");
-            // Sirius-Edit-End
+        // Sirius-Edit-End
         return new WastelandMapAnnotation(annotation.Type, startX, startY, endX, endY, label, annotation.PackedColor, Math.Clamp(annotation.StrokeWidth, 1f, 12f), null);
     }
 
@@ -1005,7 +1006,7 @@ public sealed partial class WastelandMapSystem : EntitySystem // Sirius-Edit
                 // Sirius-Edit-Start
                 ? Loc.GetString("wasteland-map-blip-minor-target")
                 : Loc.GetString("wasteland-map-blip-minor", ("name", minor.CreatureName));
-                // Sirius-Edit-End
+            // Sirius-Edit-End
 
             buffer.Add(new WastelandMapTrackedBlip(
                 pos.X,

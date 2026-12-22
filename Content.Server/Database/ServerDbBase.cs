@@ -1701,7 +1701,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         protected async Task<List<AdminMessageRecord>> GetMessagesImpl(DbGuard db, Guid player)
         {
             var entities = await (from message in db.DbContext.AdminMessages
-            // Sirius-Edit-Start
+                                  // Sirius-Edit-Start
                                   where message.PlayerUserId == player && !message.Deleted &&
                                         (message.ExpirationTime == null || DateTime.UtcNow < message.ExpirationTime)
                                   select message).Include(note => note.Round)
@@ -1956,7 +1956,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         }
         // Sirius-Edit-Start
         public abstract Task<CharacterCurrency?> GetCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, CancellationToken cancel = default);
-        public abstract Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
+        public abstract Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
         // Sirius-Edit-End
         public async Task UpsertCharacterCurrencyAsync(
             Guid playerId, string characterName, int bottlecaps,

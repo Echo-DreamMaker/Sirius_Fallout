@@ -34,9 +34,8 @@
                                               ContentMarginBottomOverride="2" />
                         </PanelContainer.PanelOverride>
                         <Label Name="HeaderBadgeLabel" Access="Public"
-                               Text="{Loc 'bwoink-header-badge-open'}"
-                               FontColorOverride="#ffffff"
-                               StyleClasses="LabelSmall" />
+                         FontColorOverride="#ffffff"
+                         StyleClasses="LabelSmall" />
                     </PanelContainer>
                     <Control HorizontalExpand="True" />
                     <Button Name="PopOut" Access="Public" Text="{Loc 'admin-logs-pop-out'}"

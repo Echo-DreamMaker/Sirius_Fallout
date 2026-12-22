@@ -563,7 +563,7 @@ public sealed partial class MentorHelpControl : Control
     private void UpdateHeaderBadge()
     {
         var openCount = _tickets.Values.Count(t => t.Status == HelpTicketStatus.Open);
-        HeaderBadgeLabel.Text = $"{openCount} open";
+        HeaderBadgeLabel.Text = Loc.GetString("bwoink-header-badge-open", ("count", openCount)); // Sirius-Edit
         HeaderBadgePanel.Visible = openCount > 0;
     }
 
