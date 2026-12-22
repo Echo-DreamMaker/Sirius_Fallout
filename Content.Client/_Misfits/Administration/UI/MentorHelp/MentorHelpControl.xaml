@@ -1,15 +1,9 @@
-<!-- #Misfits Change - Modernized Mentor Help panel.
-     Deep dark palette (#0e0e1a base), 260px sidebar, clean rectangular filter tabs,
-     rich player cards with ticket pills, player header bar, ticket sub-bar.
-     All elements use consistent 8px padding and flat StyleBoxFlat backgrounds
-     to prevent clipping, overlap, and jagged texture-atlas edges.
-     MentorHeader uses dark green (#0f3a1a) to distinguish from admin red. -->
+<!-- #Misfits Change - Modernized Mentor Help panel. -->
 <Control
     xmlns="https://spacestation14.io"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
 
-    <!-- Deep dark base background -->
     <PanelContainer>
         <PanelContainer.PanelOverride>
             <gfx:StyleBoxFlat BackgroundColor="#0e0e1a" />
@@ -17,8 +11,7 @@
 
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
 
-            <!-- ═══ HEADER BAR — dark green for mentor distinction ═══ -->
-            <!-- #Misfits Tweak - Named MentorHeader so it can be hidden when embedded in BwoinkControl -->
+            <!-- HEADER BAR -->
             <PanelContainer Name="MentorHeader" Access="Public" MinHeight="42">
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#2a1f3d"
@@ -28,11 +21,10 @@
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True"
                               Margin="12 0 12 0" VerticalAlignment="Center">
                     <Label Name="HeaderTitle" Access="Public"
-                           Text="Mentor message"
+                           Text="{Loc 'bwoink-header-mentor'}"
                            FontColorOverride="#ffffff"
                            StyleClasses="LabelHeading" />
                     <Control MinWidth="8" />
-                    <!-- Badge pill: open ticket count -->
                     <PanelContainer Name="HeaderBadgePanel" Access="Public" VerticalAlignment="Center">
                         <PanelContainer.PanelOverride>
                             <gfx:StyleBoxFlat BackgroundColor="#4d3333"
@@ -42,20 +34,20 @@
                                               ContentMarginBottomOverride="2" />
                         </PanelContainer.PanelOverride>
                         <Label Name="HeaderBadgeLabel" Access="Public"
-                               Text="0 open"
+                               Text="{Loc 'bwoink-header-badge-open'}"
                                FontColorOverride="#ffffff"
                                StyleClasses="LabelSmall" />
                     </PanelContainer>
                     <Control HorizontalExpand="True" />
-                    <Button Name="PopOut" Access="Public" Text="Pop Out"
+                    <Button Name="PopOut" Access="Public" Text="{Loc 'admin-logs-pop-out'}"
                             StyleClasses="ButtonSmall" MinHeight="28" Margin="4 0 0 0" />
                 </BoxContainer>
             </PanelContainer>
 
-            <!-- ═══ MAIN BODY — sidebar + right panel ═══ -->
+            <!-- MAIN BODY -->
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
 
-                <!-- ═══ LEFT SIDEBAR (290px, right border separator) ═══ -->
+                <!-- LEFT SIDEBAR -->
                 <PanelContainer MinWidth="290" MaxWidth="290" VerticalExpand="True">
                     <PanelContainer.PanelOverride>
                         <gfx:StyleBoxFlat BackgroundColor="#181830"
@@ -64,14 +56,12 @@
                     </PanelContainer.PanelOverride>
                     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
 
-                        <!-- Search / Message Player input with 5px+ internal breathing room -->
                         <BoxContainer Orientation="Vertical" Margin="8 8 8 6">
                             <LineEdit Name="SearchPlayerEdit" Access="Public"
                                       HorizontalExpand="True" MinHeight="28"
                                       PlaceHolder="{Loc 'ticket-search-player-placeholder'}" />
                         </BoxContainer>
 
-                        <!-- Filter tabs: MinWidth prevents text cutoff on dynamic counts -->
                         <PanelContainer MinHeight="34">
                             <PanelContainer.PanelOverride>
                                 <gfx:StyleBoxFlat BackgroundColor="#141422"
@@ -81,32 +71,34 @@
                             <BoxContainer Name="FilterTabsContainer" Access="Public"
                                           Orientation="Horizontal" HorizontalExpand="True"
                                           Margin="4 2 4 2" SeparationOverride="2">
-                                <Button Name="FilterOpen" Access="Public" Text="OPEN"
+                                <Button Name="FilterOpen" Access="Public"
+                                        Text="{Loc 'bwoink-filter-open'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="50" ToggleMode="True" Pressed="True" />
-                                <Button Name="FilterClaimed" Access="Public" Text="CLAIMED"
+                                <Button Name="FilterClaimed" Access="Public"
+                                        Text="{Loc 'bwoink-filter-claimed'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="50" ToggleMode="True" />
-                                <Button Name="FilterResolved" Access="Public" Text="RESOLVED"
+                                <Button Name="FilterResolved" Access="Public"
+                                        Text="{Loc 'bwoink-filter-resolved'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="50" ToggleMode="True" />
-                                <Button Name="FilterAll" Access="Public" Text="ALL"
+                                <Button Name="FilterAll" Access="Public"
+                                        Text="{Loc 'bwoink-filter-all'}"
                                         HorizontalExpand="True" StyleClasses="ButtonSmall"
                                         MinHeight="24" MinWidth="40" ToggleMode="True" />
                             </BoxContainer>
                         </PanelContainer>
 
-                        <!-- Scrollable ticket/player card list -->
                         <cc:PlayerListControl Access="Public" Name="ChannelSelector"
                                               HorizontalExpand="True" VerticalExpand="True" />
                     </BoxContainer>
                 </PanelContainer>
 
-                <!-- ═══ RIGHT PANEL ═══ -->
+                <!-- RIGHT PANEL -->
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
                               SizeFlagsStretchRatio="2">
 
-                    <!-- Player header bar (mentor: only Notes button) -->
                     <PanelContainer Name="PlayerHeaderBar" Access="Public" MinHeight="36" Visible="False">
                         <PanelContainer.PanelOverride>
                             <gfx:StyleBoxFlat BackgroundColor="#0f162a"
@@ -126,14 +118,12 @@
                                    FontColorOverride="#22c55e"
                                    StyleClasses="LabelSmall" />
                             <Control HorizontalExpand="True" />
-                            <!-- Mentor only gets Notes -->
                             <Button Visible="False" Name="Notes" Access="Public"
                                     Text="Notes"
                                     StyleClasses="ButtonSmall" MinWidth="55" MinHeight="26" />
                         </BoxContainer>
                     </PanelContainer>
 
-                    <!-- Ticket status sub-bar -->
                     <PanelContainer Name="TicketStatusBar" Access="Public" MinHeight="32" Visible="False">
                         <PanelContainer.PanelOverride>
                             <gfx:StyleBoxFlat BackgroundColor="#0a0e17"
@@ -160,11 +150,9 @@
                         </BoxContainer>
                     </PanelContainer>
 
-                    <!-- Chat / message history area: HorizontalExpand prevents the squish bug -->
                     <BoxContainer Access="Public" Name="MHelpArea"
                                   HorizontalExpand="True" VerticalExpand="True" />
 
-                    <!-- Footer: Bwoink toggle + open count, checkbox aligned bottom-right -->
                     <PanelContainer MinHeight="36">
                         <PanelContainer.PanelOverride>
                             <gfx:StyleBoxFlat BackgroundColor="#0f162a"
@@ -179,7 +167,7 @@
                                    FontColorOverride="#ef4444" />
                             <Control HorizontalExpand="True" />
                             <CheckBox Visible="True" Name="PlaySound" Access="Public"
-                                      Text="Bwoink?" Pressed="True"
+                                      Text="{Loc 'admin-bwoink-play-sound'}" Pressed="True"
                                       VerticalAlignment="Center" />
                         </BoxContainer>
                     </PanelContainer>

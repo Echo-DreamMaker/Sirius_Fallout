@@ -40,8 +40,12 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
     [UISystemDependency] private readonly AudioSystem _audio = default!;
 
     private BwoinkSystem? _bwoinkSystem;
-    // #Misfits Change - AHelpButton removed from XAML; combined HelpButton handled by HelpSelectorUIController
-    private MenuButton? GameAHelpButton => null;
+
+    // Sirius Fix — the combined Help button in GameTopMenuBar is the one bound to F12.
+    // Resolve it lazily from the active top menu bar so UnreadAHelpReceived can paint it red.
+    private MenuButton? GameAHelpButton =>
+        UIManager.GetActiveUIWidgetOrNull<GameTopMenuBar>()?.HelpButton;
+
     private Button? LobbyAHelpButton => (UIManager.ActiveScreen as LobbyGui)?.AHelpButton;
     public IAHelpUIHandler? UIHelper;
 
@@ -77,18 +81,12 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
 
     public void UnloadButton()
     {
-        if (GameAHelpButton != null)
-            GameAHelpButton.OnPressed -= AHelpButtonPressed;
-
         if (LobbyAHelpButton != null)
             LobbyAHelpButton.OnPressed -= AHelpButtonPressed;
     }
 
     public void LoadButton()
     {
-        if (GameAHelpButton != null)
-            GameAHelpButton.OnPressed += AHelpButtonPressed;
-
         if (LobbyAHelpButton != null)
             LobbyAHelpButton.OnPressed += AHelpButtonPressed;
     }
@@ -276,8 +274,9 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
     {
         if (GameAHelpButton != null)
         {
-            GameAHelpButton.OnPressed -= AHelpButtonPressed;
-            GameAHelpButton.OnPressed += AHelpButtonPressed;
+            // #Misfits Fix — do NOT subscribe OnPressed here. HelpSelectorUIController is the sole
+            // OnPressed handler for the combined Help button (opens the selector popup). We only
+            // manage the unread highlight/pressed visual state in this controller.
             GameAHelpButton.Pressed = UIHelper?.IsOpen ?? false;
 
             if (_hasUnreadAHelp)
@@ -293,8 +292,7 @@ public sealed class AHelpUIController: UIController, IOnSystemChanged<BwoinkSyst
 
     public void OnStateExited(GameplayState state)
     {
-        if (GameAHelpButton != null)
-            GameAHelpButton.OnPressed -= AHelpButtonPressed;
+        // Nothing to unsubscribe — we only manage visual state on the shared button.
     }
 
     public void OnStateEntered(LobbyState state)

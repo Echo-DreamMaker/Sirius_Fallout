@@ -128,7 +128,7 @@
     <!-- #Misfits Change - Combined Help button: opens a small popup to select Admin Help or Mentor Help (F12) -->
     <ui:MenuButton
         Name="HelpButton"
-        Access="Internal"
+        Access="Public"
         Icon="{xe:Tex '/Textures/Interface/info.svg.192dpi.png'}"
         ToolTip="Get Help (F12)"
         MinSize="42 64"

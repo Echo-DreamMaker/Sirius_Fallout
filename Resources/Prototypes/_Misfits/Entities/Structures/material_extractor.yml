@@ -126,6 +126,7 @@
       N14SilverOre1: 5
       # Sirius-Start
       SpaceQuartz1: 10
+      Charcoal1: 5
       # Sirius-End
   - type: FuelGenerator
     on: false

@@ -1090,6 +1090,7 @@ namespace Content.Server.Database
     {
         [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
+        public int CharacterSlot { get; set; } = -1; // Sirius
 
         /// <summary>
         /// The player's user ID (Guid form of NetUserId).

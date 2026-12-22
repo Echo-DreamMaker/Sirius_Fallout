@@ -252,13 +252,13 @@ namespace Content.Server.Database
             }
 
             NetUserId? uid = null;
-            if (ban.PlayerUserId is {} guid)
+            if (ban.PlayerUserId is { } guid) // Sirius-Edit
             {
                 uid = new NetUserId(guid);
             }
 
             NetUserId? aUid = null;
-            if (ban.BanningAdmin is {} aGuid)
+            if (ban.BanningAdmin is { } aGuid) // Sirius-Edit
             {
                 aUid = new NetUserId(aGuid);
             }
@@ -289,7 +289,7 @@ namespace Content.Server.Database
             }
 
             NetUserId? aUid = null;
-            if (unban.UnbanningAdmin is {} aGuid)
+            if (unban.UnbanningAdmin is { } aGuid) // Sirius-Edit
             {
                 aUid = new NetUserId(aGuid);
             }
@@ -447,13 +447,13 @@ namespace Content.Server.Database
             }
 
             NetUserId? uid = null;
-            if (ban.PlayerUserId is {} guid)
+            if (ban.PlayerUserId is { } guid) // Sirius-Edit
             {
                 uid = new NetUserId(guid);
             }
 
             NetUserId? aUid = null;
-            if (ban.BanningAdmin is {} aGuid)
+            if (ban.BanningAdmin is { } aGuid) // Sirius-Edit
             {
                 aUid = new NetUserId(aGuid);
             }
@@ -484,7 +484,7 @@ namespace Content.Server.Database
             }
 
             NetUserId? aUid = null;
-            if (unban.UnbanningAdmin is {} aGuid)
+            if (unban.UnbanningAdmin is { } aGuid) // Sirius-Edit
             {
                 aUid = new NetUserId(aGuid);
             }
@@ -563,7 +563,49 @@ namespace Content.Server.Database
 
             return connectionLog.Id;
         }
+        // Sirius-Edit-Start
+        public override async Task<CharacterCurrency?> GetCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, CancellationToken cancel = default)
+        {
+            await using var db = await GetDbImpl(cancel);
 
+            return await db.PgDbContext.CharacterCurrency
+                .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterSlot == characterSlot, cancel);
+        }
+
+        public override async Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
+        {
+            await using var db = await GetDbImpl();
+
+            var existing = await db.PgDbContext.CharacterCurrency
+                .FirstOrDefaultAsync(c => c.PlayerId == playerId && c.CharacterSlot == characterSlot);
+
+            if (existing == null)
+            {
+                db.PgDbContext.CharacterCurrency.Add(new CharacterCurrency
+                {
+                    PlayerId = playerId,
+                    CharacterSlot = characterSlot,
+                    Bottlecaps = bottlecaps,
+                    NcrDollars = ncrDollars,
+                    Silver = silver,
+                    Gold = gold,
+                    LegionDenarii = legionDenarii,
+                    PrewarMoney = prewarMoney,
+                });
+            }
+            else
+            {
+                existing.Bottlecaps = bottlecaps;
+                existing.NcrDollars = ncrDollars;
+                existing.Silver = silver;
+                existing.Gold = gold;
+                existing.LegionDenarii = legionDenarii;
+                existing.PrewarMoney = prewarMoney;
+            }
+
+            await db.PgDbContext.SaveChangesAsync();
+        }
+        // Sirius-Edit-End
         public override async Task<((Admin, string? lastUserName)[] admins, AdminRank[])>
             GetAllAdminAndRanksAsync(CancellationToken cancel)
         {
@@ -576,8 +618,10 @@ namespace Content.Server.Database
             // Join with the player table to find their last seen username, if they have one.
             var admins = await db.PgDbContext.Admin
                 .Include(a => a.Flags)
-                .GroupJoin(db.PgDbContext.Player, a => a.UserId, p => p.UserId, (a, grouping) => new {a, grouping})
-                .SelectMany(t => t.grouping.DefaultIfEmpty(), (t, p) => new {t.a, p!.LastSeenUserName})
+                // Sirius-Edit-Start
+                .GroupJoin(db.PgDbContext.Player, a => a.UserId, p => p.UserId, (a, grouping) => new { a, grouping })
+                .SelectMany(t => t.grouping.DefaultIfEmpty(), (t, p) => new { t.a, p!.LastSeenUserName })
+                // Sirius-Edit-End
                 .ToArrayAsync(cancel);
 
             var adminRanks = await db.DbContext.AdminRank.Include(a => a.Flags).ToArrayAsync(cancel);

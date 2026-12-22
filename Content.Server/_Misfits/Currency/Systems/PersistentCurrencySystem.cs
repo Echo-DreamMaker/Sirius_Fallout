@@ -5,6 +5,7 @@ using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Mind;
+using Content.Server.Preferences.Managers; // Sirius
 using Content.Shared._Misfits.Currency;
 using Content.Shared._Misfits.Currency.Components;
 using Content.Shared.Alert; // Sirius
@@ -15,6 +16,7 @@ using Content.Shared.Stacks;
 using Robust.Server.GameObjects;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Player;
+using Robust.Shared.Network; // Sirius
 
 namespace Content.Server._Misfits.Currency.Systems;
 
@@ -30,6 +32,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
     [Dependency] private readonly MindSystem _mind = default!;
     [Dependency] private readonly IChatManager _chatManager = default!; // #Misfits Change - for private deposit notifications
     [Dependency] private readonly AlertsSystem _alerts = default!; // Sirius
+    [Dependency] private readonly IServerPreferencesManager _prefs = default!; // Sirius
 
     // #Misfits Change - Sawmill for wallet logging
     private ISawmill _log = default!;
@@ -90,8 +93,21 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
         return false;
     }
-    // Sirius-End
+    private int ResolveCharacterSlot(NetUserId userId, string characterName)
+    {
+        if (!_prefs.TryGetCachedPreferences(userId, out var prefs))
+            return -1;
 
+        for (var i = 0; i < prefs.Characters.Count; i++)
+        {
+            var profile = prefs.Characters[i];
+            if (profile.Name == characterName)
+                return i;
+        }
+
+        return -1;
+    }
+    // Sirius-End
     // #Misfits Change - clicking the status bar wallet icon opens the window.
     // Previously bound to the Z key, which now silently deposits held currency instead.
     private void OnOpenWallet(Entity<PersistentCurrencyComponent> ent, ref OpenCurrencyWalletEvent args)
@@ -231,7 +247,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
         Dirty(uid, comp);
 
         if (comp.UserId != null && comp.CharacterName != null)
-            SaveCurrency(comp.UserId, comp.CharacterName, comp);
+            SaveCurrency(comp); // Sirius-Edit
 
         // Delete the held currency item
         QueueDel(heldItem.Value);
@@ -280,7 +296,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
         // Save
         if (comp.UserId != null && comp.CharacterName != null)
-            SaveCurrency(comp.UserId, comp.CharacterName, comp);
+            SaveCurrency(comp); // Sirius-Edit
 
         // Spawn the currency items
         if (!CurrencyPrototypes.TryGetValue(msg.CurrencyType, out var protoId))
@@ -388,7 +404,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
         // Save to file
         if (currencyComp.UserId != null && currencyComp.CharacterName != null)
         {
-            SaveCurrency(currencyComp.UserId, currencyComp.CharacterName, currencyComp);
+            SaveCurrency(currencyComp); // Sirius-Edit
         }
 
         // Delete the currency item
@@ -418,9 +434,18 @@ public sealed class PersistentCurrencySystem : EntitySystem
         // not BaseMobSpeciesOrganic), so its balance was never loaded or saved between rounds.
         var comp = EnsureComp<PersistentCurrencyComponent>(args.Mob);
         _alerts.ShowAlert(args.Mob, "CurrencyWallet"); // Sirius
-
+        // Sirius-Start
         if (args.Player.AttachedEntity == args.Mob)
+        {
+            if (_mind.TryGetMind(args.Mob, out _, out var mind) &&
+                !string.IsNullOrEmpty(mind.CharacterName))
+            {
+                comp.CharacterSlot = ResolveCharacterSlot(args.Player.UserId, mind.CharacterName!);
+            }
+
             LoadCurrencyAsync(args.Mob, comp, args.Player);
+        }
+        // Sirius-End
     }
 
     private void OnCurrencyShutdown(Entity<PersistentCurrencyComponent> ent, ref ComponentShutdown args)
@@ -429,12 +454,21 @@ public sealed class PersistentCurrencySystem : EntitySystem
         // lost at round end, even if the last change didn't trigger an explicit SaveCurrency.
         // Mirrors PersistentPlayerDataSystem.OnShutdown.
         if (ent.Comp.Loaded && ent.Comp.UserId != null && ent.Comp.CharacterName != null)
-            SaveCurrency(ent.Comp.UserId, ent.Comp.CharacterName, ent.Comp);
+            SaveCurrency(ent.Comp); // Sirius-Edit
     }
 
     private void OnPlayerAttached(Entity<PersistentCurrencyComponent> ent, ref PlayerAttachedEvent args)
     {
-        _alerts.ShowAlert(ent, "CurrencyWallet"); // Sirius
+        // Sirius-Start
+        _alerts.ShowAlert(ent, "CurrencyWallet");
+
+        if (ent.Comp.CharacterSlot < 0 &&
+            _mind.TryGetMind(ent, out _, out var mind) &&
+            !string.IsNullOrEmpty(mind.CharacterName))
+        {
+            ent.Comp.CharacterSlot = ResolveCharacterSlot(args.Player.UserId, mind.CharacterName!);
+        }
+        // Sirius-End
         // Handles reconnects and late-attachment; LoadCurrencyAsync is idempotent (checks Loaded)
         LoadCurrencyAsync(ent, ent.Comp, args.Player);
     }
@@ -463,12 +497,35 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
             comp.UserId = session.UserId.ToString();
             comp.CharacterName = characterName;
-
+            // Sirius-Start
+            if (comp.CharacterSlot < 0)
+                comp.CharacterSlot = ResolveCharacterSlot(session.UserId, characterName!);
+            // Sirius-End
             var playerId = session.UserId.UserId;
 
             try
             {
-                var row = await _db.GetCharacterCurrencyAsync(playerId, characterName);
+                // Sirius-Edit-Start
+                CharacterCurrency? row = null;
+
+                // Preferred: load by stable slot.
+                if (comp.CharacterSlot >= 0)
+                    row = await _db.GetCharacterCurrencyBySlotAsync(playerId, comp.CharacterSlot);
+
+                // Fallback: legacy name key, then migrate to slot.
+                if (row == null)
+                {
+                    row = await _db.GetCharacterCurrencyAsync(playerId, characterName!);
+                    if (row != null && comp.CharacterSlot >= 0)
+                    {
+                        // Re-save under slot so subsequent logins hit the fast path.
+                        await _db.UpsertCharacterCurrencyBySlotAsync(
+                            playerId, comp.CharacterSlot,
+                            row.Bottlecaps, row.NcrDollars, row.Silver, row.Gold,
+                            row.LegionDenarii, row.PrewarMoney);
+                    }
+                }
+                // Sirius-Edit-End
                 comp.Bottlecaps = row?.Bottlecaps ?? 0;
                 comp.NcrDollars = row?.NcrDollars ?? 0;
                 comp.Silver = row?.Silver ?? 0;
@@ -501,15 +558,31 @@ public sealed class PersistentCurrencySystem : EntitySystem
             comp.Loading = false;
         }
     }
-    // Sirius-Edit-End
-    private void SaveCurrency(string userId, string characterName, PersistentCurrencyComponent comp)
+    private void SaveCurrency(PersistentCurrencyComponent comp)
     {
-        if (!Guid.TryParse(userId, out var playerId))
+        if (comp.UserId == null)
             return;
 
-        _db.UpsertCharacterCurrencyAsync(playerId, characterName, comp.Bottlecaps,
-            comp.NcrDollars, comp.Silver, comp.Gold, comp.LegionDenarii, comp.PrewarMoney); // #Cythisiax Add - multi-currency
+        if (!Guid.TryParse(comp.UserId, out var playerId))
+            return;
+
+        if (comp.CharacterSlot >= 0)
+        {
+            _db.UpsertCharacterCurrencyBySlotAsync(
+                playerId, comp.CharacterSlot,
+                comp.Bottlecaps, comp.NcrDollars, comp.Silver, comp.Gold,
+                comp.LegionDenarii, comp.PrewarMoney);
+            return;
+        }
+
+        if (comp.CharacterName == null)
+            return;
+
+        _db.UpsertCharacterCurrencyAsync(playerId, comp.CharacterName,
+            comp.Bottlecaps, comp.NcrDollars, comp.Silver, comp.Gold,
+            comp.LegionDenarii, comp.PrewarMoney);
     }
+    // Sirius-Edit-End
 
     // ── One-time JSON → database migration ─────────────────────────────────────
 

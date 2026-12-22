@@ -1671,7 +1671,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         protected async Task<List<AdminWatchlistRecord>> GetActiveWatchlistsImpl(DbGuard db, Guid player)
         {
             var entities = await (from watchlist in db.DbContext.AdminWatchlists
-            // Sirius-Edit-Start
+                                  // Sirius-Edit-Start
                                   where watchlist.PlayerUserId == player &&
                                         !watchlist.Deleted &&
                                         (watchlist.ExpirationTime == null || DateTime.UtcNow < watchlist.ExpirationTime)
@@ -1954,7 +1954,10 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 .Where(c => c.PlayerId == playerId && c.CharacterName == characterName)
                 .SingleOrDefaultAsync(cancel);
         }
-
+        // Sirius-Edit-Start
+        public abstract Task<CharacterCurrency?> GetCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, CancellationToken cancel = default);
+        public abstract Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
+        // Sirius-Edit-End
         public async Task UpsertCharacterCurrencyAsync(
             Guid playerId, string characterName, int bottlecaps,
             int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
