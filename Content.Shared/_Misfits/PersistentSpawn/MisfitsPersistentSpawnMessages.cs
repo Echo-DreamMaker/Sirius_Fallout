@@ -64,12 +64,18 @@ public sealed class PersistentTileSpawnRequestEvent : EntityEventArgs
     /// <summary>Tile rotation/mirror byte used by the engine Tile struct.</summary>
     public byte RotationMirroring { get; }
 
-    public PersistentTileSpawnRequestEvent(string tileDefName, float x, float y, byte rotationMirroring)
+        // Sirius: tile layer + alpha for 4-layer placement.
+    public byte TileLayer { get; }
+    public byte TileAlpha { get; }
+
+    public PersistentTileSpawnRequestEvent(string tileDefName, float x, float y, byte rotationMirroring, byte tileLayer = 1, byte tileAlpha = 255)
     {
         TileDefName = tileDefName;
         X = x;
         Y = y;
         RotationMirroring = rotationMirroring;
+        TileLayer = tileLayer;
+        TileAlpha = tileAlpha;
     }
 }
 

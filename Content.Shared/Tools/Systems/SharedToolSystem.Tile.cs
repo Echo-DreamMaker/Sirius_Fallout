@@ -50,7 +50,7 @@ public abstract partial class SharedToolSystem
         if (comp.RequiresUnobstructed && _turfs.IsTileBlocked(gridUid.Value, tileRef.GridIndices, CollisionGroup.MobMask))
             return;
 
-        if (!TryDeconstructWithToolQualities(tileRef, tool.Qualities))
+        if (!TryDeconstructWithToolQualities(tileRef, tool.Qualities, grid))
             return;
 
         AdminLogger.Add(LogType.LatticeCut, LogImpact.Medium,
@@ -70,7 +70,11 @@ public abstract partial class SharedToolSystem
             return false;
 
         var tileRef = _maps.GetTileRef(gridUid, mapGrid, clickLocation);
-        var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
+        // Sirius: tools affect the topmost non-roof layer.
+        var tileData = _tiles.GetToolLayerData(gridUid, mapGrid, tileRef.GridIndices, out _);
+        if (tileData.IsEmpty)
+            return false;
+        var tileDef = (ContentTileDefinition) _tileDefManager[tileData.TypeId];
 
         if (!tool.Qualities.Overlaps(tileDef.DeconstructTools))
             return false;
@@ -90,9 +94,18 @@ public abstract partial class SharedToolSystem
         return true;
     }
 
-    public bool TryDeconstructWithToolQualities(TileRef tileRef, HashSet<ProtoId<ToolQualityPrototype>> withToolQualities)
+    public bool TryDeconstructWithToolQualities(TileRef tileRef, HashSet<ProtoId<ToolQualityPrototype>> withToolQualities,
+        MapGridComponent? grid = null)
     {
-        var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
+        if (grid == null && !TryComp<MapGridComponent>(tileRef.GridUid, out grid))
+            return false;
+
+        // Sirius: tools affect the topmost non-roof layer.
+        var tileData = _tiles.GetToolLayerData(tileRef.GridUid, grid, tileRef.GridIndices, out _);
+        if (tileData.IsEmpty)
+            return false;
+
+        var tileDef = (ContentTileDefinition) _tileDefManager[tileData.TypeId];
         if (withToolQualities.Overlaps(tileDef.DeconstructTools))
         {
             // don't do this on the client or else the tile entity spawn mispredicts and looks horrible

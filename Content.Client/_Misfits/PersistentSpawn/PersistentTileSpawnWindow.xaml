@@ -18,6 +18,16 @@
             <Button Name="MirroredButton" Access="Public" ToggleMode="True" Text="{Loc tile-spawn-window-mirror-button-text}"/>
             <Button Name="EraseButton" Access="Public" ToggleMode="True" Text="{Loc window-erase-button-text}"/>
         </BoxContainer>
+        <!-- Sirius: layer + alpha for layered tile placement -->
+        <BoxContainer Orientation="Horizontal" Margin="0 2 0 0">
+            <Label Text="Слой:" MinWidth="45" VerticalAlignment="Center"/>
+            <OptionButton Name="LayerButton" Access="Public" HorizontalExpand="True"/>
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" Margin="0 2 0 0">
+            <Label Text="Альфа:" MinWidth="45" VerticalAlignment="Center"/>
+            <Slider Name="AlphaSlider" Access="Public" HorizontalExpand="True" MinValue="0" MaxValue="255" Value="255"/>
+            <Label Name="AlphaLabel" Access="Public" Text="255" MinWidth="30" Margin="4 0 0 0"/>
+        </BoxContainer>
         <Label Name="RotationLabel" Access="Public"/>
     </BoxContainer>
 </DefaultWindow>

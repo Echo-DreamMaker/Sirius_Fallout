@@ -53,7 +53,9 @@ public sealed class PersistentTileSpawnHijack : PlacementHijack
             tileDef.ID,
             mapCoords.Position.X,
             mapCoords.Position.Y,
-            rotMirror);
+            rotMirror,
+            Manager.CurrentPermission.TileLayer,
+            Manager.CurrentPermission.TileAlpha);
 
         _entityNetworkManager.SendSystemNetworkMessage(msg);
 

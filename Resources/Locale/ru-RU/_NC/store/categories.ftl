@@ -1,13 +1,13 @@
-
+﻿
 # Sirius Add: store category names
-nc-store-category-legionbuy2-currency = ??????
-nc-store-category-legionsell2-currency = ??????
-nc-store-category-ncrbuy2-currency = ??????
-nc-store-category-ncrsell2-currency = ??????
-nc-store-category-caravanbuy2-currency = ??????
-nc-store-category-caravansell2-currency = ??????
-nc-store-category-wasterbuy2-currency = ??????
-nc-store-category-wastersell2-currency = ??????
+nc-store-category-legionbuy2-currency = Валюта
+nc-store-category-legionsell2-currency = Валюта
+nc-store-category-ncrbuy2-currency = Валюта
+nc-store-category-ncrsell2-currency = Валюта
+nc-store-category-caravanbuy2-currency = Валюта
+nc-store-category-caravansell2-currency = Валюта
+nc-store-category-wasterbuy2-currency = Валюта
+nc-store-category-wastersell2-currency = Валюта
 
 # Sirius Add: store category names (recovered)
 nc-store-category-caravanbuy2-alcohol = ????????
