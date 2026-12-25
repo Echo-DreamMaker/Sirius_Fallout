@@ -43,15 +43,23 @@ public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
             return;
         }
 
+        // Sirius-Start
+        var indicator = EnsureComp<TypingIndicatorComponent>(uid.Value);
+        var factionIndicator = GetIndicatorFromIdCard(uid.Value);
+        indicator.OverridePrototype = factionIndicator;
+        Dirty(uid.Value, indicator);
+        // Sirius-End
         // check if this entity can speak or emote
         if (!_actionBlocker.CanEmote(uid.Value) && !_actionBlocker.CanSpeak(uid.Value))
         {
             // nah, make sure that typing indicator is disabled
             SetTypingIndicatorEnabled(uid.Value, false);
+            SetIdleIndicatorEnabled(uid.Value, false); // Sirius
             return;
         }
 
         SetTypingIndicatorEnabled(uid.Value, ev.IsTyping);
+        SetIdleIndicatorEnabled(uid.Value, ev.IsIdle && !ev.IsTyping); // Sirius
     }
 
     private void SetTypingIndicatorEnabled(EntityUid uid, bool isEnabled, AppearanceComponent? appearance = null)
@@ -61,4 +69,13 @@ public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
 
         _appearance.SetData(uid, TypingIndicatorVisuals.IsTyping, isEnabled, appearance);
     }
+    // Sirius-Start
+    private void SetIdleIndicatorEnabled(EntityUid uid, bool isEnabled, AppearanceComponent? appearance = null)
+    {
+        if (!Resolve(uid, ref appearance, false))
+            return;
+
+        _appearance.SetData(uid, TypingIndicatorVisuals.IsIdle, isEnabled, appearance);
+    }
+    // Sirius-End
 }

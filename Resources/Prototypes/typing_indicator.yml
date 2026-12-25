@@ -1,10 +1,10 @@
 - type: typingIndicator
   id: default
-  typingState: default0
-
-- type: typingIndicator
-  id: robot
-  typingState: robot0
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: wasteland0
+  idleState: wasteland1
+  idleState2: wasteland2
+  offset: -0.135, 0.07
 
 - type: typingIndicator
   id: alien

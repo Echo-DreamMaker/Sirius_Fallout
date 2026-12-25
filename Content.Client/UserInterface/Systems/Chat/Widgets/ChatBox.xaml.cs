@@ -79,6 +79,10 @@ public partial class ChatBox : UIWidget, ILinkClickHandler // #Misfits Change â€
         ChatInput.Input.OnTextEntered += OnTextEntered;
         ChatInput.Input.OnKeyBindDown += OnInputKeyBindDown;
         ChatInput.Input.OnTextChanged += OnTextChanged;
+        // Sirius-Start
+        ChatInput.Input.OnFocusEnter += OnFocusEnter;
+        ChatInput.Input.OnFocusExit += OnFocusExit;
+        // Sirius-End
         ChatInput.ChannelSelector.OnChannelSelect += OnChannelSelect;
         ChatInput.FilterButton.Popup.OnChannelFilter += OnChannelFilter;
 
@@ -340,7 +344,17 @@ public partial class ChatBox : UIWidget, ILinkClickHandler // #Misfits Change â€
         input.CursorPosition = input.Text.Length;
         input.SelectionStart = selectStart.GetOffset(input.Text.Length);
     }
+    // Sirius-Start
+    private void OnFocusEnter(LineEditEventArgs args)
+    {
+        _controller.NotifyChatFocus(true);
+    }
 
+    private void OnFocusExit(LineEditEventArgs args)
+    {
+        _controller.NotifyChatFocus(false);
+    }
+    // Sirius-End
     public void CycleChatChannel(bool forward)
     {
         var idx = Array.IndexOf(ChannelSelectorPopup.ChannelSelectorOrder, SelectedChannel);
