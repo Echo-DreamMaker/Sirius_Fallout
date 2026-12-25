@@ -1,6 +1,5 @@
 ﻿using Content.Shared.Chat.TypingIndicator;
 using Robust.Client.GameObjects;
-using Robust.Client.Graphics;
 using Robust.Shared.Prototypes;
 // Sirius-Start
 using Robust.Shared.Random;
@@ -45,13 +44,16 @@ public sealed partial class TypingIndicatorVisualizerSystem : VisualizerSystem<T
         if (!_spriteSystem.TryGetLayer(sprite, layerIndex, out var layer, false))
             return;
 
+        var hasIdleState = proto.IdleState != null || proto.IdleState2 != null;
+        var visible = isTyping || (isIdle && hasIdleState);
+
         var state = proto.TypingState;
 
         if (isTyping)
         {
             state = proto.TypingState;
         }
-        else if (isIdle)
+        else if (isIdle && hasIdleState)
         {
             if (proto.IdleState != null && proto.IdleState2 != null)
                 state = _random.Prob(0.5f) ? proto.IdleState : proto.IdleState2;
@@ -63,7 +65,7 @@ public sealed partial class TypingIndicatorVisualizerSystem : VisualizerSystem<T
         _spriteSystem.LayerSetRsi(layer, proto.SpritePath, new StateId(state));
         args.Sprite.LayerSetShader(layerIndex, proto.Shader);
         _spriteSystem.LayerSetOffset(sprite, layerIndex, proto.Offset);
-        _spriteSystem.LayerSetVisible(sprite, layerIndex, isTyping || isIdle);
+        _spriteSystem.LayerSetVisible(sprite, layerIndex, visible);
         // Sirius-Edit-End
     }
 }
