@@ -2110,6 +2110,9 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 existing.X = tile.X;
                 existing.Y = tile.Y;
                 existing.RotationMirroring = tile.RotationMirroring;
+                // Sirius
+                existing.TileLayer = tile.TileLayer;
+                existing.TileAlpha = tile.TileAlpha;
                 existing.SpawnedBy = tile.SpawnedBy;
             }
             else

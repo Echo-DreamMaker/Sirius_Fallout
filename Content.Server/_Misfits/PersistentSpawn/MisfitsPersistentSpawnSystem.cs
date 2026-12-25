@@ -307,9 +307,14 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
         }
 
         var tilePos = _mapSystem.WorldToTile(gridUid, grid, mapCoords.Position);
-        _mapSystem.SetTile(gridUid, grid, tilePos, new Tile(tileDef.TileId, rotationMirroring: msg.RotationMirroring));
+        // Sirius: place on selected layer with alpha.
+        var tileLayer = (TileLayer) Math.Clamp((int) msg.TileLayer, 0, (int) TileLayer.Roof);
+        var tileData = tileDef.TileId == 0
+            ? TileLayerData.Empty
+            : new TileLayerData(tileDef.TileId, 0, 0, msg.RotationMirroring, msg.TileAlpha);
+        _mapSystem.SetTileLayer(gridUid, grid, tilePos, tileLayer, tileData);
 
-        // Remove any existing persistent tile records at this grid position (deduplication + erase support).
+        // Sirius: remove existing record at same grid position+layer (deduplication + erase support).
         var toRemove = _tileRecords
             .Where(kvp =>
             {
@@ -318,7 +323,9 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
                     return false;
                 if (recGridUid != gridUid)
                     return false;
-                return _mapSystem.WorldToTile(recGridUid, recGrid, recMapCoords.Position) == tilePos;
+                if (_mapSystem.WorldToTile(recGridUid, recGrid, recMapCoords.Position) != tilePos)
+                    return false;
+                return kvp.Value.TileLayer == msg.TileLayer;
             })
             .Select(kvp => kvp.Key)
             .ToList();
@@ -345,6 +352,8 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
             X = msg.X,
             Y = msg.Y,
             RotationMirroring = msg.RotationMirroring,
+            TileLayer = msg.TileLayer,
+            TileAlpha = msg.TileAlpha,
             SpawnedBy = session.Name,
         };
 

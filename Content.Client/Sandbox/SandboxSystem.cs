@@ -117,12 +117,29 @@ namespace Content.Client.Sandbox
             if (_placement.Eraser)
                 _placement.ToggleEraser();
 
+            // Sirius: copy tile from the layer selected in placement panel (default: surface), not from source tile's layer.
+            var selectedLayer = (Robust.Shared.Map.TileLayer) (_placement.CurrentPermission?.TileLayer ?? 1);
+            var selectedAlpha = _placement.CurrentPermission?.TileAlpha ?? (byte) 255;
+            var indices = _mapSystem.TileIndicesFor(gridUid, grid, coords);
+            var layerData = _mapSystem.GetTileLayer(gridUid, grid, indices, selectedLayer);
+            if (layerData.IsEmpty)
+            {
+                // Fallback: if selected layer is empty, copy surface tile (default target).
+                layerData = _mapSystem.GetTileLayer(gridUid, grid, indices, Robust.Shared.Map.TileLayer.Surface);
+            }
+
+            var tileType = layerData.IsEmpty ? 0 : layerData.TypeId;
+            if (tileType == 0)
+                return false;
+
             _placement.BeginPlacing(new()
             {
                 EntityType = null,
                 IsTile = true,
-                TileType = tileRef.Tile.TypeId,
-                PlacementOption = nameof(AlignTileAny)
+                TileType = tileType,
+                PlacementOption = nameof(AlignTileAny),
+                TileLayer = (byte) selectedLayer,
+                TileAlpha = selectedAlpha,
             });
             return true;
         }

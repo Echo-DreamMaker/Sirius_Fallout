@@ -43,14 +43,22 @@ public abstract class SharedWeatherSystem : EntitySystem
 
     public bool CanWeatherAffect(EntityUid uid, MapGridComponent grid, TileRef tileRef, RoofComponent? roofComp = null)
     {
-        if (tileRef.Tile.IsEmpty)
-            return true;
+        // Sirius: Roof tile layer always blocks weather, regardless of tile type.
+        // Weather blocking is determined by the topmost relevant layer (Roof > OnSurface > Surface > Lower).
+        // Atmosphere remains shared per cell (handled elsewhere).
+        var roofLayer = _mapSystem.GetTileLayer(uid, grid, tileRef.GridIndices, TileLayer.Roof);
+        if (!roofLayer.IsEmpty)
+            return false;
 
         if (Resolve(uid, ref roofComp, false) && _roof.IsRooved((uid, grid, roofComp), tileRef.GridIndices))
             return false;
 
-        var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
+        // Pick topmost existing non-roof layer for weather property.
+        var topLayer = _mapSystem.GetTopNonRoofLayer(uid, grid, tileRef.GridIndices);
+        if (topLayer.IsEmpty)
+            return true;
 
+        var tileDef = (ContentTileDefinition) _tileDefManager[topLayer.TypeId];
         if (!tileDef.Weather)
             return false;
 

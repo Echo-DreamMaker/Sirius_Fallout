@@ -1191,6 +1191,9 @@ namespace Content.Server.Database
         public float X { get; set; }
         public float Y { get; set; }
         public int RotationMirroring { get; set; }
+        // Sirius: 4-layer tile support (defaults keep legacy rows as Surface).
+        public byte TileLayer { get; set; } = 1;
+        public byte TileAlpha { get; set; } = 255;
         public string SpawnedBy { get; set; } = string.Empty;
     }
 
