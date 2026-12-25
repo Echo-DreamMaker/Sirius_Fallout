@@ -8,6 +8,7 @@ namespace Content.Shared.Chat.TypingIndicator;
 ///     Added automatically when player poses entity.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
+[AutoGenerateComponentState] // Sirius
 [Access(typeof(SharedTypingIndicatorSystem))]
 public sealed partial class TypingIndicatorComponent : Component
 {
@@ -17,4 +18,8 @@ public sealed partial class TypingIndicatorComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField("proto")]
     public ProtoId<TypingIndicatorPrototype> Prototype = SharedTypingIndicatorSystem.InitialIndicatorId;
+    // Sirius-Start
+    [DataField, AutoNetworkedField]
+    public ProtoId<TypingIndicatorPrototype>? OverridePrototype;
+    // Sirius-End
 }

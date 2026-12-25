@@ -1,0 +1,201 @@
+{
+    "version": 1,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Sprites made by Rozy_Cosmic",
+    "states": [
+        {
+            "name": "bos0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "bos1"
+        },
+        {
+            "name": "bos2"
+        },
+        {
+            "name": "ncr0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "ncr1"
+        },
+        {
+            "name": "ncr2"
+        },
+        {
+            "name": "legion0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "legion1"
+        },
+        {
+            "name": "legion2"
+        },
+        {
+            "name": "vault0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "vault1"
+        },
+        {
+            "name": "vault2"
+        },
+        {
+            "name": "tribe0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "tribe1"
+        },
+        {
+            "name": "tribe2"
+        },
+        {
+            "name": "town0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "town1"
+        },
+        {
+            "name": "town2"
+        },
+        {
+            "name": "wasteland0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "wasteland1"
+        },
+        {
+            "name": "wasteland2"
+        },
+        {
+            "name": "robot0",
+            "delays": [
+                [
+                    0.4,
+                    0.4,
+                    0.4,
+                    0.4
+                ]
+            ]
+        },
+        {
+            "name": "robot1"
+        },
+        {
+            "name": "robot2"
+        },
+        {
+            "name": "80s0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "80s1"
+        },
+        {
+            "name": "80s2"
+        },
+        {
+            "name": "enclave0",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.3
+                ]
+            ]
+        },
+        {
+            "name": "enclave1"
+        },
+        {
+            "name": "enclave2"
+        },
+        {
+            "name": "foa0",
+            "delays": [
+                [
+                    0.2,
+                    0.3,
+                    0.3,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "foa1"
+        },
+        {
+            "name": "foa2"
+        }
+    ]
+}

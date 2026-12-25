@@ -10,9 +10,19 @@ namespace Content.Shared.Chat.TypingIndicator;
 public sealed class TypingChangedEvent : EntityEventArgs
 {
     public readonly bool IsTyping;
+    // Sirius-Start
+    public readonly bool IsIdle;
+    // Sirius-End
 
     public TypingChangedEvent(bool isTyping)
     {
         IsTyping = isTyping;
     }
+    // Sirius-Start
+    public TypingChangedEvent(bool isTyping, bool isIdle)
+    {
+        IsTyping = isTyping;
+        IsIdle = isIdle;
+    }
+    // Sirius-End
 }

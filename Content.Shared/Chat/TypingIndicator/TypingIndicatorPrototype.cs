@@ -18,11 +18,17 @@ public sealed partial class TypingIndicatorPrototype : IPrototype
 
     [DataField("typingState", required: true)]
     public string TypingState = default!;
+    // Sirius-Start
+    [DataField("idleState")]
+    public string? IdleState;
+
+    [DataField("idleState2")]
+    public string? IdleState2;
+    // Sirius-End
 
     [DataField("offset")]
     public Vector2 Offset = new(0, 0);
 
     [DataField("shader")]
     public string Shader = "shaded";
-
 }

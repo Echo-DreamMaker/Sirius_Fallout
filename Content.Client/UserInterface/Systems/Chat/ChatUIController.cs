@@ -1098,7 +1098,12 @@ public sealed class ChatUIController : UIController
     {
         _typingIndicator?.ClientChangedChatText();
     }
-
+    // Sirius-Start
+    public void NotifyChatFocus(bool focused)
+    {
+        _typingIndicator?.ClientSetFocused(focused);
+    }
+    // Sirius-End
     public void Repopulate()
     {
         foreach (var chat in _chats)
