@@ -87,31 +87,6 @@ public sealed class TileSystem : EntitySystem
         return new Tile(tile.TileId, variant: PickVariant(tile, rand));
     }
 
-    /// <summary>
-    ///     Sirius: returns the topmost existing non-roof layer in a cell (OnSurface &gt; Surface &gt; Lower).
-    ///     Tools operate on this layer so lower layers remain intact.
-    /// </summary>
-    public TileLayerData GetToolLayerData(EntityUid gridUid, MapGridComponent grid, Vector2i indices, out TileLayer layer)
-    {
-        var onSurface = _maps.GetTileLayer(gridUid, grid, indices, TileLayer.OnSurface);
-        if (!onSurface.IsEmpty)
-        {
-            layer = TileLayer.OnSurface;
-            return onSurface;
-        }
-
-        var surface = _maps.GetTileLayer(gridUid, grid, indices, TileLayer.Surface);
-        if (!surface.IsEmpty)
-        {
-            layer = TileLayer.Surface;
-            return surface;
-        }
-
-        var lower = _maps.GetTileLayer(gridUid, grid, indices, TileLayer.Lower);
-        layer = lower.IsEmpty ? TileLayer.Surface : TileLayer.Lower;
-        return lower;
-    }
-
     public bool PryTile(Vector2i indices, EntityUid gridId)
     {
         var grid = Comp<MapGridComponent>(gridId);
@@ -126,10 +101,8 @@ public sealed class TileSystem : EntitySystem
 
     public bool PryTile(TileRef tileRef, bool pryPlating)
     {
-        if (!TryComp<MapGridComponent>(tileRef.GridUid, out var grid))
-            return false;
+        var tile = tileRef.Tile;
 
-        var tile = GetToolLayerData(tileRef.GridUid, grid, tileRef.GridIndices, out _);
         if (tile.IsEmpty)
             return false;
 
@@ -143,10 +116,8 @@ public sealed class TileSystem : EntitySystem
     // Delta V
     public bool DigTile(TileRef tileRef)
     {
-        if (!TryComp<MapGridComponent>(tileRef.GridUid, out var grid))
-            return false;
+        var tile = tileRef.Tile;
 
-        var tile = GetToolLayerData(tileRef.GridUid, grid, tileRef.GridIndices, out _);
         if (tile.IsEmpty)
             return false;
 
@@ -172,6 +143,7 @@ public sealed class TileSystem : EntitySystem
         if (!Resolve(grid, ref component))
             return false;
 
+
         var variant = PickVariant(replacementTile);
         var decals = _decal.GetDecalsInRange(tileref.GridUid, _turf.GetTileCenter(tileref).Position, 0.5f);
         foreach (var (id, _) in decals)
@@ -179,12 +151,7 @@ public sealed class TileSystem : EntitySystem
             _decal.RemoveDecal(tileref.GridUid, id);
         }
 
-        // Sirius: replace the topmost non-roof layer, preserving layers underneath.
-        var oldData = GetToolLayerData(grid, component, tileref.GridIndices, out var layer);
-        var newData = oldData.IsEmpty
-            ? new TileLayerData(replacementTile.TileId, 0, variant)
-            : new TileLayerData(replacementTile.TileId, 0, variant, oldData.RotationMirroring, oldData.Alpha);
-        _maps.SetTileLayer(grid, component, tileref.GridIndices, layer, newData);
+        _maps.SetTile(grid, component, tileref.GridIndices, new Tile(replacementTile.TileId, 0, variant));
         return true;
     }
 
@@ -210,18 +177,16 @@ public sealed class TileSystem : EntitySystem
 
     public bool DeconstructTile(TileRef tileRef)
     {
-        var gridUid = tileRef.GridUid;
-        var mapGrid = Comp<MapGridComponent>(gridUid);
-
-        // Sirius: deconstruct topmost non-roof layer; lower layers stay untouched.
-        var oldData = GetToolLayerData(gridUid, mapGrid, tileRef.GridIndices, out var layer);
-        if (oldData.IsEmpty)
+        if (tileRef.Tile.IsEmpty)
             return false;
 
-        var tileDef = (ContentTileDefinition) _tileDefinitionManager[oldData.TypeId];
+        var tileDef = (ContentTileDefinition) _tileDefinitionManager[tileRef.Tile.TypeId];
 
         if (string.IsNullOrEmpty(tileDef.BaseTurf))
             return false;
+
+        var gridUid = tileRef.GridUid;
+        var mapGrid = Comp<MapGridComponent>(gridUid);
 
         const float margin = 0.1f;
         var bounds = mapGrid.TileSize - margin * 2;
@@ -251,8 +216,7 @@ public sealed class TileSystem : EntitySystem
             ? preservedTile
             : (ContentTileDefinition) _tileDefinitionManager[tileDef.BaseTurf];
 
-        _maps.SetTileLayer(gridUid, mapGrid, tileRef.GridIndices, layer,
-            new TileLayerData(replacementTile.TileId, 0, 0, oldData.RotationMirroring, oldData.Alpha));
+        _maps.SetTile(gridUid, mapGrid, tileRef.GridIndices, new Tile(replacementTile.TileId));
 
         return true;
     }

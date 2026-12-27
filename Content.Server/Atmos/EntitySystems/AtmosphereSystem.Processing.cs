@@ -176,11 +176,9 @@ namespace Content.Server.Atmos.EntitySystems
         {
             var idx = tile.GridIndices;
             bool mapAtmosphere;
-            // Sirius: atmosphere is shared for the whole cell and comes from the topmost non-roof layer.
-            var gTileData = _map.GetTopNonRoofLayer(ent.Owner, ent.Comp3, idx);
-            if (!gTileData.IsEmpty)
+            if (_map.TryGetTile(ent.Comp3, idx, out var gTile) && !gTile.IsEmpty)
             {
-                var contentDef = (ContentTileDefinition) _tileDefinitionManager[gTileData.TypeId];
+                var contentDef = (ContentTileDefinition) _tileDefinitionManager[gTile.TypeId];
                 mapAtmosphere = contentDef.MapAtmosphere;
                 tile.ThermalConductivity = contentDef.ThermalConductivity;
                 tile.HeatCapacity = contentDef.HeatCapacity;

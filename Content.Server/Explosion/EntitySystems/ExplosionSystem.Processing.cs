@@ -526,59 +526,16 @@ public sealed partial class ExplosionSystem
         float effectiveIntensity,
         int maxTileBreak,
         bool canCreateVacuum,
-        List<(Vector2i GridIndices, TileLayer Layer, TileLayerData Data)> damagedTiles,
-        ExplosionPrototype type,
-        MapGridComponent grid)
+        List<(Vector2i GridIndices, Tile Tile)> damagedTiles,
+        ExplosionPrototype type)
     {
-        var mapSystem = _map;
-
-        // Sirius: explosions destroy topmost layer first (Roof > OnSurface > Surface > Lower),
-        // preserving layers underneath. Roof has no collision and is destroyed like other tiles.
-        var roof = mapSystem.GetTileLayer(tileRef.GridUid, grid, tileRef.GridIndices, TileLayer.Roof);
-        var onSurface = mapSystem.GetTileLayer(tileRef.GridUid, grid, tileRef.GridIndices, TileLayer.OnSurface);
-        TileLayer targetLayer;
-        TileLayerData oldData;
-        if (!roof.IsEmpty)
-        {
-            targetLayer = TileLayer.Roof;
-            oldData = roof;
-        }
-        else if (!onSurface.IsEmpty)
-        {
-            targetLayer = TileLayer.OnSurface;
-            oldData = onSurface;
-        }
-        else if (!tileRef.Tile.IsEmpty)
-        {
-            targetLayer = TileLayer.Surface;
-            oldData = new TileLayerData(tileRef.Tile);
-        }
-        else
-        {
-            var lower = mapSystem.GetTileLayer(tileRef.GridUid, grid, tileRef.GridIndices, TileLayer.Lower);
-            if (lower.IsEmpty)
-                return;
-
-            targetLayer = TileLayer.Lower;
-            oldData = lower;
-        }
-
-        if (_tileDefinitionManager[oldData.TypeId] is not ContentTileDefinition tileDef)
+        if (_tileDefinitionManager[tileRef.Tile.TypeId] is not ContentTileDefinition tileDef)
             return;
 
         if (!CanCreateVacuum)
             canCreateVacuum = false;
         else if (tileDef.MapAtmosphere)
             canCreateVacuum = true; // is already a vacuum.
-
-        // Sirius: roof is destroyed outright by explosions.
-        if (targetLayer == TileLayer.Roof)
-        {
-            if (maxTileBreak > 0 && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
-                damagedTiles.Add((tileRef.GridIndices, TileLayer.Roof, TileLayerData.Empty));
-
-            return;
-        }
 
         int tileBreakages = 0;
         while (maxTileBreak > tileBreakages && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
@@ -599,13 +556,10 @@ public sealed partial class ExplosionSystem
             tileDef = newDef;
         }
 
-        if (tileDef.TileId == oldData.TypeId)
+        if (tileDef.TileId == tileRef.Tile.TypeId)
             return;
 
-        var newData = tileDef.TileId == 0
-            ? TileLayerData.Empty
-            : new TileLayerData(tileDef.TileId);
-        damagedTiles.Add((tileRef.GridIndices, targetLayer, newData));
+        damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId)));
     }
 }
 
@@ -701,7 +655,7 @@ sealed class Explosion
     ///     The set of tiles that need to be updated when the explosion has finished processing. Used to avoid having
     ///     the explosion trigger chunk regeneration & shuttle-system processing every tick.
     /// </summary>
-    private readonly Dictionary<MapGridComponent, List<(Vector2i GridIndices, TileLayer Layer, TileLayerData Data)>> _tileUpdateDict = new();
+    private readonly Dictionary<MapGridComponent, List<(Vector2i, Tile)>> _tileUpdateDict = new();
 
     // Entity Queries
     private readonly EntityQuery<TransformComponent> _xformQuery;
@@ -923,8 +877,7 @@ sealed class Explosion
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
                 if (canDamageFloor)
-                    _system.DamageFloorTile(tileRef, _currentIntensity * _tileBreakScale, _maxTileBreak, _canCreateVacuum,
-                        tileUpdateList, ExplosionType, _currentGrid);
+                    _system.DamageFloorTile(tileRef, _currentIntensity * _tileBreakScale, _maxTileBreak, _canCreateVacuum, tileUpdateList, ExplosionType);
             }
             else
             {
@@ -962,9 +915,7 @@ sealed class Explosion
         {
             if (list.Count > 0 && _entMan.EntityExists(grid.Owner))
             {
-                var mapSystem = _entMan.System<SharedMapSystem>();
-                foreach (var (indices, layer, data) in list)
-                    mapSystem.SetTileLayer(grid.Owner, grid, indices, layer, data);
+                _entMan.System<SharedMapSystem>().SetTiles(grid.Owner, grid, list);
             }
         }
         _tileUpdateDict.Clear();
