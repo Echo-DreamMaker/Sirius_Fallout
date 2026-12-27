@@ -37,9 +37,8 @@ public sealed class SiriusMappingCopySandboxController : UIController, IOnStateC
 {
     [Dependency] private readonly IInputManager _input = default!;
     [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] private readonly IPlacementManager _placement = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    private PlacementSystem _placement => _entitySystemManager.GetEntitySystem<PlacementSystem>();
 
     private const string RowName = "SiriusMappingCopyRow";
 
@@ -81,18 +80,18 @@ public sealed class SiriusMappingCopySandboxController : UIController, IOnStateC
             .BindBefore(
                 EngineKeyFunctions.EditorPlaceObject,
                 new PointerInputCmdHandler(HandleSelectionPlaceActive, ignoreUp: false, outsidePrediction: true),
-                typeof(PlacementSystem),
+                typeof(PlacementManager),
                 typeof(SharedInteractionSystem))
             .BindBefore(
                 EngineKeyFunctions.Use,
                 new PointerInputCmdHandler(HandleSelectionPlaceActive, ignoreUp: false, outsidePrediction: true),
                 typeof(SharedInteractionSystem),
-                typeof(PlacementSystem))
+                typeof(PlacementManager))
             // Paste previews share the placement manager's 4-direction MMB rotation, restricted to cardinals.
             .BindBefore(
                 EngineKeyFunctions.EditorRotateObject,
                 new PointerInputCmdHandler(HandlePasteRotate, outsidePrediction: true),
-                typeof(PlacementSystem))
+                typeof(PlacementManager))
             .Bind(
                 ContentKeyFunctions.MappingCopy,
                 new PointerInputCmdHandler(HandleMappingCopy, outsidePrediction: true))
@@ -470,7 +469,7 @@ public sealed class SiriusMappingCopySandboxController : UIController, IOnStateC
             if (overrideId >= 0 && overrideId < allModes.Length)
             {
                 var overrideMode = allModes[overrideId];
-                if (overrideMode != PlacementSystem.DefaultModeName)
+                if (overrideMode != IPlacementManager.DefaultModeName)
                     placementOption = overrideMode;
             }
         }

@@ -3,7 +3,7 @@
    category: Items
    cost: 4
    requirements:
-   - !type:CharacterOverallTimeRequirement
+   - !type:OverallTimeRequirement
       min: 3600 # 60 min
    - !type:CharacterDepartmentRequirement
     inverted: true

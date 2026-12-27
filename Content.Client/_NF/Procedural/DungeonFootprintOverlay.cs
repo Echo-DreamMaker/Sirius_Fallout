@@ -20,7 +20,7 @@ public sealed class DungeonFootprintOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
-    private readonly PlacementSystem _manager;
+    private readonly PlacementManager _manager;
     private readonly IPrototypeManager _prototypes;
     private readonly IEyeManager _eye;
     private readonly IEntityManager _entityManager;
@@ -32,7 +32,7 @@ public sealed class DungeonFootprintOverlay : Overlay
     private static readonly Color BorderColor   = new(0.1f, 0.6f, 1f, 0.80f);
     private static readonly Color OriginColor   = new(1f, 0.85f, 0.1f, 0.90f);
 
-    public DungeonFootprintOverlay(PlacementSystem manager, DungeonConfigPrototype config)
+    public DungeonFootprintOverlay(PlacementManager manager, DungeonConfigPrototype config)
     {
         ZIndex = 200;
         _manager = manager;

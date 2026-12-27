@@ -1,4 +1,4 @@
-using Content.Server.Administration.Logs;
+﻿using Content.Server.Administration.Logs;
 using Content.Server._Sirius.Administration;
 using Content.Shared.Database;
 using Robust.Shared.Map;
@@ -34,48 +34,38 @@ public sealed class PlacementLoggerSystem : EntitySystem
             _ => LogType.Action
         };
 
-        foreach (var change in ev.Entities)
-        {
-            // #Sirius Add: dangerous entity spawns are always Extreme, not just High.
-            string? prototype = null;
-            if (change.Entity.Valid)
-                prototype = MetaData(change.Entity).EntityPrototype?.ID;
-            var impact = SiriusDangerousCommands.IsDangerousSpawnPrototype(prototype)
-                ? LogImpact.Extreme
-                : LogImpact.High;
+        // #Sirius Add: dangerous entity spawns are always Extreme, not just High.
+        string? prototype = null;
+        if (ev.EditedEntity.Valid)
+            prototype = MetaData(ev.EditedEntity).EntityPrototype?.ID;
+        var impact = SiriusDangerousCommands.IsDangerousSpawnPrototype(prototype)
+            ? LogImpact.Extreme
+            : LogImpact.High;
 
-            if (actorEntity != null)
-                _adminLogger.Add(logType, impact,
-                    $"{ToPrettyString(actorEntity.Value):actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(change.Entity):subject} at {change.Coordinates}");
-            else if (actor != null)
-                _adminLogger.Add(logType, impact,
-                    $"{actor:actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(change.Entity):subject} at {change.Coordinates}");
-            else
-                _adminLogger.Add(logType, impact,
-                    $"Placement system {ev.PlacementEventAction.ToString().ToLower()}ed {ToPrettyString(change.Entity):subject} at {change.Coordinates}");
-        }
+        if (actorEntity != null)
+            _adminLogger.Add(logType, impact,
+                $"{ToPrettyString(actorEntity.Value):actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
+        else if (actor != null)
+            _adminLogger.Add(logType, impact,
+                $"{actor:actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
+        else
+            _adminLogger.Add(logType, impact,
+                $"Placement system {ev.PlacementEventAction.ToString().ToLower()}ed {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
     }
 
     private void OnTilePlacement(PlacementTileEvent ev)
     {
         _player.TryGetSessionById(ev.PlacerNetUserId, out var actor);
         var actorEntity = actor?.AttachedEntity;
-        var tileName = _tileDefinitionManager[ev.Tile.TypeId].Name;
 
-        foreach (var grid in ev.Grids)
-        {
-            foreach (var index in grid.Indices)
-            {
-                if (actorEntity != null)
-                    _adminLogger.Add(LogType.Tile, LogImpact.Medium,
-                        $"{ToPrettyString(actorEntity.Value):actor} used placement system to set tile {tileName} at {grid.Grid}/{index}");
-                else if (actor != null)
-                    _adminLogger.Add(LogType.Tile, LogImpact.Medium,
-                        $"{actor} used placement system to set tile {tileName} at {grid.Grid}/{index}");
-                else
-                    _adminLogger.Add(LogType.Tile, LogImpact.Medium,
-                        $"Placement system set tile {tileName} at {grid.Grid}/{index}");
-            }
-        }
+        if (actorEntity != null)
+            _adminLogger.Add(LogType.Tile, LogImpact.Medium,
+                $"{ToPrettyString(actorEntity.Value):actor} used placement system to set tile {_tileDefinitionManager[ev.TileType].Name} at {ev.Coordinates}");
+        else if (actor != null)
+            _adminLogger.Add(LogType.Tile, LogImpact.Medium,
+                $"{actor} used placement system to set tile {_tileDefinitionManager[ev.TileType].Name} at {ev.Coordinates}");
+        else
+            _adminLogger.Add(LogType.Tile, LogImpact.Medium,
+                $"Placement system set tile {_tileDefinitionManager[ev.TileType].Name} at {ev.Coordinates}");
     }
 }

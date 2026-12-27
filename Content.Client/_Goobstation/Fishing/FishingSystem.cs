@@ -28,9 +28,7 @@ public sealed class FishingSystem : SharedFishingSystem
     public override void Shutdown()
     {
         base.Shutdown();
-        // #Sirius Fix: tolerate partial-init/failed-connect shutdown.
-        if (_overlay is not null)
-            _overlay.RemoveOverlay<FishingOverlay>();
+        _overlay.RemoveOverlay<FishingOverlay>();
     }
 
     // Does nothing on client, because can't spawn entities in prediction

@@ -52,8 +52,7 @@ public sealed class MappingState : GameplayStateBase
     [Dependency] private readonly ILogManager _log = default!;
     [Dependency] private readonly MappingManager _mapping = default!;
     [Dependency] private readonly IOverlayManager _overlays = default!;
-    // #Sirius Fix: PlacementSystem is an entity system in RT 299, not a global IoC dependency.
-    private readonly PlacementSystem _placement;
+    [Dependency] private readonly IPlacementManager _placement = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IResourceCache _resources = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -127,8 +126,6 @@ public sealed class MappingState : GameplayStateBase
     public MappingState()
     {
         IoCManager.InjectDependencies(this);
-        // #Sirius Fix: resolve the placement entity system through the system manager.
-        _placement = _entitySystemManager.GetEntitySystem<PlacementSystem>();
 
         _sawmill = _log.GetSawmill("mapping");
         _loadController = UserInterfaceManager.GetUIController<GameplayStateLoadController>();
@@ -215,10 +212,10 @@ public sealed class MappingState : GameplayStateBase
             .Bind(ContentKeyFunctions.MappingCopy, new PointerInputCmdHandler(HandleMappingCopy, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingPaste, new PointerInputCmdHandler(HandleMappingPaste, outsidePrediction: true))
             // Sirius edit start
-            .BindBefore(EngineKeyFunctions.EditorLinePlace, new PointerInputCmdHandler(HandleRoofLinePlace, ignoreUp: false, outsidePrediction: true), typeof(PlacementSystem))
-            .BindBefore(EngineKeyFunctions.EditorGridPlace, new PointerInputCmdHandler(HandleRoofGridPlace, ignoreUp: false, outsidePrediction: true), typeof(PlacementSystem))
-            .BindBefore(EngineKeyFunctions.EditorPlaceObject, new PointerInputCmdHandler(HandleRoofPlaceObject, ignoreUp: false, outsidePrediction: true), typeof(PlacementSystem))
-            .BindBefore(EngineKeyFunctions.EditorCancelPlace, new PointerInputCmdHandler(HandleRoofCancelPlace, outsidePrediction: true), typeof(PlacementSystem))
+            .BindBefore(EngineKeyFunctions.EditorLinePlace, new PointerInputCmdHandler(HandleRoofLinePlace, ignoreUp: false, outsidePrediction: true), typeof(PlacementManager))
+            .BindBefore(EngineKeyFunctions.EditorGridPlace, new PointerInputCmdHandler(HandleRoofGridPlace, ignoreUp: false, outsidePrediction: true), typeof(PlacementManager))
+            .BindBefore(EngineKeyFunctions.EditorPlaceObject, new PointerInputCmdHandler(HandleRoofPlaceObject, ignoreUp: false, outsidePrediction: true), typeof(PlacementManager))
+            .BindBefore(EngineKeyFunctions.EditorCancelPlace, new PointerInputCmdHandler(HandleRoofCancelPlace, outsidePrediction: true), typeof(PlacementManager))
             // Sirius edit end
             .Bind(EngineKeyFunctions.Use, new PointerInputCmdHandler(HandleUse, ignoreUp: false, outsidePrediction: true))
             .Register<MappingState>();

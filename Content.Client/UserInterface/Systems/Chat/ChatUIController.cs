@@ -237,19 +237,11 @@ public sealed class ChatUIController : UIController
         gameplayStateLoad.OnScreenLoad += OnScreenLoad;
         gameplayStateLoad.OnScreenUnload += OnScreenUnload;
 
-        _chatNameColors = Array.Empty<string>();
-        // #Sirius Fix: RT 299 TryIndex throws UnknownPrototypeException when the prototype kind isn't registered.
-        // Guard by kind to avoid a fatal client crash if palette prototypes aren't available.
-        if (_prototypeManager.TryGetKindFrom<ColorPalettePrototype>(out _)
-            && _prototypeManager.TryIndex(ChatNamePalette, out ColorPalettePrototype? palette)
-            && palette.Colors.Count > 0)
+        var nameColors = _prototypeManager.Index<ColorPalettePrototype>(ChatNamePalette).Colors.Values.ToArray();
+        _chatNameColors = new string[nameColors.Length];
+        for (var i = 0; i < nameColors.Length; i++)
         {
-            var nameColors = palette.Colors.Values.ToArray();
-            _chatNameColors = new string[nameColors.Length];
-            for (var i = 0; i < nameColors.Length; i++)
-            {
-                _chatNameColors[i] = nameColors[i].ToHex();
-            }
+            _chatNameColors[i] = nameColors[i].ToHex();
         }
 
         _config.OnValueChanged(CCVars.ChatWindowOpacity, OnChatWindowOpacityChanged);
@@ -1127,9 +1119,6 @@ public sealed class ChatUIController : UIController
     /// <returns>Hex value of the color</returns>
     public string GetNameColor(string name)
     {
-        if (_chatNameColors.Length == 0)
-            return "#D2D2D2";
-
         var colorIdx = Math.Abs(name.GetHashCode() % _chatNameColors.Length);
         return _chatNameColors[colorIdx];
     }

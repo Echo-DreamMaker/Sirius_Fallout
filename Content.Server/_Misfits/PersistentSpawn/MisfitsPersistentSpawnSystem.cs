@@ -499,10 +499,7 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
             return;
 
         // If the entity being erased is a persistent entity, remove its record
-        foreach (var change in args.Entities)
-        {
-            RemovePersistentRecord(change.Entity);
-        }
+        RemovePersistentRecord(args.EditedEntity);
     }
 
     // ── Helpers ────────────────────────────────────────────────────────────────
