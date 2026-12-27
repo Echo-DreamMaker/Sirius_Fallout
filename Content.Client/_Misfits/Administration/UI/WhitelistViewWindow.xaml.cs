@@ -37,10 +37,11 @@ public sealed partial class WhitelistViewWindow : FancyWindow
         var visible = string.IsNullOrEmpty(filter)
             ? _allCkeys
             : _allCkeys.Where(c => c.ToLower().Contains(filter)).ToList();
-
-        CountLabel.Text = $"Whitelisted players: {_allCkeys.Count}" +
-                          (visible.Count != _allCkeys.Count ? $" ({visible.Count} shown)" : "");
-
+        // Sirius-Edit-Start
+        CountLabel.Text = visible.Count != _allCkeys.Count
+            ? Loc.GetString("whitelist-view-count-shown", ("count", _allCkeys.Count), ("shown", visible.Count))
+            : Loc.GetString("whitelist-view-count", ("count", _allCkeys.Count));
+        // Sirius-Edit-End
         foreach (var ckey in visible)
         {
             PlayerList.AddChild(new Label

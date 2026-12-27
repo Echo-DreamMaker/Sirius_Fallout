@@ -96,7 +96,7 @@ namespace Content.Server.Database
             NetUserId? userId,
             ImmutableArray<byte>? hwId,
             ImmutableArray<ImmutableArray<byte>>? modernHWIds,
-            bool includeUnbanned=true);
+            bool includeUnbanned = true); // Sirius-Edit
 
         Task AddServerBanAsync(ServerBanDef serverBan);
         Task AddServerUnbanAsync(ServerUnbanDef serverBan);
@@ -377,7 +377,10 @@ namespace Content.Server.Database
         /// Create or update a character's persistent multi-currency balances.
         /// </summary>
         Task UpsertCharacterCurrencyAsync(Guid playerId, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
-
+        // Sirius-Start
+        Task<CharacterCurrency?> GetCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, CancellationToken cancel = default);
+        Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
+        // Sirius-End
         #endregion
 
         // #Misfits Change - Persistent player data
@@ -645,7 +648,7 @@ namespace Content.Server.Database
             NetUserId? userId,
             ImmutableArray<byte>? hwId,
             ImmutableArray<ImmutableArray<byte>>? modernHWIds,
-            bool includeUnbanned=true)
+            bool includeUnbanned = true) // Sirius-Edit
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetServerBansAsync(address, userId, hwId, modernHWIds, includeUnbanned));
@@ -1203,7 +1206,7 @@ namespace Content.Server.Database
 
         #region Currency
 
-        public Task<CharacterCurrency?> GetCharacterCurrencyAsync(Guid playerId, string characterName, CancellationToken cancel)
+        public Task<CharacterCurrency?> GetCharacterCurrencyAsync(Guid playerId, string characterName, CancellationToken cancel = default)
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetCharacterCurrencyAsync(playerId, characterName, cancel));
@@ -1214,7 +1217,19 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.UpsertCharacterCurrencyAsync(playerId, characterName, bottlecaps, ncrDollars, silver, gold, legionDenarii, prewarMoney));
         }
+        // Sirius-Start
+        public Task<CharacterCurrency?> GetCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetCharacterCurrencyBySlotAsync(playerId, characterSlot, cancel));
+        }
 
+        public Task UpsertCharacterCurrencyBySlotAsync(Guid playerId, int characterSlot, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.UpsertCharacterCurrencyBySlotAsync(playerId, characterSlot, characterName, bottlecaps, ncrDollars, silver, gold, legionDenarii, prewarMoney));
+        }
+        // Sirius-End
         #endregion
 
         // #Misfits Change - Persistent player data

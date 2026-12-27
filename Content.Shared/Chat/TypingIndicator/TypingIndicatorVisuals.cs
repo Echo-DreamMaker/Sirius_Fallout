@@ -5,7 +5,10 @@ namespace Content.Shared.Chat.TypingIndicator;
 [Serializable, NetSerializable]
 public enum TypingIndicatorVisuals : byte
 {
-    IsTyping
+    IsTyping,
+    // Sirius-Start
+    IsIdle
+    // Sirius-End
 }
 
 [Serializable]

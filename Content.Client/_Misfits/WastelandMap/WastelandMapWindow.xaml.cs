@@ -156,7 +156,13 @@ public sealed partial class WastelandMapWindow : FancyWindow
         {
             var resourceCache = IoCManager.Resolve<IResourceCache>();
             var fullPath = new ResPath("/Textures") / texturePath;
-
+            // Sirius-Edit-Start
+            var displayTitle = string.IsNullOrWhiteSpace(title)
+             ? Loc.GetString("wasteland-map-window-title")
+              : title;
+            MapTitle.Text = displayTitle;
+            Title = displayTitle;
+            // Sirius-Edit-End
             if (resourceCache.TryGetResource<TextureResource>(fullPath, out var textureResource))
             {
                 _mapViewer.SetTexture(textureResource.Texture, worldBounds);

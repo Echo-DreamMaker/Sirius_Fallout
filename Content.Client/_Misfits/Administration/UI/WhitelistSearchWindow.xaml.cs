@@ -113,12 +113,12 @@ public sealed partial class WhitelistSearchWindow : FancyWindow
         // Update selected player whitelists
         if (state.SelectedPlayerName != null && state.Whitelists != null)
         {
-            SelectedPlayerLabel.Text = $"Whitelists for: {state.SelectedPlayerName}";
+            SelectedPlayerLabel.Text = Loc.GetString("whitelist-search-selected-player", ("player", state.SelectedPlayerName)); // Sirius-Edit
             UpdateDepartments(state.Whitelists);
         }
         else
         {
-            SelectedPlayerLabel.Text = "No player selected";
+            SelectedPlayerLabel.Text = Loc.GetString("whitelist-search-no-player"); // Sirius-Edit
             Departments.RemoveAllChildren();
         }
     }

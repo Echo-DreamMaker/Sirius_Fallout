@@ -1,7 +1,7 @@
 - type: loadout
   id: N14LoadoutUniversalUniformNCRMedicSkirt
   category: Uniform
-  cost: 1
+  cost: 0
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement

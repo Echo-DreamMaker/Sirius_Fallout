@@ -298,5 +298,9 @@ public sealed partial class WastelandMapComponent : Component
     /// </summary>
     [DataField]
     public List<WastelandMapAnnotation> SharedAnnotations = new();
+    // Sirius-Start
+    [DataField]
+    public bool AutoResolvedTitle;
+    // Sirius-End
 }
 

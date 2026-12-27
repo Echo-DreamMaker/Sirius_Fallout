@@ -4,6 +4,6 @@
             SetSize="900 500"
             HeaderClass="windowHeaderMentor"
             TitleClass="windowTitleAlert"
-            Title="Mentor Message" >
+            Title="{Loc 'bwoink-header-mentor'}" >
     <cc:MentorHelpControl Name="MentorHelp" Access="Public"/>
 </DefaultWindow>

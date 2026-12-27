@@ -627,6 +627,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("character_name");
 
+                    b.Property<int>("CharacterSlot")
+                        .HasColumnType("integer")
+                        .HasColumnName("character_slot");
+
                     b.Property<int>("Gold")
                         .HasColumnType("integer")
                         .HasColumnName("gold");

@@ -2,18 +2,18 @@
 <controls:FancyWindow
         xmlns="https://spacestation14.io"
         xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    Title="Role Whitelists" MinSize="800 600">
+    Title="{Loc 'whitelist-search-window-title'}" MinSize="800 600">
     <BoxContainer Orientation="Vertical" Margin="4">
         <!-- Player Search Area -->
         <BoxContainer Orientation="Horizontal" Margin="0 0 0 4">
-            <Label Text="Search Player:" Margin="0 0 8 0" VerticalAlignment="Center" />
-            <LineEdit Name="SearchBox" PlaceHolder="Type a player name (min 2 chars)..." HorizontalExpand="True" />
-            <Button Name="SearchButton" Text="Search" Margin="4 0 0 0" MinWidth="80" />
+            <Label Text="{Loc 'whitelist-search-player-label'}" Margin="0 0 8 0" VerticalAlignment="Center" />
+            <LineEdit Name="SearchBox" PlaceHolder="{Loc 'whitelist-search-player-placeholder'}" HorizontalExpand="True" />
+            <Button Name="SearchButton" Text="{Loc 'whitelist-search-button'}" Margin="4 0 0 0" MinWidth="80" />
         </BoxContainer>
 
         <!-- Search Results -->
         <BoxContainer Orientation="Vertical" Margin="0 0 0 4" VerticalExpand="False" MinSize="0 100" MaxHeight="150">
-            <Label Text="Search Results:" Margin="0 0 0 2" />
+            <Label Text="{Loc 'whitelist-search-results-label'}" Margin="0 0 0 2" />
             <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
                 <BoxContainer Name="SearchResults" Orientation="Vertical" HorizontalExpand="True" />
             </ScrollContainer>
@@ -22,12 +22,12 @@
         <!-- Selected Player Whitelists -->
         <PanelContainer VerticalExpand="True" StyleClasses="BackgroundDark" Margin="0 2 0 0">
             <BoxContainer Orientation="Vertical" Margin="6">
-                <Label Name="SelectedPlayerLabel" Text="No player selected" Margin="0 2 0 4" StyleClasses="LabelHeadingBig" />
+                <Label Name="SelectedPlayerLabel" Text="{Loc 'whitelist-search-no-player'}" Margin="0 2 0 4" StyleClasses="LabelHeadingBig" />
 
                 <!-- Role search filter -->
                 <BoxContainer Orientation="Horizontal" Margin="0 0 0 6" SeparationOverride="6">
-                    <Label Text="Filter Roles:" Margin="0 0 4 0" VerticalAlignment="Center" />
-                    <LineEdit Name="RoleSearchBox" PlaceHolder="Filter roles by name..." HorizontalExpand="True" />
+                    <Label Text="{Loc 'whitelist-search-filter-roles-label'}" Margin="0 0 4 0" VerticalAlignment="Center" />
+                    <LineEdit Name="RoleSearchBox" PlaceHolder="{Loc 'whitelist-search-filter-roles-placeholder'}" HorizontalExpand="True" />
                 </BoxContainer>
 
                 <!-- Department panels with job checkboxes -->

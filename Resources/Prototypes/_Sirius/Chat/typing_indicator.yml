@@ -1,0 +1,89 @@
+# Sirius-Start
+- type: typingIndicator
+  id: BoS
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: bos0
+  idleState: bos1
+  idleState2: bos2
+  offset: -0.125, 0.06
+
+- type: typingIndicator
+  id: NCR
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: ncr0
+  idleState: ncr1
+  idleState2: ncr2
+  offset: -0.115, 0.1
+
+- type: typingIndicator
+  id: Legion
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: legion0
+  idleState: legion1
+  idleState2: legion2
+  offset: -0.165, 0.03
+
+- type: typingIndicator
+  id: vault
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: vault0
+  idleState: vault1
+  idleState2: vault2
+  offset: -0.09, 0.04
+
+- type: typingIndicator
+  id: tribe
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: tribe0
+  idleState: tribe1
+  idleState2: tribe2
+  offset: -0.09, 0.02
+
+- type: typingIndicator
+  id: town
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: town0
+  idleState: town1
+  idleState2: town2
+  offset: -0.125, 0.02
+
+- type: typingIndicator
+  id: wasteland
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: wasteland0
+  idleState: wasteland1
+  idleState2: wasteland2
+  offset: -0.135, 0.07
+
+- type: typingIndicator
+  id: robot
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: robot0
+  idleState: robot1
+  idleState2: robot2
+  offset: -0.135, 0.02
+
+- type: typingIndicator
+  id: 80s
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: 80s0
+  idleState: 80s1
+  idleState2: 80s2
+  offset: -0.125, 0
+
+- type: typingIndicator
+  id: enclave
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: enclave0
+  idleState: enclave1
+  idleState2: enclave2
+  offset: -0.06, 0.05
+
+- type: typingIndicator
+  id: FoA
+  spritePath: /Textures/_Sirius/Effects/speech.rsi
+  typingState: foa0
+  idleState: foa1
+  idleState2: foa2
+  offset: -0.125, 0.08
+# Sirius-End

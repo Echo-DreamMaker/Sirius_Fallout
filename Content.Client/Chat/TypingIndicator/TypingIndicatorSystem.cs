@@ -16,6 +16,10 @@ public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
     private readonly TimeSpan _typingTimeout = TimeSpan.FromSeconds(2);
     private TimeSpan _lastTextChange;
     private bool _isClientTyping;
+    // Sirius-Start
+    private bool _isClientIdle;
+    private bool _isChatFocused;
+    // Sirius-End
 
     public override void Initialize()
     {
@@ -30,8 +34,11 @@ public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
         if (!_cfg.GetCVar(CCVars.ChatShowTypingIndicator))
             return;
 
-        // client typed something - show typing indicator
+        // client typed something - show typing indicator, hide idle
         ClientUpdateTyping(true);
+        // Sirius-Start
+        ClientSetIdle(false);
+        // Sirius-End
         _lastTextChange = _time.CurTime;
     }
 
@@ -41,22 +48,31 @@ public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
         if (!_cfg.GetCVar(CCVars.ChatShowTypingIndicator))
             return;
 
-        // client submitted text - hide typing indicator
+        // client submitted text - hide typing and idle
         ClientUpdateTyping(false);
+        // Sirius-Start
+        ClientSetIdle(false);
+        // Sirius-End
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        // check if client didn't changed chat text box for a long time
+        // check if client didn't change chat text box for a long time
         if (_isClientTyping)
         {
             var dif = _time.CurTime - _lastTextChange;
             if (dif > _typingTimeout)
             {
-                // client didn't typed anything for a long time - hide indicator
+                // client stopped typing
                 ClientUpdateTyping(false);
+                // Sirius-Start
+                // After stopping typing, show idle only if the chat is still focused.
+                // Idle stays until focus is lost or the player starts typing again.
+                if (_isChatFocused)
+                    ClientSetIdle(true);
+                // Sirius-End
             }
         }
     }
@@ -72,8 +88,37 @@ public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
             return;
 
         // send a networked event to server
-        RaiseNetworkEvent(new TypingChangedEvent(isClientTyping));
+        RaiseNetworkEvent(new TypingChangedEvent(_isClientTyping, _isClientIdle)); // Sirius-Edit
     }
+
+    // Sirius-Start
+    public void ClientSetFocused(bool focused)
+    {
+        if (_isChatFocused == focused)
+            return;
+
+        _isChatFocused = focused;
+
+        if (!focused)
+        {
+            ClientUpdateTyping(false);
+            ClientSetIdle(false);
+        }
+    }
+
+    public void ClientSetIdle(bool isIdle)
+    {
+        if (_isClientIdle == isIdle)
+            return;
+
+        _isClientIdle = isIdle;
+
+        if (_playerManager.LocalEntity == null)
+            return;
+
+        RaiseNetworkEvent(new TypingChangedEvent(_isClientTyping, _isClientIdle));
+    }
+    // Sirius-End
 
     private void OnShowTypingChanged(bool showTyping)
     {
@@ -81,6 +126,9 @@ public sealed class TypingIndicatorSystem : SharedTypingIndicatorSystem
         if (!showTyping)
         {
             ClientUpdateTyping(false);
+            // Sirius-Start
+            ClientSetIdle(false);
+            // Sirius-End
         }
     }
 }

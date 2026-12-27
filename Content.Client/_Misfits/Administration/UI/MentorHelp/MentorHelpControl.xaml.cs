@@ -563,7 +563,7 @@ public sealed partial class MentorHelpControl : Control
     private void UpdateHeaderBadge()
     {
         var openCount = _tickets.Values.Count(t => t.Status == HelpTicketStatus.Open);
-        HeaderBadgeLabel.Text = $"{openCount} open";
+        HeaderBadgeLabel.Text = Loc.GetString("bwoink-header-badge-open", ("count", openCount)); // Sirius-Edit
         HeaderBadgePanel.Visible = openCount > 0;
     }
 
@@ -577,11 +577,20 @@ public sealed partial class MentorHelpControl : Control
         var claimedCount = _tickets.Values.Count(t => t.Status == HelpTicketStatus.Claimed);
         var resolvedCount = _tickets.Values.Count(t => t.Status == HelpTicketStatus.Resolved);
         var totalCount = _tickets.Count;
-
-        FilterOpen.Text = openCount > 0 ? $"OPEN ({openCount})" : "OPEN";
-        FilterClaimed.Text = claimedCount > 0 ? $"CLAIMED ({claimedCount})" : "CLAIMED";
-        FilterResolved.Text = resolvedCount > 0 ? $"RESOLVED ({resolvedCount})" : "RESOLVED";
-        FilterAll.Text = totalCount > 0 ? $"ALL ({totalCount})" : "ALL";
+        // Sirius-Edit-Start
+        FilterOpen.Text = openCount > 0
+            ? Loc.GetString("bwoink-filter-open-count", ("count", openCount))
+            : Loc.GetString("bwoink-filter-open");
+        FilterClaimed.Text = claimedCount > 0
+            ? Loc.GetString("bwoink-filter-claimed-count", ("count", claimedCount))
+            : Loc.GetString("bwoink-filter-claimed");
+        FilterResolved.Text = resolvedCount > 0
+            ? Loc.GetString("bwoink-filter-resolved-count", ("count", resolvedCount))
+            : Loc.GetString("bwoink-filter-resolved");
+        FilterAll.Text = totalCount > 0
+            ? Loc.GetString("bwoink-filter-all-count", ("count", totalCount))
+            : Loc.GetString("bwoink-filter-all");
+        // Sirius-Edit-End
     }
 
     private void SwitchToChannel(NetUserId? ch)
