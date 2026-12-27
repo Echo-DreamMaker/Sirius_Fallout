@@ -32,8 +32,8 @@ public sealed class SiriusTileVariationUIController : UIController
         // to the window root instead of scanning the UI tree every frame.
         UIManager.WindowRoot.OnChildAdded += OnWindowRootChildAdded;
 
-        // PlayerDetachedEvent clears the server-side state, so re-send after a reconnect.
-        _net.Connected += (_, _) => SendState();
+        // #Sirius Fix: don't send during handshake/Connected; serializer/network state may not be ready.
+        // The window open/toggle paths below will resync when relevant.
 
         // Handle the case where the window was already opened before this controller initialized.
         foreach (var child in UIManager.WindowRoot.Children)

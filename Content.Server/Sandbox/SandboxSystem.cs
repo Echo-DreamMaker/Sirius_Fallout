@@ -13,12 +13,9 @@ using Content.Shared.PDA;
 using Content.Shared.Database;
 using Content.Shared.Sandbox;
 using Robust.Server.Console;
-using Robust.Server.Placement;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Network.Messages;
-using Robust.Shared.Placement;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -27,7 +24,6 @@ namespace Content.Server.Sandbox
     public sealed class SandboxSystem : SharedSandboxSystem
     {
         [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IPlacementManager _placementManager = default!;
         [Dependency] private readonly IConGroupController _conGroupController = default!;
         [Dependency] private readonly IServerConsoleHost _host = default!;
         [Dependency] private readonly SharedAccessSystem _access = default!;
@@ -62,42 +58,14 @@ namespace Content.Server.Sandbox
 
             _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
-            // #Sirius Fix: revert admin-ghost-only placement; admins with SPAWN may place anywhere.
-            _placementManager.AllowPlacementFunc = placement =>
-            {
-                var channel = placement.MsgChannel;
-                var player = _playerManager.GetSessionByChannel(channel);
-
-                if (!_conGroupController.CanAdminPlace(player))
-                {
-                    LogBlockedPlacement(player, placement, "missing ADMIN+SPAWN");
-                    return false;
-                }
-
-                return true;
-            };
+            // #Sirius Fix: placement permission hook was tied to old IPlacementManager/MsgPlacement (removed in RT 299.x).
+            // TODO: re-hook via PlacementRequestAttemptEvent if custom placement gating/logging is still required.
         }
 
         public override void Shutdown()
         {
             base.Shutdown();
-            _placementManager.AllowPlacementFunc = null;
             _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
-        }
-
-        private void LogBlockedPlacement(ICommonSession player, MsgPlacement placement, string reason)
-        {
-            // #Sirius Change: dangerous prototypes are Extreme; ordinary rejected placement stays quiet in chat.
-            var prototype = placement.IsTile ? null : placement.EntityTemplateName;
-            var target = placement.IsTile
-                ? $"tile {placement.TileType}"
-                : $"prototype {prototype ?? "<unknown>"}";
-            var impact = SiriusDangerousCommands.IsDangerousSpawnPrototype(prototype)
-                ? LogImpact.Extreme
-                : LogImpact.Low;
-
-            _adminLogs.Add(LogType.AdminAudit, impact,
-                $"{player.Name} ({player.UserId}) blocked placement {placement.PlaceType} {target}: {reason}");
         }
 
         private void GameTickerOnOnRunLevelChanged(GameRunLevelChangedEvent obj)

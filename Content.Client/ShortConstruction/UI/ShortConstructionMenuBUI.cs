@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using Content.Client.Construction;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Construction.Prototypes;
@@ -11,6 +11,7 @@ using Robust.Client.Placement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Enums;
+using Robust.Shared.IoC;
 using Robust.Shared.Prototypes;
 
 // ReSharper disable InconsistentNaming
@@ -24,7 +25,8 @@ public sealed class ShortConstructionMenuBUI : BoundUserInterface
     [Dependency] private readonly IInputManager _inputManager = default!;
     [Dependency] private readonly EntityManager _entManager = default!;
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IPlacementManager _placementManager = default!;
+    // #Sirius Fix: PlacementSystem is an entity system in RT 299, not a global IoC dependency.
+    private readonly PlacementSystem _placementManager;
 
     private readonly ConstructionSystem _construction;
     private readonly SpriteSystem _spriteSystem;
@@ -35,6 +37,8 @@ public sealed class ShortConstructionMenuBUI : BoundUserInterface
     {
         _construction = _entManager.System<ConstructionSystem>();
         _spriteSystem = _entManager.System<SpriteSystem>();
+        // #Sirius Fix: resolve the placement entity system through the entity manager.
+        _placementManager = _entManager.System<PlacementSystem>();
     }
 
     protected override void Open()

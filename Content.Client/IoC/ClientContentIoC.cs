@@ -26,6 +26,7 @@ using Content.Client.Lobby;
 using Content.Client.Players.RateLimiting;
 using Content.Shared.Administration.Managers;
 using Content.Shared.Chat;
+using Content.Shared.IoC;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Players.RateLimiting;
 using Content.Client._NC.Sponsor; // Forge-Change
@@ -38,6 +39,7 @@ namespace Content.Client.IoC
     {
         public static void Register()
         {
+            SharedContentIoC.Register();
             var collection = IoCManager.Instance!;
 
             collection.Register<IParallaxManager, ParallaxManager>();

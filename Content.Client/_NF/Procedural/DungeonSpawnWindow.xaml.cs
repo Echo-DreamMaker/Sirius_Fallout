@@ -5,6 +5,7 @@ using Robust.Shared.Enums;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Client.UserInterface.XAML;
+using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
 using Robust.Shared.Prototypes;
 using System.Linq;
@@ -15,7 +16,8 @@ namespace Content.Client._NF.Procedural;
 public sealed partial class DungeonSpawnWindow : DefaultWindow
 {
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IPlacementManager _placement = default!;
+    // #Sirius Fix: PlacementSystem is an entity system in RT 299, not a global IoC dependency.
+    private readonly PlacementSystem _placement;
 
     private DungeonPlacementHijack? _activeHijack;
 
@@ -29,6 +31,8 @@ public sealed partial class DungeonSpawnWindow : DefaultWindow
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
+        // #Sirius Fix: resolve the placement entity system through the system manager.
+        _placement = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<PlacementSystem>();
 
         PopulateNamespaceFilter();
         PopulateList();
