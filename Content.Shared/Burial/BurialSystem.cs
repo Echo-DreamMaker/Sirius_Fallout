@@ -1,4 +1,3 @@
-using Content.Shared.Burial;
 using Content.Shared.Burial.Components;
 using Content.Shared.Buckle.Components;
 using Content.Shared.DoAfter;
@@ -11,8 +10,9 @@ using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 
-namespace Content.Server.Burial.Systems;
+namespace Content.Shared.Burial;
 
+// #Sirius Fix: system lives in Shared assembly; server namespace caused client-side DI/init issues on RT 299.
 public sealed class BurialSystem : EntitySystem
 {
     [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;

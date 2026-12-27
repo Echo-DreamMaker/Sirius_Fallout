@@ -27,7 +27,8 @@ namespace Content.Client._Misfits.PersistentSpawn;
 /// </summary>
 public sealed class PersistentTileSpawnUIController : UIController
 {
-    [Dependency] private readonly IPlacementManager _placement = default!;
+    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
+    private PlacementSystem _placement => _entitySystemManager.GetEntitySystem<PlacementSystem>();
     [Dependency] private readonly IResourceCache _resources = default!;
     [Dependency] private readonly ITileDefinitionManager _tiles = default!;
 
@@ -44,11 +45,22 @@ public sealed class PersistentTileSpawnUIController : UIController
     private byte _selectedAlpha = 255;
     private int? _currentTileType;
 
+    private bool _subscribed;
+
     public override void Initialize()
     {
+        // #Sirius Fix: defer placement system access; UIController.Initialize() can run before entity systems are ready.
+    }
+
+    private void EnsureSubscribed()
+    {
+        if (_subscribed)
+            return;
+
         _placement.PlacementChanged += ClearTileSelection;
         _placement.DirectionChanged += OnDirectionChanged;
         _placement.MirroredChanged += OnMirroredChanged;
+        _subscribed = true;
     }
 
     // ── Public API ─────────────────────────────────────────────────────────────
@@ -80,6 +92,7 @@ public sealed class PersistentTileSpawnUIController : UIController
 
     private void EnsureWindow()
     {
+        EnsureSubscribed();
         if (_window is { Disposed: false })
             return;
 

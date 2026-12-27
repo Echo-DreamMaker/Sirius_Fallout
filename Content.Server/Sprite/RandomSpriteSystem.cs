@@ -54,8 +54,14 @@ public sealed class RandomSpriteSystem: SharedRandomSpriteSystem
                         color = previousColor;
                     else
                     {
-                        color = _random.Pick(_prototype.Index<ColorPalettePrototype>(selectedState.Value).Colors.Values);
-                        previousColor = color;
+                        // #Sirius Fix: RT 299 TryIndex throws UnknownPrototypeException when the prototype kind isn't registered.
+                        if (_prototype.TryGetKindFrom<ColorPalettePrototype>(out _)
+                            && _prototype.TryIndex<ColorPalettePrototype>(selectedState.Value, out var palette)
+                            && palette.Colors.Count > 0)
+                        {
+                            color = _random.Pick(palette.Colors.Values);
+                            previousColor = color;
+                        }
                     }
                 }
 

@@ -447,7 +447,7 @@
   category: Secondary
   cost: 4
   requirements:
-    - !type:OverallTimeRequirement
+    - !type:CharacterOverallTimeRequirement
       min: 6800
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutSecondary
@@ -688,7 +688,7 @@
   category: Firearms
   cost: 2
   requirements:
-    - !type:OverallTimeRequirement
+    - !type:CharacterOverallTimeRequirement
       min: 3600
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutGuns
@@ -1234,7 +1234,7 @@
   category: Firearms
   cost: 5
   requirements:
-    - !type:OverallTimeRequirement
+    - !type:CharacterOverallTimeRequirement
       min: 6800
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutGuns
