@@ -5,7 +5,7 @@
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutBelt
-    - !type:CharacterOverallTimeRequirement
+    - !type:OverallTimeRequirement
       min: 3600
     - !type:CharacterJobRequirement # Forge-Change
       inverted: true
@@ -23,7 +23,7 @@
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutBelt
-    - !type:CharacterOverallTimeRequirement
+    - !type:OverallTimeRequirement
       min: 3600
     - !type:CharacterJobRequirement # Forge-Change
       inverted: true

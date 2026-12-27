@@ -26,7 +26,7 @@ public abstract class SharedAdminFrozenSystem : EntitySystem
         SubscribeLocalEvent<AdminFrozenComponent, ThrowAttemptEvent>(OnAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(UpdateCanMove);
         SubscribeLocalEvent<AdminFrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
         SubscribeLocalEvent<AdminFrozenComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, AttackAttemptEvent>(OnAttempt);
@@ -65,7 +65,7 @@ public abstract class SharedAdminFrozenSystem : EntitySystem
             _pulling.TryStopPull(uid, pullable);
         }
 
-        _blocker.UpdateCanMove(uid);
+        UpdateCanMove(uid, component, args);
     }
 
     private void OnUpdateCanMove(EntityUid uid, AdminFrozenComponent component, UpdateCanMoveEvent args)
@@ -76,7 +76,7 @@ public abstract class SharedAdminFrozenSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnShutdown(EntityUid uid, AdminFrozenComponent component, ref ComponentShutdown args)
+    private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, EntityEventArgs args)
     {
         _blocker.UpdateCanMove(uid);
     }

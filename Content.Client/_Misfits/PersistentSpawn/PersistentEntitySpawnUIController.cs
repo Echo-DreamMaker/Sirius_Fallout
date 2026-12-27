@@ -28,8 +28,7 @@ namespace Content.Client._Misfits.PersistentSpawn;
 public sealed class PersistentEntitySpawnUIController : UIController
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-    private PlacementSystem _placement => _entitySystemManager.GetEntitySystem<PlacementSystem>();
+    [Dependency] private readonly IPlacementManager _placement = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
 
     private PersistentEntitySpawnWindow? _window;
@@ -37,21 +36,10 @@ public sealed class PersistentEntitySpawnUIController : UIController
     private readonly List<EntityPrototype> _shownEntities = new();
     private (int start, int end) _lastEntityIndices;
 
-    private bool _subscribed;
-
     public override void Initialize()
     {
-        // #Sirius Fix: defer placement system access; UIController.Initialize() can run before entity systems are ready.
-    }
-
-    private void EnsureSubscribed()
-    {
-        if (_subscribed)
-            return;
-
         _placement.DirectionChanged += OnDirectionChanged;
         _placement.PlacementChanged += ClearSelection;
-        _subscribed = true;
     }
 
     // ── Public API ─────────────────────────────────────────────────────────────
@@ -82,7 +70,6 @@ public sealed class PersistentEntitySpawnUIController : UIController
 
     private void EnsureWindow()
     {
-        EnsureSubscribed();
         if (_window is { Disposed: false })
             return;
 
@@ -342,7 +329,7 @@ public sealed class PersistentEntitySpawnUIController : UIController
         var overrideMode = _placement.AllModeNames[_window.OverrideMenu.SelectedId];
         var newObjInfo = new PlacementInformation
         {
-            PlacementOption = overrideMode != PlacementSystem.DefaultModeName ? overrideMode : item.Prototype.PlacementMode,
+            PlacementOption = overrideMode != IPlacementManager.DefaultModeName ? overrideMode : item.Prototype.PlacementMode,
             EntityType = item.PrototypeID,
             Range = 2,
             IsTile = false,

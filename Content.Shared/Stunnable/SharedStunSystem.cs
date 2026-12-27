@@ -50,8 +50,8 @@ public abstract class SharedStunSystem : EntitySystem
         SubscribeLocalEvent<SlowedDownComponent, ComponentInit>(OnSlowInit);
         SubscribeLocalEvent<SlowedDownComponent, ComponentShutdown>(OnSlowRemove);
 
-        SubscribeLocalEvent<StunnedComponent, ComponentStartup>(OnStunnedStartup);
-        SubscribeLocalEvent<StunnedComponent, ComponentShutdown>(OnStunnedShutdown);
+        SubscribeLocalEvent<StunnedComponent, ComponentStartup>(UpdateCanMove);
+        SubscribeLocalEvent<StunnedComponent, ComponentShutdown>(UpdateCanMove);
 
         SubscribeLocalEvent<StunOnContactComponent, ComponentStartup>(OnStunOnContactStartup);
         SubscribeLocalEvent<StunOnContactComponent, StartCollideEvent>(OnStunOnContactCollide);
@@ -113,12 +113,7 @@ public abstract class SharedStunSystem : EntitySystem
 
     }
 
-    private void OnStunnedStartup(EntityUid uid, StunnedComponent component, ComponentStartup args)
-    {
-        _blocker.UpdateCanMove(uid);
-    }
-
-    private void OnStunnedShutdown(EntityUid uid, StunnedComponent component, ref ComponentShutdown args)
+    private void UpdateCanMove(EntityUid uid, StunnedComponent component, EntityEventArgs args)
     {
         _blocker.UpdateCanMove(uid);
     }
@@ -156,7 +151,7 @@ public abstract class SharedStunSystem : EntitySystem
         dropHeldItems: component.DropHeldItemsBehavior != DropHeldItemsBehavior.NoDrop);
 }
 
-private void OnKnockShutdown(EntityUid uid, KnockedDownComponent component, ref ComponentShutdown args)
+private void OnKnockShutdown(EntityUid uid, KnockedDownComponent component, ComponentShutdown args)
     {
         if (!TryComp(uid, out StandingStateComponent? standing))
             return;
@@ -187,7 +182,7 @@ private void OnStandAttempt(EntityUid uid, KnockedDownComponent component, Stand
         _movementSpeedModifier.RefreshMovementSpeedModifiers(uid);
     }
 
-    private void OnSlowRemove(EntityUid uid, SlowedDownComponent component, ref ComponentShutdown args)
+    private void OnSlowRemove(EntityUid uid, SlowedDownComponent component, ComponentShutdown args)
     {
         component.SprintSpeedModifier = 1f;
         component.WalkSpeedModifier = 1f;
