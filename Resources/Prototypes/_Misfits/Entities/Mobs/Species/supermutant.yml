@@ -35,6 +35,15 @@
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+      # Sirius-Start
+      # Sirius Change - keep hands/feet below the clothing bookmarks so full-body markings render
+      # above the whole body while staying under clothing. The jumpsuit stencil mask already
+      # prevents clothing from drawing over the hands/feet.
+      - map: [ "enum.HumanoidVisualLayers.LHand" ]
+      - map: [ "enum.HumanoidVisualLayers.RHand" ]
+      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+      # Sirius-End
       - shader: StencilClear
         sprite: _Misfits/Mobs/Species/SuperMutant/parts.rsi
         state: l_leg
@@ -44,10 +53,6 @@
         state: female_full
         visible: false
       - map: [ "jumpsuit" ]
-      - map: [ "enum.HumanoidVisualLayers.LHand" ]
-      - map: [ "enum.HumanoidVisualLayers.RHand" ]
-      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
-      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
       - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
         color: "#ffffff"
         sprite: Objects/Misc/handcuffs.rsi
@@ -243,6 +248,15 @@
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+      # Sirius-Start
+      # Sirius Change - keep hands/feet below the clothing bookmarks so full-body markings render
+      # above the whole body while staying under clothing. The jumpsuit stencil mask already
+      # prevents clothing from drawing over the hands/feet.
+      - map: [ "enum.HumanoidVisualLayers.LHand" ]
+      - map: [ "enum.HumanoidVisualLayers.RHand" ]
+      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+      # Sirius-End
       - shader: StencilClear
         sprite: _Misfits/Mobs/Species/SuperMutant/parts.rsi
         state: l_leg
@@ -252,10 +266,6 @@
         state: female_full
         visible: false
       - map: [ "jumpsuit" ]
-      - map: [ "enum.HumanoidVisualLayers.LHand" ]
-      - map: [ "enum.HumanoidVisualLayers.RHand" ]
-      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
-      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
       - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
         color: "#ffffff"
         sprite: Objects/Misc/handcuffs.rsi
