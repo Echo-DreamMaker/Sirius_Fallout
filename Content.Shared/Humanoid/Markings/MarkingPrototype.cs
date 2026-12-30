@@ -47,7 +47,15 @@ namespace Content.Shared.Humanoid.Markings
         /// </summary>
         [DataField]
         public bool RenderOverClothing { get; private set; }
-
+        // Sirius-Start
+        /// <summary>
+        /// When true, this marking is drawn as a single full-body overlay positioned above all
+        /// body parts but below clothing and equipment. The species sprite must keep every body
+        /// part below the first clothing bookmark for the overlay to cover the whole body.
+        /// </summary>
+        [DataField]
+        public bool FullBody { get; private set; }
+        // Sirius-End
         /// <summary>
         /// When true, this marking is hidden from the character creator UI entirely.
         /// Use for system-applied markings that players should never select manually.

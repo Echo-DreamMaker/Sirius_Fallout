@@ -1,0 +1,57 @@
+# Eyes
+- type: marking
+  id: SuperMutantEyes1
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [SuperMutant]
+  sprites:
+  - sprite: _Sirius/Mobs/Customization/Supermutants/supermutant_eyes.rsi
+    state: eyes_1
+
+- type: marking
+  id: SuperMutantEyes2
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [SuperMutant]
+  sprites:
+  - sprite: _Sirius/Mobs/Customization/Supermutants/supermutant_eyes.rsi
+    state: eyes_2
+
+- type: marking
+  id: SuperMutantEyes3
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [SuperMutant]
+  sprites:
+  - sprite: _Sirius/Mobs/Customization/Supermutants/supermutant_eyes.rsi
+    state: eyes_3
+
+- type: marking
+  id: SuperMutantBloodSmall
+  bodyPart: Chest
+  markingCategory: Body
+  fullBody: true
+  speciesRestriction: [SuperMutant]
+  sprites:
+  - sprite: _Sirius/Mobs/Customization/Supermutants/supermutants_body_marker.rsi
+    state: blood_small
+
+- type: marking
+  id: SuperMutantBloodMedium
+  bodyPart: Chest
+  markingCategory: Body
+  fullBody: true
+  speciesRestriction: [SuperMutant]
+  sprites:
+  - sprite: _Sirius/Mobs/Customization/Supermutants/supermutants_body_marker.rsi
+    state: blood_medium
+
+- type: marking
+  id: SuperMutantBloodBig
+  bodyPart: Chest
+  markingCategory: Body
+  fullBody: true
+  speciesRestriction: [SuperMutant]
+  sprites:
+  - sprite: _Sirius/Mobs/Customization/Supermutants/supermutants_body_marker.rsi
+    state: blood_big
