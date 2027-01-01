@@ -16,7 +16,6 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
 
 namespace Content.Client._Sirius.Tiles;
 
@@ -143,34 +142,21 @@ public sealed class LayeredTileAtlas
                     throw new NotSupportedException(
                         $"Unable to load {edge}, due to being unable to use tile texture with a dimension other than {tileSize}x{tileSize}.");
 
-                Angle angle = Angle.Zero;
-                switch (direction)
+                // #Sirius Fix: mirror ImageSharp's Rotate(-angle) with allowed pixel-span APIs,
+                // as ImageSharp.Processing is not whitelisted in the content sandbox.
+                var quarterTurns = direction switch
                 {
-                    case Direction.NorthEast:
-                        angle = new Angle(MathF.PI / 2f);
-                        break;
-                    case Direction.NorthWest:
-                        angle = new Angle(MathF.PI);
-                        break;
-                    case Direction.SouthWest:
-                        angle = new Angle(MathF.PI * 1.5f);
-                        break;
-                    case Direction.East:
-                        angle = new Angle(MathF.PI / 2f);
-                        break;
-                    case Direction.North:
-                        angle = new Angle(MathF.PI);
-                        break;
-                    case Direction.West:
-                        angle = new Angle(MathF.PI * 1.5f);
-                        break;
-                }
-
-                if (angle != Angle.Zero)
-                    image.Mutate(o => o.Rotate((float) -angle.Degrees));
+                    Direction.NorthEast or Direction.East => 1,
+                    Direction.NorthWest or Direction.North => 2,
+                    Direction.SouthWest or Direction.West => 3,
+                    _ => 0
+                };
 
                 var point = new Vector2i(column * tileSize, row * tileSize);
-                image.Blit(new UIBox2i(0, 0, tileSize, tileSize), sheet, point);
+                if (quarterTurns == 0)
+                    image.Blit(new UIBox2i(0, 0, tileSize, tileSize), sheet, point);
+                else
+                    BlitRotated(image, sheet, point, tileSize, quarterTurns);
 
                 tileRegs[(def.TileId, direction)] = [RegionFromPoint(point, tileSize, w, h)];
                 BumpColumn(ref row, ref column, dimensionX);
@@ -179,6 +165,39 @@ public sealed class LayeredTileAtlas
 
         _regions = tileRegs;
         Atlas = Texture.LoadFromImage(sheet, "Layered Tile Atlas");
+        _sawmill.Debug($"Layered tile atlas rebuilt ({imgWidth} x {imgHeight}, {tileRegs.Count} regions)");
+    }
+
+    /// <summary>
+    /// #Sirius Fix: copy a tile-sized image into the atlas rotated counter-clockwise by
+    /// quarterTurns * 90°, matching ImageSharp's Mutate(o => o.Rotate(-angle.Degrees)).
+    /// </summary>
+    private static void BlitRotated(
+        Image<Rgba32> source,
+        Image<Rgba32> sheet,
+        Vector2i point,
+        int tileSize,
+        int quarterTurns)
+    {
+        var src = source.GetPixelSpan();
+        var dst = sheet.GetPixelSpan();
+        var last = tileSize - 1;
+
+        for (var y = 0; y < tileSize; y++)
+        {
+            for (var x = 0; x < tileSize; x++)
+            {
+                var (sx, sy) = quarterTurns switch
+                {
+                    1 => (last - y, x),
+                    2 => (last - x, last - y),
+                    3 => (y, last - x),
+                    _ => (x, y)
+                };
+
+                dst[(point.Y + y) * sheet.Width + point.X + x] = src[sy * tileSize + sx];
+            }
+        }
     }
 
     private static Box2 RegionFromPoint(Vector2i point, int tileSize, float w, float h) =>
