@@ -1,0 +1,13 @@
+#Sirius Add: unshaded shader that draws only on FOV-occluded (stencil == 1) pixels.
+# Used by the roof tile overlay to reproduce the engine's WorldSpaceAboveFOV pass
+# without modifying Robust.Client.
+- type: shader
+  id: SiriusRoofOccluded
+  kind: canvas
+  light_mode: unshaded
+  stencil:
+    ref: 1
+    op: Keep
+    func: Equal
+    readMask: 255
+    writeMask: 0
