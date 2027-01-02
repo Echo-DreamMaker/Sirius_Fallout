@@ -31,6 +31,7 @@ namespace Content.Shared.Humanoid.Markings
         Eyes,
         UndergarmentTop,
         UndergarmentBottom,
+        Body, // Sirius
     }
 
     public static class MarkingCategoriesConversion
