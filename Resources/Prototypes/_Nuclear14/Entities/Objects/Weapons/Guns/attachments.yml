@@ -2,6 +2,7 @@
 # gun_top / gun_muzzle / gun_bottom / gun_handle ItemSlots.
 # Each attachment carries a WeaponAttachmentComponent that declares its category,
 # plus optional behaviour components handled by WeaponAttachmentSystem.
+# Sirius Change: dedicated attachment sprites in weapon_attachments.rsi (N14 weapon palette/style).
 
 # ────────────────────────────────────────────────────────────────────────────
 # TOP - optics and sights
@@ -16,8 +17,8 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: scope
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: reflex-sight
   - type: WeaponAttachment
     slot: Top
     minAngleModifier: -8
@@ -43,8 +44,8 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: barrel
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: suppressor
   - type: WeaponAttachment
     slot: Muzzle
     soundGunshotOverride:
@@ -64,8 +65,8 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: recoilcomp
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: muzzle-brake
   - type: WeaponAttachment
     slot: Muzzle
     angleIncreaseModifier: -2
@@ -90,8 +91,8 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: riflestock
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: grip
   - type: WeaponAttachment
     slot: Handle
     minAngleModifier: -6
@@ -117,8 +118,8 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: stockwood
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: bipod
   - type: WeaponAttachment
     slot: Bottom
     toggleAction: N14ActionToggleBipod
@@ -142,8 +143,8 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: sensor_module
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: bayonet
   - type: WeaponAttachment
     slot: Bottom
   - type: Bayonet
@@ -176,7 +177,7 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: Objects/Tools/flashlight.rsi
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
     state: flashlight
   - type: WeaponAttachment
     slot: Bottom
@@ -208,8 +209,8 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: lenses
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: laser-sight
   - type: WeaponAttachment
     slot: Bottom
     toggleAction: N14ActionToggleLaserSight
@@ -240,10 +241,10 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: barrel
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: underslung-shotgun
     layers:
-    - state: barrel
+    - state: underslung-shotgun
       map: ["enum.GunVisualLayers.Base"]
   - type: Gun
     fireRate: 1
@@ -278,10 +279,10 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
-    state: gunframe
+    sprite: _Nuclear14/Objects/Weapons/Guns/Attachments/weapon_attachments.rsi
+    state: underslung-grenade
     layers:
-    - state: gunframe
+    - state: underslung-grenade
       map: ["enum.GunVisualLayers.Base"]
   - type: Gun
     minAngle: 24

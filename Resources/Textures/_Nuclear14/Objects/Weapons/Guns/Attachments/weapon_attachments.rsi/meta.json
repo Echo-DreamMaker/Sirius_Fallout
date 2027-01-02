@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made for Sirius Fallout (RavenAzala) using N14 weapon palette/style as reference.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "reflex-sight"
+    },
+    {
+      "name": "suppressor"
+    },
+    {
+      "name": "muzzle-brake"
+    },
+    {
+      "name": "grip"
+    },
+    {
+      "name": "bipod"
+    },
+    {
+      "name": "bayonet"
+    },
+    {
+      "name": "flashlight"
+    },
+    {
+      "name": "laser-sight"
+    },
+    {
+      "name": "underslung-shotgun"
+    },
+    {
+      "name": "underslung-grenade"
+    }
+  ]
+}
