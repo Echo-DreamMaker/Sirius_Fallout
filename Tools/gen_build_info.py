@@ -22,8 +22,9 @@ SERVER_FILES = [
 VERSION = os.environ['GITHUB_SHA']
 
 # #Misfits Change: publish to our own CDN/fork instead of the delta-v defaults.
+#Sirius Change: new CDN domain gameserverx.xyz
 FORK_ID = "EchoFallout"
-ROBUST_CDN_URL = "https://cdn.dark-haven.xyz/"
+ROBUST_CDN_URL = "https://cdn.gameserverx.xyz/"
 VERSION_URL = f"{ROBUST_CDN_URL}fork/{FORK_ID}/version/{VERSION}"
 BUILD_URL = f"{VERSION_URL}/file/{FILE}"
 MANIFEST_URL = f"{VERSION_URL}/manifest"
