@@ -20,12 +20,12 @@
         </BoxContainer>
         <!-- Sirius: layer + alpha for layered tile placement -->
         <BoxContainer Orientation="Horizontal" Margin="0 2 0 0">
-            <Label Text="Слой:" MinWidth="45" VerticalAlignment="Center"/>
+            <Label Text="{Loc tile-spawn-layer}" MinWidth="45" VerticalAlignment="Center"/>
             <OptionButton Name="LayerButton" Access="Public" HorizontalExpand="True"/>
         </BoxContainer>
         <BoxContainer Orientation="Horizontal" Margin="0 2 0 0">
-            <Label Text="Альфа:" MinWidth="45" VerticalAlignment="Center"/>
-            <Slider Name="AlphaSlider" Access="Public" HorizontalExpand="True" MinValue="0" MaxValue="255" Value="255"/>
+            <Label Text="{Loc tile-spawn-alpha}" MinWidth="45" VerticalAlignment="Center"/>
+            <Slider Name="AlphaSlider" Access="Public" HorizontalExpand="True" MinValue="0" MaxValue="255" Value="255" ToolTip="{Loc tile-spawn-alpha-tooltip}"/>
             <Label Name="AlphaLabel" Access="Public" Text="255" MinWidth="30" Margin="4 0 0 0"/>
         </BoxContainer>
         <Label Name="RotationLabel" Access="Public"/>

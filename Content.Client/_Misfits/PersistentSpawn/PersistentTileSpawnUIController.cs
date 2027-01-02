@@ -111,10 +111,11 @@ public sealed class PersistentTileSpawnUIController : UIController
 
         // Sirius: layer selector + alpha slider.
         _window.LayerButton.Clear();
-        _window.LayerButton.AddItem("Нижний (Lower)", 0);
-        _window.LayerButton.AddItem("Поверхность (Surface)", 1);
-        _window.LayerButton.AddItem("На поверхности (OnSurface)", 2);
-        _window.LayerButton.AddItem("Крыша (Roof)", 3);
+        _window.LayerButton.ToolTip = Loc.GetString("tile-spawn-layer-tooltip");
+        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-lower"), 0);
+        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-surface"), 1);
+        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-on-surface"), 2);
+        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-roof"), 3);
         _window.LayerButton.SelectId(_selectedLayer);
         _window.LayerButton.OnItemSelected += args =>
         {
