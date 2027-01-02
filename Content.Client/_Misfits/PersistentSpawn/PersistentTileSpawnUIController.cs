@@ -27,8 +27,7 @@ namespace Content.Client._Misfits.PersistentSpawn;
 /// </summary>
 public sealed class PersistentTileSpawnUIController : UIController
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-    private PlacementSystem _placement => _entitySystemManager.GetEntitySystem<PlacementSystem>();
+    [Dependency] private readonly IPlacementManager _placement = default!;
     [Dependency] private readonly IResourceCache _resources = default!;
     [Dependency] private readonly ITileDefinitionManager _tiles = default!;
 
@@ -40,27 +39,12 @@ public sealed class PersistentTileSpawnUIController : UIController
     private bool _eraseTile;
     private bool _mirrorableTile;
     private bool _mirroredTile;
-    // Sirius: tile layer/alpha selection for layered placement.
-    private byte _selectedLayer = 1;
-    private byte _selectedAlpha = 255;
-    private int? _currentTileType;
-
-    private bool _subscribed;
 
     public override void Initialize()
     {
-        // #Sirius Fix: defer placement system access; UIController.Initialize() can run before entity systems are ready.
-    }
-
-    private void EnsureSubscribed()
-    {
-        if (_subscribed)
-            return;
-
         _placement.PlacementChanged += ClearTileSelection;
         _placement.DirectionChanged += OnDirectionChanged;
         _placement.MirroredChanged += OnMirroredChanged;
-        _subscribed = true;
     }
 
     // ── Public API ─────────────────────────────────────────────────────────────
@@ -92,7 +76,6 @@ public sealed class PersistentTileSpawnUIController : UIController
 
     private void EnsureWindow()
     {
-        EnsureSubscribed();
         if (_window is { Disposed: false })
             return;
 
@@ -108,32 +91,6 @@ public sealed class PersistentTileSpawnUIController : UIController
         _window.RotationLabel.FontColorOverride = _mirrorableTile ? Color.White : Color.Gray;
         _window.MirroredButton.Pressed = _mirroredTile;
         _window.MirroredButton.OnToggled += OnTileMirroredToggled;
-
-        // Sirius: layer selector + alpha slider.
-        _window.LayerButton.Clear();
-        _window.LayerButton.ToolTip = Loc.GetString("tile-spawn-layer-tooltip");
-        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-lower"), 0);
-        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-surface"), 1);
-        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-on-surface"), 2);
-        _window.LayerButton.AddItem(Loc.GetString("tile-spawn-layer-roof"), 3);
-        _window.LayerButton.SelectId(_selectedLayer);
-        _window.LayerButton.OnItemSelected += args =>
-        {
-            _selectedLayer = (byte) args.Id;
-            _window.LayerButton.SelectId(args.Id);
-            if (_currentTileType != null)
-                StartTilePlacement(_currentTileType.Value);
-        };
-
-        _window.AlphaSlider.Value = _selectedAlpha;
-        _window.AlphaLabel.Text = _selectedAlpha.ToString();
-        _window.AlphaSlider.OnValueChanged += args =>
-        {
-            _selectedAlpha = (byte) Math.Clamp((int) args.Value, 0, 255);
-            _window.AlphaLabel.Text = _selectedAlpha.ToString();
-            if (_currentTileType != null)
-                StartTilePlacement(_currentTileType.Value);
-        };
 
         // Create the placement hijack wired to our persistence system
         _hijack = new PersistentTileSpawnHijack(
@@ -155,12 +112,8 @@ public sealed class PersistentTileSpawnUIController : UIController
             TileType = tileType,
             Range = 400,
             IsTile = true,
-            // Sirius
-            TileLayer = _selectedLayer,
-            TileAlpha = _selectedAlpha,
         };
 
-        _currentTileType = tileType;
         _placement.BeginPlacing(newObjInfo, _hijack);
     }
 
@@ -209,7 +162,6 @@ public sealed class PersistentTileSpawnUIController : UIController
         if (_clearingTileSelections)
             return;
 
-        _currentTileType = null;
         _placement.Clear();
     }
 
@@ -218,7 +170,6 @@ public sealed class PersistentTileSpawnUIController : UIController
         if (_window == null || _window.Disposed)
             return;
 
-        _currentTileType = null;
         _window.TileList.ClearSelected();
         _placement.Clear();
         _window.SearchBar.Clear();
@@ -231,7 +182,6 @@ public sealed class PersistentTileSpawnUIController : UIController
         if (_window == null || _window.Disposed)
             return;
 
-        _currentTileType = null;
         _window.TileList.ClearSelected();
         _placement.Clear();
         BuildTileList(args.Text);

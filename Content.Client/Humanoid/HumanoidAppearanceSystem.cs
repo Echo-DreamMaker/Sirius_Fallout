@@ -448,15 +448,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         HumanoidAppearanceComponent humanoid,
         SpriteComponent sprite)
     {
-        // Sirius-Start
-        int targetLayer;
-        if (markingPrototype.FullBody)
-        {
-            if (!TryGetFullBodyTargetLayer(sprite, out targetLayer))
-                return;
-        }
-        else if (!sprite.LayerMapTryGet(markingPrototype.BodyPart, out targetLayer))
-        // Sirius-End
+        if (!sprite.LayerMapTryGet(markingPrototype.BodyPart, out int targetLayer))
         {
             return;
         }
@@ -511,52 +503,6 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
             }
         }
     }
-    // Sirius-Start
-    // Clothing/equipment bookmarks that a full-body marking must stay below.
-    private static readonly string[] ClothingBookmarks =
-    {
-        "jumpsuit",
-        "outerClothing",
-        "gloves",
-        "shoes",
-        "ears",
-        "eyes",
-        "belt",
-        "neck",
-        "back",
-        "mask",
-        "head",
-        "id",
-        "pocket1",
-        "pocket2",
-        "enum.HumanoidVisualLayers.Handcuffs",
-    };
-
-    /// <summary>
-    /// Returns the layer index a full-body marking should anchor to so that it renders above all
-    /// body parts but below the first clothing/equipment bookmark. The returned index is one below
-    /// the first clothing bookmark, so the existing "targetLayer + j + 1" insertion lands the
-    /// marking sprites directly under clothing.
-    /// </summary>
-    private static bool TryGetFullBodyTargetLayer(SpriteComponent sprite, out int targetLayer)
-    {
-        var firstClothing = int.MaxValue;
-        foreach (var bookmark in ClothingBookmarks)
-        {
-            if (sprite.LayerMapTryGet(bookmark, out var index) && index < firstClothing)
-                firstClothing = index;
-        }
-
-        if (firstClothing == int.MaxValue)
-        {
-            targetLayer = 0;
-            return false;
-        }
-
-        targetLayer = firstClothing - 1;
-        return true;
-    }
-    // Sirius-End
 
     public override void SetSkinColor(EntityUid uid, Color skinColor, bool sync = true, bool verify = true, HumanoidAppearanceComponent? humanoid = null)
     {

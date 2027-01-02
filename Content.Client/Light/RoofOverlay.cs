@@ -1,13 +1,13 @@
 using System.Numerics;
-using Content.Shared.Ghost;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
+using Content.Shared.Maps;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Maths;
+using Robust.Shared.Map.Enumerators;
+using Robust.Shared.Physics;
 
 namespace Content.Client.Light;
 
@@ -15,7 +15,6 @@ public sealed class RoofOverlay : Overlay
 {
     private readonly IEntityManager _entManager;
     [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
 
     private readonly EntityLookupSystem _lookup;
     private readonly SharedMapSystem _mapSystem;
@@ -24,8 +23,6 @@ public sealed class RoofOverlay : Overlay
 
     private List<Entity<MapGridComponent>> _grids = new();
 
-    // Sirius: RoofComponent darkens the lighting buffer; roof tiles are drawn by
-    // Content.Client._Sirius.Tiles.RoofTileOverlay on FOV-occluded pixels.
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
     public const int ContentZIndex = BeforeLightTargetOverlay.ContentZIndex + 1;
@@ -48,21 +45,9 @@ public sealed class RoofOverlay : Overlay
         if (args.Viewport.Eye == null)
             return;
 
-        // Sirius: ghosts that ignore occlusion (FOV off) should not see roof tiles.
-        // When a ghost switches display to player-like (FOV on), roof is rendered the same way as for a player.
-        if (_entManager.HasComponent<GhostComponent>(_player.LocalEntity) &&
-            !args.Viewport.Eye.DrawFov)
-        {
-            return;
-        }
-
-        DrawRoofDarkening(args);
-    }
-
-    private void DrawRoofDarkening(in OverlayDrawArgs args)
-    {
         var viewport = args.Viewport;
-        var eye = viewport.Eye!;
+        var eye = args.Viewport.Eye;
+
         var worldHandle = args.WorldHandle;
         var lightoverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
         var bounds = lightoverlay.EnlargedBounds;
@@ -73,8 +58,12 @@ public sealed class RoofOverlay : Overlay
 
         for (var i = _grids.Count - 1; i >= 0; i--)
         {
-            if (!_entManager.HasComponent<RoofComponent>(_grids[i].Owner))
-                _grids.RemoveAt(i);
+            var grid = _grids[i];
+
+            if (_entManager.HasComponent<RoofComponent>(grid.Owner))
+                continue;
+
+            _grids.RemoveAt(i);
         }
 
         if (_grids.Count == 0)
@@ -83,33 +72,37 @@ public sealed class RoofOverlay : Overlay
         var lightScale = viewport.LightRenderTarget.Size / (Vector2) viewport.Size;
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
 
-        worldHandle.RenderInRenderTarget(target, () =>
-        {
-            foreach (var grid in _grids)
+        worldHandle.RenderInRenderTarget(target,
+            () =>
             {
-                if (!_entManager.TryGetComponent(grid.Owner, out RoofComponent? roof))
-                    continue;
-
-                var invMatrix = target.GetWorldToLocalMatrix(eye, scale);
-                var gridMatrix = _xformSystem.GetWorldMatrix(grid.Owner);
-                var matty = Matrix3x2.Multiply(gridMatrix, invMatrix);
-
-                worldHandle.SetTransform(matty);
-
-                var tileEnumerator = _mapSystem.GetTilesEnumerator(grid.Owner, grid, bounds);
-                var roofEnt = (grid.Owner, grid.Comp, roof);
-
-                // Due to stencilling we essentially draw on unrooved tiles
-                while (tileEnumerator.MoveNext(out var tileRef))
+                foreach (var grid in _grids)
                 {
-                    if (!_roof.IsRooved(roofEnt, tileRef.GridIndices))
+                    if (!_entManager.TryGetComponent(grid.Owner, out RoofComponent? roof))
                         continue;
 
-                    var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
-                    worldHandle.DrawRect(local, roof.Color);
+                    var invMatrix = target.GetWorldToLocalMatrix(eye, scale);
+
+                    var gridMatrix = _xformSystem.GetWorldMatrix(grid.Owner);
+                    var matty = Matrix3x2.Multiply(gridMatrix, invMatrix);
+
+                    worldHandle.SetTransform(matty);
+
+                    var tileEnumerator = _mapSystem.GetTilesEnumerator(grid.Owner, grid, bounds);
+                    var roofEnt = (grid.Owner, grid.Comp, roof);
+
+                    // Due to stencilling we essentially draw on unrooved tiles
+                    while (tileEnumerator.MoveNext(out var tileRef))
+                    {
+                        if (!_roof.IsRooved(roofEnt, tileRef.GridIndices))
+                        {
+                            continue;
+                        }
+
+                        var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
+                        worldHandle.DrawRect(local, roof.Color);
+                    }
                 }
-            }
-        }, null);
+            }, null);
 
         worldHandle.SetTransform(Matrix3x2.Identity);
     }

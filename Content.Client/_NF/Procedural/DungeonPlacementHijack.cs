@@ -37,7 +37,7 @@ public sealed class DungeonPlacementHijack : PlacementHijack
         _config = config;
     }
 
-    public override void StartHijack(PlacementSystem manager)
+    public override void StartHijack(PlacementManager manager)
     {
         base.StartHijack(manager);
         _overlay = new DungeonFootprintOverlay(manager, _config);

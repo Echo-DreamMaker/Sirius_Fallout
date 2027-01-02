@@ -307,14 +307,9 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
         }
 
         var tilePos = _mapSystem.WorldToTile(gridUid, grid, mapCoords.Position);
-        // Sirius: place on selected layer with alpha.
-        var tileLayer = (TileLayer) Math.Clamp((int) msg.TileLayer, 0, (int) TileLayer.Roof);
-        var tileData = tileDef.TileId == 0
-            ? TileLayerData.Empty
-            : new TileLayerData(tileDef.TileId, 0, 0, msg.RotationMirroring, msg.TileAlpha);
-        _mapSystem.SetTileLayer(gridUid, grid, tilePos, tileLayer, tileData);
+        _mapSystem.SetTile(gridUid, grid, tilePos, new Tile(tileDef.TileId, rotationMirroring: msg.RotationMirroring));
 
-        // Sirius: remove existing record at same grid position+layer (deduplication + erase support).
+        // Remove any existing persistent tile records at this grid position (deduplication + erase support).
         var toRemove = _tileRecords
             .Where(kvp =>
             {
@@ -323,9 +318,7 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
                     return false;
                 if (recGridUid != gridUid)
                     return false;
-                if (_mapSystem.WorldToTile(recGridUid, recGrid, recMapCoords.Position) != tilePos)
-                    return false;
-                return kvp.Value.TileLayer == msg.TileLayer;
+                return _mapSystem.WorldToTile(recGridUid, recGrid, recMapCoords.Position) == tilePos;
             })
             .Select(kvp => kvp.Key)
             .ToList();
@@ -352,8 +345,6 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
             X = msg.X,
             Y = msg.Y,
             RotationMirroring = msg.RotationMirroring,
-            TileLayer = msg.TileLayer,
-            TileAlpha = msg.TileAlpha,
             SpawnedBy = session.Name,
         };
 
@@ -499,10 +490,7 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
             return;
 
         // If the entity being erased is a persistent entity, remove its record
-        foreach (var change in args.Entities)
-        {
-            RemovePersistentRecord(change.Entity);
-        }
+        RemovePersistentRecord(args.EditedEntity);
     }
 
     // ── Helpers ────────────────────────────────────────────────────────────────

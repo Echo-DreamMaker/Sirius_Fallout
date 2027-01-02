@@ -66,7 +66,7 @@
     Hair: MobHumanoidAnyMarking #sirius-change
     Snout: MobHumanoidAnyMarking #sirius-change
     Chest: MobSuperMutantTorso
-    Eyes: MobSuperMutantEyes # Sirius-Edit
+    Eyes: MobHumanoidEyes #sirius-change
     LArm: MobSuperMutantLArm
     RArm: MobSuperMutantRArm
     LHand: MobSuperMutantLHand
@@ -84,11 +84,6 @@
       points: 1
       required: false
     Chest:
-    # Sirius-Start
-      points: 1
-      required: false
-    Body:
-    # Sirius-End
       points: 1
       required: false
     RightLeg:
@@ -118,13 +113,6 @@
 
 # Base sprite definitions for each body part.
 # Update sprite paths once .dmi sprites are converted to .rsi.
-# Sirius-Start
-- type: humanoidBaseSprite
-  id: MobSuperMutantEyes
-  baseSprite:
-    sprite: _Sirius/Mobs/Customization/Supermutants/supermutant_eyes.rsi
-    state: eyes
-# Sirius-End
 - type: humanoidBaseSprite
   id: MobSuperMutantHead
   baseSprite:

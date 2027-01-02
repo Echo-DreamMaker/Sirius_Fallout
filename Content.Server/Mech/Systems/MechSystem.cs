@@ -63,7 +63,7 @@ public sealed partial class MechSystem : SharedMechSystem
 
         // #Cythisiax Added - Refresh a piloted suit when training is gained or removed.
         SubscribeLocalEvent<PowerArmorProficiencyComponent, ComponentInit>(OnPilotTrainingChanged);
-        SubscribeLocalEvent<PowerArmorProficiencyComponent, ComponentShutdown>(OnPilotTrainingRemoved);
+        SubscribeLocalEvent<PowerArmorProficiencyComponent, ComponentShutdown>(OnPilotTrainingChanged);
 
 
         SubscribeLocalEvent<MechPilotComponent, ToolUserAttemptUseEvent>(OnToolUseAttempt);
@@ -90,17 +90,7 @@ public sealed partial class MechSystem : SharedMechSystem
     }
 
     // #Cythisiax Added - Training manuals can grant proficiency after entering the suit.
-    private void OnPilotTrainingChanged(EntityUid uid, PowerArmorProficiencyComponent component, ComponentInit args)
-    {
-        RefreshPilotMechMove(uid);
-    }
-
-    private void OnPilotTrainingRemoved(EntityUid uid, PowerArmorProficiencyComponent component, ref ComponentShutdown args)
-    {
-        RefreshPilotMechMove(uid);
-    }
-
-    private void RefreshPilotMechMove(EntityUid uid)
+    private void OnPilotTrainingChanged(EntityUid uid, PowerArmorProficiencyComponent component, EntityEventArgs args)
     {
         if (TryComp<MechPilotComponent>(uid, out var pilot) && HasComp<MechPowerArmorComponent>(pilot.Mech))
             _actionBlocker.UpdateCanMove(pilot.Mech);

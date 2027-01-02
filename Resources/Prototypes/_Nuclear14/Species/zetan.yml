@@ -4,7 +4,6 @@
   roundStart: false
   prototype: N14BaseMobZetan
   sprites: N14MobZetanSprites
-  markingLimits: MobHumanMarkingLimits
   dollPrototype: N14MobZetanDummy
   skinColoration: HumanToned
 

@@ -65,6 +65,7 @@ namespace Content.Client.Lobby.UI
     [GenerateTypedNameReferences]
     public sealed partial class HumanoidProfileEditor : BoxContainer
     {
+        private const string LockedSpecies = "SuperMutant";
         private const string SpecialTuningPrototypeId = "MisfitsSpecialTuning";
 
         private readonly IConfigurationManager _cfgManager;
@@ -913,8 +914,10 @@ namespace Content.Client.Lobby.UI
             }
 
             // If our species isn't available, reset it to default
-            if (Profile != null && !speciesIds.Contains(Profile.Species))
+            if (Profile != null && !speciesIds.Contains(Profile.Species) && !IsSpeciesLockedForProfile())
                 SetSpecies(SharedHumanoidAppearanceSystem.DefaultSpecies);
+
+            SpeciesButton.Disabled = IsSpeciesLockedForProfile();
         }
 
         private bool IsSpeciesAvailableForSelection(SpeciesPrototype species)
@@ -957,6 +960,11 @@ namespace Content.Client.Lobby.UI
             }
 
             return false;
+        }
+
+        private bool IsSpeciesLockedForProfile()
+        {
+            return Profile?.Species == LockedSpecies;
         }
 
         public void RefreshAntags()
@@ -1958,6 +1966,9 @@ namespace Content.Client.Lobby.UI
 
         private void SetSpecies(string newSpecies)
         {
+            if (IsSpeciesLockedForProfile() && Profile?.Species != newSpecies)
+                return;
+
             if (!_prototypeManager.TryIndex<SpeciesPrototype>(newSpecies, out var speciesProto))
                 return;
 
@@ -2215,7 +2226,7 @@ namespace Content.Client.Lobby.UI
             var restricted = species.RestrictedCustomization;
 
             CTabContainer.SetTabVisible(Antags, !restricted);
-            CTabContainer.SetTabVisible(MarkingsTab, !restricted || SpeciesHasUsableMarkings(speciesId)); // Sirius-Edit
+            CTabContainer.SetTabVisible(MarkingsTab, !restricted);
 
             // #Misfits Change: hide traits tab only if restricted AND no allowed categories
             var showTraits = !restricted
@@ -2228,22 +2239,7 @@ namespace Content.Client.Lobby.UI
             var showLoadouts = !restricted || species.AllowedLoadoutCategories is { Count: > 0 };
             _ = showLoadouts;
         }
-        // Sirius-Start
-        private bool SpeciesHasUsableMarkings(string speciesId)
-        {
-            var sex = Profile?.Sex ?? Sex.Unsexed;
-            foreach (var category in Enum.GetValues<MarkingCategories>())
-            {
-                foreach (var marking in _markingManager.MarkingsByCategoryAndSpeciesAndSex(category, speciesId, sex).Values)
-                {
-                    if (!marking.Hidden)
-                        return true;
-                }
-            }
 
-            return false;
-        }
-        // Sirius-End
         private void SetName(string newName)
         {
             Profile = Profile?.WithName(newName);

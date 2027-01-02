@@ -35,8 +35,7 @@ namespace Content.Client.Construction.UI
         [Dependency] private readonly EntityManager _entManager = default!;
         [Dependency] private readonly IEntitySystemManager _systemManager = default!;
         [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        // #Sirius Fix: PlacementSystem is an entity system in RT 299, not a global IoC dependency.
-        private readonly PlacementSystem _placementManager;
+        [Dependency] private readonly IPlacementManager _placementManager = default!;
         [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
         [Dependency] private readonly IPlayerManager _playerManager = default!;
 
@@ -99,8 +98,6 @@ namespace Content.Client.Construction.UI
         {
             // This is a lot easier than a factory
             IoCManager.InjectDependencies(this);
-            // #Sirius Fix: resolve the placement entity system through the system manager.
-            _placementManager = _systemManager.GetEntitySystem<PlacementSystem>();
             _constructionView = new ConstructionMenu();
             _whitelistSystem = _entManager.System<EntityWhitelistSystem>();
             _craftableNow = _entManager.System<MisfitsCraftableNowSystem>(); // #Misfits Add
